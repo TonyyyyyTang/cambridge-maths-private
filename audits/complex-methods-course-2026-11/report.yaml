@@ -1,0 +1,1260 @@
+scope: 'Whole-course cross-model audit of IB Complex Methods (including Complex Analysis or Complex Methods
+  questions that list it: 140 total ai-draft units — 1 example-sheet unit and 139 Tripos units)'
+date: '2026-12-06'
+auditor: Gemini 4 via Antigravity (high-effort reasoning), cross-model to the Codex (GPT) solver
+seed: 20261205
+selector: random.Random(20261205).sample per stratum (sheet, tripos), each ceil(20%), population sorted
+  by id
+population: 140
+sample_size: 29
+sample_fraction: 0.2071
+strata:
+  sheet:
+    population: 1
+    sample_size: 1
+    sample_fraction: 1.0
+    verdict_counts:
+      agree: 1
+      minor: 0
+      substantive: 0
+      transcription: 0
+      unsure: 0
+    substantive_error_rate: 0/1
+    minor_rate: 0/1
+    transcription_error_rate: 0/1
+  tripos:
+    population: 139
+    sample_size: 28
+    sample_fraction: 0.2014
+    verdict_counts:
+      agree: 20
+      minor: 8
+      substantive: 0
+      transcription: 0
+      unsure: 0
+    substantive_error_rate: 0/28
+    minor_rate: 8/28
+    transcription_error_rate: 0/28
+independence: Strictly blind Phase A across all 29 sampled units. Before freezing all 29 rework markdown
+  files and all 29 standard-library-only Python 3 verification scripts (rework/<slug>.md and rework/<slug>_check.py),
+  neither the lead auditor nor any of the Phase A blind-auditor subagents (all running the same Gemini
+  4 model via Antigravity under identical blindness guardrails) opened any file inside courses/, tripos/,
+  or any other audit directory (no solution.tex, independent-solution.md, comparison.md, check.py, meta.yaml,
+  transcription-review.md, audit.md, variants/, history/, or figures/; none of the 29 Complex Methods
+  packets listed any question figure). Only AGENTS.md, TASK.md, sample.yaml, the 29 blind packets in packets/,
+  the archived PDFs (and 57 200-DPI PNG renders generated into scratch outside the repository), and the
+  official course syllabus private/raw/schedules/schedules-2025-26.pdf were consulted during Phase A.
+  After a verification gate confirmed all 29 reworks existed, all 29 check scripts exited 0, and blindness
+  was clean across all 29 units, Phase B opened templates/STYLE.md, the 29 stored question.tex/solution.tex
+  files, and the 1 stored solution diagram (tripos/IB/2003/P4/q13E/figures/polynomial-image.png).
+verdict_counts:
+  agree: 21
+  minor: 8
+  substantive: 0
+  transcription: 0
+  unsure: 0
+substantive_error_rate: 0/29 (0.0%)
+minor_error_rate: 8/29 (27.6%)
+transcription_error_rate: 0/29 (0.0%)
+unsure_rate: 0/29 (0.0%)
+full_course_review_triggered: false
+results:
+- id: IB/methods/sheet-3/qx26
+  stratum: sheet
+  verdict: agree
+  transcription: ok
+  rework_file: rework/IB_methods_sheet-3_qx26.md
+  check_script: rework/IB_methods_sheet-3_qx26_check.py
+  check_exitcode: 0
+  hashes:
+    question.tex: 314871c08f1697402d541446b0947a87305830f7079875d8aa7febee0cd2f3f6
+    solution.tex: 2f36bdba8132f1c443b3af7461b49a8e715e09b9c977cdd28ad5070248a8790a
+    rework.md: fbc5e372189ed0f1f7fa7f037fb09894eb94cacd03f88f35748f5fd7dc2845de
+    rework_check.py: 99dd8db79ef3e0a3ab909e1df1c6befebb9f92ebba83c54f99034f14d670e728
+  details: 'All final formulas, signs, and edge cases match our independent rework identically: the inverse
+    Fourier transform f_alpha(x), the removable value f_0(0)=0, the transformed ODE U_yy - k^2 U = 0 for
+    both k != 0 and k = 0, the PDE solution psi(x,y) = f_{1-y}(x) with removable value 0 at (0,1), and
+    the explicit non-uniqueness counterexample e^{pi x} sin(pi y). Calibrated as agree (consistent with
+    the identical question IB/methods/sheet-1/qx27 in the IB Methods audit); routine compressions (stating
+    the antiderivative of sinh(alpha k)sin(kx) without showing the differentiation check, and leaving
+    the |x|->infinity decay condition implicit in ''the Fourier solution class'') are recorded under style_observations.'
+  suggested_fix: null
+- id: IB/2019/P3/q4D
+  stratum: tripos
+  verdict: agree
+  transcription: ok
+  rework_file: rework/IB_2019_P3_q4D.md
+  check_script: rework/IB_2019_P3_q4D_check.py
+  check_exitcode: 0
+  hashes:
+    question.tex: 553cff4bbcf9b8fa74b17fb7ac1418323d621570e2c4feccfbc154cfa1ff1bd9
+    solution.tex: 27f7ce78d6b9d8c6c95f165f9c6da7e433bd071000efb49b04bded0ad1da7dc7
+    rework.md: b3ea13a7a4ebd2a5316b58d22ae3b5035c833cb99aaca3696f6b6abec6f85790
+    rework_check.py: b4b296d954f93500bd725d040ef5ab6b1ba3ea456b8276b2cc29d6bd3633cc94
+  details: Completely agrees with our independent rework in every mathematical respect. The Möbius map
+    $w=i(1-z)/(1+z)$ is expanded explicitly as $w=[2y+i(1-x^2-y^2)]/|1+z|^2$ (confirming $\operatorname{Im}
+    w > 0$ on the unit disc), the boundary values $\tan(\frac{1}{2}\arg z)$ on the upper and lower semicircles
+    have the correct signs, the harmonic solution $\phi_0(1-2\arg w/\pi)$ with $0<\arg w<\pi$ is justified
+    via an analytic logarithm, and the global identity $\pi/2-\arg w=\arctan[2y/(1-x^2-y^2)]$ cleanly
+    avoids the $\arctan(v/u)$ branch jump across $y=0$. The resulting solution $\phi(x,y)=\frac{2\phi_0}{\pi}\arctan\frac{2y}{1-x^2-y^2}$
+    matches our rework identically (verified numerically to $6.7\times 10^{-16}$), and the open-arc boundary
+    limits and unprescribed endpoints $z=\pm 1$ are noted accurately.
+  suggested_fix: null
+- id: IB/2001/P4/q8F
+  stratum: tripos
+  verdict: agree
+  transcription: ok
+  rework_file: rework/IB_2001_P4_q8F.md
+  check_script: rework/IB_2001_P4_q8F_check.py
+  check_exitcode: 0
+  hashes:
+    question.tex: 33868dd107aad8736de30a23f88eb4941b7a3a2207f5899e380a4382f424633e
+    solution.tex: 060676594ae6dda1c538e36094961ac55240e7d5e0d4cff42836c70fc5fe1233
+    rework.md: 283fcfb71db434167511615b0cbe4247334b2e8bf610d1f3f5ba0627a0e2324b
+    rework_check.py: 35559b48d24e09746941a02fab8c06b96a94935d43d00200965d48914083f1f7
+  details: The stored solution is concise, complete, and 100% mathematically sound, agreeing fully with
+    our independent rework. It follows the hint by dividing through by $b\ne 0$ and renaming coefficients
+    so that $f(z)=(a+z)/(c+dz)$ with non-degeneracy $ad\ne c$, expands $|a+z|^2=|c+dz|^2$ on $|z|=1$ into
+    the exact Laurent polynomial identity, deduces $d\bar c=\bar a$ and $|c|^2+|d|^2=1+|a|^2$, proves
+    $c\ne 0$ from non-degeneracy (since $c=0 \Rightarrow a=0 \Rightarrow ad-c=0$), factors to $(|c|^2-1)(|c|^2-|a|^2)=0$,
+    rules out $|c|^2=|a|^2$ rigorously (since $d=\bar a/\bar c$ gives $ad=|a|^2/\bar c=c$, contradicting
+    $ad\ne c$, including the $a=0$ edge case), and concludes $|c|=1$, $d=c\bar a$, and $f(z)=e^{i\psi}(a+z)/(1+\bar
+    az)$ with $|a|\ne 1$. Verified algebraically and numerically to $3.7\times 10^{-16}$. Note the tiny
+    non-substantive OCR typo in question.tex line 7 (\cdot instead of full stop .).
+  suggested_fix: null
+- id: IB/2001/P4/q17F
+  stratum: tripos
+  verdict: agree
+  transcription: ok
+  rework_file: rework/IB_2001_P4_q17F.md
+  check_script: rework/IB_2001_P4_q17F_check.py
+  check_exitcode: 0
+  hashes:
+    question.tex: 5bdbc994a3e9fc14d074c91d2a740be7c658ae050d30b928c298132a32d80ff0
+    solution.tex: 55cdf915d42fefdfdd440590f84aaa660be10984e6f388df791210dad8bb3e44
+    rework.md: e76696dd588046d32b861b6dc6a6c5309066e61119153b96e4cc5b8bf542c5b0
+    rework_check.py: 9cb4eb7f34fad6a039180019bb2ed767df2156f3ba0769dcf7785161a3246ec5
+  details: All mathematical results, residues, orientations, bounds, and the $a\to 0$ limiting analysis
+    agree completely with our independent rework and were verified numerically. Way 1 truncates the strip
+    at $\pm T = \pm(N+1/2)$ with $0<\epsilon<|a|$, computes the residues $(-1)^n n\sin(nx)/(\pi(a^2+n^2))$
+    at integers $|n|\le N$ (removable zero at $n=0$), and obtains $2i$ times the symmetric partial sum.
+    Way 2 closes above and below with rectangles up to heights $\pm T$ whose shared strip edges cancel
+    the strip contour, leaving the outer boundary of $[-T,T]^2$ and the exterior poles $\pm ia$; all bounds
+    on the square ($|\sin\pi z|=\cosh(\pi\operatorname{Im}z)$ on vertical sides, $|\sin\pi z|\ge\sinh(\pi
+    T)$ on horizontal sides, $|\sin(xz)|\le e^{|x||\operatorname{Im}z|}$, $|z/(a^2+z^2)|=O(1/T)$, $O(1/T)$
+    vertical decay and exponential horizontal decay) and both residues $\sinh(ax)/(2\sinh(\pi a))$ are
+    exact for all real $a\ne 0$ and $|x|<\pi$. The $a=0$ limit is also justified cleanly via the exact
+    difference bound $a^2/|n|^3$. Marked borderline with minor only because the requested statement of
+    Jordan's Lemma in paragraph 1 is terse (leaving $R\to\infty$, $b\in\mathbb{R}$, and the explicit parametrisation
+    $\gamma_R=\{Re^{i\theta}:0\le\theta\le\pi\}$ implicit, though $R$ and $\theta$ appear in the next
+    sentence) and because Way 2 evaluates the outer contour using a square rather than applying Jordan's
+    Lemma directly (valid, since the question does not mandate using Jordan's Lemma in the evaluation).
+  suggested_fix: null
+- id: IB/2018/P4/q14A
+  stratum: tripos
+  verdict: agree
+  transcription: ok
+  rework_file: rework/IB_2018_P4_q14A.md
+  check_script: rework/IB_2018_P4_q14A_check.py
+  check_exitcode: 0
+  hashes:
+    question.tex: 3b6dc0652a73ffb8ba6a381a416e457348a9a05c35be976f2592e827652b5a9b
+    solution.tex: 20c3701b431cdddbd8023089b3c66322963c02064d14b0cf4f60d0e1a729cab2
+    rework.md: db2af17967c7471e2aea951bbb7801de3963476d66f598114beda1d9a784d181
+    rework_check.py: 4fbfdbfffc86235220a7c7637de8c7409851e841ac11d240406fb2e6756ffd61
+  details: 'Both answers match our independent rework identically: in (a) the substitution $t=|a|x^2/(2\sqrt
+    s)$ with $c^2=|a|\sqrt s/2$ gives $\mathcal{L}\{y\}(s)=e^{-|a|\sqrt s}/\sqrt s$ for $\operatorname{Re}
+    s>0$ with $\operatorname{Re}\sqrt s>0$ (handling both signs of $a$), and in (b) the heat kernel is
+    $K(|x-\xi|,t)=\frac{1}{\sqrt{4\pi t}}e^{-(x-\xi)^2/(4t)}$ (verified numerically to $7.1\times 10^{-15}$,
+    and the derivative jump $G_s''(0^+)-G_s''(0^-)=-1$ is exact). The argument in (b) is mathematically
+    sound: the decaying Green''s function $G_s$ of $s-D^2$ produces a bounded solution $U=G_s * f$, uniqueness
+    of bounded solutions follows from the absence of non-zero bounded homogeneous solutions on $\mathbb{R}$,
+    inversion via Part (a) (and at $a=0$ by continuity) gives $K$, and the verification of the $t\to 0^+$
+    initial condition, differentiation under the integral sign, and Fubini exchange are all accurate.
+    Marked borderline with minor because the exposition is heavily compressed: (a) omits the Jacobian
+    prefactor cancellation, while (b) omits defining $U(x,s)$, showing $u_t \mapsto sU-f$ and that bounded
+    $u$ implies bounded $U$, writing the integration limits $(-\infty,\infty)$ on $\int G_s(x-\xi)f(\xi)\,\mathrm{d}\xi$,
+    checking $(s-D^2)G_s=0$ for $x\ne 0$, and using the variation-of-parameters hint provided in the question.'
+  suggested_fix: null
+- id: IB/2021/P4/q12B
+  stratum: tripos
+  verdict: minor
+  transcription: ok
+  rework_file: rework/IB_2021_P4_q12B.md
+  check_script: rework/IB_2021_P4_q12B_check.py
+  check_exitcode: 0
+  hashes:
+    question.tex: aeb3a35f4f51fb1faa17315baa45921eaf3921b06c12a7b2b986ff8e1ee898e9
+    solution.tex: ef4166d29e404d2672506b66e4460a45f147803f5835fbdaea156b66fd55287b
+    rework.md: 026c1f2b04ab48156107bbb1dac52ef15a41eb3d5e8abab9b809b6747b49aafc
+    rework_check.py: 6cc89c905d844584d7d80d6acd535247227543564566b98f514777750731ae6f
+  details: 'Exact quoted step in solution.tex: ''Under the usual piecewise smoothness and exponential
+    growth conditions, integration by parts gives $\widehat{f''}(s)=s\widehat f(s)-f(0+)$; the boundary
+    term at infinity vanishes.''. All final expressions agree identically with our independent rework
+    (verified numerically to $1.2\times 10^{-7}$ for the convolution integral and $2.8\times 10^{-17}$
+    for the closed forms): the Laplace transforms $\widehat N_1, \widehat N_2, \widehat N_3$, the distinct-rate
+    solution $N_3(t)$, and the degenerate limit $N_3(t)=ne^{-\lambda_3 t}+\frac{N\lambda^2}{d^2}[(dt-1)e^{-\lambda
+    t}+e^{-\lambda_3 t}]$ with $d=\lambda_3-\lambda>0$. However, the first paragraph misstates the hypothesis
+    for the derivative identity: "piecewise smoothness" allows jump discontinuities of $f$ at interior
+    points $t_k>0$ (for example, $f(t)=H(t-1)$ is piecewise smooth and bounded yet gives $\widehat{f''}(s)=0\ne
+    e^{-s}=s\widehat f(s)-f(0+)$). The identity $\widehat{f''}(s)=s\widehat f(s)-f(0+)$ requires $f$ to
+    be continuous on $(0,\infty)$ (with finite right-limit $f(0+)$ and piecewise continuous $f''$, plus
+    exponential order). In addition, the question explicitly asks to find an expression for the Laplace
+    transform of $df/dt$ in terms of $\widehat f$, and the stored solution omits writing out the integration-by-parts
+    calculation. Marked borderline with agree because the mistake is a single missing continuity hypothesis
+    in the opening prose and all three parts of the decay calculation are completely correct.'
+  suggested_fix: |-
+    For a function $f(t)$ defined for $t \ge 0$, its \emph{Laplace transform} is defined by
+    \[
+    \widehat{f}(s) = \int_0^\infty f(t)e^{-st}\,dt
+    \]
+    for all $s \in \mathbb{C}$ such that the integral converges (in particular, for $\operatorname{Re} s > c$ when $f$ is piecewise continuous on $[0, \infty)$ and of exponential order $|f(t)| \le M e^{ct}$).
+
+    Assuming that $f$ is continuous on $[0, \infty)$ with piecewise continuous derivative $f'$ and satisfies $|f(t)| \le M e^{ct}$, integration by parts on $[0, T]$ gives, for $\operatorname{Re} s > c$,
+    \[
+    \int_0^T \frac{df}{dt}\,e^{-st}\,dt
+    = \bigl[f(t)e^{-st}\bigr]_0^T + s\int_0^T f(t)e^{-st}\,dt
+    = f(T)e^{-sT} - f(0) + s\int_0^T f(t)e^{-st}\,dt.
+    \]
+    Since $|f(T)e^{-sT}| \le M e^{(c - \operatorname{Re} s)T} \to 0$ as $T \to \infty$, letting $T \to \infty$ yields
+    \[
+    \widehat{\left(\frac{df}{dt}\right)}(s) = s\widehat{f}(s) - f(0)
+    \]
+    (with $f(0)$ read as $f(0^+)$ if $f$ is continuous on $(0, \infty)$ with a finite right-hand limit at $0$).
+
+    Taking Laplace transforms of the three decay equations with $N_1(0) = N$, $N_2(0) = 0$, and $N_3(0) = n$, we obtain
+    \[
+    \begin{aligned}
+    s\widehat{N}_1(s) - N &= -\lambda_1\widehat{N}_1(s), \\
+    s\widehat{N}_2(s) &= \lambda_1\widehat{N}_1(s) - \lambda_2\widehat{N}_2(s), \\
+    s\widehat{N}_3(s) - n &= \lambda_2\widehat{N}_2(s) - \lambda_3\widehat{N}_3(s).
+    \end{aligned}
+    \]
+    Solving sequentially gives
+    \[
+    \widehat{N}_1(s) = \frac{N}{s + \lambda_1}, \qquad
+    \widehat{N}_2(s) = \frac{\lambda_1 N}{(s + \lambda_1)(s + \lambda_2)}, \qquad
+    \widehat{N}_3(s) = \frac{n}{s + \lambda_3} + \frac{\lambda_1\lambda_2 N}{(s + \lambda_1)(s + \lambda_2)(s + \lambda_3)}.
+    \]
+    Since $\lambda_3 > \lambda_2 > \lambda_1 > 0$ are distinct, partial fractions at the simple poles $s = -\lambda_1, -\lambda_2, -\lambda_3$ yields
+    \[
+    \widehat{N}_3(s) = \frac{n}{s + \lambda_3} + \lambda_1\lambda_2 N\left[
+      \frac{1}{(\lambda_2 - \lambda_1)(\lambda_3 - \lambda_1)(s + \lambda_1)}
+      - \frac{1}{(\lambda_2 - \lambda_1)(\lambda_3 - \lambda_2)(s + \lambda_2)}
+      + \frac{1}{(\lambda_3 - \lambda_1)(\lambda_3 - \lambda_2)(s + \lambda_3)}
+    \right].
+    \]
+    Inverting term by term using $\widehat{e^{-at}}(s) = (s + a)^{-1}$ gives, for $t \ge 0$,
+    \[
+    N_3(t) = n e^{-\lambda_3 t} + \lambda_1\lambda_2 N\left[
+      \frac{e^{-\lambda_1 t}}{(\lambda_2 - \lambda_1)(\lambda_3 - \lambda_1)}
+      - \frac{e^{-\lambda_2 t}}{(\lambda_2 - \lambda_1)(\lambda_3 - \lambda_2)}
+      + \frac{e^{-\lambda_3 t}}{(\lambda_3 - \lambda_1)(\lambda_3 - \lambda_2)}
+    \right].
+    \]
+
+    To find the limit when $\lambda_2 = \lambda_1 = \lambda > 0$ and $\lambda_3 > \lambda$, set $\lambda_1 = \lambda$ and $\lambda_2 = \lambda + \varepsilon$ with $\varepsilon > 0$ small, and let $\varepsilon \to 0^+$. Then $\lambda_1\lambda_2 N = \lambda(\lambda + \varepsilon)N \to \lambda^2 N$, and the third bracketed term tends to $\frac{e^{-\lambda_3 t}}{(\lambda_3 - \lambda)^2}$. Combining the first two bracketed terms gives
+    \[
+    \frac{e^{-\lambda t}}{\varepsilon(\lambda_3 - \lambda)} - \frac{e^{-(\lambda + \varepsilon)t}}{\varepsilon(\lambda_3 - \lambda - \varepsilon)}
+    = -\frac{g(\lambda + \varepsilon) - g(\lambda)}{\varepsilon},
+    \]
+    where $g(x) = \frac{e^{-xt}}{\lambda_3 - x}$ is smooth for $x < \lambda_3$. As $\varepsilon \to 0^+$, this converges to
+    \[
+    -g'(\lambda) = -\frac{-t e^{-\lambda t}(\lambda_3 - \lambda) + e^{-\lambda t}}{(\lambda_3 - \lambda)^2}
+    = e^{-\lambda t}\,\frac{(\lambda_3 - \lambda)t - 1}{(\lambda_3 - \lambda)^2}.
+    \]
+    Combining all terms gives, for $\lambda_2 = \lambda_1 = \lambda > 0$ and $\lambda_3 > \lambda$,
+    \[
+    N_3(t) = n e^{-\lambda_3 t} + \frac{\lambda^2 N}{(\lambda_3 - \lambda)^2}\Bigl(e^{-\lambda_3 t} - e^{-\lambda t} + (\lambda_3 - \lambda)t\,e^{-\lambda t}\Bigr).
+    \]
+- id: IB/2008/P1/q3C
+  stratum: tripos
+  verdict: minor
+  transcription: ok
+  rework_file: rework/IB_2008_P1_q3C.md
+  check_script: rework/IB_2008_P1_q3C_check.py
+  check_exitcode: 0
+  hashes:
+    question.tex: f84d44f54077ba63788455c3199bcd3c709483204935b5bcbff0304d6c5022a8
+    solution.tex: 8f7468594ab8f9710cb8fa871c155771f42c99999fd880378fe8f4b3f7f38b47
+    rework.md: 5270a5cd467d5ef4c0a0ef446b3a8a0bb38bb5ac21eec7b1f9cc5788f174ff74
+    rework_check.py: 3207a4f63777c065d417654afcb959903e66cac5fb32dc540190abaf7e70b39e
+  details: 'Exact quoted step in solution.tex: ''In Cartesian coordinates multiplication by $f''(z)=a+ib$
+    has matrix $\begin{pmatrix}a&-b\\b&a\end{pmatrix}$. This is the real derivative and has determinant
+    $a^2+b^2=|f''(z)|^2$, including at a critical point.''. The mathematical ideas and final result $|f''(z)|^2$
+    match our independent rework, and both the matrix representation of multiplication by $f''(z)=a+ib$
+    and its determinant $a^2+b^2=|f''(z)|^2$ are correct. However, this is a pure "show that" bookwork
+    question and the 4-sentence stored solution omits the central justification of part (b): it never
+    introduces Cartesian coordinates $z=x+iy$ and $w=u(x,y)+iv(x,y)$ or defines the Jacobian $\frac{\partial(u,v)}{\partial(x,y)}=u_x
+    v_y - u_y v_x$, and invokes neither the Cauchy–Riemann equations ($u_x=v_y$, $u_y=-v_x$ with $f''(z)=u_x+iv_x$)
+    nor the complex differentiability expansion $f(z+h)=f(z)+f''(z)h+o(|h|)$, merely asserting "This is
+    the real derivative". In part (a) it likewise omits setting up two intersecting smooth curves, explicitly
+    checking that $f''(z)\ne 0$ guarantees non-zero image tangents (so that their arguments exist), and
+    taking the difference of their arguments; moreover, the (a) and (b) part labels are completely absent.'
+  suggested_fix: |-
+    \begin{enumerate}
+    \item[(a)] Let $\gamma_1, \gamma_2 : (-\varepsilon, \varepsilon) \to \mathbb{C}$ be two smooth (regular) curves intersecting at $z$, parametrised so that $\gamma_1(0) = \gamma_2(0) = z$ with non-zero tangent vectors $\gamma_1'(0), \gamma_2'(0) \ne 0$. The directed angle from $\gamma_1$ to $\gamma_2$ at $z$ is $\arg\gamma_2'(0) - \arg\gamma_1'(0) \pmod{2\pi}$.
+
+    Since $f$ is analytic at $z$, the image curves $\Gamma_k(t) = f(\gamma_k(t))$ ($k = 1, 2$) intersect at $w = f(z)$ and, by the chain rule (following from $f(z + h) - f(z) = f'(z)h + o(|h|)$), have tangent vectors
+    \[
+    \Gamma_k'(0) = f'(z)\gamma_k'(0) \qquad (k = 1, 2).
+    \]
+    Since $f'(z) \ne 0$ and $\gamma_k'(0) \ne 0$, both $\Gamma_1'(0)$ and $\Gamma_2'(0)$ are non-zero, so the image curves have well-defined tangent directions at $w = f(z)$ satisfying
+    \[
+    \arg\Gamma_k'(0) \equiv \arg f'(z) + \arg\gamma_k'(0) \pmod{2\pi}.
+    \]
+    Subtracting gives
+    \[
+    \arg\Gamma_2'(0) - \arg\Gamma_1'(0) \equiv \arg\gamma_2'(0) - \arg\gamma_1'(0) \pmod{2\pi}.
+    \]
+    Hence $w = f(z)$ preserves both the magnitude and the orientation of angles between smooth curves intersecting at $z$.
+
+    \item[(b)] Write $z = x + iy$ and $w = f(z) = u(x, y) + iv(x, y)$, where $x, y, u, v \in \mathbb{R}$. Since $f$ is analytic at $z$, the limit $f'(z) = \lim_{h \to 0}\frac{f(z + h) - f(z)}{h}$ is independent of the direction in which $h \to 0$. Letting $h \to 0$ along the real axis ($h \in \mathbb{R}$) and along the imaginary axis ($h = ik$, $k \in \mathbb{R}$) gives
+    \[
+    f'(z) = u_x + iv_x = v_y - iu_y,
+    \]
+    whence the Cauchy--Riemann equations $u_x = v_y$ and $u_y = -v_x$ hold. The Jacobian determinant of the mapping $(x, y) \mapsto (u, v)$ is therefore
+    \[
+    \frac{\partial(u, v)}{\partial(x, y)} = \det\begin{pmatrix} u_x & u_y \\ v_x & v_y \end{pmatrix} = u_x v_y - u_y v_x = u_x^2 + v_x^2 = |u_x + iv_x|^2 = |f'(z)|^2.
+    \]
+    This holds at every point where $f$ is analytic, including critical points where $f'(z) = 0$.
+    \end{enumerate}
+- id: IB/2004/P3/q5E
+  stratum: tripos
+  verdict: agree
+  transcription: ok
+  rework_file: rework/IB_2004_P3_q5E.md
+  check_script: rework/IB_2004_P3_q5E_check.py
+  check_exitcode: 0
+  hashes:
+    question.tex: 0f94b2e9be814a4ad30e6d2c93923c37d880ad0bed66aa17afc14221a2304964
+    solution.tex: ca2cd715cabf174803d677d92368620505f44a7663c34510c898f901e0d87214
+    rework.md: cf623e5189ba10842d7ca6f5e38b5d62f60b5978bf5a31f8552d9bac8ceed897
+    rework_check.py: 07868e04e929210430e69116102089ec82db89946c1b957de7ea0a8b1681b85e
+  details: 'Matches the independent rework on all three parts: the contour integral around the positively
+    oriented square equals $2\pi i$ (unique simple pole at $z=0$ inside $C$ with residue $1$), anticlockwise
+    rotation by multiplication by $i$ maps each oriented edge to the next while leaving $dz/z$ invariant
+    so each edge contributes $i\pi/2$, and parametrizing the right edge by $z = 1 + it$ ($-1 \le t \le
+    1$) gives $dz/z = (t+i)\,dt/(1+t^2)$, whose imaginary part yields $\int_{-1}^{1} dt/(1+t^2) = \pi/2$
+    (with the odd real part integrating to $0$). All formulae and signs were verified numerically.'
+  suggested_fix: null
+- id: IB/2003/P4/q13E
+  stratum: tripos
+  verdict: minor
+  transcription: ok
+  rework_file: rework/IB_2003_P4_q13E.md
+  check_script: rework/IB_2003_P4_q13E_check.py
+  check_exitcode: 0
+  hashes:
+    question.tex: 809b5bd4c9bc92032d093cb0995173540af56c12fd36a672004a25eda3c135e6
+    solution.tex: ba14788f67f28fdc19083dca73312ff4ee99e5e8f21d1f9063d184a61fc5b169
+    rework.md: 41925e44df6fc4bafce5655e37af5f7cdf19e0ddfaccf40e996e98a993a1d06c
+    rework_check.py: a82fd891ac764248d34a6edaa71d4b77810ca49848d0036fd0ad2f3bd2b8196b
+  details: 'Exact quoted step in solution.tex: ''For a closed piecewise smooth contour avoiding all singularities
+    and null-homologous in the domain of meromorphy, its integral equals $2\pi i$ times the sum of residues
+    weighted by the winding numbers of the contour about the poles. If a meromorphic $f$ has neither zeros
+    nor poles on the contour, integrate $f''/f$. Locally $f=(z-a)^m h$ with $h$ analytic nonzero, giving
+    residue $m$, the signed order. Change variable along the path to see $(2\pi i)^{-1}\oint f''/f$ is
+    the winding of its image about zero. Thus that winding is the sum of zero multiplicities weighted
+    by winding minus the corresponding pole sum.''. Parts (b), (c), and (d) agree completely with the
+    independent rework: all 10 points on $|z|=1$ with $\operatorname{Im}(p(z))=0$ and their real parts
+    ($2, 1, -1, -2, -1, 1$ and four zeros) are exact; visual inspection of figures/polynomial-image.png
+    confirms the loop geometry, real-axis crossings at $-2, -1, 0, 1, 2$, and every orientation arrow
+    match $p(e^{i\theta}) = e^{5i\theta} + e^{i\theta}$; and part (d) obtains the exact interior root
+    counts for all real $t$, including every boundary value ($0$ for $|t| \ge 2$, $1$ for $1 \le |t| <
+    2$ and $t = 0$, and $3$ for $0 < |t| < 1$), using a valid crossing-direction formula $d|z|^2/dt =
+    2\operatorname{Re}(\bar{z}/p''(z)) = 2(\cos\theta + 5\cos 5\theta)/|p''(z)|^2$ (verified positive
+    at $\theta = 0, \pm\pi/3$ numerically). However, part (a) — which explicitly asks to state the residue
+    theorem and use it to deduce the principle of the argument in a form involving winding numbers — has
+    minor bookwork defects: (1) it restricts the residue theorem to meromorphic functions and poles ("domain
+    of meromorphy", "about the poles"), excluding isolated essential singularities; (2) it omits the hypothesis
+    $f \not\equiv 0$ (on connected components) in the principle of the argument, as well as the openness
+    of the domain and finiteness of the sum; and (3) it gives neither the definition of the winding number
+    nor the symbolic formulae of either theorem, and omits the key logarithmic derivative calculation
+    $f''/f = m/(z-a) + h''/h$ and chain-rule substitution $\frac{1}{2\pi i}\int_\gamma (f''/f)\,dz = \frac{1}{2\pi
+    i}\int_{f\circ\gamma} dw/w$. Borderline minor/agree because the meromorphic statement is a true special
+    case and all subsequent computational results in (b)–(d) are correct, but a Cambridge IB supervisor
+    would mark down part (a) for the restricted scope and equationless sketch of requested bookwork.'
+  suggested_fix: |-
+    \begin{enumerate}
+    \item[(a)] For a closed piecewise $C^1$ path $\gamma:[a,b]\to\mathbb{C}$ and any point $w\notin\gamma([a,b])$, the winding number of $\gamma$ about $w$ is
+    \[
+    I(\gamma;w)=\frac{1}{2\pi i}\int_\gamma \frac{dz}{z-w}.
+    \]
+    \emph{Cauchy's residue theorem:} Let $U\subseteq\mathbb{C}$ be an open set, let $S\subset U$ be a discrete set of isolated singularities, and let $f$ be analytic on $U\setminus S$. If $\gamma:[a,b]\to U\setminus S$ is a closed piecewise $C^1$ path that is null-homologous in $U$ (meaning $I(\gamma;w)=0$ for all $w\in\mathbb{C}\setminus U$), then only finitely many $a\in S$ satisfy $I(\gamma;a)\neq 0$, and
+    \[
+    \int_\gamma f(z)\,dz = 2\pi i \sum_{a\in S} I(\gamma;a)\operatorname{Res}(f;a).
+    \]
+
+    To deduce the \emph{principle of the argument}, let $g$ be meromorphic on an open domain $U\subseteq\mathbb{C}$ and not identically zero, and let $\gamma:[a,b]\to U$ be a closed piecewise $C^1$ path null-homologous in $U$ that passes through no zero and no pole of $g$. Let $Z$ and $P$ be the (discrete) sets of zeros and poles of $g$ in $U$, and consider $f(z)=g'(z)/g(z)$, which is analytic on $U\setminus(Z\cup P)$:
+    \begin{itemize}
+    \item If $z_0\in Z$ is a zero of order $m\ge 1$, then near $z_0$ we may write $g(z)=(z-z_0)^m\phi(z)$ with $\phi$ analytic and $\phi(z_0)\neq 0$. Differentiating gives
+    \[
+    \frac{g'(z)}{g(z)}=\frac{m}{z-z_0}+\frac{\phi'(z)}{\phi(z)},
+    \]
+    so $g'/g$ has a simple pole at $z_0$ with residue $+m$.
+    \item If $p_0\in P$ is a pole of order $k\ge 1$, then near $p_0$ we may write $g(z)=(z-p_0)^{-k}\psi(z)$ with $\psi$ analytic and $\psi(p_0)\neq 0$. Differentiating gives
+    \[
+    \frac{g'(z)}{g(z)}=\frac{-k}{z-p_0}+\frac{\psi'(z)}{\psi(z)},
+    \]
+    so $g'/g$ has a simple pole at $p_0$ with residue $-k$.
+    \end{itemize}
+    Applying the residue theorem to $g'/g$ yields
+    \[
+    \frac{1}{2\pi i}\int_\gamma \frac{g'(z)}{g(z)}\,dz
+    = \sum_{z_j\in Z} I(\gamma;z_j)\,m(z_j) - \sum_{p_\ell\in P} I(\gamma;p_\ell)\,k(p_\ell),
+    \]
+    where $m(z_j)$ and $k(p_\ell)$ denote the orders of the zeros and poles. On the other hand, setting $\Gamma = g\circ\gamma:[a,b]\to\mathbb{C}\setminus\{0\}$, the chain rule gives $\Gamma'(t)=g'(\gamma(t))\gamma'(t)$, so
+    \[
+    \frac{1}{2\pi i}\int_\gamma \frac{g'(z)}{g(z)}\,dz
+    = \frac{1}{2\pi i}\int_a^b \frac{g'(\gamma(t))\gamma'(t)}{g(\gamma(t))}\,dt
+    = \frac{1}{2\pi i}\int_{g\circ\gamma}\frac{dw}{w}
+    = I(g\circ\gamma;0).
+    \]
+    Therefore,
+    \[
+    I(g\circ\gamma;0) = \sum_{z_j\in Z} I(\gamma;z_j)\,m(z_j) - \sum_{p_\ell\in P} I(\gamma;p_\ell)\,k(p_\ell).
+    \]
+
+    \item[(b)] Setting $z=e^{i\theta}$ with $\theta\in[0,2\pi)$ and applying the addition formulae with $\alpha=5\theta$ and $\beta=\theta$, we obtain
+    \[
+    \operatorname{Re}(p(e^{i\theta})) = \cos 5\theta+\cos\theta = 2\cos(3\theta)\cos(2\theta),
+    \qquad
+    \operatorname{Im}(p(e^{i\theta})) = \sin 5\theta+\sin\theta = 2\sin(3\theta)\cos(2\theta),
+    \]
+    so $p(e^{i\theta})=2\cos(2\theta)\,e^{3i\theta}$. Thus $\operatorname{Im}(p(z))=0$ if and only if $\cos(2\theta)=0$ or $\sin(3\theta)=0$:
+    \begin{itemize}
+    \item $\cos(2\theta)=0$ gives $\theta=\frac{\pi}{4},\frac{3\pi}{4},\frac{5\pi}{4},\frac{7\pi}{4}$, i.e. $z=e^{i\pi/4},e^{3i\pi/4},e^{5i\pi/4},e^{7i\pi/4}$, each with $\operatorname{Re}(p(z))=0$.
+    \item $\sin(3\theta)=0$ gives $\theta=\frac{j\pi}{3}$ for $j=0,1,2,3,4,5$, i.e. $z=1,e^{i\pi/3},e^{2i\pi/3},-1,e^{4i\pi/3},e^{5i\pi/3}$, with $\operatorname{Re}(p(e^{ij\pi/3}))=2(-1)^j\cos(2j\pi/3)$ equal to $2,1,-1,-2,-1,1$ respectively.
+    \end{itemize}
+    These two sets are disjoint, giving $10$ distinct points on $|z|=1$.
+
+    \item[(c)] Since $p(e^{i\theta})=2\cos(2\theta)\,e^{3i\theta}$, the curve lies inside $|w|\le 2$ and is symmetric about both axes ($p(e^{-i\theta})=\overline{p(e^{i\theta})}$ and $p(e^{i(\theta+\pi)})=-p(e^{i\theta})$). Using $\frac{d}{d\theta}\operatorname{Im}(p(e^{i\theta}))=5\cos 5\theta+\cos\theta$, as $\theta$ runs from $0$ to $2\pi$ the path crosses the real axis at $+2$ (upward at $\theta=0$), $0$ (downward at $\frac{\pi}{4}$), $+1$ (upward at $\frac{\pi}{3}$), $-1$ (downward at $\frac{2\pi}{3}$), $0$ (upward at $\frac{3\pi}{4}$), $-2$ (downward at $\pi$), $0$ (upward at $\frac{5\pi}{4}$), $-1$ (downward at $\frac{4\pi}{3}$), $+1$ (upward at $\frac{5\pi}{3}$), and $0$ (downward at $\frac{7\pi}{4}$).
+
+    \diagram{polynomial-image}{Oriented image of the unit circle under the fifth-degree polynomial.}
+
+    \item[(d)] Let $N(t)$ be the number of solutions of $p(z)=t$ in $|z|<1$, counted with multiplicity. For $t\in\mathbb{R}\setminus\{-2,-1,0,1,2\}$, applying part~(a) to the entire function $p(z)-t$ on the positively oriented unit circle $\gamma$ gives $N(t)=I(p\circ\gamma;t)$. Counting the net signed crossings (upward $+1$, downward $-1$) of the real ray $(t,+\infty)$ from part~(c) gives net contributions $+1$ at $x=2$, $+2$ at $x=1$, $0$ at $x=0$, $-2$ at $x=-1$, and $-1$ at $x=-2$. Summing contributions to the right of $t$ yields $N(t)=0$ for $|t|>2$, $N(t)=1$ for $1<|t|<2$, and $N(t)=3$ for $0<|t|<1$.
+
+    For the five boundary values $t\in\{-2,-1,0,1,2\}$, note first that $p(-z)=-p(z)$ implies $N(-t)=N(t)$:
+    \begin{itemize}
+    \item $t=\pm 2$: whenever $|z|<1$, $|p(z)|\le |z|^5+|z|<2$, so $N(2)=N(-2)=0$.
+    \item $t=0$: $p(z)=z(z^4+1)=0$ has $z=0$ in $|z|<1$ and its remaining four roots on $|z|=1$, so $N(0)=1$.
+    \item $t=\pm 1$: at $t=1$, factoring out $(z-e^{i\pi/3})(z-e^{-i\pi/3})=z^2-z+1$ gives $z^5+z-1=(z^2-z+1)(z^3+z^2-1)$. The quadratic roots lie on $|z|=1$. For $q(x)=x^3+x^2-1$, $q'(x)=x(3x+2)$ gives local extrema at $x=-2/3$ ($q(-2/3)=-23/27<0$) and $x=0$ ($q(0)=-1<0$), while $q(1)=1>0$, so $q$ has a unique real root $r\in(0,1)$ and a complex conjugate pair $\alpha,\bar{\alpha}$ satisfying $r|\alpha|^2=1$, whence $|\alpha|=r^{-1/2}>1$. Thus $N(1)=1$, and by oddness $N(-1)=1$.
+    \end{itemize}
+    Hence, for every real $t$,
+    \[
+    N(t)=
+    \begin{cases}
+    0, & |t|\ge 2,\\
+    1, & 1\le |t|<2 \text{ or } t=0,\\
+    3, & 0<|t|<1.
+    \end{cases}
+    \]
+    \end{enumerate}
+- id: IB/2012/P1/q13A
+  stratum: tripos
+  verdict: agree
+  transcription: ok
+  rework_file: rework/IB_2012_P1_q13A.md
+  check_script: rework/IB_2012_P1_q13A_check.py
+  check_exitcode: 0
+  hashes:
+    question.tex: 3e5a2c1ff803a941a4cdecc70881445e9139252ac3973d4a469561d81ba45d11
+    solution.tex: 80dae8510d108c36170666f9ee9c186f5f9dc9a96890ff60467aedc5cbeaece4
+    rework.md: 1c5986d2ea7d669b632049aa9114845d0f13a4971c9529ea1b38310be7ab3777
+    rework_check.py: 1b5c6b6c190680cffad267561d89907e5e090a740434d88a2b27cd9ed878d2b5
+  details: 'Matches the independent rework on every formula and step: writes down Cauchy''s integral formula
+    on the positively oriented unit circle parametrized by $\zeta = e^{i\theta}$, uses Cauchy''s theorem
+    at the exterior point $1/\overline{z}$ for $0 < |z| < 1$ together with the given identity to obtain
+    the Poisson kernel $(1-|z|^2)/|\zeta-z|^2$, checks the $z = 0$ edge case directly, deduces the Poisson
+    integral formula for a harmonic function $u$ (properly justifying existence of a harmonic conjugate
+    on the simply connected disc and the $R \to 1^-$ limiting argument for boundary continuity), and combines
+    $u + iv$ via $1 - r^2 + 2ir\sin(\alpha-\theta) = (\zeta+z)(\overline{\zeta}-\overline{z})$ to derive
+    the Schwarz integral formula. All algebraic kernel identities were verified numerically to $< 10^{-13}$.'
+  suggested_fix: null
+- id: IB/2006/P1/q13D
+  stratum: tripos
+  verdict: agree
+  transcription: ok
+  rework_file: rework/IB_2006_P1_q13D.md
+  check_script: rework/IB_2006_P1_q13D_check.py
+  check_exitcode: 0
+  hashes:
+    question.tex: 6715a077052e6012a30fdc3c5159125a2499572d034915e780002d6e1d5ee0ff
+    solution.tex: 091f9d15fe3e5102d637c650bf82427a6779d88e27156010ad36be13663fa53b
+    rework.md: 3f8ddf994bff3a654f5de9a421ebe629083312feaa8a57df04ee0cc738471b69
+    rework_check.py: 4705ab378185319313dd07e6f34bcd82a485be50dcf81e057a25301b42333bbc
+  details: 'Matches the independent rework on both the integral value $\pi/\sin(\pi a)$ and the necessity
+    of $0 < a < 1$: integrates $e^{az}/(1+e^z)$ anticlockwise around the rectangular contour with real
+    endpoints $-R, R$ and height $2\pi$, identifies the unique simple pole at $i\pi$ with residue $-e^{i\pi
+    a}$, computes the top-edge contribution $-e^{2\pi ia}$ times the bottom integral, states accurate
+    $ML$ integrand bounds $e^{-aR}/(1-e^{-R})$ and $e^{aR}/(e^R-1)$ on the two vertical sides tending
+    to zero, obtains $(1-e^{2\pi ia})I = -2\pi i e^{\pi ia}$ and hence $I = \pi/\sin(\pi a)$, and justifies
+    $0 < a < 1$ via the asymptotic behaviour $e^{ax}$ as $x \to -\infty$ and $e^{(a-1)x}$ as $x \to +\infty$
+    of the positive integrand. All contour contributions, bounds, and final values were verified numerically.'
+  suggested_fix: null
+- id: IB/2002/P1/q16B
+  stratum: tripos
+  verdict: agree
+  transcription: ok
+  rework_file: rework/IB_2002_P1_q16B.md
+  check_script: rework/IB_2002_P1_q16B_check.py
+  check_exitcode: 0
+  hashes:
+    question.tex: 58a7750024ee721550ae0efb90d24b4bf467b240146f8990dfe371b82ec74047
+    solution.tex: 3e40c2f62e78d83f7e8fd36e23157e0fc14c643d31219d13a0e79379b1ba6276
+    rework.md: 9079bef4efeed53148f66fe21e70ecea3f5d5ef3b85514dbe11f489540a3c63c
+    rework_check.py: ed40b933a24f6d3668a226a0ab09d04fcc9659fa902370111888732787740496
+  details: Matches the independent rework on both parts (a) and (b). In part (a), considers regular differentiable
+    paths $z_j(s)$ through $z_0$, notes that the image tangents $f'(z_0)z_j'(0)$ undergo the same rotation
+    and positive scaling because $f'(z_0) \neq 0$, and concludes that the oriented angle (argument of
+    their ratio) is preserved. In part (b), identifies the corners $-1, 1$ of $D \cap H$, applies the
+    Möbius map $w = (1+z)/(1-z)$ sending the real segment to $(0, \infty)$ and the circular arc to the
+    ray through $w(i(\sqrt{2}-1)) = e^{i\pi/4}$, uses an interior point just above the midpoint of $(-1,1)$
+    to select the sector $0 < \arg w < \pi/4$, maps this conformally onto $H$ via $h = w^4$, and maps
+    $H$ onto the open unit disc via $(h-i)/(h+i)$. Every boundary image and interior mapping was verified
+    numerically.
+  suggested_fix: null
+- id: IB/2019/P1/q2F
+  stratum: tripos
+  verdict: agree
+  transcription: ok
+  rework_file: rework/IB_2019_P1_q2F.md
+  check_script: rework/IB_2019_P1_q2F_check.py
+  check_exitcode: 0
+  hashes:
+    question.tex: 7a4bed6efd3ea48f5b5d0fa104015793a0a46c52a606993f5d65dcc5d9f6a79f
+    solution.tex: 8ddeda613b43b939d7f2b573d4310285757aed1c187221e294cf21ccf8da898f
+    rework.md: 860cd6e70a6d56569c4bd1f6307e48a0a9e88e7ceb6525c73be5f0c626d94a82
+    rework_check.py: a674c03815da32552981903b6bc19cc647e3015dfc94379537e04fabbad00a29
+  details: Matches the independent rework on the definition of the Laurent series (analyticity on an annulus,
+    unique doubly infinite expansion convergent on the annulus and uniformly on compact subannuli, Cauchy
+    integral formula for the coefficients $a_n$, and extension to arbitrary centre), the partial fraction
+    decomposition $f(z) = 2/(z+2) + (4-2z)/(1+z^2)$, and the series expansions on both $A_1 = \{0 < |z|
+    < 1\}$ and $A_2 = \{1 < |z| < 2\}$ (verified numerically against $f(z)$ and term-by-term against the
+    rework coefficients). Flagged as borderline agree/minor because on $A_1$ the three displayed geometric
+    series have overlapping powers of $z$ ($z^j$ overlaps with both $z^{2j}$ and $z^{2j+1}$) and are not
+    collected into single Laurent coefficients $a_n$ per power (unlike $A_2$, where the powers are disjoint),
+    and the general-centre Laurent formula with $(z-z_0)^n$ is only stated verbally; however, all series
+    converge absolutely on $A_1$ and collecting like powers is routine algebra.
+  suggested_fix: null
+- id: IB/2009/P4/q15D
+  stratum: tripos
+  verdict: agree
+  transcription: ok
+  rework_file: rework/IB_2009_P4_q15D.md
+  check_script: rework/IB_2009_P4_q15D_check.py
+  check_exitcode: 0
+  hashes:
+    question.tex: ee95b1aae195e7cf4e5a0349eb6e46831381f0bdc16be28feaa7f3d16926d025
+    solution.tex: 8e8bd8b3b5ae1b0b358ea2e94d35d8c6cc00ac5f7a502eac145c0d5cdadb9479
+    rework.md: aa376f0a09f83cd70e38dfdd82cdca4b2aea6e2f7fe32ce1d4004b90ae50c199
+    rework_check.py: 40f9b4577948c4a043dae79ed73e64fc3744e3b4b6d8101c1de8ffd139c16845
+  details: Matches the independent rework on both parts and on the implicit sign condition $a > 0$. Uses
+    the Fourier transform convention $\tilde{u}(k,y) = \int_{-\infty}^\infty u(x,y)e^{-ikx}\,dx$ compatible
+    with the stated convolution theorem, derives $\tilde{u}_{yy} - k^2\tilde{u} = 0$ and the decaying
+    mode $\tilde{u} = \tilde{u}_0 e^{-|k|y}$ ($k \neq 0$, noting the single point $k = 0$ does not alter
+    the inverse integral), inverts $e^{-|k|y}$ for $y > 0$ to obtain $v(x,y) = y/(\pi(x^2+y^2))$, and
+    applies the convolution theorem. For $u_0(x) = (x^2+a^2)^{-1}$, sets $A = |a| > 0$, evaluates $\tilde{u}_0(k)
+    = (\pi/A)e^{-A|k|}$ by closing clockwise in the lower half-plane for $k > 0$ (pole at $-iA$, semicircle
+    vanishing via quadratic denominator and exponential bound) and using evenness/reflection, then multiplies
+    by $e^{-|k|y}$ and inverts to obtain $u(x,y) = (\pi/A)v(x, y+A) = (y+A)/(A[x^2+(y+A)^2])$, accurately
+    remarking that this recovers the printed formula for $a > 0$, while $a < 0$ has the same data as $|a|$
+    and $a = 0$ is singular. The extra remarks on the Poisson kernel approximate identity and the non-uniqueness
+    counterexample $\operatorname{Im} e^{(x+iy)^2} = e^{x^2-y^2}\sin(2xy)$ were also verified and are
+    mathematically correct.
+  suggested_fix: null
+- id: IB/2008/P4/q15C
+  stratum: tripos
+  verdict: agree
+  transcription: ok
+  rework_file: rework/IB_2008_P4_q15C.md
+  check_script: rework/IB_2008_P4_q15C_check.py
+  check_exitcode: 0
+  hashes:
+    question.tex: 7b9a0c75e8553a5ecddf4d0b28d633d4bedb40af83bb480d04f559a66827783a
+    solution.tex: 806c1f08947991c562df7a2f21b625fece69a159e62eab85b13c1a66aa2d5202
+    rework.md: 0b093ca60e1e9915f0b9aa980072b21fc421932d594fe17219affd9dd7e2136d
+    rework_check.py: f68d4c80bfde17707ea0314efaef62fec33def45090e02982fe9c2638fded38d
+  details: All three parts agree with the independent rework and are mathematically sound. Part 1 selects
+    the principal branch $-\pi < \arg z < \pi$ on $H$, obtains $-i\log z = \arg z - i\log|z|$, and exhibits
+    the explicit inverse $z = e^{iw}$ establishing bijectivity onto $S$. Part 2 rightly notes that on
+    the connected domain $H$ any other analytic branch differs by a fixed integer multiple $2\pi i k$,
+    translating the image strip horizontally by $2\pi k$. Part 3 uses $T = (1+z)/(1-z)$ with inverse $z
+    = (T-1)/(T+1)$, correctly converts $|z|<1$ to $\operatorname{Re} T > 0$ and $|z+i|^2 > 2$ to $|(1+i)T
+    + i - 1|^2 > 2|T+1|^2 \iff |T+i|^2 > |T+1|^2 \iff v > u$, identifies the image sector $\pi/4 < \arg
+    T < \pi/2$, and concludes with $w = -8i\log T - 3\pi$ (principal logarithm), getting the exact branch
+    constant $-3\pi$ (verified numerically on 1587 points of $G$ against $-i\operatorname{Log}(-[(1+z)/(1-z)]^8)$
+    with max error $3.6\times 10^{-15}$).
+  suggested_fix: null
+- id: IB/2022/P1/q3G
+  stratum: tripos
+  verdict: agree
+  transcription: ok
+  rework_file: rework/IB_2022_P1_q3G.md
+  check_script: rework/IB_2022_P1_q3G_check.py
+  check_exitcode: 0
+  hashes:
+    question.tex: faf8400957e65985cec46cc9b30d6bf9733a9ab88b99d0c7b3b139161de309a1
+    solution.tex: a9ee54735f7aaf00c91464874e76d323146877eaa500b273851db356fb37208c
+    rework.md: 6b2e6b350e79f747a70d970641ebcf8867c7e7918ea81f9110014a51c1e8f6e7
+    rework_check.py: e6ea94cf6d5e025a728586a4705a168cfbcf773d5dbc55e2e8cfd76b61467798
+  details: Matches the independent rework completely. Expanding $\sin z / z = 1 - z^2/3! + z^4/5! - \cdots$
+    yields an entire function with value $1$ at $z = 0$, whose reciprocal is holomorphic near $0$ and
+    gives $f(0) = 1$, proving $z = 0$ is a removable singularity. Identifying all zeros of $\sin z$ from
+    $e^{2iz} = 1$ as $z = m\pi$ ($m \in \mathbb{Z}$) establishes holomorphicity of the extended function
+    on $|z| < \pi$ (hence radius of convergence $R \ge \pi$), while the simple pole at $z = \pi$ rules
+    out any holomorphic continuation to a larger disc (hence $R = \pi$). Both bounds are justified cleanly
+    for a Section I question.
+  suggested_fix: null
+- id: IB/2009/P2/q14D
+  stratum: tripos
+  verdict: agree
+  transcription: ok
+  rework_file: rework/IB_2009_P2_q14D.md
+  check_script: rework/IB_2009_P2_q14D_check.py
+  check_exitcode: 0
+  hashes:
+    question.tex: 655c827d7cb735a1f0169eaf82e7c6967bae282a489f1fde42128f2fb16fd170
+    solution.tex: af8d0f7fd3745710efcb3a119860de432981f0e7d5636924c9d8fc41004f7c4e
+    rework.md: 2348432088a4d4b8b34295e6f0a5682ee50204fd7c9ddf8e1a5acbecd873f674
+    rework_check.py: 3c30a8cb0441f8b57064050d5158d7a21d0a13100f02dc2795e72aeaea4844b8
+  details: 'Both parts agree with the independent rework in all critical points, domains, and proofs.
+    In (i), $\zeta''(z) = 1 - b^2/z^2$ vanishes at $z = \pm b$ with images $\zeta = \pm 2b$, $z = 0$ is
+    a pole in the finite plane (mapping to $\infty$, and the Riemann-sphere remark that both $0$ and $\infty$
+    are simple and locally conformal over $\zeta = \infty$ is mathematically true), and the domain $\{\operatorname{Im}
+    z > 0,\, |z| > b\}$ is mapped bijectively onto $\operatorname{Im}\zeta > 0$: both the identity $\operatorname{Im}\zeta
+    = (1 - b^2/|z|^2)\operatorname{Im} z$ and the Vieta argument ($z_1 z_2 = b^2$, $|z| = b$ maps to $[-2b,
+    2b] \subset \mathbb{R}$, so uniquely one root lies outside $|z| = b$ and must have $\operatorname{Im}
+    z > 0$) are rigorous and verified numerically. In (ii), $\zeta''(z) = (\pi/b)\sinh(\pi z/b)$ vanishes
+    precisely at $z = ikb$ ($k \in \mathbb{Z}$) with images $(-1)^k = \pm 1$, the map is entire with no
+    further finite critical points, and the half-strip $\{\operatorname{Re} z > 0,\, 0 < \operatorname{Im}
+    z < b\}$ is mapped bijectively onto $\operatorname{Im}\zeta > 0$ via $w = e^{\pi z/b}$ (onto $|w|
+    > 1,\, \operatorname{Im} w > 0$, inverse via $\arg w \in (0, \pi)$) followed by $\zeta = (w + 1/w)/2$
+    using part (i).'
+  suggested_fix: null
+- id: IB/2007/P1/q3F
+  stratum: tripos
+  verdict: agree
+  transcription: ok
+  rework_file: rework/IB_2007_P1_q3F.md
+  check_script: rework/IB_2007_P1_q3F_check.py
+  check_exitcode: 0
+  hashes:
+    question.tex: 98db4f6eb24a08bc458b192320e167e6e50672e6f6d4e6554f11668ca2bcdbd6
+    solution.tex: f7e8f764ce3ac9f8b1dbf87996ac098514b58515632e7f79f0661810550c6069
+    rework.md: a0f4dba9ebd0731b1c44e3c6851e98ebf74300f28f3d1b45896f93cf501919de
+    rework_check.py: 7886d7f5d0a403af3a7d424dfa6d2e2f735e5b4372539682123db74658750a04
+  details: Matches the independent rework completely. Setting $w = z - 1$ and using the partial fraction
+    decomposition $f(z) = 1/(1 - i + w) + 1/(1 + i + w)$, geometric series expansion gives the exact Taylor
+    series $\sum_{n=0}^\infty (-1)^n\bigl((1-i)^{-n-1} + (1+i)^{-n-1}\bigr)(z-1)^n$ (verified numerically
+    to match the real trigonometric form $(-1)^n 2^{(1-n)/2}\cos\bigl(\frac{(n+1)\pi}{4}\bigr)$ for $n
+    = 0, \dots, 49$). Convergence on $|z - 1| < \sqrt{2}$ and maximality of $r = \sqrt{2}$ due to the
+    poles at $z = \pm i$ at distance $\sqrt{2}$ from $z_0 = 1$ are both correctly established.
+  suggested_fix: null
+- id: IB/2019/P1/q13F
+  stratum: tripos
+  verdict: minor
+  transcription: ok
+  rework_file: rework/IB_2019_P1_q13F.md
+  check_script: rework/IB_2019_P1_q13F_check.py
+  check_exitcode: 0
+  hashes:
+    question.tex: 807c32b2ce34c89e9186611fb02089a18c3e75d4b1d1d600c57bc1d87e79611a
+    solution.tex: 3d650cb582e753af4879da584ec5c5634c37e4bf9d113cb7bd9aaba77cbb918e
+    rework.md: 0f054126678dc82469e08909cee3761040eac8d729840962f30c8c98bb6147d9
+    rework_check.py: c68e6681d83e1729dc2c59f002fa2df0963c298deee66f8f53839b9c9478b4ce
+  details: 'Exact quoted step in solution.tex: ''The residue is the Laurent coefficient of $(z-a)^{-1}$.
+    Taylor expansion of $g$ about $a$ gives $\operatorname{Res}_a f=g^{(k-1)}(a)/(k-1)!$ for the pole
+    specified in the question.''. All final mathematical results agree with the independent rework: the
+    statement of Jordan''s lemma, the definition of the residue and pole formula $\operatorname{Res}_a
+    f = g^{(k-1)}(a)/(k-1)!$, the residue $1/(4e)$ at $z = i$, the integral value $\pi/(2e)$, and the
+    convergence of both one-sided improper integrals via integration by parts. However, for a Section
+    II question that explicitly asks to "State and prove Jordan''s lemma" and "derive a formula for the
+    residue of $f$ at $a$ in terms of derivatives of $g$", several explicitly requested derivations and
+    key non-trivial steps are omitted: (1) Part 2 omits the requested derivation entirely, merely asserting
+    "Taylor expansion of $g$ about $a$ gives $\operatorname{Res}_a f = g^{(k-1)}(a)/(k-1)!$" without writing
+    out $g(z) = \sum_{m=0}^\infty \frac{g^{(m)}(a)}{m!}(z-a)^m$, dividing by $(z-a)^k$ to obtain the Laurent
+    expansion, and extracting the $m = k-1$ coefficient; (2) Part 1 omits the parametrisation $|e^{iaz}|
+    = e^{-aR\sin\theta}$ and $|dz| = R\,d\theta$, omits verifying concavity of $\sin\theta$ on $[0,\pi/2]$
+    for $\sin\theta \ge 2\theta/\pi$, and jumps straight to "The bound is at most $\pi M_R/a$" without
+    evaluating $2RM_R\int_0^{\pi/2} e^{-2aR\theta/\pi}\,d\theta = \frac{\pi M_R}{a}(1 - e^{-aR})$; (3)
+    Part 3 never defines the closed semicircular contour $\Gamma_R = [-R,R]\cup C_R$ ($R > 1$), never
+    cites Cauchy''s residue theorem, omits checking $|1+z^2| \ge R^2 - 1$ for the $O(1/R)$ bound, and
+    gives zero working for the non-trivial derivative calculation $\left.\frac{d}{dz}\bigl(e^{iz}z^3/(z+i)^2\bigr)\right|_{z=i}
+    = \frac{1}{4e}$.'
+  suggested_fix: |-
+    For $\lambda > 0$ and $R > 0$, let $C_R$ be the positively oriented upper semicircle $z = Re^{i\theta}$, $0 \le \theta \le \pi$. Jordan's lemma states that if $h(z)$ is continuous on $C_R$ for all sufficiently large $R$ and $M_R = \sup_{z \in C_R}|h(z)| \to 0$ as $R \to \infty$, then
+    \[
+    \lim_{R\to\infty}\int_{C_R} h(z)e^{i\lambda z}\,dz = 0.
+    \]
+    To prove this, parametrise $C_R$ by $z = Re^{i\theta}$ ($0 \le \theta \le \pi$), so $dz = iRe^{i\theta}\,d\theta$ (with $|dz| = R\,d\theta$) and $|e^{i\lambda z}| = |e^{i\lambda R(\cos\theta + i\sin\theta)}| = e^{-\lambda R\sin\theta}$. Using the symmetry $\sin(\pi - \theta) = \sin\theta$, we obtain
+    \[
+    \left|\int_{C_R} h(z)e^{i\lambda z}\,dz\right|
+    \le \int_0^\pi |h(Re^{i\theta})|\,e^{-\lambda R\sin\theta}R\,d\theta
+    \le RM_R\int_0^\pi e^{-\lambda R\sin\theta}\,d\theta
+    = 2RM_R\int_0^{\pi/2} e^{-\lambda R\sin\theta}\,d\theta.
+    \]
+    Set $\phi(\theta) = \sin\theta - 2\theta/\pi$ on $[0,\pi/2]$. Then $\phi(0) = \phi(\pi/2) = 0$ and $\phi''(\theta) = -\sin\theta \le 0$ on $[0,\pi/2]$, so $\phi$ is concave and therefore $\sin\theta \ge 2\theta/\pi$ for all $\theta \in [0,\pi/2]$. Since $\lambda R > 0$, it follows that $e^{-\lambda R\sin\theta} \le e^{-2\lambda R\theta/\pi}$ on $[0,\pi/2]$, and hence
+    \[
+    \left|\int_{C_R} h(z)e^{i\lambda z}\,dz\right|
+    \le 2RM_R\int_0^{\pi/2} e^{-2\lambda R\theta/\pi}\,d\theta
+    = 2RM_R\left[-\frac{\pi}{2\lambda R}e^{-2\lambda R\theta/\pi}\right]_0^{\pi/2}
+    = \frac{\pi M_R}{\lambda}\bigl(1 - e^{-\lambda R}\bigr)
+    < \frac{\pi M_R}{\lambda}.
+    \]
+    Since $\lambda > 0$ is fixed and $M_R \to 0$ as $R \to \infty$, the integral tends to $0$.
+
+    Suppose $f$ is analytic on a punctured disc $0 < |z - a| < r_0$ about an isolated singularity $a$, with Laurent series $f(z) = \sum_{n=-\infty}^\infty c_n(z - a)^n$. The \emph{residue} of $f$ at $a$, denoted $\operatorname{Res}_{z=a} f(z)$, is the coefficient $c_{-1}$ of $(z - a)^{-1}$. Now let $f(z) = g(z)/(z - a)^k$ with $k \in \mathbb{Z}_{\ge 1}$, $g$ analytic at $a$, and $g(a) \neq 0$. Expanding $g$ in its Taylor series on some disc $|z - a| < r_0$ and dividing by $(z - a)^k$ on $0 < |z - a| < r_0$ yields the Laurent expansion
+    \[
+    f(z) = \frac{1}{(z - a)^k}\sum_{m=0}^\infty \frac{g^{(m)}(a)}{m!}(z - a)^m
+    = \sum_{m=0}^\infty \frac{g^{(m)}(a)}{m!}(z - a)^{m-k}.
+    \]
+    Since $g(a) \neq 0$, the lowest non-zero term is $g(a)(z - a)^{-k}$, so $a$ is a pole of order $k$. By uniqueness of the Laurent series, taking the coefficient of $(z - a)^{-1}$ (where $m - k = -1$, i.e. $m = k - 1$) gives
+    \[
+    \operatorname{Res}_{z=a} f(z) = \frac{g^{(k-1)}(a)}{(k - 1)!}.
+    \]
+
+    To evaluate the integral, note first that the integrand $h(x)\sin x$, where $h(x) = x^3/(1 + x^2)^2$, is continuous and even on $\mathbb{R}$. Integrating by parts on $[1, T]$,
+    \[
+    \int_1^T h(x)\sin x\,dx = \bigl[-h(x)\cos x\bigr]_1^T + \int_1^T h'(x)\cos x\,dx,
+    \]
+    and since $h(x) \to 0$ and $h'(x) = x^2(3 - x^2)/(1 + x^2)^3 = O(x^{-2})$ is absolutely integrable on $[1, \infty)$, the improper integral $\int_0^\infty h(x)\sin x\,dx$ converges; by evenness, so does $\int_{-\infty}^0 h(x)\sin x\,dx$, and hence the integral over $\mathbb{R}$ equals its symmetric limit $\lim_{R\to\infty}\int_{-R}^R h(x)\sin x\,dx$.
+
+    Now consider $F(z) = \frac{z^3 e^{iz}}{(1 + z^2)^2}$ integrated around the positively oriented closed contour $\Gamma_R = [-R, R] \cup C_R$ for $R > 1$. Since $(1 + z^2)^2 = (z - i)^2(z + i)^2$, the only singularity of $F$ inside $\Gamma_R$ is a pole of order $2$ at $z = i$. Writing $F(z) = g(z)/(z - i)^2$ with $g(z) = z^3 e^{iz}/(z + i)^2$, we have $g(i) = (-i)e^{-1}/(-4) = i/(4e) \neq 0$. By logarithmic differentiation,
+    \[
+    \frac{g'(z)}{g(z)} = \frac{3}{z} + i - \frac{2}{z + i},
+    \]
+    so at $z = i$ we get $g'(i)/g(i) = -3i + i + i = -i$. Using the residue formula with $k = 2$,
+    \[
+    \operatorname{Res}_{z=i} F(z) = g'(i) = \left(\frac{i}{4e}\right)(-i) = \frac{1}{4e}.
+    \]
+    By Cauchy's residue theorem, for every $R > 1$,
+    \[
+    \int_{-R}^R \frac{x^3 e^{ix}}{(1 + x^2)^2}\,dx + \int_{C_R} \frac{z^3 e^{iz}}{(1 + z^2)^2}\,dz
+    = 2\pi i \operatorname{Res}_{z=i} F(z) = \frac{i\pi}{2e}.
+    \]
+    On $C_R$ with $R > 1$, we have $|1 + z^2| \ge R^2 - 1$, so $M_R = \sup_{z \in C_R}|h(z)| \le R^3/(R^2 - 1)^2 \to 0$ as $R \to \infty$. By Jordan's lemma with $\lambda = 1 > 0$, $\int_{C_R} F(z)\,dz \to 0$ as $R \to \infty$. Letting $R \to \infty$ and taking imaginary parts yields
+    \[
+    \int_{-\infty}^\infty \frac{x^3\sin x}{(1 + x^2)^2}\,dx = \frac{\pi}{2e}.
+    \]
+- id: IB/2004/P4/q4E
+  stratum: tripos
+  verdict: minor
+  transcription: ok
+  rework_file: rework/IB_2004_P4_q4E.md
+  check_script: rework/IB_2004_P4_q4E_check.py
+  check_exitcode: 0
+  hashes:
+    question.tex: bb305e380166088b8cd18271612e108d355706d921b7ec0ee0adf5f931081546
+    solution.tex: 2bac311e153f29898311d336050eab2f4b5d14124b5443239c2ed3dd19f2b912
+    rework.md: 6146d1a044b4423ba1db4d452de9f6abd63f7990666d61403d4f179df1c4bba8
+    rework_check.py: 0cf23af8707d3b398d7c8ecba69e5b7ca6f689483f068227984c169ea421194e
+  details: 'Exact quoted step in solution.tex: ''The disc lies in the right half-plane. The principal
+    logarithm is analytic there, so $f(z)=\exp(\tfrac12\log z)$ is analytic and squares to $z$. If two
+    analytic extensions agree on $D$, they agree on connected $D''$ by the identity theorem. An extension
+    $F$ to the punctured plane would still satisfy $F^2=z$ everywhere by that theorem. On $D''$ it must
+    coincide with the principal square root just constructed.''. The conclusions and main idea agree with
+    the independent rework, but there are genuine domain/branch and proof gaps that a Cambridge IB supervisor
+    would mark down (especially as this is a Further Analysis / Complex Analysis Section I question):
+    (1) Domain and branch gap between (i) and (iii): part (i) asserts only that the principal logarithm
+    is analytic on the right half-plane and never defines its branch ($-\pi < \arg z < \pi$) or states
+    that it is analytic on the full cut plane $D''$, yet part (iii) claims "On $D''$ it must coincide
+    with the principal square root just constructed" and states its one-sided limits $\pm i\sqrt{r}$ at
+    $-r < 0$ without deriving them from the branch; (2) Part (i) explicitly asks to prove existence of
+    an analytic square root on the small disc $D = B(3+3i, 1)$, so asserting analyticity of the principal
+    logarithm without proof assumes the harder global result (and omits checking $|z - (3+3i)| < 1 \implies
+    \operatorname{Re} z > 2 > 0$); (3) Part (ii) cites the identity theorem without verifying $D \subseteq
+    D''$, that $D''$ is open and connected (e.g. star-shaped about $1$), or that $D$ is a non-empty open
+    set containing a limit point in $D''$; (4) Part (iii) includes a true but unused deduction that $F^2
+    = z$ on $\mathbb{C}\setminus\{0\}$, and mentions "the other initial root" without justifying why any
+    analytic square root on connected $D$ equals $\pm f$. Flagged borderline between agree and minor since
+    a lenient Complex Methods marker might treat analyticity of the principal logarithm on $D''$ as implicit
+    background knowledge.'
+  suggested_fix: |-
+    \begin{enumerate}
+    \item[(i)] Let $z_0 = 3 + 3i$, so $|z_0| = 3\sqrt{2} > 1$, and fix $c = (3\sqrt{2})^{1/2}e^{i\pi/8}$ so that $c^2 = z_0$. Consider the binomial power series
+    \[
+    \phi(u) = \sum_{n=0}^\infty \binom{1/2}{n} u^n,
+    \qquad
+    \binom{1/2}{0} = 1, \quad
+    \binom{1/2}{n} = \frac{\frac{1}{2}\bigl(\frac{1}{2}-1\bigr)\cdots\bigl(\frac{1}{2}-n+1\bigr)}{n!} \quad (n \ge 1).
+    \]
+    Since $\left|\binom{1/2}{n+1}/\binom{1/2}{n}\right| = (n - \frac{1}{2})/(n + 1) \to 1$, the ratio test shows that $\phi$ has radius of convergence $1$ and is therefore analytic on the open unit disc $\mathbb{D} = \{u \in \mathbb{C} : |u| < 1\}$. Differentiating term by term and using $(m + 1)\binom{1/2}{m+1} + m\binom{1/2}{m} = \frac{1}{2}\binom{1/2}{m}$ gives $(1 + u)\phi'(u) = \frac{1}{2}\phi(u)$ on $\mathbb{D}$. Hence the analytic function $q(u) = \phi(u)^2/(1 + u)$ satisfies
+    \[
+    q'(u) = \frac{2\phi(u)\phi'(u)(1 + u) - \phi(u)^2}{(1 + u)^2} = 0 \qquad (u \in \mathbb{D}).
+    \]
+    Since $\mathbb{D}$ is connected and $q(0) = \phi(0)^2 = 1$, we have $\phi(u)^2 = 1 + u$ for all $u \in \mathbb{D}$. For every $z \in D$, $|(z - z_0)/z_0| < 1/(3\sqrt{2}) < 1$, so defining
+    \[
+    f(z) = c\,\phi\!\left(\frac{z - z_0}{z_0}\right) \qquad (z \in D)
+    \]
+    gives an analytic function $f : D \to \mathbb{C}$ satisfying $f(z)^2 = c^2\bigl(1 + \frac{z - z_0}{z_0}\bigr) = z$.
+
+    \item[(ii)] For every $z = x + iy \in D$, $|z - (3 + 3i)| < 1$ implies $x > 2 > 0$ and $y > 2 > 0$, so $D \subseteq D'$. The set $D'$ is open (the complement of a closed ray) and path-connected (it is star-shaped with respect to $1$, since for any $z \in D'$ the segment $(1 - t) + tz$, $t \in [0, 1]$, avoids the non-positive real axis), hence $D'$ is a domain. If $F_1, F_2 : D' \to \mathbb{C}$ are analytic extensions of $f$, then $F_1 - F_2$ is analytic on the domain $D'$ and vanishes on the non-empty open disc $D \subseteq D'$, which contains a limit point in $D'$ (for instance $3 + 3i$). By the identity theorem, $F_1 = F_2$ on $D'$. Thus there is at most one analytic extension of $f$ to $D'$.
+
+    \item[(iii)] On $D'$, every $z \in D'$ can be written uniquely as $z = r e^{i\theta}$ with $r > 0$ and $-\pi < \theta < \pi$. Define $h : D' \to \mathbb{C}$ by $h(r e^{i\theta}) = \sqrt{r}\,e^{i\theta/2}$ (equivalently $h(z) = \exp(\tfrac{1}{2}\operatorname{Log} z)$, where $\operatorname{Log} z = \ln r + i\theta$ is the principal logarithm on $D'$). Then $h$ is continuous on $D'$, satisfies $h(z)^2 = z$ and $\operatorname{Re} h(z) = \sqrt{r}\cos(\theta/2) > 0$ on $D'$, and is analytic on $D'$ because for any $z_1 \in D'$,
+    \[
+    \frac{h(z) - h(z_1)}{z - z_1} = \frac{h(z) - h(z_1)}{h(z)^2 - h(z_1)^2} = \frac{1}{h(z) + h(z_1)} \longrightarrow \frac{1}{2h(z_1)} \qquad (z \to z_1).
+    \]
+    On the connected disc $D \subseteq D'$, the continuous function $f/h$ satisfies $(f/h)^2 = 1$, so $f = \varepsilon h$ on $D$ for a fixed $\varepsilon \in \{+1, -1\}$. Thus $\varepsilon h$ is an analytic extension of $f$ to $D'$.
+
+    Suppose for contradiction that $f$ extends to an analytic function $G : \mathbb{C} \setminus \{0\} \to \mathbb{C}$. Then $G|_{D'}$ is an analytic extension of $f$ to $D'$, so part (ii) forces $G(z) = \varepsilon h(z)$ for all $z \in D'$. Approaching $-1 \in \mathbb{C} \setminus \{0\}$ along $z = e^{i\theta} \in D'$ gives
+    \[
+    \lim_{\theta \to \pi^-} G(e^{i\theta}) = \lim_{\theta \to \pi^-} \varepsilon e^{i\theta/2} = \varepsilon i,
+    \qquad
+    \lim_{\theta \to -\pi^+} G(e^{i\theta}) = \lim_{\theta \to -\pi^+} \varepsilon e^{i\theta/2} = -\varepsilon i.
+    \]
+    Since $\varepsilon i \neq -\varepsilon i$, this contradicts the continuity of $G$ at $-1$. Hence $f$ cannot be extended to an analytic function on $\mathbb{C} \setminus \{0\}$.
+    \end{enumerate}
+- id: IB/2007/P2/q14F
+  stratum: tripos
+  verdict: agree
+  transcription: ok
+  rework_file: rework/IB_2007_P2_q14F.md
+  check_script: rework/IB_2007_P2_q14F_check.py
+  check_exitcode: 0
+  hashes:
+    question.tex: 207ec1572938c25969713044110840349eb2119fde1f9fea56436878e3a18c99
+    solution.tex: 01f3afc37594ad39c265d7772a08fe361dac053af283c7f07eeb3bf4ee31ae91
+    rework.md: 7d441820e8c492a2e89e56798121c3e58c4f681e7bba6f95d2b146bffd1e378b
+    rework_check.py: 3a6b96251a05b8d343bc73655cd7cfc9d1752eb3a68ab67685fe771fa5725125
+  details: Valid and mathematically sound conformal bijection from $\Omega$ onto the open unit disc. The
+    composition $\zeta = e^{iz}$ (sending $\Omega$ to the right half of the open unit disc $\{|\zeta|<1,\,
+    \operatorname{Re}\zeta > 0\}$), $v = (\zeta - i)/(\zeta + i)$ (sending it to the open third quadrant
+    $\{\operatorname{Re} v < 0,\, \operatorname{Im} v < 0\}$, with both formulas for $\operatorname{Re}
+    v$ and $\operatorname{Im} v$ and the inverse $\zeta = i(1+v)/(1-v)$ verified), $w = v^2$ (doubling
+    arguments from $(-\pi, -\pi/2)$ to $(-2\pi, -\pi)$, i.e. the upper half-plane), and the Cayley map
+    $f = (w - i)/(w + i)$ yields a valid conformal bijection $\Omega \to \mathbb{D}$. Verified numerically
+    and algebraically that $w = (\sin z - 1)/(\sin z + 1)$ and the final map equals $-i\,(\sin z - i)/(\sin
+    z + i)$ (a $-\pi/2$ rotation of the rework's map $(\sin z - i)/(\sin z + i)$). The remark about $u
+    = (1+\zeta)/(1-\zeta)$ is also mathematically true, though unused.
+  suggested_fix: null
+- id: IB/2002/P4/q17B
+  stratum: tripos
+  verdict: minor
+  transcription: ok
+  rework_file: rework/IB_2002_P4_q17B.md
+  check_script: rework/IB_2002_P4_q17B_check.py
+  check_exitcode: 0
+  hashes:
+    question.tex: 70005ddf92e10ce9eba4700e781051722227af383b12c9916801095d1135a19b
+    solution.tex: 3caed55ea603240732d22914af6480a71b40fe1480140933e4648f211cbe14a3
+    rework.md: dc652dcf12c7fa74d4b8ccbe8db02cd9422bdeea33142eed8fa87978fb2c87d8
+    rework_check.py: 50bc9f1ee594bd44f44cb8cb11793a45b2f0f77dac1e5f0e308eedbc5a6c15b0
+  details: 'Exact quoted step in solution.tex: ''The absolute arc integral is at most \[ 2RM_R\int_0^{\pi/2}e^{-\lambda
+    R\sin\theta}d\theta \le2RM_R\int_0^{\pi/2}e^{-2\lambda R\theta/\pi}d\theta \le\pi M_R/\lambda . \]''.
+    All mathematical results and core proof ideas agree with the independent rework: Jordan''s lemma bound
+    $\pi M_R/\lambda$, choice of integrand $e^{iz}/z$ on the positively oriented indented upper semicircle,
+    vanishing of the large arc by (a) with $f(z) = 1/z$, small clockwise arc limit $-i\pi$, real-axis
+    segments combining to $2i\int_r^R (\sin x / x)\,dx$, and final value $\pi/2$. However, for a 20-mark
+    Section II "show that" question, key non-trivial proof steps are omitted: (1) Part (a) skips the parametrisation
+    $z = Re^{i\theta}$, $|e^{i\lambda z}| = e^{-\lambda R\sin\theta}$, $|dz| = R\,d\theta$, the symmetry
+    $\int_0^\pi = 2\int_0^{\pi/2}$, the evaluation of $\int_0^{\pi/2} e^{-2\lambda R\theta/\pi}\,d\theta
+    = \frac{\pi}{2\lambda R}(1 - e^{-\lambda R})$, and even the explicit concluding sentence that the
+    bound tends to $0$ as $R \to \infty$; (2) Part (b) does not cite Cauchy''s theorem, omits the parametrisation/integral
+    computation showing $\int_{-\Gamma_r} \frac{e^{iz}}{z}\,dz \to -i\pi$, never writes out the assembled
+    contour equation $2i\int_r^R \frac{\sin x}{x}\,dx + \int_{\Gamma_R}\frac{e^{iz}}{z}\,dz + \int_{-\Gamma_r}\frac{e^{iz}}{z}\,dz
+    = 0$ (leaving the sign cancellation $-(-i\pi)/(2i) = \pi/2$ implicit), and writes "Letting both limits
+    tend to their endpoints" without clearly taking $r \to 0^+$ before $R \to \infty$ (though it also
+    notes removability at $0$ and Dirichlet''s test). Flagged borderline between agree and minor because
+    every proof ingredient is accurately stated, just over-compressed for a Section II "show that" answer.'
+  suggested_fix: |-
+    \begin{enumerate}
+    \item[(a)] Since $f$ is continuous for large $|z|$ and $f(z) \to 0$ as $z \to \infty$, the quantity $M_R = \sup_{z \in \Gamma_R}|f(z)|$ is finite for all sufficiently large $R$ and satisfies $M_R \to 0$ as $R \to \infty$. Parametrising $\Gamma_R$ by $z = Re^{i\theta}$ ($0 \le \theta \le \pi$), we have $dz = iRe^{i\theta}\,d\theta$ (so $|dz| = R\,d\theta$) and
+    \[
+    \left|e^{i\lambda z}\right| = \left|e^{i\lambda R(\cos\theta + i\sin\theta)}\right| = e^{-\lambda R\sin\theta}.
+    \]
+    Using the symmetry $\sin(\pi - \theta) = \sin\theta$ and the given inequality $\sin\theta \ge 2\theta/\pi$ on $[0, \pi/2]$ (with $\lambda R > 0$), we obtain
+    \[
+    \begin{aligned}
+    \left|\int_{\Gamma_R} f(z)e^{i\lambda z}\,dz\right|
+    &\le \int_0^\pi |f(Re^{i\theta})|\,e^{-\lambda R\sin\theta}R\,d\theta
+     \le RM_R\int_0^\pi e^{-\lambda R\sin\theta}\,d\theta \\
+    &= 2RM_R\int_0^{\pi/2} e^{-\lambda R\sin\theta}\,d\theta
+     \le 2RM_R\int_0^{\pi/2} e^{-2\lambda R\theta/\pi}\,d\theta \\
+    &= 2RM_R\left[-\frac{\pi}{2\lambda R}e^{-2\lambda R\theta/\pi}\right]_0^{\pi/2}
+     = \frac{\pi M_R}{\lambda}\bigl(1 - e^{-\lambda R}\bigr)
+     < \frac{\pi M_R}{\lambda}.
+    \end{aligned}
+    \]
+    Since $\lambda > 0$ is fixed and $M_R \to 0$ as $R \to \infty$, it follows that $\lim_{R\to\infty}\int_{\Gamma_R} f(z)e^{i\lambda z}\,dz = 0$.
+
+    \item[(b)] Consider the function $g(z) = e^{iz}/z$, which is analytic on $\mathbb{C} \setminus \{0\}$. For $0 < r < R$, let $C_{r,R}$ be the positively oriented closed indented contour formed by the segment $[r, R]$, the anticlockwise semicircle $\Gamma_R$, the segment $[-R, -r]$, and the clockwise semicircle $-\Gamma_r$ ($z = re^{i\theta}$, $\theta$ from $\pi$ to $0$). Since $g$ is analytic on and inside $C_{r,R}$ (the singularity $z = 0$ lies strictly outside), Cauchy's theorem gives
+    \[
+    \int_r^R \frac{e^{ix}}{x}\,dx + \int_{\Gamma_R} \frac{e^{iz}}{z}\,dz + \int_{-R}^{-r} \frac{e^{ix}}{x}\,dx + \int_{-\Gamma_r} \frac{e^{iz}}{z}\,dz = 0.
+    \]
+    Substituting $x = -t$ in the integral over $[-R, -r]$ yields $\int_{-R}^{-r} \frac{e^{ix}}{x}\,dx = -\int_r^R \frac{e^{-it}}{t}\,dt$, so the two real segments combine to
+    \[
+    \int_r^R \frac{e^{ix} - e^{-ix}}{x}\,dx = 2i\int_r^R \frac{\sin x}{x}\,dx.
+    \]
+    On the clockwise semicircle $-\Gamma_r$, write $\frac{e^{iz}}{z} = \frac{1}{z} + \frac{e^{iz} - 1}{z}$. Parametrising $z = re^{i\theta}$ ($\theta$ from $\pi$ to $0$) gives $\int_{-\Gamma_r} \frac{dz}{z} = \int_\pi^0 i\,d\theta = -i\pi$. Meanwhile, $(e^{iz} - 1)/z$ has a removable singularity at $z = 0$ and is therefore bounded by a constant $K$ on $|z| \le 1$, so by the $ML$-estimate $\left|\int_{-\Gamma_r} \frac{e^{iz} - 1}{z}\,dz\right| \le K\pi r \to 0$ as $r \to 0^+$. Hence $\lim_{r\to 0^+}\int_{-\Gamma_r} \frac{e^{iz}}{z}\,dz = -i\pi$.
+
+    Rearranging Cauchy's theorem gives
+    \[
+    \int_r^R \frac{\sin x}{x}\,dx = -\frac{1}{2i}\int_{-\Gamma_r} \frac{e^{iz}}{z}\,dz - \frac{1}{2i}\int_{\Gamma_R} \frac{e^{iz}}{z}\,dz.
+    \]
+    Fixing $R > 0$ and letting $r \to 0^+$ (using that $(\sin x)/x$ extends continuously to $x = 0$ with value $1$), we obtain
+    \[
+    \int_0^R \frac{\sin x}{x}\,dx = \frac{\pi}{2} - \frac{1}{2i}\int_{\Gamma_R} \frac{e^{iz}}{z}\,dz.
+    \]
+    Applying part (a) with $f(z) = 1/z$ (which is continuous for $|z| \ge 1$ and satisfies $1/z \to 0$ as $z \to \infty$) and $\lambda = 1 > 0$ gives $\lim_{R\to\infty}\int_{\Gamma_R} \frac{e^{iz}}{z}\,dz = 0$. Letting $R \to \infty$ therefore shows that the improper integral converges and satisfies
+    \[
+    \int_0^\infty \frac{\sin x}{x}\,dx = \frac{\pi}{2}.
+    \]
+    \end{enumerate}
+- id: IB/2026/P3/q3C
+  stratum: tripos
+  verdict: agree
+  transcription: ok
+  rework_file: rework/IB_2026_P3_q3C.md
+  check_script: rework/IB_2026_P3_q3C_check.py
+  check_exitcode: 0
+  hashes:
+    question.tex: 20efa311503a4ed5f543c956d98ed2d345f6f562bd0f544f30b5c48567f887e8
+    solution.tex: 88ba866e976f87489ebc6d0b8d5d90809104566f272b135ed3a6e603a59b8466
+    rework.md: 35947d6ca98b2c5bbb306ab349008073fe70f40f523cf6cac35a9a3eb3728137
+    rework_check.py: c58fddb4162e83bc3d2b9b605478b7d19a263d7df5ad5bfffc464b2f60b08218
+  details: All mathematical results, branch choice, contour, residue, arc bounds, and trigonometric simplification
+    agree with our independent rework. Crucially, the solution avoids the principal-branch trap for 1
+    < p <= 2 by choosing z^p = exp(p log z) on a branch whose continuous arguments cover 0 <= arg z <=
+    2*pi/p, justified via 2*pi/p < 2*pi so that such a branch exists on a slightly larger open sector.
+    It properly indents around the branch point z = 0 with an annular sector of radii 0 < epsilon < 1
+    < R, identifies the unique simple pole z_0 = e^{i*pi/p} with exact residue 1/(p z_0^{p-1}) = -z_0/p,
+    states the outer-arc bound O(R^{1-p}) via |1 + z^p| >= R^p - 1 and inner-arc bound O(epsilon), evaluates
+    the returning upper ray z = r e^{2*pi*i/p} accurately, and simplifies (1 - e^{2*pi*i/p}) I = -(2*pi*i/p)
+    e^{i*pi/p} to pi/(p sin(pi/p)). Only routine algebraic compressions (omitting an explicit branch-cut
+    ray, the root-uniqueness check, and the explicit ML inequalities) are present.
+  suggested_fix: null
+- id: IB/2004/P2/q16A
+  stratum: tripos
+  verdict: minor
+  transcription: ok
+  rework_file: rework/IB_2004_P2_q16A.md
+  check_script: rework/IB_2004_P2_q16A_check.py
+  check_exitcode: 0
+  hashes:
+    question.tex: 1421774e2f3246b83f484414e3b3e6f12ca5d6063663c57d6afbdacf6c130803
+    solution.tex: bebb6a6e8066e4b9308267c83fcf03726b3c079099c9547b4f035b36d91179c3
+    rework.md: 64ee5e76baa00481520a11a8a9b98490d1ee011e8f0933d331e6e0acc30b7a9e
+    rework_check.py: 9a6e2a19b324863dbf09c446a891c93d767ba0f08a43d016950de4de0a4e3052
+  details: 'Exact quoted step in solution.tex: ''The difference quotient is $\int_0^1 f(z+th)dt$, tending
+    to $f(z)$ by continuity, uniformly for $0\le t\le1$ as $h\to0$. Thus $g$ is complex differentiable
+    everywhere and $g''=f$.''. The proof strategy agrees with our independent rework: defining g(z) =
+    \int_{[0,z]} f(w) dw, noting convexity of the open unit disc so the triangle (0, z, z+h) lies in the
+    disc, applying Cauchy''s theorem (with explicit mention of cancellation in the degenerate collinear
+    case) to get g(z+h) - g(z) = \int_{[z,z+h]} f(w) dw, and rewriting the difference quotient as \int_0^1
+    f(z+th) dt. However, this is a standalone bookwork proof question ("Prove by using the Cauchy theorem..."),
+    and two weaknesses would draw supervisor markdowns: (1) the key analytic limit step asserting that
+    \int_0^1 f(z+th) dt tends to f(z) "by continuity, uniformly for 0 <= t <= 1 as h -> 0" omits the explicit
+    epsilon-delta / integral-modulus estimate justifying why continuity of f at z (from analyticity) implies
+    uniformity in t via |(z+th) - z| = t|h| <= |h| and passes the limit inside the integral (as well as
+    omitting why g is well-defined and the restriction 0 < |h| < 1 - |z| so that z + h lies in \Omega);
+    (2) the conclusion imprecisely states "$g$ is complex differentiable everywhere" rather than "everywhere
+    in \Omega" (hence analytic in \Omega). Borderline between agree and minor because the core ideas are
+    all sketched without logical error.'
+  suggested_fix: |-
+    Since the open unit disc $\Omega=\{z\in\mathbb{C}:|z|<1\}$ is convex, for any $z_1,z_2\in\Omega$ and $t\in[0,1]$ we have
+    \[
+    |(1-t)z_1+tz_2|\le (1-t)|z_1|+t|z_2|<(1-t)+t=1,
+    \]
+    so the closed line segment $[z_1,z_2]=\{(1-t)z_1+tz_2:0\le t\le 1\}$ lies in $\Omega$. In particular, $[0,z]\subset\Omega$ for every $z\in\Omega$. Since $f$ is analytic in $\Omega$, it is continuous on $\Omega$, so we may define $g:\Omega\to\mathbb{C}$ by
+    \[
+    g(z)=\int_{[0,z]} f(w)\,dw=\int_0^1 f(tz)\,z\,dt \qquad (z\in\Omega).
+    \]
+
+    Fix $z\in\Omega$ and let $h\in\mathbb{C}$ satisfy $0<|h|<1-|z|$. Then $|z+h|\le |z|+|h|<1$, so $z+h\in\Omega$, and by convexity of $\Omega$ the closed triangle with vertices $0$, $z$, and $z+h$ lies inside $\Omega$. Let $T=[0,z]+[z,z+h]+[z+h,0]$ be its boundary contour. If $0$, $z$, and $z+h$ are non-collinear, then $f$ is analytic on $\Omega$ (which contains $T$ and its interior), so by Cauchy's theorem $\int_T f(w)\,dw=0$. If $0$, $z$, and $z+h$ are collinear, then $\int_T f(w)\,dw=0$ directly by additivity and reversal of line integrals along the common line. In both cases, using $\int_{[z+h,0]} f(w)\,dw=-\int_{[0,z+h]} f(w)\,dw=-g(z+h)$, we obtain
+    \[
+    g(z+h)-g(z)=\int_{[z,z+h]} f(w)\,dw.
+    \]
+
+    Parametrising $[z,z+h]$ by $w(t)=z+th$ for $0\le t\le 1$ (so $dw=h\,dt$) and noting that $\int_0^1 f(z)\,dt=f(z)$, we have
+    \[
+    \frac{g(z+h)-g(z)}{h}-f(z)=\frac{1}{h}\int_0^1 f(z+th)\,h\,dt-f(z)=\int_0^1 \bigl(f(z+th)-f(z)\bigr)\,dt.
+    \]
+    Let $\varepsilon>0$. Since $f$ is continuous at $z$, there exists $\delta\in(0,1-|z|)$ such that $|w-z|<\delta$ implies $|f(w)-f(z)|<\varepsilon$. For any $h\in\mathbb{C}$ with $0<|h|<\delta$ and every $t\in[0,1]$, we have $|(z+th)-z|=t|h|\le |h|<\delta$, so $|f(z+th)-f(z)|<\varepsilon$. By the standard integral modulus bound,
+    \[
+    \left|\frac{g(z+h)-g(z)}{h}-f(z)\right|\le \int_0^1 |f(z+th)-f(z)|\,dt\le \int_0^1 \varepsilon\,dt=\varepsilon.
+    \]
+    Since $\varepsilon>0$ is arbitrary, $g'(z)=\lim_{h\to 0}\frac{g(z+h)-g(z)}{h}=f(z)$. As $z\in\Omega$ was arbitrary, $g$ is complex differentiable at every point of the open disc $\Omega$, hence analytic in $\Omega$, with $g'(z)=f(z)$ for all $z\in\Omega$.
+- id: IB/2020/P1/q12G
+  stratum: tripos
+  verdict: agree
+  transcription: ok
+  rework_file: rework/IB_2020_P1_q12G.md
+  check_script: rework/IB_2020_P1_q12G_check.py
+  check_exitcode: 0
+  hashes:
+    question.tex: 03eb3bc8c04a5aad0718d17271e4383ed82b3652d798aa99f87e6020bd69e3ad
+    solution.tex: 46646c7e3903eb66308a496a26ce51563c79f7977a53190c51b053ecab56a30c
+    rework.md: 53b709b7112de3ec62ff2310e6259c56ad32987c551bfbd3e7f81b6b36d0ad99
+    rework_check.py: f8b45ac5cf54f486f070b1000b8eb0bca87000eed96d93fd98515b99ad7f9044
+  details: 'All five parts, branch choices, signs, Laurent coefficients, residue, and integral agree exactly
+    with our independent rework (verified numerically to machine precision across all quadrants, real
+    rays, and contour integrals). Specifically: e^{\ell(z)/2} is an analytic branch of z^{1/2} and quotient
+    constancy on the connected domain D gives uniqueness up to sign; \sigma_1 (-\pi < \theta < \pi) and
+    \sigma_2 (0 < \theta < 2\pi) are described accurately; the closed-form construction \varphi(z) = -i
+    z \sigma_1(1 - z^{-2}) is completely valid on \mathbb{C} \setminus [-1, 1] because it proves 1 - z^{-2}
+    \notin (-\infty, 0] off [-1, 1], verifies \varphi(z)^2 = 1 - z^2, and verifies \varphi(2i) = 2\sqrt{5/4}
+    = \sqrt{5} (agreeing identically with our glued \sigma_1/\sigma_2 branch); substitution gives \varphi(1/z)
+    = -i \sigma_1(1 - z^2)/z for 0 < |z| < 1 with exact first three Laurent terms -i/z + (i/2)z + (i/8)z^3;
+    g(z) = \varphi(1/z)/(1 + z^2) has residue -i at 0; and under z = 1/w the orientation reversal of |z|
+    = 2 cancels the minus sign in dz = -dw/w^2, yielding \int_{|z|=2} f(z) dz = 2\pi i(-i) = +2\pi.'
+  suggested_fix: null
+- id: IB/2005/P4/q15F
+  stratum: tripos
+  verdict: agree
+  transcription: ok
+  rework_file: rework/IB_2005_P4_q15F.md
+  check_script: rework/IB_2005_P4_q15F_check.py
+  check_exitcode: 0
+  hashes:
+    question.tex: 7d4761776b779e8ff57b28b133fcba59bd9a291ff8b5a6ba0677e6454474c0b5
+    solution.tex: c37dda8be5748f225936155c4f1b7e7b80463fcbcbb797014501b7874bb8cfb5
+    rework.md: e2d211cb73b731a44bda4661858a3d578da611f5bce63dc6d4e1244eb39f5873
+    rework_check.py: 3191642da81a8f492f098797f98ef95881e8685c7f5f51bb09e9a0f32d1b76b5
+  details: 'All mathematical results agree exactly with our independent rework: oddness eliminates a_0
+    and all cosine coefficients a_n; all three integer cases (\lambda = m > 0, m < 0, m = 0) are correctly
+    covered; for real non-integer \lambda, the formula b_n = (-1)^n 2n \sin(\pi\lambda)/(\pi(\lambda^2
+    - n^2)) is algebraically identical to our rework''s 2(-1)^{n-1} n \sin(\lambda\pi)/(\pi(n^2 - \lambda^2));
+    pointwise convergence to \sin(\lambda x) on (-\pi, \pi) and to 0 (the jump midpoint) at x = \pm\pi
+    is accurately stated; setting \lambda = 1/2 gives b_n = (-1)^{n+1} 8n/[\pi(4n^2 - 1)]; and Parseval''s
+    identity gives \sum b_n^2 = \pi^{-1}\int_{-\pi}^\pi \sin^2(x/2) dx = 1, yielding \sum_{n=1}^\infty
+    n^2/(4n^2 - 1)^2 = \pi^2/64. Marked borderline because the integration steps from \int_0^\pi \sin(\lambda
+    x)\sin(nx) dx to b_n (applying product-to-sum, noting \lambda \pm n \neq 0, and simplifying \sin(\lambda\pi
+    \pm n\pi) = (-1)^n \sin(\lambda\pi)) as well as evaluating \int_{-\pi}^\pi \sin^2(x/2) dx = \pi are
+    compressed to a single prose sentence.'
+  suggested_fix: null
+- id: IB/2017/P3/q4A
+  stratum: tripos
+  verdict: minor
+  transcription: ok
+  rework_file: rework/IB_2017_P3_q4A.md
+  check_script: rework/IB_2017_P3_q4A_check.py
+  check_exitcode: 0
+  hashes:
+    question.tex: 6e63df6648b215567f73da77282c6e673da2d74e60aecc769ee96906d95fbd33
+    solution.tex: a7ba9ae8577f4bc72873755dfe3b9342c222ed5f089ae80af368b336db094383
+    rework.md: 0909bc75f05e02cf64dd7eb53dd751f605620df5e92860e1502eb7317018018c
+    rework_check.py: 7e06e24288184eb2fc81d0d61cdd7086889787cd53a40ee4fa2eb0186b4e2563
+  details: 'Exact quoted step in solution.tex: ''Partial fractions, for real $s>3$, give \[ Y(s)=\frac{37}{72(s-3)}-\frac{17}{32(s-1)}
+    +\frac{5}{288(s+3)}+\frac{1}{24(s+3)^2}. \]''. All formulas, signs, and coefficients match our independent
+    rework exactly (verified with exact rational arithmetic). However, this is an explicit "show that"
+    question in which all four numerical coefficients (37/72, -17/32, 5/288, 1/24) are given in the problem
+    statement. Jumping directly from (s - 1)(s - 3) Y(s) = 1 + 1/(s + 3)^2 to the four partial-fraction
+    coefficients with zero working omits the main non-trivial calculation required to prove the result—in
+    particular the repeated-factor coefficient 5/288 at (s + 3)^{-1} (whether obtained by partial fractions
+    or by the double-pole Bromwich residue). Additionally, the solution states "for real s > 3" whereas
+    the Laplace transform converges in the complex half-plane \operatorname{Re} s > 3 (and the partial-fraction
+    identity holds on \mathbb{C} \setminus \{1, 3, -3\}), and asserts uniqueness without checking exponential
+    order or citing uniqueness of the Laplace transform / IVP.'
+  suggested_fix: |-
+    We denote the Laplace transform of $y(t)$ (for $t\ge 0$) by
+    \[
+    Y(s)=\mathcal{L}\{y\}(s)=\int_0^\infty y(t)e^{-st}\,dt,
+    \]
+    assuming initially that $y,y',y''$ are of exponential order so that the transform exists for $\operatorname{Re} s$ sufficiently large (which we confirm once $y$ is found). Using integration by parts and the initial conditions $y(0)=0$ and $y'(0)=1$, we obtain
+    \[
+    \mathcal{L}\{y'\}(s)=sY(s)-y(0)=sY(s), \qquad
+    \mathcal{L}\{y''\}(s)=s^2Y(s)-sy(0)-y'(0)=s^2Y(s)-1.
+    \]
+    For the forcing term, integrating by parts for $\operatorname{Re} s>-3$ gives
+    \[
+    \mathcal{L}\{t e^{-3t}\}(s)=\int_0^\infty t e^{-(s+3)t}\,dt
+    =\left[-\frac{t e^{-(s+3)t}}{s+3}\right]_0^\infty+\frac{1}{s+3}\int_0^\infty e^{-(s+3)t}\,dt
+    =\frac{1}{(s+3)^2}.
+    \]
+
+    Taking the Laplace transform of $y''-4y'+3y=t e^{-3t}$ therefore gives
+    \[
+    (s^2-4s+3)Y(s)-1=\frac{1}{(s+3)^2},
+    \]
+    so, factoring $s^2-4s+3=(s-1)(s-3)$, we have
+    \[
+    Y(s)=\frac{(s+3)^2+1}{(s-1)(s-3)(s+3)^2} \qquad (\operatorname{Re} s>3).
+    \]
+
+    We decompose $Y(s)$ into partial fractions of the form
+    \[
+    Y(s)=\frac{A}{s-3}+\frac{B}{s-1}+\frac{C}{s+3}+\frac{D}{(s+3)^2}.
+    \]
+    Using the cover-up method at $s=3$, $s=1$, and $s=-3$:
+    \[
+    \begin{aligned}
+    A&=\left.\frac{(s+3)^2+1}{(s-1)(s+3)^2}\right|_{s=3}=\frac{36+1}{2\cdot 36}=\frac{37}{72}, \\
+    B&=\left.\frac{(s+3)^2+1}{(s-3)(s+3)^2}\right|_{s=1}=\frac{16+1}{(-2)\cdot 16}=-\frac{17}{32}, \\
+    D&=\left.\frac{(s+3)^2+1}{(s-1)(s-3)}\right|_{s=-3}=\frac{1}{(-4)(-6)}=\frac{1}{24}.
+    \end{aligned}
+    \]
+    To find $C$, we multiply $Y(s)$ by $s$ and let $s\to\infty$; since $sY(s)\to 0$ as $s\to\infty$, we have $A+B+C=0$, whence
+    \[
+    C=-A-B=-\frac{37}{72}+\frac{17}{32}=\frac{-148+153}{288}=\frac{5}{288}.
+    \]
+    (Equivalently, $\left.\frac{d}{ds}\frac{(s+3)^2+1}{(s-1)(s-3)}\right|_{s=-3}=-\frac{2(-3)-4}{24^2}=\frac{10}{576}=\frac{5}{288}$.) Thus
+    \[
+    Y(s)=\frac{37}{72(s-3)}-\frac{17}{32(s-1)}+\frac{5}{288(s+3)}+\frac{1}{24(s+3)^2}.
+    \]
+
+    Using the standard inverse Laplace transforms $\mathcal{L}^{-1}\{(s-b)^{-1}\}=e^{bt}$ and $\mathcal{L}^{-1}\{(s-b)^{-2}\}=t e^{bt}$ (equivalently, summing the residues of $e^{st}Y(s)$ at the poles $s=3,1,-3$ via the Bromwich inversion formula for $t\ge 0$), we obtain
+    \[
+    y(t)=\frac{37}{72}e^{3t}-\frac{17}{32}e^t+\left(\frac{5}{288}+\frac{1}{24}t\right)e^{-3t} \qquad (t\ge 0).
+    \]
+    This function is of exponential order $O(e^{3t})$ (justifying $\operatorname{Re} s>3$ a posteriori), satisfies $y(0)=0$, $y'(0)=1$, and the ODE, and is therefore the unique solution of the initial-value problem for $t\ge 0$.
+- id: IB/2007/P1/q13F
+  stratum: tripos
+  verdict: agree
+  transcription: ok
+  rework_file: rework/IB_2007_P1_q13F.md
+  check_script: rework/IB_2007_P1_q13F_check.py
+  check_exitcode: 0
+  hashes:
+    question.tex: 258b5f9670f42d31c505e653c7bffd1fc8b476bfc36511696d4c60cc8b80ca60
+    solution.tex: 39011dc6a78cb2d8651b4d83860067e288bcaaf5a855708ebc9171919f5cae21
+    rework.md: cf5dbbd311c4b9f37cede5a06d96dfa6fbe96097b3f5e787498d5535581d42d4
+    rework_check.py: 89e880bb102406522c4a480a9df27b33c54c3f7a71b4432092d1b64999458972
+  details: 'All mathematical results and steps agree completely with our independent rework. Choosing
+    the entire function e^{i z^2} anticlockwise around the sector yields \int_0^R e^{i x^2} dx on the
+    real axis and -e^{i\pi/4}\int_0^R e^{-r^2} dr on the inward ray; on the circular arc, the chain of
+    inequalities |\int_{arc} e^{i z^2} dz| <= R \int_0^{\pi/4} e^{-R^2 \sin(2\theta)} d\theta <= R \int_0^\infty
+    e^{-4 R^2 \theta/\pi} d\theta = \pi/(4R) is completely valid, and the solution explicitly clarifies
+    that the given sine inequality \sin t >= (2/\pi) t is applied over the actual interval 0 <= 2\theta
+    <= \pi/2 before extending the positive exponential integrand to [0, \infty). Applying Cauchy''s theorem
+    and letting R -> \infty correctly establishes convergence of \int_0^\infty e^{i x^2} dx to e^{i\pi/4}\sqrt{\pi}/2,
+    whose real and imaginary parts give \sqrt{\pi/8} for both Fresnel integrals. (Minor question.tex markup
+    note: the hint line opens with plain ''['' outside \emph{...} and closes with math-mode ''.\bigr]$}''
+    inside \emph{...}; it renders without error in tex_subset and every mathematical word and symbol matches
+    the printed exam paper verbatim.)'
+  suggested_fix: null
+- id: IB/2012/P1/q2A
+  stratum: tripos
+  verdict: agree
+  transcription: ok
+  rework_file: rework/IB_2012_P1_q2A.md
+  check_script: rework/IB_2012_P1_q2A_check.py
+  check_exitcode: 0
+  hashes:
+    question.tex: a5540a8bd240de5090c3a223c99954b8c27d77c7f8083d275d57a494ac56f7d3
+    solution.tex: 5e026d68f8885446f234c02a412355792f862b08be344aac09765b7c5168af4f
+    rework.md: c1a34e38b1b6a1313b41f23adb5459eb930f62642a99e297271807a45f924947
+    rework_check.py: fb4f5ff44b1683925658cf172989c391d77be94c54a289d336624b5a54aff4dc
+  details: 'All mathematical results, the branch choice, the inverse map, and the harmonic function agree
+    exactly with our independent rework. Crucially, the solution avoids the principal-branch trap (whose
+    cut along the negative real axis \arg z = \pi would jump inside D) by explicitly selecting the branch
+    \log z = \log|z| + i\arg z with 0 < \arg z < 3\pi/2 on D. The conformal transformation \zeta = 2\log
+    z/(3\pi), its inverse z = \exp(3\pi\zeta/2), the bounded harmonic function A\operatorname{Im}\zeta
+    on the strip, and its pullback \phi(z) = 2A\arg z/(3\pi) (carefully noting the boundary limits at
+    non-zero points of the boundary rays) are all correct. Marked borderline because the three-sentence
+    presentation is extremely terse: it does not name an explicit branch-cut ray outside D (e.g. \arg
+    z = -\pi/4 in the fourth quadrant), omits writing out \zeta''(z) = 2/(3\pi z) and \operatorname{Im}\zeta
+    = 2\arg z/(3\pi) \in (0,1), and leaves the verification of harmonicity, boundedness, conformal invariance,
+    and boundary-ray mapping implicit.'
+  suggested_fix: null
+style_observations:
+  methods_outside_ib_schedule:
+  - id: IB/2009/P2/q14D
+    severity: medium
+    observation: Includes Riemann-sphere / Riemann-surface local-coordinate phrasing ('On the sphere this
+      pole and infinity are simple above infinity and both are regular in local coordinates') beyond the
+      IB Complex Methods schedule, asserted without writing the local coordinate checks (1/zeta = z/(z^2+b^2),
+      u = 1/z).
+  - id: IB/2018/P4/q14A
+    severity: low
+    observation: Part (b) bypasses the Complex Methods variation-of-parameters hint and solves the transformed
+      ODE using the IB Methods Green's function ('fundamental kernel of s - D^2'); mathematically sound,
+      though using IB Methods rather than the hinted Complex Methods route.
+  - id: IB/2019/P3/q4D
+    severity: low
+    observation: Uses Part II PDE terminology ('boundary traces') instead of 'boundary values'.
+  - id: IB/2009/P4/q15D
+    severity: low
+    observation: Adds extra remarks on approximate-identity recovery of boundary values and a non-uniqueness
+      counterexample (Im e^{(x+iy)^2}); elementary and valid, though beyond what an IB Complex Methods
+      solution requires.
+  skipped_supervisor_steps:
+  - id: IB/methods/sheet-3/qx26
+    observation: States the antiderivative of sinh(alpha k)sin(kx) without showing the one-line differentiation
+      check (or integration by parts), and leaves the |x|->infinity decay condition implicit in 'In the
+      Fourier solution class'.
+  - id: IB/2001/P4/q17F
+    observation: 'Statement of Jordan''s Lemma leaves R->infinity and the explicit parametrisation gamma_R
+      = {Re^{i theta}: 0 <= theta <= pi} implicit, and Way 2 evaluates the outer integral using a square
+      contour rather than applying Jordan''s Lemma.'
+  - id: IB/2018/P4/q14A
+    observation: Compresses the substitution Jacobian in (a) and omits defining U(x,s), deriving U'' -
+      sU = -f, writing integral limits (-infinity, infinity), and checking (s - D^2)G_s = 0 off 0 in (b).
+  - id: IB/2019/P1/q2F
+    observation: Leaves the A_1 Laurent series as three uncombined geometric sums with overlapping powers
+      of z rather than collecting even and odd powers into single Laurent coefficients a_n, and states
+      the general-centre Laurent formula only verbally.
+  - id: IB/2005/P4/q15F
+    observation: Compresses the product-to-sum integration for b_n and the evaluation of int_{-pi}^pi
+      sin^2(x/2) dx = pi into prose without intermediate steps.
+  - id: IB/2012/P1/q2A
+    observation: 'Extreme 3-sentence compression: avoids the principal-branch trap cleanly, but omits
+      naming an explicit branch-cut ray outside D, omits displaying zeta''(z) = 2/(3pi z) != 0 and Im
+      zeta in (0,1), and leaves harmonicity/boundedness implicit.'
+  - id: IB/2002/P1/q16B
+    observation: Omits displaying the final composite conformal maps h(z) = ((1+z)/(1-z))^4 and ((1+z)^4
+      - i(1-z)^4)/((1+z)^4 + i(1-z)^4) explicitly in terms of z, and skips verifying w(i(sqrt(2)-1)) =
+      e^{i pi/4}.
+  - id: IB/2006/P1/q13D
+    observation: Single dense paragraph with zero displayed equations; omits explicitly stating the horizontal
+      contour heights 0 and 2pi, computing the residue at i*pi, and showing the trigonometric simplification
+      from -2pi i e^{i pi a}/(1 - e^{2pi i a}).
+  - id: IB/2008/P4/q15C
+    observation: Compresses the algebra verifying |z|<1 <=> Re T > 0 and |T+i|^2 > |T+1|^2 <=> v > u,
+      and leaves the final map in terms of T rather than displaying w(z) = -8i log((1+z)/(1-z)) - 3pi
+      explicitly.
+  - id: IB/2026/P3/q3C
+    observation: Avoids the 1 < p <= 2 principal-branch trap cleanly, but omits naming an explicit branch-cut
+      ray, writing out the ML arc inequalities, and citing Cauchy's residue theorem by name.
+  notation_and_style_drift:
+  - category: Missing or non-matching part labels (STYLE.md §2)
+    ids:
+    - IB/2008/P1/q3C
+    - IB/2003/P4/q13E
+    - IB/2002/P1/q16B
+    - IB/2004/P4/q4E
+    - IB/2002/P4/q17B
+    observation: Multi-part questions with explicit (a)/(b)/(c)/(d) or (i)/(ii)/(iii) labels are answered
+      in unlabelled prose paragraphs (or drop '(a)' while using inline 'For (b)' in 2002/P4/q17B).
+  - category: American spelling and unhyphenated prefixes (STYLE.md §1 specifies British English)
+    ids:
+    - IB/2003/P4/q13E
+    - IB/2012/P1/q13A
+    - IB/2006/P1/q13D
+    - IB/2007/P1/q3F
+    - IB/2007/P2/q14F
+    observation: Uses American spellings 'disk' (2012/P1/q13A, 2007/P1/q3F, 2007/P2/q14F — where the questions
+      use 'disc'), 'counterclockwise' (2006/P1/q13D), and 'parameterization' (2003/P4/q13E). Additionally,
+      unhyphenated 'nonzero', 'nonpositive', 'noninteger', 'nondegeneracy' appear across 10 sampled units.
+  - category: Fraktur \Re/\Im instead of \operatorname{Re}/\operatorname{Im} (STYLE.md §5)
+    ids:
+    - IB/2001/P4/q17F
+    - IB/2018/P4/q14A
+    - IB/2003/P4/q13E
+    - IB/2002/P1/q16B
+    - IB/2009/P4/q15D
+    - IB/2009/P2/q14D
+    observation: Uses \Re / \Im rather than Roman \operatorname{Re} / \operatorname{Im} (which is used
+      in the printed Tripos questions).
+  - category: Imperative register, symbol reuse, and abandoned draft remark (STYLE.md §1, §5)
+    ids:
+    - IB/methods/sheet-3/qx26
+    - IB/2019/P1/q13F
+    - IB/2007/P2/q14F
+    - IB/2004/P2/q16A
+    - IB/2007/P1/q13F
+    observation: Frequent imperative openings ('Use...', 'Integrate...', 'Fix...') instead of first-person
+      plural ('We...'). IB/2019/P1/q13F reuses a and g with conflicting meanings across its three parts;
+      IB/2007/P2/q14F retains an unused intermediate map u = (1+zeta)/(1-zeta) followed by 'Alternatively...';
+      several units omit integral limits or thin spaces '\,' before differentials (qx26, 2018/P4/q14A,
+      2009/P4/q15D, 2004/P2/q16A, 2007/P1/q13F).
+  - category: Minor non-substantive question.tex punctuation/markup quirks (transcription still mathematically
+      ok)
+    ids:
+    - IB/2001/P4/q8F
+    - IB/2007/P1/q13F
+    observation: 'Two tiny typography/OCR glitches in stored question.tex that do not change mathematical
+      meaning and pass tex_subset.render(): IB/2001/P4/q8F line 7 has a trailing ''\cdot'' instead of
+      a sentence-ending full stop ''.'' after the displayed equation; IB/2007/P1/q13F line 9 opens its
+      hint with plain ''['' outside \emph{...} and closes with math-mode ''.\bigr]$}'' inside \emph{...}.'
