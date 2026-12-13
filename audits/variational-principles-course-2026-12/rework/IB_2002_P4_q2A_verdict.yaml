@@ -1,0 +1,24 @@
+id: IB/2002/P4/q2A
+verdict: agree
+transcription: ok
+details: >-
+  The stored solution gets the same maximum, 8abc/(3 sqrt3), attained at half-sides (a,b,c)/sqrt3. Applying the
+  multiplier to log(xyz) instead of 8xyz is valid on x,y,z>0. The second paragraph gives a direct global bound:
+  after mapping to the ball, average the eight squared vertex norms, then use Hadamard's inequality and AM-GM. That
+  bound proves optimality on its own and covers arbitrary orientations and translations. It also covers
+  non-rectangular parallelepipeds and boxes lying inside the ellipsoid rather than on it. So the argument is valid.
+  The first paragraph's existence step ("the boundary with a zero side has zero volume, so the positive maximum
+  is...") does not mention compactness. The global bound makes that step unnecessary.
+suggested_fix: >-
+  None needed. Optional: state that the constraint set is compact, so the maximum exists and is interior. Optional:
+  write out the step from 1/x = 2 lambda x/a^2 (and the analogues) to x^2/a^2 = y^2/b^2 = z^2/c^2 = 1/3.
+style_observations: >-
+  Very terse for a Methods question that asks explicitly for Lagrange multipliers: the stationary equations are only
+  sketched ("and the analogous equations"). The orientation argument uses Hadamard's inequality
+  |det(u,v,w)| <= |u||v||w| without naming or proving it; this is fine as a supplement, since the question only
+  needs the multiplier calculation. check.py is weak: it only checks that the candidate point satisfies the
+  constraint and gives the stated volume. It does not check that the point is stationary, or compare against a
+  numerical maximisation.
+independence: >-
+  none. Before freezing the rework I read only the packet and the rendered source page. I also saw the filenames
+  of other units' rework files in the rework/ directory listing, but did not open any of them.

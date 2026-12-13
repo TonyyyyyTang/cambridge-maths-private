@@ -1,0 +1,30 @@
+id: IB/methods/sheet-4/qx21
+auditor: Claude Opus 5.5 fresh auditor subagent (2026-12-13)
+verdict: minor
+transcription: ok (packet/question.tex matches sheet-4.pdf pp1-2 Q7 word for word; stored question.tex identical to packet)
+details: |
+  Results agree with the blind rework: first integral via (f-y'f_p)'=y'(f_y-(f_p)')=0; multiplier
+  justified (stationary graphs of length are straight, length 2a != 2L); (y-y0)/sqrt(1+y'^2)=c,
+  catenary y=y0+c cosh((x-x0)/c), x0=0, y0=b-c cosh(a/c), equation L=c sinh(a/c), unique positive
+  root via sinh(u)/u strictly increasing from 1 to infinity. The extra global-minimality argument
+  (arc length, integration by parts, Cauchy-Schwarz c x_s + s y_s <= sqrt(c^2+s^2), equality on the
+  positive catenary where s=c sinh(x/c)) is checked and correct. No wrong result or invalid step.
+  Minor presentation/justification points:
+  (1) "The full Euler equation gives (y-y0)y''=1+y'^2" is asserted without the computation; it carries
+      both the exclusion of c=0 and the derivation of y''/sqrt(1+y'^2)=1/c. Correct (verified), but a
+      supervisor would expect it written out.
+  (2) "Let L(y,p)=f(y,p)" introduces the symbol L, which clashes with the half-length L used later, and
+      is never used; the E-L equation itself is only described ("follows using variations which vanish
+      at each fixed endpoint"), not derived.
+  (3) "Equal heights force x0=0" - one line (cosh even and injective on [0,inf)) would justify it.
+suggested_fix: |
+  Delete "Let L(y,p)=f(y,p)"; write the E-L computation for Y sqrt(1+Y'^2) (Y'^2/w + YY''/w^3 = w, hence
+  YY''=1+Y'^2); add the one-line reason x0=0 from |a-x0|=|a+x0|.
+style_observations: |
+  The global-minimality proof is beyond what the question asks and beyond the usual IB schedule level
+  (it is valid and short). Notation clash L. Otherwise standard.
+independence: |
+  Before freezing the reworks I read only the two packets and the rendered source pages. A directory
+  listing of rework/ showed the filenames of two other auditors' check scripts (IB_2021_P1_q4D_check.py,
+  IB_methods_sheet-4_qx23_check.py); I did not open them. Nothing from the unit folders was seen
+  before both rework .md files were written.

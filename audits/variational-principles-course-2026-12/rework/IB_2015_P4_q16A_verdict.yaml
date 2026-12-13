@@ -1,0 +1,24 @@
+id: IB/2015/P4/q16A
+auditor: 'Claude Opus 5.5 fresh auditor subagent (2026-12-13)'
+verdict: agree
+transcription: 'ok (packet/question.tex matches private/raw/tripos/IB/2015/P4-full.pdf page 7 word for word)'
+details: >
+  Stored solution and blind rework agree on every result. Bookwork: first variation
+  delta I = -eta(x0) f_{u'}|_{x0} + int eta (f_u - (f_{u'})'), with eta(x1) = 0 and eta(x0) free;
+  fundamental lemma proved with a compactly supported bump; EL equation plus the natural
+  condition f_{u'}|_{x0} = 0, with the converse stated. Application: u = y', f = x^4 u'^2 + 4x^2 u^2,
+  EL (x^4 u')' = 4 x^2 u, u = A x + B x^{-4}; y(0) finite gives B = 0 (consistent with the natural
+  condition 2x^4 u' -> 0); u(1) = 1 gives A = 1; y = (x^2+1)/2; stationary value J = 1.
+  The stored solution also justifies the reduction (variations eta of y with eta(1)=eta'(1)=0
+  correspond exactly to variations zeta = eta' of u with zeta(1)=0), which is a nice touch.
+  check.py additionally confirms the fourth-order Euler-Poisson route and that J[y+eps eta] has
+  zero first variation and positive second variation for test perturbations.
+suggested_fix: 'none required. Optional: one line noting J[y+eta] = 1 + J[eta] >= 1, so the stationary value is the minimum (true and easy, not asked).'
+style_observations: >
+  Methods are within the IB Variational Principles schedule (EL equation with natural
+  boundary condition, reduction of a second-order functional, equidimensional ODE).
+  The EL equation for u is solved on x > 0 and the endpoint behaviour then handled by the
+  finiteness condition; this is the expected treatment of the singular endpoint. Minor:
+  the bump function in the lemma is named with alpha, beta, which do not clash here but
+  could be confused with question symbols in other units. Uses the shared \dd macro.
+independence: 'none (no unit-folder, site or other audit files were opened before both rework .md files were written; the shared scratch directory listing showed only filenames of other auditors'' page renders, not their content).'

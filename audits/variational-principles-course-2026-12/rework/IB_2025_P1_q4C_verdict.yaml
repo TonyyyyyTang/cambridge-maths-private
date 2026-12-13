@@ -1,0 +1,21 @@
+id: IB/2025/P1/q4C
+auditor: 'Claude Opus 5.5 fresh auditor subagent (2026-12-13)'
+verdict: agree
+transcription: 'ok (packet/question.tex matches private/raw/tripos/IB/2025/P1.pdf page 3 word for word; \geqslant vs \ge is typographic)'
+details: >
+  Stored solution and blind rework agree on every result: x0 is an eigenvector
+  (Lagrange multiplier rule, constraint gradient 2x nonzero on the sphere, checked),
+  E = Q(x0) = max of Q on S^{n-1}, E is the largest eigenvalue (mu = Q(v) <= Q(x0)
+  for any unit eigenvector v), and for A = [[1,t],[t,1]] E(t) = max(1+t,1-t) = 1+|t|,
+  convex as a maximum of affine functions, with maximisers and the t=0 case stated.
+  The rework used a great-circle argument instead of citing the multiplier theorem;
+  the stored citation of the multiplier rule (with its regularity hypothesis verified)
+  is acceptable at IB level.
+suggested_fix: 'none required. Optional: include an actual figure (\diagram) of the V-shaped graph since the question says "draw a sketch"; currently the sketch is described in words only.'
+style_observations: >
+  Methods are within the IB Variational Principles schedule (Lagrange multipliers,
+  convexity). Sketch is verbal rather than drawn. In check.py the loop comment
+  "brute-force maximum over many unit vectors never exceeds 1+|t|" is not what the loop
+  does (lam_max == E(tv) is a tautology); the theta-parametrisation assertion
+  Q = 1 + t sin 2theta does cover the claim, so this is cosmetic.
+independence: 'none (no unit-folder, site or other audit files were opened before both rework .md files were written; the scratch directory listing showed only filenames of other auditors'' page renders, not their content).'

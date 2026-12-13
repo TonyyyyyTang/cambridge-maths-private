@@ -1,0 +1,43 @@
+id: IB/2009/P3/q15A
+auditor: 'Claude Opus 5.5 fresh auditor subagent (2026-12-13)'
+verdict: minor
+transcription: 'ok (packet/question.tex matches private/raw/tripos/IB/2009/P3.pdf page 8 word for word)'
+details: >
+  All results agree with the blind rework: EL equation d(f_{g'})/dr = f_g;
+  3D EL (r^2 phi')' = r^2 phi/lambda^2 equivalent to (1); general solution
+  phi = (A e^{r/lambda} + B e^{-r/lambda})/r; BVP solution
+  phi = R1 phi1 sinh((R2-r)/lambda) / (r sinh((R2-R1)/lambda)); 2D EL
+  (r phi')' = r phi/lambda^2. Marked down for justification and presentation:
+  (1) Bookwork is compressed: "0=\int(f_g\eta+f_{g'}\eta')dr=\int(f_g-(f_{g'})')\eta\,dr"
+  performs the integration by parts without showing the boundary term
+  [f_{g'}\eta]_a^b or saying it vanishes because eta(a)=eta(b)=0, and "The fundamental
+  lemma yields" cites rather than proves the lemma, although the question asks to
+  "Find the Euler-Lagrange equation" (bookwork a supervisor expects derived).
+  (2) "For r>0 its left side divided by r^2 is (r\phi)''/r" is asserted; the one-line
+  identity (r phi)'' = 2phi' + r phi'' = (r^2 phi')'/r is the content of the "show that"
+  and should be written out.
+  (3) "The second variation is positive on every nonzero admissible variation" is
+  asserted without exhibiting delta^2 E = 2pi \int (eta'^2 + eta^2/lambda^2) r^2 dr (up to
+  factor) > 0; true, but unshown.
+  (4) The 2D functional is given as "\pi\int_{R_1}^{R_2}\tfrac12[(\phi')^2+\phi^2/\lambda^2]r\,dr
+  up to a constant overall factor", justified by "the angular factor changes from 4pi to
+  2pi". The printed 3D prefactor is 2pi, not 4pi, and the natural "equivalent expression in
+  cylindrical polars" is the angular integral of the same density over the area element
+  r dr dtheta, i.e. 2pi \int [ (1/2)phi'^2 + phi^2/(2 lambda^2) ] r dr. The EL equation is
+  unaffected, so this is a presentation issue, but the stated prefactor and its rationale
+  would confuse a reader.
+suggested_fix: >
+  Write out the integration by parts with the vanishing boundary term and a one-line
+  proof (bump-function argument) of the fundamental lemma; show (r phi)'' = (r^2 phi')'/r;
+  display the second variation; give the 2D functional as
+  E[phi] = 2pi \int_{R1}^{R2} [ (1/2) phi'^2 + phi^2/(2 lambda^2) ] r dr (area element
+  r dr dtheta, per unit length if viewed as a cylinder), noting the overall constant does
+  not affect the EL equation. Optionally extend check.py to verify the 3D and 2D EL
+  equations symbolically (it currently checks only the BVP solution, with phi1 = 1).
+style_observations: >
+  Methods are within schedule. Very terse throughout (written in a summary voice rather
+  than a supervision-standard derivation); notation f_g, f_{g'} undefined but standard.
+  The "4pi" in the 2D paragraph refers to a physical prefactor not printed in the question.
+  check.py normalises phi1 = 1 (fine by linearity) but does not check the EL derivations
+  or the 2D equation.
+independence: 'none (no unit-folder, site or other audit files were opened before both rework .md files were written).'

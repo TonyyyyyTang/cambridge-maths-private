@@ -1,0 +1,44 @@
+id: IB/methods/sheet-3/qx13
+auditor: Claude Opus 5.5 fresh auditor subagent (2026-12-13)
+verdict: minor
+transcription: ok
+details: |
+  The results are correct and match my blind rework. I checked the counterexamples: sin x and sin 2x on
+  [0,pi] both have D = pi/2 and quotients 1 and 4; with Robin data y'=y, e^x has eigenvalue -1 but printed
+  quotient 1, and subtracting [y^2]_0^1 gives -1. The stored check.py asserts both and runs cleanly.
+  The stationary values of Q are shown to be exactly the eigenvalues, and the minimum is identified as
+  lambda_0, with orthogonality constraints for the higher eigenvalues. Three justification gaps a
+  supervisor would mark down:
+  (1) "The constrained stationary points therefore satisfy (i)." This invokes the Lagrange multiplier
+      rule in function space without proving it. The solution only notes that "the constraint D=C>0 has
+      nonzero derivative in the direction y". No implicit-function or two-parameter-family argument is
+      given, and it never says that the multiplier equals N/D = Q[y].
+  (2) The passage from delta(N - lambda D) = 0 for all admissible eta to the pointwise ODE uses the
+      fundamental lemma of the calculus of variations. The lemma is not stated, and the solution does not
+      note that compactly supported eta are admissible.
+  (3) "Higher eigenvalues ... are generally saddle values on the full space." This is hedged and
+      unproved. In fact, for a regular problem every eigenfunction y_k with k >= 1 is a saddle. The
+      exact identity Q[y_k+eps eta] - lambda_k = eps^2 (N[eta] - lambda_k D[eta]) / D[y_k+eps eta]
+      gives a negative value for eta = y_0 and a positive value for eta = y_{k+1}.
+  These are gaps in the justification of bookwork, not wrong results.
+suggested_fix: |
+  Add a short proof of the multiplier step. Take the family y + eps*eta + sigma(eps)*y, with sigma
+  defined by the implicit function theorem from D = C, and conclude lambda = N[y]/D[y]. State the
+  fundamental lemma with a bump-function argument. Replace "generally saddle values" with the exact
+  second-order identity above and the eta = y_0 / eta = y_{k+1} sign argument. Optionally add a
+  Rayleigh-Ritz illustration (for example, the trial x(pi-x) on [0,pi] gives 10/pi^2 >= 1) to support
+  the "estimates of eigenvalues" remark.
+style_observations: |
+  - All methods are within the IB Methods / Variational Principles schedule.
+  - The opening "As printed, equivalence with unrestricted minimisation fails" is correct and useful. A
+    supervisor would still expect the positive result first, namely the equivalence of (i) with
+    stationarity of (ii)/(iii), and the caveat second.
+  - Very terse. It omits the explicit first-variation expansion and the integration by parts that
+    produces the boundary term [p y' eta]. It also omits the converse direction for (ii), that a
+    solution of (i) is stationary under the constraint, beyond the delta Q computation.
+  - Notation N, D, Q is fine. "quadratic-form domain" is not IB-level language.
+independence: |
+  None before freezing. Both reworks (IB_methods_sheet-3_qx13.md and IB_methods_sheet-4_qx16.md) were
+  written before I opened anything in the unit folders. Before writing, I read only the packets and the
+  rendered source pages. The rework directory listing showed the file names of other auditors' rework
+  files for other units; I did not open them.

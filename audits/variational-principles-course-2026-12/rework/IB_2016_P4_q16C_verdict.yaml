@@ -1,0 +1,24 @@
+id: IB/2016/P4/q16C
+verdict: agree
+transcription: ok
+details: >-
+  Every result matches the blind rework. (a) EL equation b Vddot - a V = -lambda/2, with natural BC b Vdot(T) = 0
+  when V(T) is free, and the degenerate b = 0 case noted. (b) V = L omega (cosh omega t - 1)/(sinh omega T - omega T),
+  omega = sqrt(a/b). (c) V_1 = 3Lt^2/T^3, V_2 = 6Lt(T-t)/T^3 and V_3 = 3Lt(2T-t)/(2T^3), with costs 12, 12 and 3 times
+  bL^2/T^3, so (3) is best. The decomposition C[V] = C_3 + b int etadot^2 (needing only eta(0) = 0 and
+  int eta = 0) correctly proves that V_3 is the strict global minimum. The argument is valid throughout.
+suggested_fix: >-
+  None required. Optional clarifications. (i) In (b), and in (c)(1), the stationary path that satisfies V(0) = 0 and
+  Vdot(0) = 0 does not satisfy the natural condition Vdot(T) = 0. With V(T) free it is therefore a stationary path
+  of the stated problem but not a true minimiser; the infimum over that class is not attained. A one-line remark
+  would help, though the question clearly intends the computed path. (ii) "equality only if eta == 0" should say
+  that etadot == 0 and eta(0) = 0 together give eta == 0.
+style_observations: >-
+  Within the IB Variational Principles schedule: constrained functional with a Lagrange multiplier, fundamental
+  lemma, natural boundary conditions. The parenthetical reformulation in position x(t) (fourth-order EL) is
+  correct but not needed. The presentation is clear and matches the standard examiner approach. The solution does
+  not state that V >= 0 is needed for int V = L to be the distance, though it does check positivity in (b); the
+  quadratics in (c) are also non-negative on [0,T].
+independence: >-
+  none. Before freezing the rework I read only the packet and the rendered source page. I also saw the filenames
+  of other units' rework files in the rework/ directory listing, but did not open any of them.

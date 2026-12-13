@@ -1,0 +1,23 @@
+id: IB/2012/P2/q15B
+auditor: 'Claude Opus 5.5 fresh auditor subagent (2026-12-13)'
+verdict: agree
+transcription: 'ok (packet/question.tex matches private/raw/tripos/IB/2012/P2.pdf page 7 word for word, both subparts, all coefficients)'
+details: >
+  Stored solution and blind rework agree on every result. (i) xddot = -omega^2 x,
+  yddot = -omega^2 y; dJ/dt = xddot y - yddot x = 0; general solution
+  x = A cos wt + B sin wt, y = C cos wt + D sin wt; J = omega(BC - AD).
+  (ii) xddot = -alpha x^3 - beta x y^2, yddot = -alpha y^3 - beta x^2 y;
+  dJ/dt = (beta - alpha) x y (x^2 - y^2), shown nonzero for beta != alpha by an explicit
+  choice of initial point (1,2); conserved iff beta/alpha = 1 (alpha != 0 noted, free case
+  alpha = beta = 0 noted); V = alpha (x^2+y^2)^2 / 4 is rotation invariant, so the action is
+  rotation invariant; Noether charge with delta x = -eps y, delta y = eps x is x ydot - y xdot = -J,
+  so J is minus the angular momentum about the origin (unit mass). Sign convention handled
+  correctly; polar-coordinate cross-check (phi ignorable) is correct.
+suggested_fix: 'none required.'
+style_observations: >
+  Methods are within the IB Variational Principles schedule (Euler-Lagrange equations,
+  Noether's theorem / ignorable coordinate). Uses the shared \dd macro. The phrase
+  "it changes along every solution passing through a point with xy(x^2-y^2) != 0" is
+  slightly loose (J is non-stationary at such instants, which is what is meant) but correct.
+  The omega > 0 assumption for the general solution is stated, which is good practice.
+independence: 'none (no unit-folder, site or other audit files were opened before both rework .md files were written; the shared scratch directory listing showed only filenames of other auditors'' page renders, not their content).'

@@ -1,0 +1,30 @@
+id: IB/methods/sheet-4/qx23
+verdict: minor
+auditor: Claude Opus 5.5 fresh auditor subagent (blind rework then comparison), 2026-12-13
+transcription: ok (page 2, question 9 of private/raw/sheets/IB/methods/2006-07/sheet-4.pdf; the printed typo "J is takes" is faithfully kept)
+details: >-
+  The result and method are correct and agree with the blind rework: the first variation gives
+  div(eps grad psi)=0, which reduces to Laplace's equation for constant eps; a free boundary gives
+  eps d_n psi=0; the quadratic term shows the extremum is a minimum. Minor points a supervisor would mark down:
+  (1) "At an extremum this is zero for every such eta, so div(eps grad psi)=0" uses the fundamental
+  lemma of the calculus of variations without naming or proving it (the sibling unit IB/2021/P1/q4D does prove it with a bump function).
+  (2) "Differentiation and integration by parts give" skips the identity
+  div(eta eps grad psi) = eps grad psi . grad eta + eta div(eps grad psi) and the divergence theorem with a boundary term that vanishes
+  because eta has compact support. This is the main step of a "show that" question and is asserted in one line.
+  (3) "The energy difference at a stationary field is then 1/2 int eps|grad eta|^2 dV >= 0" is correct only for the
+  perturbation psi+eta (s=1). The variable s was introduced just before, so it should read s^2/2 int ..., or the step should say the
+  perturbation is eta. Strictness (equality only when eta=0) is not stated.
+  (4) The stored check.py only asserts that one function is harmonic and checks a product-rule identity for div(eps grad psi). It never
+  tests the variational step (for example a first variation computed by explicit integration). This is weak evidence, but the argument is
+  a proof, so it does not change the verdict.
+suggested_fix: >-
+  Write out the integration by parts explicitly (product rule, divergence theorem, boundary term zero since eta=0 on dV); add a
+  one-line justification of the fundamental lemma (a continuous nonzero integrand has one sign on a small ball, and a non-negative bump eta
+  there gives a nonzero integral); write J[psi+s eta]-J[psi] = (s^2/2) int eps|grad eta|^2 dV >= 0, with equality iff eta=0. Optionally
+  strengthen check.py with an explicit first-variation computation on a cube (as in rework/IB_methods_sheet-4_qx23_check.py).
+style_observations: >-
+  Methods are within the IB Variational Principles schedule. The solution is very terse for a "show that" question: it sets up no
+  admissible class (boundary data) before varying, and it states the hypothesis eps constant only after the derivation. A brief remark
+  that the variation must be in psi rather than E (E is constrained to be a gradient) would help. Notation is standard.
+independence: >-
+  none. Phase A used only the packet and the rendered source page; the rework and check were written and run before any unit file was opened.

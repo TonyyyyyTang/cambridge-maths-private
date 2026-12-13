@@ -1,0 +1,19 @@
+id: IB/2021/P1/q4D
+verdict: agree
+auditor: Claude Opus 5.5 fresh auditor subagent (blind rework then comparison), 2026-12-13
+transcription: ok (page 2, question 4D of private/raw/tripos/IB/2021/P1.pdf)
+details: >-
+  Same results as the blind rework: stationary points satisfy lap u + lambda u = 0 with lambda the Lagrange multiplier, and
+  lambda = I[u] (the stationary value), with lambda > 0. The argument is valid: an explicit first variation with eta=0 on dD, the
+  divergence theorem, a proved fundamental lemma (bump function), and the hint identity with u=0 on dD and the normalisation.
+  The stored check.py passes (re-run 2026-12-13).
+suggested_fix: >-
+  None required. Optional polish: in "u would be constant and hence zero by the boundary condition", say "constant on each connected component
+  (each component has boundary in dD)", or note that a region is connected. Optionally justify the Lagrange multiplier on the constraint set,
+  e.g. by differentiating I[(u+h eta)/||u+h eta||], which gives lambda = I[u] directly.
+style_observations: >-
+  Within the IB Variational Principles schedule (Lagrange multipliers for functionals, the Euler-Lagrange equation in two dimensions).
+  The Lagrange multiplier rule for functional constraints is used without justification, which is standard at this level. Clear and complete.
+  Calling the constraint functional J and the variation parameter epsilon is fine, though J is easily confused with other uses.
+independence: >-
+  none. Phase A used only the packet and the rendered source page; the rework and check were written and run before any unit file was opened.

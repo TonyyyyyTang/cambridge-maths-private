@@ -1,0 +1,36 @@
+id: IB/methods/sheet-4/qx16
+auditor: Claude Opus 5.5 fresh auditor subagent (2026-12-13)
+verdict: agree
+transcription: ok
+details: |
+  The results agree with my blind rework:
+  - stationary points: 0 and +/-(sqrt2, sqrt2, sqrt2);
+  - minimum -3, attained at exactly two points;
+  - a single saddle at the origin;
+  - the tangent cone at the origin is rho = sqrt2 |s| with axis (1,1,1), semi-angle arctan sqrt2.
+  I checked each step:
+  - (x_i-x_j)(x_i^2+x_i x_j+x_j^2+1)=0 is correct;
+  - the quadratic part (rho^2-2 s^2)/2 is correct;
+  - Q(omega) = (1-3cos^2 theta)/2 is correct;
+  - the implicit-function argument shows that every direction on the cone is a limit of zero
+    directions, so the tangent cone is exactly the double cone.
+  The stored check.py runs cleanly. It asserts the stationary values and the Hessian eigenvalues {4,7,7}
+  and {-2,1,1}.
+  Small remark only: "The quartic dominates the quadratic at infinity, so a global minimum is attained"
+  has no explicit inequality, but this is routine. For example,
+  sum x_i^4/4 >= |x|^4/12 and |sum x_i x_j| <= |x|^2. Alternatively, the identity
+  phi + 3 = sum (x_i^2-2)^2/4 + sum_{i<j} (x_i-x_j)^2/2 proves the minimum and its two minimisers
+  directly.
+suggested_fix: |
+  None required. Optionally replace the coercivity sentence with the sum-of-squares identity above,
+  which gives phi >= -3 and its equality cases in one line.
+style_observations: |
+  - All methods are in the schedule.
+  - The Hessian eigenvalues are verified in check.py but not displayed in solution.tex. The saddle is
+    shown instead by the sign of the quadratic form, which is adequate. A supervisor might expect the
+    Hessian at the minima to be written down, although global minimality makes it unnecessary.
+  - The use of the implicit function theorem for the converse tangent-cone direction goes slightly
+    beyond what the sheet expects, but it is correct.
+independence: |
+  None before freezing. Both reworks were written before I opened any unit folder. I opened only the
+  packets and the rendered source pages.

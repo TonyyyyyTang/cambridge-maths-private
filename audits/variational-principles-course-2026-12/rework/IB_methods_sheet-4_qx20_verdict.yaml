@@ -1,0 +1,29 @@
+id: IB/methods/sheet-4/qx20
+auditor: Claude Opus 5.5 fresh auditor subagent (2026-12-13)
+verdict: minor
+transcription: ok (packet/question.tex matches sheet-4.pdf p1 Q6 word for word; stored question.tex identical to packet)
+details: |
+  All results agree with the blind rework: first integral (1-ky)/(1+y'^2)=A (stored A = my A^2),
+  y''=-k/(2A), parabola y=y_v-k(x-x_v)^2/(4A) with A=1-ky_v, x_v=0 for the symmetric ray, and
+  (kx0)^2=4ky0(1-ky0); vertical ray noted as degenerate case. No wrong result or invalid step.
+  Minor justification gaps a supervisor would mark down:
+  (1) "The Euler equation itself gives y''=-k(1+y'^2)/(2(1-ky))" - the central computation of the
+      "show that the paths are parabolic" part is asserted, not derived (F_y, d/dx F_{y'} never written).
+      The formula is correct (verified symbolically in the audit check).
+  (2) "For a ray that is a graph over x" - the solution does not argue that every non-vertical ray is
+      globally a graph y(x). It follows from the conserved horizontal optical momentum
+      n(y)cos(psi)=const: if the constant is nonzero, dx/ds never vanishes so x is monotone; the solution
+      mentions this momentum only for the vertical ray.
+suggested_fix: |
+  Write out the E-L equation: F_y=-(k/2)(1-ky)^{-1/2}(1+y'^2)^{1/2}, d/dx F_{y'} = ..., giving
+  (1-ky)y''=-(k/2)(1+y'^2); then substitute 1-ky=A(1+y'^2). Add one sentence: by n(y)cos(psi)=const,
+  a ray with nonzero constant has x strictly monotone along it, hence is a graph; zero constant gives the
+  vertical ray.
+style_observations: |
+  Within schedule. Very terse; "optical momentum" is physics language not defined in the solution.
+  Otherwise notation standard. The closing remark (kx0<=1, root choice y0<h) is a useful addition.
+independence: |
+  Before freezing the reworks I read only the two packets and the rendered source pages. A directory
+  listing of rework/ showed the filenames of two other auditors' check scripts (IB_2021_P1_q4D_check.py,
+  IB_methods_sheet-4_qx23_check.py); I did not open them. Nothing from the unit folders was seen
+  before both rework .md files were written.
