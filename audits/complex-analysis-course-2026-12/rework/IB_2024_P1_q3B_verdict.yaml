@@ -1,0 +1,33 @@
+id: IB/2024/P1/q3B
+auditor: Claude Opus 5.5 fresh auditor subagent (2026-12-13)
+verdict: minor
+transcription: ok
+details: >-
+  All results agree with the blind rework: critical points z = ik (k in Z);
+  S maps bijectively onto the upper half-plane; L1 -> (1, inf), L2 -> (-1, 1)
+  (from 1 to -1), L3 -> (-inf, -1). The bijectivity argument (e^{pi z} onto
+  {|w|>1, Im w>0}, reciprocal roots of w^2 - 2 zeta w + 1 = 0, identity
+  2 Im zeta = (1 - |w|^{-2}) Im w) is correct and complete. Points a supervisor
+  would mark down slightly: (1) "The derivative is pi sinh(pi z), which vanishes
+  precisely at z=ik" is asserted without justification (e.g.
+  |sinh pi z|^2 = sinh^2 pi x + sin^2 pi y). (2) The question says "except at
+  certain critical points"; the solution does not show that conformality
+  actually fails there (f''(ik) = pi^2 (-1)^k != 0, so angles are doubled) or
+  give their images f(ik) = (-1)^k. (3) "At every other point the holomorphic
+  inverse function theorem gives local conformality" cites the wrong reason:
+  angle preservation follows directly from (f o gamma)' = f' gamma' with
+  f' != 0. (4) "The map has periods globally." is an unclear, unexplained
+  sentence. (5) The conclusion "the image of S is the upper half-plane" is never
+  stated as a single explicit answer; it has to be read off from "The imaginary
+  part is positive" and "the whole upper half-plane is covered exactly once".
+suggested_fix: >-
+  Add |sinh pi z|^2 = sinh^2(pi x) + sin^2(pi y), so the zeros are exactly z = ik.
+  Note f''(ik) != 0 (angles doubled; corners 0 and i of S open out to straight
+  angles at zeta = 1 and -1). Justify conformality via f' != 0 directly. Replace
+  "The map has periods globally" with "f has period 2i, so it is not globally
+  injective on C". End with an explicit statement: f(S) = {Im zeta > 0}, bijectively.
+style_observations: >-
+  Methods are within the schedule (exponential, Joukowski map). The text is
+  terse; a supervisor would expect the critical-point analysis and an explicit
+  final answer. No non-standard notation apart from the stray "periods globally" remark.
+independence: none (the stored files were opened only after both rework .md files were written)

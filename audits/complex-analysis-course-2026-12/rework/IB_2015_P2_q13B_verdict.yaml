@@ -1,0 +1,25 @@
+id: IB/2015/P2/q13B
+auditor: Claude Opus 5.5 fresh auditor subagent (2026-12-13)
+verdict: agree
+transcription: ok
+details: >-
+  Both parts give the same results as the blind rework. (i) Res = (1/(m-1)!) lim d^{m-1}/dz^{m-1}[(z-z0)^m f].
+  (ii) The branch is the same (cut down the negative imaginary axis, arg in (-pi/2,3pi/2)), and so is the residue
+  at i, -pi/4 + i pi^2/16. The real part of 2 pi i Res is -pi^3/8, which with int dx/(1+x^2)^2 = pi/4 gives I = pi^3/16.
+  The arc orders are correct: O(eps ln^2 eps) for the indentation and O(ln^2 R / R^3) for the large arc.
+  No step is invalid. The stored check.py runs and passes.
+suggested_fix: >-
+  None required. Optional polish, which changes no mathematics: (i) say that h extends holomorphically because a pole
+  of order m means f = h/(z-z0)^m with h holomorphic and h(z0) != 0; quote b_{m-1} = h^{(m-1)}(z0)/(m-1)!; and note
+  that the limit is needed because (z-z0)^m f is undefined at z0. (ii) Show the arc bounds explicitly, i.e.
+  |log z| <= |ln r| + pi and |1+z^2| >= |r^2-1|. State that pole -i lies outside the contour. Note that I, K and L
+  are real, which justifies taking real parts. Mention that I converges at 0 and at infinity.
+style_observations: >-
+  Everything used is within the IB Complex Analysis / Complex Methods schedule. Part (i) asks the candidate to
+  "derive" the formula, and the stored derivation is very terse: it does not state the Taylor-coefficient formula
+  or the role of the limit. A strict supervisor might want that one line. In (ii) the arc estimates are stated as
+  O(.) without the explicit modulus bounds, and the imaginary-part by-product K = -pi/4 is not mentioned. Both are
+  acceptable omissions. The notation is standard.
+independence: >-
+  None. I froze both blind reworks (rework/IB_2015_P2_q13B.md and rework/IB_2026_P1_q3.1G.md) before I opened
+  anything in the unit folders. Before that I saw only the packet and the rendered source page.

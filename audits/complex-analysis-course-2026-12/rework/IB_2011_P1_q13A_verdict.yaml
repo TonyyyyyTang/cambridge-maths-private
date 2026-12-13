@@ -1,0 +1,34 @@
+id: IB/2011/P1/q13A
+verdict: agree
+auditor: Claude Opus 5.5 fresh auditor subagent (blind rework frozen before comparison), 2026-12-13
+transcription: ok
+details: |
+  Same results as the blind rework. Cuts: f on (-inf, alpha], plus a simple pole at 0; g on (-inf, 0].
+  h = z^{-1} Log(1 - alpha/z) is analytic on |z| > |alpha|, which contains the closed annulus.
+  Laurent: -alpha/z^2 - alpha^2/(2z^3) - alpha^3/(3z^4) - ... Integral over |z|=2 = 0.
+  The argument is valid. Off the shared cut, the identity theorem applies on the connected slit region
+  {|z|>|alpha|} \ (-inf, alpha]: both f - g and H are analytic there and agree on the positive real axis. On the
+  ray itself the stored text notes that the jumps cancel "including for the printed -pi assignment", i.e. h = H at
+  the cut points too, so h = H on the whole of |z| > |alpha|. This is terse but correct. The auditor's rework
+  proves the identity directly by a case analysis of the arguments.
+suggested_fix: |
+  None required. Optional clarity improvements:
+  - Say explicitly that at z < alpha both arguments equal -pi, so h(z) = H(z) there. Then h = H on all of
+    |z| > |alpha|, not merely continuous across the ray.
+  - Justify termwise integration (uniform convergence on |z|=2, since |alpha/z| <= 1/2), or note that
+    oint z^{-m} dz = 0 for m >= 2.
+  - Mark the pole of f at 0 in the sketch.
+style_observations: |
+  Within the schedule (branch cuts, identity theorem, Laurent series, residue/coefficient of z^{-1}).
+  - "the cut exterior domain" is non-standard phrasing for {|z|>|alpha|} minus the ray (-inf, alpha].
+  - The series log(1-w) = -sum w^n/n is used without comment. That is acceptable at IB.
+  - The sketch offsets the two collinear cuts vertically "for visibility". The text says so, but a reader might
+    misread the cuts as off-axis.
+  - check.py samples 2048 points on |z|=2 at t = (k+1/2)2pi/2048, so it never evaluates exactly on the negative
+    real axis, where the [-pi, pi) convention matters. numpy's log uses (-pi, pi] anyway. The auditor's check
+    tests points exactly on the cut with the [-pi, pi) convention and confirms h = H there.
+independence: |
+  None before the rework was frozen. Phase A read only the packet and the rendered source page (page 7 of
+  private/raw/tripos/IB/2011/P1.pdf). solution.tex, plot.py, check.py and comparison.md were read only after
+  rework/IB_2011_P1_q13A.md was written. Same model family (Claude Opus 5.5) as some project solvers, but in a
+  separate context.

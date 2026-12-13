@@ -1,0 +1,692 @@
+scope: Whole-course 20% audit of IB Complex Analysis (123 ai-draft Tripos units, including Complex Methods
+  questions that also list it; no example-sheet units yet)
+date: '2026-12-13'
+auditor: Fresh Claude Opus 5.5 auditor subagents (two units each, new context); the stored solutions were
+  written by Codex (GPT) for units first recorded ai-draft by 2026-11-22 and by Claude Opus 5.5 for the
+  rest, so the audit is cross-model for the former and same-model for the latter
+seed: 20261213
+selector: random.Random(seed).sample per stratum (sheet, then tripos), each ceil(20%), population sorted
+  by id; population = ai-draft units with course or also_courses equal to the course
+population: 123
+sample_size: 25
+sample_fraction: 0.2033
+verdict_counts:
+  agree: 21
+  minor: 4
+  substantive: 0
+  transcription: 0
+  unsure: 0
+substantive_error_rate: 0/25
+minor_rate: 4/25
+transcription_error_rate: 0/25
+full_course_review_triggered: false
+check_scripts: 25/25 exit 0 when re-run by the main agent
+independence: 'Each auditor wrote and froze its blind reworks (packet with exact question text and source
+  locators, rendered source page, and any packet-listed question figure only) before opening the stored
+  solution.tex, check.py or comparison.md. '
+by_solver:
+  Claude Opus 5.5:
+    agree: 13
+  Codex (GPT):
+    minor: 4
+    agree: 8
+units:
+- id: IB/2009/P1/q3D
+  solver: Codex (GPT)
+  verdict: minor
+  transcription: ok
+  rework: rework/IB_2009_P1_q3D.md
+  check: rework/IB_2009_P1_q3D_check.py
+  check_exit: 0
+  verdict_file: rework/IB_2009_P1_q3D_verdict.yaml
+  details: "Results agree with the blind rework: u_x = v_y, u_y = -v_x; v = -e^{-x} sin y + C; f(z) =\
+    \ e^{-z} + iC (C real).\nTwo presentation gaps a supervisor would mark down slightly:\n1. The question\
+    \ says \"find v\", but the stored solution never writes v as a formula. It says\n   \"The function\
+    \ $-e^{-x}\\sin y$ has precisely these derivatives. Their difference has zero gradient on the\n  \
+    \ connected domain and is therefore a real constant $C$. Hence $f(z)=e^{-z}+iC$.\" The answer\n  \
+    \ v = -e^{-x} sin y + C is only implicit (\"their difference\" also has no named second function).\n\
+    2. The Cauchy-Riemann derivation (\"A real increment gives $f'=u_x+iv_x$; a purely imaginary increment\
+    \ gives\n   $f'=(u_y+iv_y)/i$\") does not say why both directional limits equal f'(z): analyticity\
+    \ means the\n   difference quotient has the same limit however h -> 0, and the existence of the partials\
+    \ u_x, v_x, u_y, v_y\n   follows from the existence of these limits. This is the substance of \"derive\"\
+    , so it should be stated.\nNo mathematical error. Also, v is \"found\" by checking a guessed function\
+    \ rather than derived (integrate\nv_y = u_x in y, then fix phi(x) from v_x = -u_y). This is valid\
+    \ but less natural for \"find v\".\n"
+  suggested_fix: 'State that f''(z0) = lim_{h->0} (f(z0+h)-f(z0))/h is independent of the direction of
+    approach, and take h real and
+
+    then h = ik. Derive v by integrating v_y = -e^{-x} cos y to get v = -e^{-x} sin y + phi(x), then use
+
+    v_x = -u_y to get phi'' = 0. Write explicitly "v = -e^{-x} sin y + C, C real", then f = e^{-z} + iC.
+
+    '
+  style_observations: 'Within the schedule. Very terse: the bookwork is two sentences. A supervisor would
+    expect the limit definition
+
+    written out, an explicit formula for v, and perhaps the remark that u is harmonic (consistency check).
+    check.py
+
+    verifies only the CR equations for the chosen v; it does not check that f = e^{-z} reproduces u +
+    iv. The
+
+    auditor''s check does.
+
+    '
+  independence: 'None before the rework was frozen. Phase A read only the packet and the rendered source
+    page (page 2 of
+
+    private/raw/tripos/IB/2009/P1.pdf). solution.tex, check.py and comparison.md were read only after
+
+    rework/IB_2009_P1_q3D.md was written. Note: the auditor is the same model family (Claude Opus 5.5)
+    as some
+
+    project solvers, but in a separate context.
+
+    '
+- id: IB/2011/P1/q13A
+  solver: Codex (GPT)
+  verdict: agree
+  transcription: ok
+  rework: rework/IB_2011_P1_q13A.md
+  check: rework/IB_2011_P1_q13A_check.py
+  check_exit: 0
+  verdict_file: rework/IB_2011_P1_q13A_verdict.yaml
+  details: 'Same results as the blind rework. Cuts: f on (-inf, alpha], plus a simple pole at 0; g on
+    (-inf, 0].
+
+    h = z^{-1} Log(1 - alpha/z) is analytic on |z| > |alpha|, which contains the closed annulus.
+
+    Laurent: -alpha/z^2 - alpha^2/(2z^3) - alpha^3/(3z^4) - ... Integral over |z|=2 = 0.
+
+    The argument is valid. Off the shared cut, the identity theorem applies on the connected slit region
+
+    {|z|>|alpha|} \ (-inf, alpha]: both f - g and H are analytic there and agree on the positive real
+    axis. On the
+
+    ray itself the stored text notes that the jumps cancel "including for the printed -pi assignment",
+    i.e. h = H at
+
+    the cut points too, so h = H on the whole of |z| > |alpha|. This is terse but correct. The auditor''s
+    rework
+
+    proves the identity directly by a case analysis of the arguments.
+
+    '
+  suggested_fix: "None required. Optional clarity improvements:\n- Say explicitly that at z < alpha both\
+    \ arguments equal -pi, so h(z) = H(z) there. Then h = H on all of\n  |z| > |alpha|, not merely continuous\
+    \ across the ray.\n- Justify termwise integration (uniform convergence on |z|=2, since |alpha/z| <=\
+    \ 1/2), or note that\n  oint z^{-m} dz = 0 for m >= 2.\n- Mark the pole of f at 0 in the sketch.\n"
+  style_observations: "Within the schedule (branch cuts, identity theorem, Laurent series, residue/coefficient\
+    \ of z^{-1}).\n- \"the cut exterior domain\" is non-standard phrasing for {|z|>|alpha|} minus the\
+    \ ray (-inf, alpha].\n- The series log(1-w) = -sum w^n/n is used without comment. That is acceptable\
+    \ at IB.\n- The sketch offsets the two collinear cuts vertically \"for visibility\". The text says\
+    \ so, but a reader might\n  misread the cuts as off-axis.\n- check.py samples 2048 points on |z|=2\
+    \ at t = (k+1/2)2pi/2048, so it never evaluates exactly on the negative\n  real axis, where the [-pi,\
+    \ pi) convention matters. numpy's log uses (-pi, pi] anyway. The auditor's check\n  tests points exactly\
+    \ on the cut with the [-pi, pi) convention and confirms h = H there.\n"
+  independence: 'None before the rework was frozen. Phase A read only the packet and the rendered source
+    page (page 7 of
+
+    private/raw/tripos/IB/2011/P1.pdf). solution.tex, plot.py, check.py and comparison.md were read only
+    after
+
+    rework/IB_2011_P1_q13A.md was written. Same model family (Claude Opus 5.5) as some project solvers,
+    but in a
+
+    separate context.
+
+    '
+- id: IB/2026/P4/q3G
+  solver: Claude Opus 5.5
+  verdict: agree
+  transcription: ok
+  rework: rework/IB_2026_P4_q3G.md
+  check: rework/IB_2026_P4_q3G_check.py
+  check_exit: 0
+  verdict_file: rework/IB_2026_P4_q3G_verdict.yaml
+  details: 'Same results as the blind rework on every part. (i) The argument principle is stated correctly
+    with its hypotheses: a meromorphic function on a neighbourhood of the closed region, with no zeros
+    or poles on gamma. Rouche is proved validly: write f+g=f(1+h) with |h|<1 on gamma, then integrate
+    dw/w over a closed curve lying in Re w>0, where Log is a primitive. (ii) Bounds 31<64 on |z|=2 and
+    2<15 on |z|=1, and no zeros on |z|=1, giving 6-1=5. My check confirms numerically root moduli 0.0667
+    and five in (1.705, 1.730). (iii) The solution correctly notes that U must be connected, with the
+    same counterexample U=D(0,1) u D(5,1) I found independently. It proves f holomorphic via Morera, then
+    gives a valid Hurwitz/Rouche argument on disjoint small circles.'
+  suggested_fix: none
+  style_observations: All methods are within the IB Complex Analysis schedule. Two small points a supervisor
+    might note but would not mark down. (1) In (i), the finiteness of zeros in U (needed for the argument
+    principle to make sense) is implicit; it follows from f being nonzero on gamma plus isolated zeros
+    and compactness. (2) In (iii), Morera is applied only on discs in U, which is correct and slightly
+    more careful than needed. The connectedness remark is a welcome correction to the literal question.
+  independence: none. Phase A rework and check script were written before any file in tripos/IB/2026/P4/q3G
+    was opened.
+- id: IB/2024/P4/q3F
+  solver: Claude Opus 5.5
+  verdict: agree
+  transcription: ok
+  rework: rework/IB_2024_P4_q3F.md
+  check: rework/IB_2024_P4_q3F_check.py
+  check_exit: 0
+  verdict_file: rework/IB_2024_P4_q3F_verdict.yaml
+  details: 'Same definition, the same Morera statement (triangle version), the same proof structure as
+    the blind rework, and the same example. Continuity: locally Lipschitz, |f(z)-f(w)|<=e^R|z-w|. Fubini
+    for the continuous integrand swaps the integrals over the triangle boundary and [0,1]. For each t,
+    the integral of e^{tz} round the triangle vanishes via the primitive e^{tz}/t (t>0) or z (t=0). Morera
+    then gives that f is entire. Example: 1/z on C\{0}, with integral 2 pi i round the unit circle. The
+    FTC statement includes the hypothesis "F'' continuous" and the example verifies it, which is correct
+    and careful. The stored check.py passes the same tests as mine.'
+  suggested_fix: none
+  style_observations: Within schedule. The question asks that further results be stated clearly, and the
+    solution states both FTC and Fubini explicitly. No skipped steps.
+  independence: none. Phase A rework and check script were written before any file in tripos/IB/2024/P4/q3F
+    was opened.
+- id: IB/2015/P2/q13B
+  solver: Codex (GPT)
+  verdict: agree
+  transcription: ok
+  rework: rework/IB_2015_P2_q13B.md
+  check: rework/IB_2015_P2_q13B_check.py
+  check_exit: 0
+  verdict_file: rework/IB_2015_P2_q13B_verdict.yaml
+  details: 'Both parts give the same results as the blind rework. (i) Res = (1/(m-1)!) lim d^{m-1}/dz^{m-1}[(z-z0)^m
+    f]. (ii) The branch is the same (cut down the negative imaginary axis, arg in (-pi/2,3pi/2)), and
+    so is the residue at i, -pi/4 + i pi^2/16. The real part of 2 pi i Res is -pi^3/8, which with int
+    dx/(1+x^2)^2 = pi/4 gives I = pi^3/16. The arc orders are correct: O(eps ln^2 eps) for the indentation
+    and O(ln^2 R / R^3) for the large arc. No step is invalid. The stored check.py runs and passes.'
+  suggested_fix: 'None required. Optional polish, which changes no mathematics: (i) say that h extends
+    holomorphically because a pole of order m means f = h/(z-z0)^m with h holomorphic and h(z0) != 0;
+    quote b_{m-1} = h^{(m-1)}(z0)/(m-1)!; and note that the limit is needed because (z-z0)^m f is undefined
+    at z0. (ii) Show the arc bounds explicitly, i.e. |log z| <= |ln r| + pi and |1+z^2| >= |r^2-1|. State
+    that pole -i lies outside the contour. Note that I, K and L are real, which justifies taking real
+    parts. Mention that I converges at 0 and at infinity.'
+  style_observations: 'Everything used is within the IB Complex Analysis / Complex Methods schedule. Part
+    (i) asks the candidate to "derive" the formula, and the stored derivation is very terse: it does not
+    state the Taylor-coefficient formula or the role of the limit. A strict supervisor might want that
+    one line. In (ii) the arc estimates are stated as O(.) without the explicit modulus bounds, and the
+    imaginary-part by-product K = -pi/4 is not mentioned. Both are acceptable omissions. The notation
+    is standard.'
+  independence: None. I froze both blind reworks (rework/IB_2015_P2_q13B.md and rework/IB_2026_P1_q3.1G.md)
+    before I opened anything in the unit folders. Before that I saw only the packet and the rendered source
+    page.
+- id: IB/2026/P1/q3.1G
+  solver: Claude Opus 5.5
+  verdict: agree
+  transcription: ok
+  rework: rework/IB_2026_P1_q3.1G.md
+  check: rework/IB_2026_P1_q3.1G_check.py
+  check_exit: 0
+  verdict_file: rework/IB_2026_P1_q3.1G_verdict.yaml
+  details: '(a) The stored solution defines the residue as c_{-1}, equivalently (1/2 pi i) times the integral
+    over the circle, and proves Res = g''(z0) = lim d/dz[(z-z0)^2 f] by the same power-series argument
+    as the rework. It includes continuity of g'' for the limit. (b) The stored solution uses f = z^{-2}(1/(z+1)
+    - 1/(z+2)), which differs from my four-term partial fractions but is equivalent (sympy apart agrees).
+    Its coefficients are c_k = (-1)^{k+1} for k <= -3 and c_k = (-1)^{k+1}/2^{k+3} for k >= -2. These
+    match mine exactly: c_{-2} = -1/2, c_{-1} = 1/4, c_0 = -1/8, c_{-k} = (-1)^{k-1}. I confirmed them
+    independently against contour quadrature. The stored check.py runs and passes.'
+  suggested_fix: None required.
+  style_observations: 'The argument is clean and within the schedule. One small point: "the right-hand
+    side is a power series converging on |z-z0|<r" is asserted, not justified. The reason is that it converges
+    at every point of the punctured disc, so its radius of convergence is at least r. A supervisor would
+    accept it as it stands. The stored (b) is neater than the rework, because combining 1/(z+1) - 1/(z+2)
+    before dividing by z^2 avoids collecting the low-order terms separately.'
+  independence: None. I froze both blind reworks before I opened anything in the unit folders. Before
+    that I saw only the packet and the rendered source page.
+- id: IB/2014/P1/q13B
+  solver: Codex (GPT)
+  verdict: agree
+  transcription: ok
+  rework: rework/IB_2014_P1_q13B.md
+  check: rework/IB_2014_P1_q13B_check.py
+  check_exit: 0
+  verdict_file: rework/IB_2014_P1_q13B_verdict.yaml
+  details: 'The stored solution reaches both results that the rework found: int_0^{2pi} sin^2/(a+b cos)
+    = 2pi(a - sqrt(a^2-b^2))/b^2, and int_0^1 sqrt(1-x^2) x^2/(1+x^2) dx = (pi/4)(3 - 2 sqrt 2). Its route
+    differs from mine but is valid. It applies residues to the auxiliary integral J = int_0^{2pi} d theta/(a+b
+    cos theta) = 2pi/sqrt(a^2-b^2), with the only interior pole at z_+ = -b/(a+sqrt(a^2-b^2)) in (-1,0).
+    It then uses the identity (1-cos^2)/(a+b cos) = -cos/b + a/b^2 - (a^2-b^2)/(b^2(a+b cos)), which I
+    verified by expansion. My rework integrated sin^2 directly: residues -2k at the double pole 0 and
+    2 sqrt(k^2-1) at alpha. The two routes agree. The substitution step, the choice of the non-negative
+    root sin(theta/2) and the reflection theta -> 2pi - theta are all correct.'
+  suggested_fix: none required
+  style_observations: 'Within the schedule. The proof is terse in places a supervisor might want expanded.
+    (1) The algebra from x^2 sqrt(1-x^2) dx/(1+x^2) to (1/4) sin^2 theta/(3+cos theta) d theta is asserted
+    rather than shown: dx = -(1/2) sin(theta/2) d theta, x^2 = (1+cos)/2, and sin^2(theta/2)(1+cos) =
+    (1/2) sin^2 theta. (2) The final combination 2pi a/b^2 - (a^2-b^2)/b^2 * 2pi/sqrt(a^2-b^2) is left
+    implicit. (3) The question says "by choice of a suitable contour". Applying the contour to the auxiliary
+    integral and finishing with a real identity is acceptable, though the more direct reading puts sin^2
+    itself on the unit circle. Separately, comparison.md mentions "supplied examiner diagrams", but this
+    question has no figure. That looks like boilerplate wording and does not affect the mathematics.'
+  independence: none. I opened no file in the unit folder before both rework .md files were written.
+- id: IB/2017/P1/q13A
+  solver: Codex (GPT)
+  verdict: agree
+  transcription: ok (the source prints \geqslant where question.tex has \geq, a glyph variant only)
+  rework: rework/IB_2017_P1_q13A.md
+  check: rework/IB_2017_P1_q13A_check.py
+  check_exit: 0
+  verdict_file: rework/IB_2017_P1_q13A_verdict.yaml
+  details: 'The stored solution matches the rework part by part. (a) It closes upwards from -ic and finds
+    F = f on Im lambda > -c. (i) H = g(lambda) + r/(alpha_+ - lambda) for lambda != alpha_+. At lambda
+    = alpha_+ it handles the double pole correctly: the residue is h(alpha_+), where h is the regular
+    part of g. So H equals the analytic function h on the whole half-plane. (ii) It closes C_2 upwards,
+    the only admissible direction, and finds J = -r/(alpha_+ - lambda) on Im lambda < c, including at
+    alpha_-. (iii) The pole terms cancel, giving H + J = g. The arc estimate o(R^{-1}) is correct: length
+    pi R, times f = o(1/R), times 1/|z-lambda| = O(1/R). The bracketed "all points" warning is addressed
+    in both places it matters, lambda = alpha_+ in (i) and lambda = alpha_- in (ii).'
+  suggested_fix: none required
+  style_observations: 'Within the schedule. The solution is concise; a supervisor might expect four things
+    spelled out. (1) The residues in (i) should be stated explicitly: g(lambda) at lambda, r/(alpha_+
+    - lambda) at alpha_+. (2) In (i) and (ii) it should say that alpha_- lies outside the closed contour.
+    (3) In (b) it should say that the arc in (i) lies in Im z >= -c, where the decay of g is assumed;
+    "the arc estimates are those in (a)" covers this implicitly. (4) It should say why one cannot close
+    C_2 downwards: no decay is assumed below Im z = -c. Notation (h for the regular part, r for the residue)
+    is standard.'
+  independence: none. I opened no file in the unit folder before both rework .md files were written.
+- id: IB/2022/P1/q3G
+  solver: Codex (GPT)
+  verdict: agree
+  transcription: ok
+  rework: rework/IB_2022_P1_q3G.md
+  check: rework/IB_2022_P1_q3G_check.py
+  check_exit: 0
+  verdict_file: rework/IB_2022_P1_q3G_verdict.yaml
+  details: 'Stored solution and blind rework agree: removable singularity with f(0)=1 (via sin z / z entire,
+    nonzero at 0), zeros of sin exactly m*pi (via e^{2iz}=1), radius of convergence pi, with both R >=
+    pi (holomorphic on |z|<pi) and R <= pi (simple pole at pi approached from inside the disc) argued.
+    Argument is valid.'
+  suggested_fix: none required
+  style_observations: Very terse. "the extended f is holomorphic on |z|<pi" implicitly uses that sin z
+    / z has no zeros there; one clause making that explicit would help. The fact that a function holomorphic
+    on a disc has Taylor series converging on the whole disc is cited, not proved; acceptable for a 3-mark-style
+    Section I question. The check.py verifies the limit and residues but not the radius itself (e.g. coefficient-ratio
+    convergence to pi); harmless. Methods are within the IB Complex Analysis schedule.
+  independence: none (packet and printed page only until both rework files were written; other auditors'
+    rework files in the shared rework/ folder were listed by name but not opened)
+- id: IB/2013/P4/q4E
+  solver: Claude Opus 5.5
+  verdict: agree
+  transcription: ok
+  rework: rework/IB_2013_P4_q4E.md
+  check: rework/IB_2013_P4_q4E_check.py
+  check_exit: 0
+  verdict_file: rework/IB_2013_P4_q4E_verdict.yaml
+  details: 'Identical approach and result to the blind rework: Rouche with 3z^7 on |z|=2 (384 > 281) gives
+    7 zeros in |z|<2, with 6z^2 on |z|=1 (6 > 5) gives 2 zeros in |z|<1 and none on |z|=1, so 5 roots
+    in 1<|z|<2 (with multiplicity). Statement of Rouche is correct (strict inequality on the circle, multiplicity
+    counted). Numerical root moduli confirm 2 / 5 / 1.'
+  suggested_fix: none required
+  style_observations: Clear and complete. The theorem is stated, not proved, which is what the question
+    asks. Correctly notes no zeros on |z|=1 so that the subtraction 7-2 counts the open annulus. Within
+    schedule.
+  independence: none (packet and printed page only until both rework files were written; other auditors'
+    rework files in the shared rework/ folder were listed by name but not opened)
+- id: IB/2024/P3/q13F
+  solver: Claude Opus 5.5
+  verdict: agree
+  transcription: ok (question.tex matches printed page 9 of private/raw/tripos/IB/2024/P3.pdf word for
+    word; only typographic \geqslant vs \ge)
+  rework: rework/IB_2024_P3_q13F.md
+  check: rework/IB_2024_P3_q13F_check.py
+  check_exit: 0
+  verdict_file: rework/IB_2024_P3_q13F_verdict.yaml
+  details: Same results as the blind rework in every part. Winding number via a continuous argument; argument
+    principle for a domain bounded by gamma stated with the right hypotheses (meromorphic on an open set
+    containing U and gamma*, no zeros/poles on gamma*); Rouche stated with strict inequality |g|<|f| on
+    gamma* and deduced validly by the homotopy f+sg (integer-valued count, continuous in s by uniform
+    continuity of the integrand on compact pieces). The image part applies Rouche first with c=f(z0) to
+    get a zero of f in D (no maximum modulus needed), then with c=w; correct. The last part shows Res_0(g'/g)=c
+    is an integer by the e^{-Lambda} argument and takes k=c; correct, including c != 0.
+  suggested_fix: none
+  style_observations: All methods are on the IB Complex Analysis schedule. The claim that the unit circle
+    has winding number 1 about points of D and 0 outside is asserted rather than computed (one line; acceptable).
+    Non-constancy of f is never used and the solution could remark that it is automatic. Notation standard.
+  independence: none. Both rework files (IB_2024_P3_q13F.md and its check) were written before opening
+    any file in the unit folder. The stored check.py happens to use the same h=z^{-k}g examples (k=-2,3,-5)
+    as my check; I only saw this afterwards.
+- id: IB/2025/P2/q12.1G
+  solver: Claude Opus 5.5
+  verdict: agree
+  transcription: ok (question.tex matches printed page 7 of private/raw/tripos/IB/2025/P2.pdf word for
+    word; page heading "12 Complex Analysis OR Complex Methods" not reproduced, which is a heading only)
+  rework: rework/IB_2025_P2_q12.1G.md
+  check: rework/IB_2025_P2_q12.1G_check.py
+  check_exit: 0
+  verdict_file: rework/IB_2025_P2_q12.1G_verdict.yaml
+  details: 'Same results and essentially the same argument as the blind rework. Residue of f/(z-w)^{n+1}
+    at w read from the Taylor/Laurent series as f^{(n)}(w)/n!, then the residue theorem on the disc with
+    I(gamma,w)=1. Locally uniform convergence of derivatives via the formula on a circle of radius 2 delta
+    about w0, giving sup_{D(w0,delta)}|g_k^{(n)}-g^{(n)}| <= 2 n! delta^{-n} mu_k (identical to my bound).
+    Zero count: the stored solution uses the argument principle on the circle |z-a|=epsilon itself (compact
+    in D(a,R) because epsilon<R) with g_k''/g_k -> g''/g uniformly there, so N_k counts zeros in exactly
+    D(a,epsilon) and is eventually m. This is valid and simpler than my route (circle of radius epsilon/2
+    plus a zero-free closed annulus); the annulus is not needed.'
+  suggested_fix: none
+  style_observations: 'On schedule throughout. Two small points a strict supervisor might note but would
+    not mark down significantly: (1) I(gamma,w)=1 for |w-a|<r is asserted "because |w-a|<r" rather than
+    computed (e.g. by expanding 1/(z-w) as a geometric series on the circle); (2) the argument principle
+    is quoted rather than proved, which is fine here since the question asks only for the derivative formula
+    from the residue theorem. Using Taylor''s theorem to get the residue is not circular: only the n=0
+    Cauchy integral formula (via Taylor) is used, and c_n=f^{(n)}(w)/n! comes from term-by-term differentiation
+    of power series.'
+  independence: none. Both rework files were written before opening any file in the unit folder.
+- id: IB/2024/P1/q3B
+  solver: Codex (GPT)
+  verdict: minor
+  transcription: ok
+  rework: rework/IB_2024_P1_q3B.md
+  check: rework/IB_2024_P1_q3B_check.py
+  check_exit: 0
+  verdict_file: rework/IB_2024_P1_q3B_verdict.yaml
+  details: 'All results agree with the blind rework: critical points z = ik (k in Z); S maps bijectively
+    onto the upper half-plane; L1 -> (1, inf), L2 -> (-1, 1) (from 1 to -1), L3 -> (-inf, -1). The bijectivity
+    argument (e^{pi z} onto {|w|>1, Im w>0}, reciprocal roots of w^2 - 2 zeta w + 1 = 0, identity 2 Im
+    zeta = (1 - |w|^{-2}) Im w) is correct and complete. Points a supervisor would mark down slightly:
+    (1) "The derivative is pi sinh(pi z), which vanishes precisely at z=ik" is asserted without justification
+    (e.g. |sinh pi z|^2 = sinh^2 pi x + sin^2 pi y). (2) The question says "except at certain critical
+    points"; the solution does not show that conformality actually fails there (f''''(ik) = pi^2 (-1)^k
+    != 0, so angles are doubled) or give their images f(ik) = (-1)^k. (3) "At every other point the holomorphic
+    inverse function theorem gives local conformality" cites the wrong reason: angle preservation follows
+    directly from (f o gamma)'' = f'' gamma'' with f'' != 0. (4) "The map has periods globally." is an
+    unclear, unexplained sentence. (5) The conclusion "the image of S is the upper half-plane" is never
+    stated as a single explicit answer; it has to be read off from "The imaginary part is positive" and
+    "the whole upper half-plane is covered exactly once".'
+  suggested_fix: 'Add |sinh pi z|^2 = sinh^2(pi x) + sin^2(pi y), so the zeros are exactly z = ik. Note
+    f''''(ik) != 0 (angles doubled; corners 0 and i of S open out to straight angles at zeta = 1 and -1).
+    Justify conformality via f'' != 0 directly. Replace "The map has periods globally" with "f has period
+    2i, so it is not globally injective on C". End with an explicit statement: f(S) = {Im zeta > 0}, bijectively.'
+  style_observations: Methods are within the schedule (exponential, Joukowski map). The text is terse;
+    a supervisor would expect the critical-point analysis and an explicit final answer. No non-standard
+    notation apart from the stray "periods globally" remark.
+  independence: none (the stored files were opened only after both rework .md files were written)
+- id: IB/2005/P1/q13F
+  solver: Codex (GPT)
+  verdict: minor
+  transcription: ok
+  rework: rework/IB_2005_P1_q13F.md
+  check: rework/IB_2005_P1_q13F_check.py
+  check_exit: 0
+  verdict_file: rework/IB_2005_P1_q13F_verdict.yaml
+  details: 'The stored solution reaches the same conclusions as the blind rework: as printed (finite plane),
+    there is no conformal bijection of C \ [-1,1] onto the disc, because Omega0 is not simply connected
+    (the winding-number/homotopy argument is valid). The hint''s chain s = (z-1)/(z+1), u = sqrt(s) (principal),
+    w = (u-1)/(u+1) maps Omega0 conformally onto 0 < |w| < 1, and adjoining infinity (infinity -> 0) gives
+    a bijection onto the full disc. No mathematical error was found. Gaps a supervisor would mark down
+    slightly: (1) none of the three step-mapping claims is verified. "The Möbius map takes the slit sphere
+    onto C \ (-inf,0]" is not checked (e.g. via the inverse (1+s)/(1-s) and the images of real intervals).
+    Nor is the principal root shown to land in Re u > 0, or the Cayley-type map shown to send Re u > 0
+    onto |w| < 1 (|u-1| < |u+1|). (2) The question says "Determine a conformal mapping", but the composite
+    is never written as one explicit formula, e.g. g(z) = (sqrt((z-1)/(z+1)) - 1)/(sqrt((z-1)/(z+1)) +
+    1) = -z + sqrt(z^2-1). (3) "Each step has a holomorphic inverse on its image" stands in for checking
+    that the derivative is nonzero/injective, which is acceptable but terse.'
+  suggested_fix: 'State the composite g(z) = (sqrt((z-1)/(z+1)) - 1)/(sqrt((z-1)/(z+1)) + 1) explicitly,
+    with the branch, and optionally the closed form -z + sqrt(z^2-1) with inverse z = -(g + 1/g)/2. Add
+    one line per step justifying its image: real z in [-1,1] <-> s in (-inf,0] together with infinity;
+    sqrt of C \ (-inf,0] is {Re u > 0}; |u-1| < |u+1| iff Re u > 0.'
+  style_observations: Methods are within the schedule (Möbius maps, principal square root, half-plane
+    to disc). The homotopy/winding-number obstruction is acceptable for IB. The analytic Cauchy-theorem
+    argument (integral of dz/z over |z|=2 equal to 2 pi i) would be the more schedule-native alternative.
+    Flagging the misprint or ambiguity in the question (the point at infinity) is good practice and correctly
+    done. The check.py tests only 5 points and does not test surjectivity onto the punctured disc.
+  independence: none (the stored files were opened only after both rework .md files were written)
+- id: IB/2001/P4/q13B
+  solver: Claude Opus 5.5
+  verdict: agree
+  transcription: ok (checked against private/raw/tripos/IB/2001/P4.pdf page 6 at 150 dpi; the printed
+    course heading is "Further Analysis")
+  rework: rework/IB_2001_P4_q13B.md
+  check: rework/IB_2001_P4_q13B_check.py
+  check_exit: 0
+  verdict_file: rework/IB_2001_P4_q13B_verdict.yaml
+  details: 'The stored solution matches the blind rework in every part. Definitions (i)-(iii) and the
+    Laurent criteria are correct. Casorati-Weierstrass goes by contradiction through h = 1/(f-w), using
+    the permitted removable-singularity fact, and both cases h(0) != 0 and h(0) = 0 (finite-order zero,
+    so z^m f analytic, so at worst a pole) are handled. The Open Mapping Theorem is stated correctly.
+    The injectivity argument (open image of the annulus r/2<|z|<r plus Casorati-Weierstrass) is valid.
+    The final step is also valid: uniqueness of the Laurent series of g(1/z) makes g a polynomial; d >=
+    1 by injectivity; g'' has no zeros (hint), so by the FTA d = 1, g = az + b with a != 0.'
+  suggested_fix: none
+  style_observations: Everything is within the IB Complex Analysis schedule. The Laurent criteria are
+    stated without justification. The question asks only to "state" them, so this is acceptable, but a
+    one-line reason via uniqueness of Laurent coefficients would help. In the h(0)=0 case, "k is non-zero
+    near 0" could say that k is non-zero on the whole punctured disc because h is. That is harmless.
+  independence: none. Phase A used only the packet and the rendered source page. The stored solution.tex
+    was read only after both rework .md files were written. I did not open comparison.md, check.py, meta.yaml
+    or independent-solution.md.
+- id: IB/2010/P4/q4G
+  solver: Claude Opus 5.5
+  verdict: agree
+  transcription: ok (checked against private/raw/tripos/IB/2010/P4-full.pdf page 2 at 150 dpi)
+  rework: rework/IB_2010_P4_q4G.md
+  check: rework/IB_2010_P4_q4G_check.py
+  check_exit: 0
+  verdict_file: rework/IB_2010_P4_q4G_verdict.yaml
+  details: 'The statement is correct, with the hypotheses needed: simple closed positively oriented curve,
+    curve and interior in U, no zeros or poles on the curve, f not identically zero inside. The finiteness
+    of zeros and poles inside gamma is proved by a compactness cover. Each disc contains at most one zero
+    or pole, and the union of the finitely many discs implicitly supplies the open neighbourhood of K
+    on which the residue theorem is applied. The residue of f''/f at a point of order k is k (negative
+    for poles), so the residue theorem gives N - P. The interpretation as 2 pi (N - P) change of arg f
+    is also given. Same result and method as the blind rework.'
+  suggested_fix: none
+  style_observations: 'Within the schedule. Two small gaps a strict supervisor might note, neither substantive:
+    (1) "f''/f is holomorphic on a neighbourhood of K except for finitely many simple poles" is asserted.
+    It follows from the finite disc cover just constructed, but that link is not stated. (2) The isolated-zero
+    step uses the identity theorem on "the connected inside of gamma", which tacitly needs the inside
+    minus the (discrete) poles to be connected. The closing log-branch argument ("locally along gamma
+    ... a continuous branch") is informal. A parametrised substitution w = f(z(t)) giving the winding
+    number of f o gamma about 0 would be cleaner.'
+  independence: none. Phase A used only the packet and the rendered source page. The stored solution.tex
+    was read only after both rework .md files were written. I did not open comparison.md, check.py, meta.yaml
+    or independent-solution.md.
+- id: IB/2007/P1/q3F
+  solver: Codex (GPT)
+  verdict: agree
+  transcription: ok
+  rework: rework/IB_2007_P1_q3F.md
+  check: rework/IB_2007_P1_q3F_check.py
+  check_exit: 0
+  verdict_file: rework/IB_2007_P1_q3F_verdict.yaml
+  details: Stored series sum (-1)^n((1-i)^{-n-1}+(1+i)^{-n-1})(z-1)^n is identical to the rework (which
+    also gives the real form (-1)^n 2^{(1-n)/2} cos((n+1)pi/4)); radius sqrt2 agrees. Partial fractions,
+    geometric expansion and the pole argument are all valid.
+  suggested_fix: 'Optional only: state the answer explicitly as "r = sqrt2", and add one clause for maximality
+    (a power series converging on a larger disc would be bounded near i, whereas |f| -> infinity at i;
+    or Cauchy-Hadamard with |a_n| = 2^{(1-n)/2} for n = 3 mod 4). Could also give the real closed form.'
+  style_observations: 'Within schedule. Very terse: r is stated only implicitly ("converge for |z-1|<sqrt2
+    ... no larger disk"); the step "genuine poles at distance sqrt2, so no larger disk" is the standard
+    schedule fact but is not justified in the solution. check.py only checks the series at three interior
+    points and does not test the radius claim or the closed form against Taylor coefficients.'
+  independence: none. Only the packet and the printed page were read before the rework was written; solution.tex,
+    check.py and comparison.md were read afterwards.
+- id: IB/2010/P1/q13A
+  solver: Codex (GPT)
+  verdict: minor
+  transcription: ok
+  rework: rework/IB_2010_P1_q13A.md
+  check: rework/IB_2010_P1_q13A_check.py
+  check_exit: 0
+  verdict_file: rework/IB_2010_P1_q13A_verdict.yaml
+  details: 'Results agree: I_1 = pi e^{-a}/2 and I_2 = pi^2/(2 sqrt2). Part (a) is complete (Jordan bound
+    int_0^pi e^{-R sin theta} <= pi/R proved via sin theta >= 2 theta/pi; parity on the diameter). Part
+    (b) uses a different but valid route (keyhole for J(s) = int x^{s-1}/(1+x^2), then differentiation
+    under the integral at s = 3/2 with a correct dominating function on [5/4,7/4]). I verified each stated
+    intermediate: banks give (1-e^{2 pi i s})J(s); residues at i, -i are e^{i pi(s-2)/2}/2 and e^{3i pi(s-2)/2}/2;
+    these do give J(s) = pi/(2 sin(pi s/2)). Mark-down point: the question says "Justify your steps carefully",
+    but the solution writes "The residue theorem and simplification give J(s)=pi/(2 sin(pi s/2))" without
+    showing the algebra (sum of residues = -e^{i pi s}cos(pi s/2), 1-e^{2 pi i s} = -2i e^{i pi s} sin(pi
+    s)), and states the arcs are "O(eps^s) and O(R^{s-2})" without the ML bounds. Also (b) does not say
+    why the keyhole integrand avoids the poles/cut or that s != 1 is needed for 1-e^{2 pi i s} != 0 (harmless
+    near 3/2). No mathematical error.'
+  suggested_fix: 'Expand (b): give the ML bounds for both arcs (e.g. 2 pi eps^s/(1-eps^2) and 2 pi R^s/(R^2-1)),
+    show the residue-sum simplification explicitly, and note s in (0,2), s != 1. Alternatively, use the
+    direct contour for z^{1/2} log z/(1+z^2) on an indented upper semicircle (cut on the negative imaginary
+    axis), which yields I_2 by imaginary parts without differentiation under the integral sign.'
+  style_observations: Differentiation under the integral sign (dominated convergence) is Analysis-level
+    rather than a Complex Analysis schedule tool; the examiners' "by using contour integration" is more
+    directly met by integrating the log integrand itself (one contour, both I_2 and J = pi/sqrt2 by real/imaginary
+    parts). Overall prose is compressed to the point that a supervisor would ask for the omitted algebra
+    given the explicit "justify carefully" instruction. check.py is adequate numerically (quadosc for
+    two values of a; I_2 to 1e-11).
+  independence: none. Only the packet and the printed page were read before the rework was written; solution.tex,
+    check.py and comparison.md were read afterwards.
+- id: IB/2022/P2/q12A
+  solver: Codex (GPT)
+  verdict: agree
+  transcription: ok
+  rework: rework/IB_2022_P2_q12A.md
+  check: rework/IB_2022_P2_q12A_check.py
+  check_exit: 0
+  verdict_file: rework/IB_2022_P2_q12A_verdict.yaml
+  details: 'Stored solution gives the same formula (2 pi i times the sum of residues of P e^{iz}/Q at
+    the upper-half-plane zeros of Q) with the same semicircle justification (|e^{iz}| <= 1, rational factor
+    O(R^{-2}), arc O(R^{-1}), absolute convergence of the real integral), and the same value pi e^{-1/sqrt2}
+    sin(1/sqrt2) ~ 1.0063012471 for (b). The residue sum (e^{-a}/4)(-i e^{ia} + i e^{-ia}) = e^{-a} sin(a)/2
+    was re-derived and is correct. Rework check: symbolic residue sum and scipy QAWF quadrature agree
+    to 2e-11.'
+  suggested_fix: none required
+  style_observations: '(1) Notation clash: the semicircle radius is called R while the question already
+    uses R = P/Q; a different letter (r or rho) would be clearer. (2) "for sufficiently large radii" is
+    where the contour must enclose all upper zeros of Q; saying so explicitly would complete the residue-theorem
+    hypotheses. (3) Coprimality (so that the poles are exactly the zeros of Q) is used implicitly. All
+    methods are within the IB Complex Analysis/Complex Methods schedule.'
+  independence: none. Only the packet and the printed page were read before both rework .md files were
+    written; solution.tex, check.py and comparison.md were opened only afterwards.
+- id: IB/2025/P4/q3E
+  solver: Claude Opus 5.5
+  verdict: agree
+  transcription: ok
+  rework: rework/IB_2025_P4_q3E.md
+  check: rework/IB_2025_P4_q3E_check.py
+  check_exit: 0
+  verdict_file: rework/IB_2025_P4_q3E_verdict.yaml
+  details: Stored solution states the mean value property, states the local maximum modulus principle
+    on a disc D(z0,r), proves |f| constant via the MVP equality argument (continuous non-negative integrand),
+    then f constant via Cauchy-Riemann (determinant u^2+v^2 = c^2 != 0) with the c = 0 case handled, and
+    applies it to g = e^{(1+i)f}, |g| = e^{u-v} <= 1 = |g(0)|, giving f' = 0 and f = 0. This matches the
+    blind rework step for step; every step is justified.
+  suggested_fix: none required
+  style_observations: 'Within schedule. The f: D -> D hypothesis is not needed (only holomorphy on D is
+    used); a one-line remark would be fine but is not required. Uses the macro \dd for the integration
+    measure, presumably from the shared preamble.'
+  independence: none. Only the packet and the printed page were read before both rework .md files were
+    written. My rework happens to use the same method as the stored solution (the hint essentially forces
+    a = 1+i), but the stored text was not seen until afterwards.
+- id: IB/2004/P4/q4E
+  solver: Codex (GPT)
+  verdict: agree
+  transcription: ok
+  rework: rework/IB_2004_P4_q4E.md
+  check: rework/IB_2004_P4_q4E_check.py
+  check_exit: 0
+  verdict_file: rework/IB_2004_P4_q4E_verdict.yaml
+  details: 'Stored solution builds the principal square root h(re^{i theta}) = sqrt(r) e^{i theta/2} on
+    D'', proves analyticity via (h(z)-h(z1))/(z-z1) = 1/(h(z)+h(z1)) with Re h > 0, and restricts to D
+    (Re z > 2 on D). (ii): D'' open and star-shaped about 1, identity theorem. (iii): an extension G to
+    C\{0} would agree with h on D'' by (ii), but h has limits i and -i at -1 from above and below, contradicting
+    continuity of G at -1. Same results and same structure as my rework; because f is defined as h|_D,
+    the sign ambiguity f = +-G that my rework had to handle does not arise. All steps valid.'
+  suggested_fix: none required
+  style_observations: Continuity of arg on D' is asserted rather than shown (e.g. arg(x+iy) = 2 arctan(y/(|z|+x))
+    would make it explicit); the identity theorem is cited without its connectedness proof, acceptable
+    for an "explain briefly" part. check.py is minimal (only the jump of the principal square root across
+    the negative axis); it does not check (i) on D, though there is nothing else computable. Methods all
+    within the IB Complex Analysis schedule.
+  independence: none (Claude Opus 5.5 fresh auditor; only the packet and the printed page were read before
+    both reworks were frozen)
+- id: IB/2002/P4/q13G
+  solver: Claude Opus 5.5
+  verdict: agree
+  transcription: ok
+  rework: rework/IB_2002_P4_q13G.md
+  check: rework/IB_2002_P4_q13G_check.py
+  check_exit: 0
+  verdict_file: rework/IB_2002_P4_q13G_verdict.yaml
+  details: '(a) pole read as an isolated singularity, r = 1/delta: same as rework. (b) Bolzano-Weierstrass
+    on the closed disc plus isolatedness of poles (rework used a finite subcover; equivalent). (c) subtracts
+    the principal parts at the finite poles and at infinity, shows the remainder is entire and tends to
+    d_0, Liouville gives f = d_0 + P_inf + sum P_j, rational: same as rework. (d) shows Mobius maps are
+    bijective meromorphic, then for the converse moves the unique pole to infinity with M(z) = z0 + 1/z,
+    checks F = f o M is analytic on C (including at 0 via F(z) = k(z/(1+z0 z))) with a pole at infinity,
+    so F is a polynomial; injectivity plus FTA force F(z) = F(0) + a z^n and then n = 1 using omega =
+    e^{2 pi i/n}; f = F o M^{-1} has determinant -a != 0. My rework instead used a coprime p/q and the
+    Wronskian p''q - pq'' to show a generic value has max(deg p, deg q) distinct preimages. Both arguments
+    valid, same conclusion. I found no wrong result, invalid step or missing case.'
+  suggested_fix: none required
+  style_observations: Liouville's theorem is cited by name rather than proved (standard IB bookwork; a
+    one-line Cauchy-estimate proof could be added). The reduction in (d) carefully verifies that the composite
+    is meromorphic, which a supervisor would expect. Notation \C is the shared preamble macro (\mathbb{C}).
+    Methods within the IB Complex Analysis / Further Analysis schedule.
+  independence: none (Claude Opus 5.5 fresh auditor; only the packet and the printed page were read before
+    both reworks were frozen)
+- id: IB/2001/P3/q3B
+  solver: Claude Opus 5.5
+  verdict: agree
+  transcription: ok
+  rework: rework/IB_2001_P3_q3B.md
+  check: rework/IB_2001_P3_q3B_check.py
+  check_exit: 0
+  verdict_file: rework/IB_2001_P3_q3B_verdict.yaml
+  details: 'The stored solution and the blind rework agree on every count: 4, 3 and 2 solutions in |z|<sqrt2
+    for a = 1/3, 12 and 5. Each Rouché application is valid and the inequality is strict on |z|=sqrt2.
+    For a=1/3: |g| <= sqrt2+3/2 < 4. For a=12: |f| >= 12(sqrt2-1)*1 > 4.5 >= |z^4-1/2|. This uses the
+    cruder bounds |z-1| >= sqrt2-1 and |z^2-1| >= 1, which suffice; the rework instead minimised |z-1|^2|z+1|
+    exactly and got the same constant, sqrt2-1. For a=5: the identity F = (z^2-1)(z-2)(z-3) + 1/2 holds,
+    and the bound 8-5sqrt2 > 1/2. The stored check.py confirms the root counts and the exact inequalities.'
+  suggested_fix: none
+  style_observations: Concise and within the schedule. The version of Rouché stated (|g|<|f| on a simple
+    closed curve, f and g holomorphic on a neighbourhood of the curve and its interior) is correct. The
+    solution could add a remark that the strict inequality excludes zeros on the circle itself, but a
+    supervisor would not insist on it.
+  independence: none. The rework was frozen before any of the unit's files were opened. I saw only the
+    packet, the printed page and the names of other auditors' rework files in the rework/ folder listing,
+    whose contents I did not open.
+- id: IB/2003/P3/q13E
+  solver: Claude Opus 5.5
+  verdict: agree
+  transcription: ok
+  rework: rework/IB_2003_P3_q13E.md
+  check: rework/IB_2003_P3_q13E_check.py
+  check_exit: 0
+  verdict_file: rework/IB_2003_P3_q13E_verdict.yaml
+  details: Every part matches the blind rework and is valid. (a) Taylor's Theorem is stated correctly,
+    with the Cauchy-integral coefficients. (b) The solution takes the minimal non-zero coefficient c_m,
+    factors h = (z-z0)^m k and uses continuity of k at z0. It cites continuity of a power series inside
+    its radius of convergence without proof; that is standard course material and acceptable. The rework
+    proved it with an explicit geometric bound. (c) The set U of points where every derivative vanishes
+    is shown open, with open complement, and non-empty via (b) applied to a tail of the sequence; D is
+    connected, so h vanishes identically. This is correct. (d) sin(pi/z) is correct. (e) Removable is
+    excluded by (c) on the domain C, and a pole by continuity of G = z^m f with G(0) != 0. This is correct.
+  suggested_fix: none
+  style_observations: Within the schedule. In (b), the continuity of k is asserted from its power-series
+    form; a stricter supervisor might want the one-line estimate |k(z)-c_m| <= C|z-z0|. Notation is standard.
+    \C is a project macro.
+  independence: none. The rework was frozen before any of the unit's files were opened. I saw only the
+    packet, the printed page and the names of other auditors' rework files in the rework/ folder listing,
+    whose contents I did not open.
+- id: IB/2004/P4/q14E
+  solver: Claude Opus 5.5
+  verdict: agree
+  transcription: ok
+  rework: rework/IB_2004_P4_q14E.md
+  check: rework/IB_2004_P4_q14E_check.py
+  check_exit: 0
+  verdict_file: rework/IB_2004_P4_q14E_verdict.yaml
+  details: The stored solution matches my blind rework in every result. The argument is valid in each
+    part. (i) The statement is precise, and the proof (Log of k = 1 + g/f on a neighbourhood V of the
+    contour, with k(V) inside D(1,1)) is the same as mine and complete. (ii) |z| = 3 Rouche with z^3 is
+    right. The stored solution then applies Rouche with f = z^3 + 8 and g = icz on the quarter-disc and
+    left half-disc boundaries. The bounds |f| >= 8 on the axes, |f| >= 19 on |z| = 3 and |g| <= 3c < 3
+    are all correct. This is shorter than my explicit argument-principle winding count and gives the same
+    counts (1, 1, 1). (iii) Rouche on |z+2| = 1 with |f| >= (sqrt12 - 1)^2 = 13 - 4sqrt3 > 6 > 3c puts
+    gamma in |z+2| < 1. Then Im p = y(3x^2 - y^2) + cx = 0 with 3x^2 - y^2 > 2 forces y > 0. This proves
+    Im gamma > 0 for every c in (0,1), which is stronger than asked and agrees with my remark and numerics.
+    My own route gives c <= 1/6 explicitly via |gamma + 2| < 3c. The stored check.py runs and passes.
+  suggested_fix: none required
+  style_observations: Every method is inside the IB Complex Analysis schedule (argument principle, Rouche,
+    principal Log). The left half-disc region H is bounded by a segment of the imaginary axis and a semicircle.
+    The text covers it implicitly with "pieces of the real axis x >= 0, the imaginary axis and the circle".
+    That is accurate, but a supervisor might like H's boundary named explicitly. The note "For small c,
+    gamma = -2 + ic/6 + O(c^2)" is stated without derivation. It is not needed for the proof, and it is
+    checked numerically.
+  independence: none. Phase A used only the packet and the rendered source page 6. My rework and check
+    were frozen before I opened solution.tex, comparison.md or check.py in the unit folder.

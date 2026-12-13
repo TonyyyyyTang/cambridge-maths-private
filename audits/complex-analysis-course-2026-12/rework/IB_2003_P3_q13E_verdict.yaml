@@ -1,0 +1,27 @@
+id: IB/2003/P3/q13E
+verdict: agree
+transcription: ok
+details: >-
+  Every part matches the blind rework and is valid.
+  (a) Taylor's Theorem is stated correctly, with the Cauchy-integral
+  coefficients.
+  (b) The solution takes the minimal non-zero coefficient c_m, factors
+  h = (z-z0)^m k and uses continuity of k at z0. It cites continuity of a power
+  series inside its radius of convergence without proof; that is standard
+  course material and acceptable. The rework proved it with an explicit
+  geometric bound.
+  (c) The set U of points where every derivative vanishes is shown open, with
+  open complement, and non-empty via (b) applied to a tail of the sequence; D is
+  connected, so h vanishes identically. This is correct.
+  (d) sin(pi/z) is correct.
+  (e) Removable is excluded by (c) on the domain C, and a pole by continuity of
+  G = z^m f with G(0) != 0. This is correct.
+suggested_fix: none
+style_observations: >-
+  Within the schedule. In (b), the continuity of k is asserted from its
+  power-series form; a stricter supervisor might want the one-line estimate
+  |k(z)-c_m| <= C|z-z0|. Notation is standard. \C is a project macro.
+independence: >-
+  none. The rework was frozen before any of the unit's files were opened. I saw
+  only the packet, the printed page and the names of other auditors' rework
+  files in the rework/ folder listing, whose contents I did not open.

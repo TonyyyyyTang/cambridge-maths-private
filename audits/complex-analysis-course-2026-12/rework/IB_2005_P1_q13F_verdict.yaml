@@ -1,0 +1,36 @@
+id: IB/2005/P1/q13F
+auditor: Claude Opus 5.5 fresh auditor subagent (2026-12-13)
+verdict: minor
+transcription: ok
+details: >-
+  The stored solution reaches the same conclusions as the blind rework: as
+  printed (finite plane), there is no conformal bijection of C \ [-1,1] onto
+  the disc, because Omega0 is not simply connected (the winding-number/homotopy
+  argument is valid). The hint's chain s = (z-1)/(z+1), u = sqrt(s) (principal),
+  w = (u-1)/(u+1) maps Omega0 conformally onto 0 < |w| < 1, and adjoining
+  infinity (infinity -> 0) gives a bijection onto the full disc. No mathematical
+  error was found. Gaps a supervisor would mark down slightly: (1) none of the
+  three step-mapping claims is verified. "The Möbius map takes the slit sphere
+  onto C \ (-inf,0]" is not checked (e.g. via the inverse (1+s)/(1-s) and the
+  images of real intervals). Nor is the principal root shown to land in Re u > 0,
+  or the Cayley-type map shown to send Re u > 0 onto |w| < 1 (|u-1| < |u+1|).
+  (2) The question says "Determine a conformal mapping", but the composite is
+  never written as one explicit formula, e.g.
+  g(z) = (sqrt((z-1)/(z+1)) - 1)/(sqrt((z-1)/(z+1)) + 1) = -z + sqrt(z^2-1).
+  (3) "Each step has a holomorphic inverse on its image" stands in for checking
+  that the derivative is nonzero/injective, which is acceptable but terse.
+suggested_fix: >-
+  State the composite g(z) = (sqrt((z-1)/(z+1)) - 1)/(sqrt((z-1)/(z+1)) + 1)
+  explicitly, with the branch, and optionally the closed form -z + sqrt(z^2-1)
+  with inverse z = -(g + 1/g)/2. Add one line per step justifying its image:
+  real z in [-1,1] <-> s in (-inf,0] together with infinity; sqrt of
+  C \ (-inf,0] is {Re u > 0}; |u-1| < |u+1| iff Re u > 0.
+style_observations: >-
+  Methods are within the schedule (Möbius maps, principal square root,
+  half-plane to disc). The homotopy/winding-number obstruction is acceptable for IB.
+  The analytic Cauchy-theorem argument (integral of dz/z over |z|=2 equal to
+  2 pi i) would be the more schedule-native alternative. Flagging the misprint
+  or ambiguity in the question (the point at infinity) is good practice and
+  correctly done. The check.py tests only 5 points and does not test
+  surjectivity onto the punctured disc.
+independence: none (the stored files were opened only after both rework .md files were written)

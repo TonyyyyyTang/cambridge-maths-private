@@ -1,0 +1,15 @@
+id: IB/2022/P1/q3G
+verdict: agree
+transcription: ok
+details: >-
+  Stored solution and blind rework agree: removable singularity with f(0)=1 (via sin z / z entire, nonzero at 0),
+  zeros of sin exactly m*pi (via e^{2iz}=1), radius of convergence pi, with both R >= pi (holomorphic on |z|<pi)
+  and R <= pi (simple pole at pi approached from inside the disc) argued. Argument is valid.
+suggested_fix: none required
+style_observations: >-
+  Very terse. "the extended f is holomorphic on |z|<pi" implicitly uses that sin z / z has no zeros there; one
+  clause making that explicit would help. The fact that a function holomorphic on a disc has Taylor series converging
+  on the whole disc is cited, not proved; acceptable for a 3-mark-style Section I question. The check.py verifies the
+  limit and residues but not the radius itself (e.g. coefficient-ratio convergence to pi); harmless. Methods are within
+  the IB Complex Analysis schedule.
+independence: none (packet and printed page only until both rework files were written; other auditors' rework files in the shared rework/ folder were listed by name but not opened)

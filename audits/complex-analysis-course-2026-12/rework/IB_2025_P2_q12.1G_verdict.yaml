@@ -1,0 +1,26 @@
+id: IB/2025/P2/q12.1G
+auditor: Claude Opus 5.5 fresh auditor subagent (did not write any solution in this unit)
+date: 2026-12-13
+verdict: agree
+transcription: ok (question.tex matches printed page 7 of private/raw/tripos/IB/2025/P2.pdf word for word; page heading "12 Complex Analysis OR Complex Methods" not reproduced, which is a heading only)
+details: >-
+  Same results and essentially the same argument as the blind rework. Residue of f/(z-w)^{n+1}
+  at w read from the Taylor/Laurent series as f^{(n)}(w)/n!, then the residue theorem on the disc
+  with I(gamma,w)=1. Locally uniform convergence of derivatives via the formula on a circle of
+  radius 2 delta about w0, giving sup_{D(w0,delta)}|g_k^{(n)}-g^{(n)}| <= 2 n! delta^{-n} mu_k
+  (identical to my bound). Zero count: the stored solution uses the argument principle on the
+  circle |z-a|=epsilon itself (compact in D(a,R) because epsilon<R) with g_k'/g_k -> g'/g
+  uniformly there, so N_k counts zeros in exactly D(a,epsilon) and is eventually m. This is valid
+  and simpler than my route (circle of radius epsilon/2 plus a zero-free closed annulus); the
+  annulus is not needed.
+suggested_fix: none
+style_observations: >-
+  On schedule throughout. Two small points a strict supervisor might note but would not mark down
+  significantly: (1) I(gamma,w)=1 for |w-a|<r is asserted "because |w-a|<r" rather than computed
+  (e.g. by expanding 1/(z-w) as a geometric series on the circle); (2) the argument principle is
+  quoted rather than proved, which is fine here since the question asks only for the derivative
+  formula from the residue theorem. Using Taylor's theorem to get the residue is not circular: only
+  the n=0 Cauchy integral formula (via Taylor) is used, and c_n=f^{(n)}(w)/n! comes from term-by-term
+  differentiation of power series.
+independence: >-
+  none. Both rework files were written before opening any file in the unit folder.

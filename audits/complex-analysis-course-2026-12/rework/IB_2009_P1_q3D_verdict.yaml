@@ -1,0 +1,31 @@
+id: IB/2009/P1/q3D
+verdict: minor
+auditor: Claude Opus 5.5 fresh auditor subagent (blind rework frozen before comparison), 2026-12-13
+transcription: ok
+details: |
+  Results agree with the blind rework: u_x = v_y, u_y = -v_x; v = -e^{-x} sin y + C; f(z) = e^{-z} + iC (C real).
+  Two presentation gaps a supervisor would mark down slightly:
+  1. The question says "find v", but the stored solution never writes v as a formula. It says
+     "The function $-e^{-x}\sin y$ has precisely these derivatives. Their difference has zero gradient on the
+     connected domain and is therefore a real constant $C$. Hence $f(z)=e^{-z}+iC$." The answer
+     v = -e^{-x} sin y + C is only implicit ("their difference" also has no named second function).
+  2. The Cauchy-Riemann derivation ("A real increment gives $f'=u_x+iv_x$; a purely imaginary increment gives
+     $f'=(u_y+iv_y)/i$") does not say why both directional limits equal f'(z): analyticity means the
+     difference quotient has the same limit however h -> 0, and the existence of the partials u_x, v_x, u_y, v_y
+     follows from the existence of these limits. This is the substance of "derive", so it should be stated.
+  No mathematical error. Also, v is "found" by checking a guessed function rather than derived (integrate
+  v_y = u_x in y, then fix phi(x) from v_x = -u_y). This is valid but less natural for "find v".
+suggested_fix: |
+  State that f'(z0) = lim_{h->0} (f(z0+h)-f(z0))/h is independent of the direction of approach, and take h real and
+  then h = ik. Derive v by integrating v_y = -e^{-x} cos y to get v = -e^{-x} sin y + phi(x), then use
+  v_x = -u_y to get phi' = 0. Write explicitly "v = -e^{-x} sin y + C, C real", then f = e^{-z} + iC.
+style_observations: |
+  Within the schedule. Very terse: the bookwork is two sentences. A supervisor would expect the limit definition
+  written out, an explicit formula for v, and perhaps the remark that u is harmonic (consistency check). check.py
+  verifies only the CR equations for the chosen v; it does not check that f = e^{-z} reproduces u + iv. The
+  auditor's check does.
+independence: |
+  None before the rework was frozen. Phase A read only the packet and the rendered source page (page 2 of
+  private/raw/tripos/IB/2009/P1.pdf). solution.tex, check.py and comparison.md were read only after
+  rework/IB_2009_P1_q3D.md was written. Note: the auditor is the same model family (Claude Opus 5.5) as some
+  project solvers, but in a separate context.

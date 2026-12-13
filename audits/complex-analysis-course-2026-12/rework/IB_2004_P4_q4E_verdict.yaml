@@ -1,0 +1,19 @@
+id: IB/2004/P4/q4E
+verdict: agree
+transcription: ok
+details: >-
+  Stored solution builds the principal square root h(re^{i theta}) = sqrt(r) e^{i theta/2}
+  on D', proves analyticity via (h(z)-h(z1))/(z-z1) = 1/(h(z)+h(z1)) with Re h > 0, and
+  restricts to D (Re z > 2 on D). (ii): D' open and star-shaped about 1, identity theorem.
+  (iii): an extension G to C\{0} would agree with h on D' by (ii), but h has limits i and -i
+  at -1 from above and below, contradicting continuity of G at -1. Same results and same
+  structure as my rework; because f is defined as h|_D, the sign ambiguity f = +-G that my
+  rework had to handle does not arise. All steps valid.
+suggested_fix: none required
+style_observations: >-
+  Continuity of arg on D' is asserted rather than shown (e.g. arg(x+iy) = 2 arctan(y/(|z|+x))
+  would make it explicit); the identity theorem is cited without its connectedness proof,
+  acceptable for an "explain briefly" part. check.py is minimal (only the jump of the
+  principal square root across the negative axis); it does not check (i) on D, though there
+  is nothing else computable. Methods all within the IB Complex Analysis schedule.
+independence: none (Claude Opus 5.5 fresh auditor; only the packet and the printed page were read before both reworks were frozen)

@@ -1,0 +1,21 @@
+id: IB/2001/P4/q13B
+verdict: agree
+transcription: ok (checked against private/raw/tripos/IB/2001/P4.pdf page 6 at 150 dpi; the printed course heading is "Further Analysis")
+details: >-
+  The stored solution matches the blind rework in every part. Definitions (i)-(iii) and the Laurent
+  criteria are correct. Casorati-Weierstrass goes by contradiction through h = 1/(f-w), using the
+  permitted removable-singularity fact, and both cases h(0) != 0 and h(0) = 0 (finite-order zero,
+  so z^m f analytic, so at worst a pole) are handled. The Open Mapping Theorem is stated correctly.
+  The injectivity argument (open image of the annulus r/2<|z|<r plus Casorati-Weierstrass) is
+  valid. The final step is also valid: uniqueness of the Laurent series of g(1/z) makes g a
+  polynomial; d >= 1 by injectivity; g' has no zeros (hint), so by the FTA d = 1, g = az + b with a != 0.
+suggested_fix: none
+style_observations: >-
+  Everything is within the IB Complex Analysis schedule. The Laurent criteria are stated without
+  justification. The question asks only to "state" them, so this is acceptable, but a one-line
+  reason via uniqueness of Laurent coefficients would help. In the h(0)=0 case, "k is non-zero
+  near 0" could say that k is non-zero on the whole punctured disc because h is. That is harmless.
+independence: >-
+  none. Phase A used only the packet and the rendered source page. The stored solution.tex was
+  read only after both rework .md files were written. I did not open comparison.md, check.py,
+  meta.yaml or independent-solution.md.

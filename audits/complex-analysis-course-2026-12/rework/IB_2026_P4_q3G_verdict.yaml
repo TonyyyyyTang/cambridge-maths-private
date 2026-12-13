@@ -1,0 +1,23 @@
+id: IB/2026/P4/q3G
+verdict: agree
+auditor: Claude Opus 5.5 fresh auditor subagent (new context), 2026-12-13
+transcription: ok
+details: >-
+  Same results as the blind rework on every part. (i) The argument principle is stated
+  correctly with its hypotheses: a meromorphic function on a neighbourhood of the closed
+  region, with no zeros or poles on gamma. Rouche is proved validly: write f+g=f(1+h) with
+  |h|<1 on gamma, then integrate dw/w over a closed curve lying in Re w>0, where Log is a
+  primitive. (ii) Bounds 31<64 on |z|=2 and 2<15 on |z|=1, and no zeros on |z|=1, giving
+  6-1=5. My check confirms numerically root moduli 0.0667 and five in (1.705, 1.730).
+  (iii) The solution correctly notes that U must be connected, with the same counterexample
+  U=D(0,1) u D(5,1) I found independently. It proves f holomorphic via Morera, then gives a
+  valid Hurwitz/Rouche argument on disjoint small circles.
+suggested_fix: none
+style_observations: >-
+  All methods are within the IB Complex Analysis schedule. Two small points a supervisor
+  might note but would not mark down. (1) In (i), the finiteness of zeros in U (needed for
+  the argument principle to make sense) is implicit; it follows from f being nonzero on
+  gamma plus isolated zeros and compactness. (2) In (iii), Morera is applied only on discs
+  in U, which is correct and slightly more careful than needed. The connectedness remark is
+  a welcome correction to the literal question.
+independence: none. Phase A rework and check script were written before any file in tripos/IB/2026/P4/q3G was opened.

@@ -1,0 +1,22 @@
+id: IB/2002/P4/q13G
+verdict: agree
+transcription: ok
+details: >-
+  (a) pole read as an isolated singularity, r = 1/delta: same as rework. (b) Bolzano-Weierstrass
+  on the closed disc plus isolatedness of poles (rework used a finite subcover; equivalent).
+  (c) subtracts the principal parts at the finite poles and at infinity, shows the remainder is
+  entire and tends to d_0, Liouville gives f = d_0 + P_inf + sum P_j, rational: same as rework.
+  (d) shows Mobius maps are bijective meromorphic, then for the converse moves the unique pole
+  to infinity with M(z) = z0 + 1/z, checks F = f o M is analytic on C (including at 0 via
+  F(z) = k(z/(1+z0 z))) with a pole at infinity, so F is a polynomial; injectivity plus FTA
+  force F(z) = F(0) + a z^n and then n = 1 using omega = e^{2 pi i/n}; f = F o M^{-1} has
+  determinant -a != 0. My rework instead used a coprime p/q and the Wronskian p'q - pq' to show
+  a generic value has max(deg p, deg q) distinct preimages. Both arguments valid, same
+  conclusion. I found no wrong result, invalid step or missing case.
+suggested_fix: none required
+style_observations: >-
+  Liouville's theorem is cited by name rather than proved (standard IB bookwork; a one-line
+  Cauchy-estimate proof could be added). The reduction in (d) carefully verifies that the
+  composite is meromorphic, which a supervisor would expect. Notation \C is the shared preamble
+  macro (\mathbb{C}). Methods within the IB Complex Analysis / Further Analysis schedule.
+independence: none (Claude Opus 5.5 fresh auditor; only the packet and the printed page were read before both reworks were frozen)

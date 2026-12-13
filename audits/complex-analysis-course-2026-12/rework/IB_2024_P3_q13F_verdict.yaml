@@ -1,0 +1,24 @@
+id: IB/2024/P3/q13F
+auditor: Claude Opus 5.5 fresh auditor subagent (did not write any solution in this unit)
+date: 2026-12-13
+verdict: agree
+transcription: ok (question.tex matches printed page 9 of private/raw/tripos/IB/2024/P3.pdf word for word; only typographic \geqslant vs \ge)
+details: >-
+  Same results as the blind rework in every part. Winding number via a continuous argument;
+  argument principle for a domain bounded by gamma stated with the right hypotheses (meromorphic
+  on an open set containing U and gamma*, no zeros/poles on gamma*); Rouche stated with strict
+  inequality |g|<|f| on gamma* and deduced validly by the homotopy f+sg (integer-valued count,
+  continuous in s by uniform continuity of the integrand on compact pieces). The image part applies
+  Rouche first with c=f(z0) to get a zero of f in D (no maximum modulus needed), then with c=w;
+  correct. The last part shows Res_0(g'/g)=c is an integer by the e^{-Lambda} argument and takes
+  k=c; correct, including c != 0.
+suggested_fix: none
+style_observations: >-
+  All methods are on the IB Complex Analysis schedule. The claim that the unit circle has winding
+  number 1 about points of D and 0 outside is asserted rather than computed (one line; acceptable).
+  Non-constancy of f is never used and the solution could remark that it is automatic. Notation
+  standard.
+independence: >-
+  none. Both rework files (IB_2024_P3_q13F.md and its check) were written before opening any file in
+  the unit folder. The stored check.py happens to use the same h=z^{-k}g examples (k=-2,3,-5) as my
+  check; I only saw this afterwards.

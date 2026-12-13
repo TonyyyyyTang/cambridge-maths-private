@@ -1,0 +1,20 @@
+id: IB/2007/P1/q3F
+auditor: Claude Opus 5.5 fresh auditor subagent (2026-12-13)
+verdict: agree
+transcription: ok
+details: >-
+  Stored series sum (-1)^n((1-i)^{-n-1}+(1+i)^{-n-1})(z-1)^n is identical to the rework
+  (which also gives the real form (-1)^n 2^{(1-n)/2} cos((n+1)pi/4)); radius sqrt2 agrees.
+  Partial fractions, geometric expansion and the pole argument are all valid.
+suggested_fix: >-
+  Optional only: state the answer explicitly as "r = sqrt2", and add one clause for maximality
+  (a power series converging on a larger disc would be bounded near i, whereas |f| -> infinity at i;
+  or Cauchy-Hadamard with |a_n| = 2^{(1-n)/2} for n = 3 mod 4). Could also give the real closed form.
+style_observations: >-
+  Within schedule. Very terse: r is stated only implicitly ("converge for |z-1|<sqrt2 ... no larger
+  disk"); the step "genuine poles at distance sqrt2, so no larger disk" is the standard schedule fact but
+  is not justified in the solution. check.py only checks the series at three interior points and does
+  not test the radius claim or the closed form against Taylor coefficients.
+independence: >-
+  none. Only the packet and the printed page were read before the rework was written; solution.tex,
+  check.py and comparison.md were read afterwards.

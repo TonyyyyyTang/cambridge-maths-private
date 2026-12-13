@@ -1,0 +1,28 @@
+id: IB/2014/P1/q13B
+verdict: agree
+auditor: Claude Opus 5.5 fresh auditor subagent (blind rework 2026-12-13)
+transcription: ok
+details: >-
+  The stored solution reaches both results that the rework found:
+  int_0^{2pi} sin^2/(a+b cos) = 2pi(a - sqrt(a^2-b^2))/b^2, and
+  int_0^1 sqrt(1-x^2) x^2/(1+x^2) dx = (pi/4)(3 - 2 sqrt 2).
+  Its route differs from mine but is valid. It applies residues to the auxiliary integral
+  J = int_0^{2pi} d theta/(a+b cos theta) = 2pi/sqrt(a^2-b^2), with the only interior pole at
+  z_+ = -b/(a+sqrt(a^2-b^2)) in (-1,0). It then uses the identity
+  (1-cos^2)/(a+b cos) = -cos/b + a/b^2 - (a^2-b^2)/(b^2(a+b cos)), which I verified by expansion.
+  My rework integrated sin^2 directly: residues -2k at the double pole 0 and 2 sqrt(k^2-1) at alpha.
+  The two routes agree. The substitution step, the choice of the non-negative root sin(theta/2)
+  and the reflection theta -> 2pi - theta are all correct.
+suggested_fix: none required
+style_observations: >-
+  Within the schedule. The proof is terse in places a supervisor might want expanded.
+  (1) The algebra from x^2 sqrt(1-x^2) dx/(1+x^2) to (1/4) sin^2 theta/(3+cos theta) d theta is
+  asserted rather than shown: dx = -(1/2) sin(theta/2) d theta, x^2 = (1+cos)/2, and
+  sin^2(theta/2)(1+cos) = (1/2) sin^2 theta.
+  (2) The final combination 2pi a/b^2 - (a^2-b^2)/b^2 * 2pi/sqrt(a^2-b^2) is left implicit.
+  (3) The question says "by choice of a suitable contour". Applying the contour to the auxiliary
+  integral and finishing with a real identity is acceptable, though the more direct reading puts
+  sin^2 itself on the unit circle.
+  Separately, comparison.md mentions "supplied examiner diagrams", but this question has no figure.
+  That looks like boilerplate wording and does not affect the mathematics.
+independence: none. I opened no file in the unit folder before both rework .md files were written.

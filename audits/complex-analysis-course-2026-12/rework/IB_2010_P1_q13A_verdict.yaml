@@ -1,0 +1,32 @@
+id: IB/2010/P1/q13A
+auditor: Claude Opus 5.5 fresh auditor subagent (2026-12-13)
+verdict: minor
+transcription: ok
+details: >-
+  Results agree: I_1 = pi e^{-a}/2 and I_2 = pi^2/(2 sqrt2). Part (a) is complete (Jordan bound
+  int_0^pi e^{-R sin theta} <= pi/R proved via sin theta >= 2 theta/pi; parity on the diameter).
+  Part (b) uses a different but valid route (keyhole for J(s) = int x^{s-1}/(1+x^2), then
+  differentiation under the integral at s = 3/2 with a correct dominating function on [5/4,7/4]).
+  I verified each stated intermediate: banks give (1-e^{2 pi i s})J(s); residues at i, -i are
+  e^{i pi(s-2)/2}/2 and e^{3i pi(s-2)/2}/2; these do give J(s) = pi/(2 sin(pi s/2)).
+  Mark-down point: the question says "Justify your steps carefully", but the solution writes
+  "The residue theorem and simplification give J(s)=pi/(2 sin(pi s/2))" without showing the algebra
+  (sum of residues = -e^{i pi s}cos(pi s/2), 1-e^{2 pi i s} = -2i e^{i pi s} sin(pi s)), and states
+  the arcs are "O(eps^s) and O(R^{s-2})" without the ML bounds. Also (b) does not say why the
+  keyhole integrand avoids the poles/cut or that s != 1 is needed for 1-e^{2 pi i s} != 0 (harmless
+  near 3/2). No mathematical error.
+suggested_fix: >-
+  Expand (b): give the ML bounds for both arcs (e.g. 2 pi eps^s/(1-eps^2) and 2 pi R^s/(R^2-1)),
+  show the residue-sum simplification explicitly, and note s in (0,2), s != 1. Alternatively, use the
+  direct contour for z^{1/2} log z/(1+z^2) on an indented upper semicircle (cut on the negative
+  imaginary axis), which yields I_2 by imaginary parts without differentiation under the integral sign.
+style_observations: >-
+  Differentiation under the integral sign (dominated convergence) is Analysis-level rather than a
+  Complex Analysis schedule tool; the examiners' "by using contour integration" is more directly met
+  by integrating the log integrand itself (one contour, both I_2 and J = pi/sqrt2 by real/imaginary
+  parts). Overall prose is compressed to the point that a supervisor would ask for the omitted algebra
+  given the explicit "justify carefully" instruction. check.py is adequate numerically (quadosc for two
+  values of a; I_2 to 1e-11).
+independence: >-
+  none. Only the packet and the printed page were read before the rework was written; solution.tex,
+  check.py and comparison.md were read afterwards.

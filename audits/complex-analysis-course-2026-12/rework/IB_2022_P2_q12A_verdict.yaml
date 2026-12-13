@@ -1,0 +1,21 @@
+id: IB/2022/P2/q12A
+auditor: Claude Opus 5.5 fresh auditor subagent (blind rework 2026-12-13)
+verdict: agree
+transcription: ok
+details: >-
+  Stored solution gives the same formula (2 pi i times the sum of residues of P e^{iz}/Q at the
+  upper-half-plane zeros of Q) with the same semicircle justification (|e^{iz}| <= 1, rational factor
+  O(R^{-2}), arc O(R^{-1}), absolute convergence of the real integral), and the same value
+  pi e^{-1/sqrt2} sin(1/sqrt2) ~ 1.0063012471 for (b). The residue sum (e^{-a}/4)(-i e^{ia} + i e^{-ia})
+  = e^{-a} sin(a)/2 was re-derived and is correct. Rework check: symbolic residue sum and scipy QAWF
+  quadrature agree to 2e-11.
+suggested_fix: none required
+style_observations: >-
+  (1) Notation clash: the semicircle radius is called R while the question already uses R = P/Q;
+  a different letter (r or rho) would be clearer. (2) "for sufficiently large radii" is where the
+  contour must enclose all upper zeros of Q; saying so explicitly would complete the residue-theorem
+  hypotheses. (3) Coprimality (so that the poles are exactly the zeros of Q) is used implicitly.
+  All methods are within the IB Complex Analysis/Complex Methods schedule.
+independence: >-
+  none. Only the packet and the printed page were read before both rework .md files were written;
+  solution.tex, check.py and comparison.md were opened only afterwards.

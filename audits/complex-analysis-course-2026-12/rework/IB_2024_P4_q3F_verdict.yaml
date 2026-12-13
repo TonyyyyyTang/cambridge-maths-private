@@ -1,0 +1,18 @@
+id: IB/2024/P4/q3F
+verdict: agree
+auditor: Claude Opus 5.5 fresh auditor subagent (new context), 2026-12-13
+transcription: ok
+details: >-
+  Same definition, the same Morera statement (triangle version), the same proof structure
+  as the blind rework, and the same example. Continuity: locally Lipschitz,
+  |f(z)-f(w)|<=e^R|z-w|. Fubini for the continuous integrand swaps the integrals over the
+  triangle boundary and [0,1]. For each t, the integral of e^{tz} round the triangle
+  vanishes via the primitive e^{tz}/t (t>0) or z (t=0). Morera then gives that f is entire.
+  Example: 1/z on C\{0}, with integral 2 pi i round the unit circle. The FTC statement
+  includes the hypothesis "F' continuous" and the example verifies it, which is correct and
+  careful. The stored check.py passes the same tests as mine.
+suggested_fix: none
+style_observations: >-
+  Within schedule. The question asks that further results be stated clearly, and the
+  solution states both FTC and Fubini explicitly. No skipped steps.
+independence: none. Phase A rework and check script were written before any file in tripos/IB/2024/P4/q3F was opened.

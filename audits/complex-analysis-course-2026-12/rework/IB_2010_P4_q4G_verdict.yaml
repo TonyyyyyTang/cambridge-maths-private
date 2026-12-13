@@ -1,0 +1,24 @@
+id: IB/2010/P4/q4G
+verdict: agree
+transcription: ok (checked against private/raw/tripos/IB/2010/P4-full.pdf page 2 at 150 dpi)
+details: >-
+  The statement is correct, with the hypotheses needed: simple closed positively oriented curve,
+  curve and interior in U, no zeros or poles on the curve, f not identically zero inside. The
+  finiteness of zeros and poles inside gamma is proved by a compactness cover. Each disc contains
+  at most one zero or pole, and the union of the finitely many discs implicitly supplies the open
+  neighbourhood of K on which the residue theorem is applied. The residue of f'/f at a point of
+  order k is k (negative for poles), so the residue theorem gives N - P. The interpretation as
+  2 pi (N - P) change of arg f is also given. Same result and method as the blind rework.
+suggested_fix: none
+style_observations: >-
+  Within the schedule. Two small gaps a strict supervisor might note, neither substantive:
+  (1) "f'/f is holomorphic on a neighbourhood of K except for finitely many simple poles" is
+  asserted. It follows from the finite disc cover just constructed, but that link is not stated.
+  (2) The isolated-zero step uses the identity theorem on "the connected inside of gamma", which
+  tacitly needs the inside minus the (discrete) poles to be connected. The closing log-branch
+  argument ("locally along gamma ... a continuous branch") is informal. A parametrised
+  substitution w = f(z(t)) giving the winding number of f o gamma about 0 would be cleaner.
+independence: >-
+  none. Phase A used only the packet and the rendered source page. The stored solution.tex was
+  read only after both rework .md files were written. I did not open comparison.md, check.py,
+  meta.yaml or independent-solution.md.

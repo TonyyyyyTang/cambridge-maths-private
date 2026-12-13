@@ -1,0 +1,34 @@
+id: IB/2004/P4/q14E
+verdict: agree
+auditor: Claude Opus 5.5 fresh auditor subagent, 2026-12-13
+transcription: ok
+details: >-
+  The stored solution matches my blind rework in every result. The argument is
+  valid in each part.
+  (i) The statement is precise, and the proof (Log of k = 1 + g/f on a
+  neighbourhood V of the contour, with k(V) inside D(1,1)) is the same as mine
+  and complete.
+  (ii) |z| = 3 Rouche with z^3 is right. The stored solution then applies
+  Rouche with f = z^3 + 8 and g = icz on the quarter-disc and left half-disc
+  boundaries. The bounds |f| >= 8 on the axes, |f| >= 19 on |z| = 3 and
+  |g| <= 3c < 3 are all correct. This is shorter than my explicit
+  argument-principle winding count and gives the same counts (1, 1, 1).
+  (iii) Rouche on |z+2| = 1 with |f| >= (sqrt12 - 1)^2 = 13 - 4sqrt3 > 6 > 3c
+  puts gamma in |z+2| < 1. Then Im p = y(3x^2 - y^2) + cx = 0 with
+  3x^2 - y^2 > 2 forces y > 0. This proves Im gamma > 0 for every c in (0,1),
+  which is stronger than asked and agrees with my remark and numerics. My own
+  route gives c <= 1/6 explicitly via |gamma + 2| < 3c.
+  The stored check.py runs and passes.
+suggested_fix: none required
+style_observations: >-
+  Every method is inside the IB Complex Analysis schedule (argument principle,
+  Rouche, principal Log). The left half-disc region H is bounded by a segment
+  of the imaginary axis and a semicircle. The text covers it implicitly with
+  "pieces of the real axis x >= 0, the imaginary axis and the circle". That is
+  accurate, but a supervisor might like H's boundary named explicitly.
+  The note "For small c, gamma = -2 + ic/6 + O(c^2)" is stated without
+  derivation. It is not needed for the proof, and it is checked numerically.
+independence: >-
+  none. Phase A used only the packet and the rendered source page 6. My rework
+  and check were frozen before I opened solution.tex, comparison.md or
+  check.py in the unit folder.

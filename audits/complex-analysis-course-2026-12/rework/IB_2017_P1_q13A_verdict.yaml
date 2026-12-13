@@ -1,0 +1,27 @@
+id: IB/2017/P1/q13A
+verdict: agree
+auditor: Claude Opus 5.5 fresh auditor subagent (blind rework 2026-12-13)
+transcription: ok (the source prints \geqslant where question.tex has \geq, a glyph variant only)
+details: >-
+  The stored solution matches the rework part by part.
+  (a) It closes upwards from -ic and finds F = f on Im lambda > -c.
+  (i) H = g(lambda) + r/(alpha_+ - lambda) for lambda != alpha_+. At lambda = alpha_+ it handles the
+  double pole correctly: the residue is h(alpha_+), where h is the regular part of g. So H equals
+  the analytic function h on the whole half-plane.
+  (ii) It closes C_2 upwards, the only admissible direction, and finds J = -r/(alpha_+ - lambda)
+  on Im lambda < c, including at alpha_-.
+  (iii) The pole terms cancel, giving H + J = g.
+  The arc estimate o(R^{-1}) is correct: length pi R, times f = o(1/R), times 1/|z-lambda| = O(1/R).
+  The bracketed "all points" warning is addressed in both places it matters, lambda = alpha_+ in (i)
+  and lambda = alpha_- in (ii).
+suggested_fix: none required
+style_observations: >-
+  Within the schedule. The solution is concise; a supervisor might expect four things spelled out.
+  (1) The residues in (i) should be stated explicitly: g(lambda) at lambda, r/(alpha_+ - lambda) at
+  alpha_+.
+  (2) In (i) and (ii) it should say that alpha_- lies outside the closed contour.
+  (3) In (b) it should say that the arc in (i) lies in Im z >= -c, where the decay of g is assumed;
+  "the arc estimates are those in (a)" covers this implicitly.
+  (4) It should say why one cannot close C_2 downwards: no decay is assumed below Im z = -c.
+  Notation (h for the regular part, r for the residue) is standard.
+independence: none. I opened no file in the unit folder before both rework .md files were written.

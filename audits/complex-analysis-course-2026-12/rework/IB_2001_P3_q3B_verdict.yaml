@@ -1,0 +1,24 @@
+id: IB/2001/P3/q3B
+verdict: agree
+transcription: ok
+details: >-
+  The stored solution and the blind rework agree on every count: 4, 3 and 2
+  solutions in |z|<sqrt2 for a = 1/3, 12 and 5. Each Rouché application is
+  valid and the inequality is strict on |z|=sqrt2. For a=1/3: |g| <= sqrt2+3/2 < 4.
+  For a=12: |f| >= 12(sqrt2-1)*1 > 4.5 >= |z^4-1/2|. This uses the cruder
+  bounds |z-1| >= sqrt2-1 and |z^2-1| >= 1, which suffice; the rework instead
+  minimised |z-1|^2|z+1| exactly and got the same constant, sqrt2-1.
+  For a=5: the identity F = (z^2-1)(z-2)(z-3) + 1/2 holds, and the bound
+  8-5sqrt2 > 1/2. The stored check.py confirms the root counts and the exact
+  inequalities.
+suggested_fix: none
+style_observations: >-
+  Concise and within the schedule. The version of Rouché stated (|g|<|f| on a
+  simple closed curve, f and g holomorphic on a neighbourhood of the curve and
+  its interior) is correct. The solution could add a remark that the strict
+  inequality excludes zeros on the circle itself, but a supervisor would not
+  insist on it.
+independence: >-
+  none. The rework was frozen before any of the unit's files were opened. I saw
+  only the packet, the printed page and the names of other auditors' rework
+  files in the rework/ folder listing, whose contents I did not open.
