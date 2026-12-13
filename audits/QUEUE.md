@@ -1,6 +1,6 @@
 # Antigravity audit queue
 
-Whole-course cross-model audits of the IB courses the user has taken. Each folder below holds a prepared blind sample, packets and a `TASK.md`. Markov Chains is already done (`markov-course-2026-11`).
+Whole-course cross-model audits of the IB courses the user has taken, then (items 10 onwards) of untaken courses whose solutions Claude wrote. Each folder below holds a prepared blind sample, packets and a `TASK.md`. Markov Chains is already done (`markov-course-2026-11`).
 
 **Instruction for Antigravity:** take the first course in this list whose folder has no `report.yaml`, and carry out its `TASK.md` exactly. If that folder already has some `rework/*.md` files, continue it (skip finished reworks). Do one course per request unless told otherwise.
 
@@ -13,3 +13,5 @@ Whole-course cross-model audits of the IB courses the user has taken. Each folde
 7. `private/audits/statistics-course-2026-11/TASK.md`: Statistics, 27 questions
 8. `private/audits/analysis-ii-course-2026-11/TASK.md`: Analysis II, 59 questions
 9. `private/audits/linear-algebra-course-2026-11/TASK.md`: Linear Algebra, 49 questions
+10. `private/audits/optimisation-xmodel-2026-12/TASK.md`: Optimisation (solutions by Claude Opus 5.5), 21 questions
+11. `private/audits/complex-analysis-claude-xmodel-2026-12/TASK.md`: Complex Analysis, Claude-written units only, 12 questions

@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Prepare a blind whole-course audit: reproducible stratified 20% sample, blind packets, TASK.md.
 
-Usage (from the repository root): python3 private/audits/tools/prepare_course_audit.py COURSE SEED OUTDIR
-The population is every ai-draft unit whose course or also_courses is COURSE. Strata are
+Usage (from the repository root): python3 private/audits/tools/prepare_course_audit.py COURSE SEED OUTDIR [IDS_FILE]
+The population is every ai-draft unit whose course or also_courses is COURSE; with IDS_FILE (one unit id
+per line), only those of them whose id is listed. Strata are
 example-sheet units and Tripos units; each stratum is sorted by id and sampled with
 random.Random(SEED).sample(stratum, ceil(0.2 * len(stratum))), sheet stratum first.
 """
@@ -10,12 +11,15 @@ import glob, math, os, random, re, sys
 import yaml
 
 course, seed, out = sys.argv[1], int(sys.argv[2]), sys.argv[3]
+only = set(open(sys.argv[4]).read().split()) if len(sys.argv) > 4 else None
 units = []
 for m in sorted(glob.glob('courses/**/meta.yaml', recursive=True) + glob.glob('tripos/**/meta.yaml', recursive=True)):
     if '/history/' in m or '/variants/' in m:
         continue
     d = yaml.safe_load(open(m))
     if d['solution']['status'] != 'ai-draft':
+        continue
+    if only is not None and d['id'] not in only:
         continue
     if d['course'] == course or course in (d.get('also_courses') or []):
         units.append(dict(id=d['id'], type=d['type'], dir=os.path.dirname(m), src=d['source']))

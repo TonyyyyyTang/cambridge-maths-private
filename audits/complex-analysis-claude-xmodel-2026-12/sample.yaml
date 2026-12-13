@@ -1,0 +1,63 @@
+course: IB/complex-analysis
+population: 56
+strata:
+  sheet:
+    population: 0
+    sampled: 0
+  tripos:
+    population: 56
+    sampled: 12
+seed: 20261215
+method: random.Random(seed).sample per stratum (sheet, then tripos), each ceil(20%),
+  population sorted by id; population = ai-draft units with course or also_courses
+  equal to the course; restricted to the ids in population-ids.txt (units first recorded
+  ai-draft after 2026-11-22, i.e. written by Claude Opus 5.5), passed as IDS_FILE
+sample:
+- id: IB/2012/P3/q13E
+  unit_dir: tripos/IB/2012/P3/q13E
+  packet: packets/IB_2012_P3_q13E.md
+  rework: rework/IB_2012_P3_q13E.md
+- id: IB/2004/P4/q14E
+  unit_dir: tripos/IB/2004/P4/q14E
+  packet: packets/IB_2004_P4_q14E.md
+  rework: rework/IB_2004_P4_q14E.md
+- id: IB/2016/P4/q4G
+  unit_dir: tripos/IB/2016/P4/q4G
+  packet: packets/IB_2016_P4_q4G.md
+  rework: rework/IB_2016_P4_q4G.md
+- id: IB/2009/P4/q4E
+  unit_dir: tripos/IB/2009/P4/q4E
+  packet: packets/IB_2009_P4_q4E.md
+  rework: rework/IB_2009_P4_q4E.md
+- id: IB/2017/P3/q13F
+  unit_dir: tripos/IB/2017/P3/q13F
+  packet: packets/IB_2017_P3_q13F.md
+  rework: rework/IB_2017_P3_q13F.md
+- id: IB/2017/P4/q4F
+  unit_dir: tripos/IB/2017/P4/q4F
+  packet: packets/IB_2017_P4_q4F.md
+  rework: rework/IB_2017_P4_q4F.md
+- id: IB/2022/P3/q13G
+  unit_dir: tripos/IB/2022/P3/q13G
+  packet: packets/IB_2022_P3_q13G.md
+  rework: rework/IB_2022_P3_q13G.md
+- id: IB/2011/P4/q4E
+  unit_dir: tripos/IB/2011/P4/q4E
+  packet: packets/IB_2011_P4_q4E.md
+  rework: rework/IB_2011_P4_q4E.md
+- id: IB/2018/P3/q13F
+  unit_dir: tripos/IB/2018/P3/q13F
+  packet: packets/IB_2018_P3_q13F.md
+  rework: rework/IB_2018_P3_q13F.md
+- id: IB/2025/P3/q13E
+  unit_dir: tripos/IB/2025/P3/q13E
+  packet: packets/IB_2025_P3_q13E.md
+  rework: rework/IB_2025_P3_q13E.md
+- id: IB/2005/P3/q14A
+  unit_dir: tripos/IB/2005/P3/q14A
+  packet: packets/IB_2005_P3_q14A.md
+  rework: rework/IB_2005_P3_q14A.md
+- id: IB/2008/P3/q14E
+  unit_dir: tripos/IB/2008/P3/q14E
+  packet: packets/IB_2008_P3_q14E.md
+  rework: rework/IB_2008_P3_q14E.md
