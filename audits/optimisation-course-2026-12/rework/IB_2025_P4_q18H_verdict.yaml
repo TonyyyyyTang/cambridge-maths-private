@@ -1,0 +1,24 @@
+id: IB/2025/P4/q18H
+verdict: agree
+transcription: ok
+details: >-
+  The stored solution matches the blind rework in every part. (a) Dual: max sum lambda_i s_i +
+  sum mu_j d_j s.t. lambda_i + mu_j <= c_ij, free. Optimality = primal feasibility + complementary
+  slackness against an optimal dual; sufficiency via weak duality, necessity via LP strong duality.
+  (b) exactly m+n-1, with a proof that the rank is m+n-1 and that bases are spanning trees.
+  (c) NW corner rule (justifies that a row and a column are exhausted together only at (m,n)),
+  u-v duals along the tree, reduced-cost test, cycle pivot with the cost change theta*cbar_pq
+  derived, theta>0 and a unique leaving cell from non-degeneracy, termination by strict decrease
+  over finitely many BFSs. (d) integrality preserved by the NW rule and by every pivot.
+  I found no wrong result, invalid step or unanswered part.
+suggested_fix: none required
+style_observations: >-
+  Within the IB Optimisation schedule (Lagrangian duality, transportation algorithm). In (a),
+  necessity cites "the strong duality theorem of linear programming" without proof. That is
+  acceptable bookwork, though the algorithm in (c) could be noted as proving it constructively here.
+  (d) depends on the algorithm and hence on the non-degeneracy assumption. That assumption is given,
+  so the proof is fine; the leaf-peeling argument that every BFS is integral would also remove the
+  dependence. Notation (lambda, mu, cbar) is standard.
+independence: >-
+  none. Both rework .md files were written and frozen before I opened anything in the unit folders.
+  Before freezing I read only the packet and the rendered source page.

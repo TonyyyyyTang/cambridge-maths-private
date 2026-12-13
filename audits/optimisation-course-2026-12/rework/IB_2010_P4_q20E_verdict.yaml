@@ -1,0 +1,22 @@
+id: IB/2010/P4/q20E
+verdict: agree
+transcription: ok
+details: >-
+  Stored solution gives the same LP (profit = revenue, no syrup costs given), maximum 51/2 (GBP 25.50)
+  and the same complete optimal set y = 0, z = 51/2 - x, 0 <= x <= 37/4, with vertices (0,0,51/2) and
+  (37/4,0,65/4). I re-derived the Phase I pivot (z enters, u leaves; ratios 44, 51/2, 6) and the Phase II
+  pivot (t enters, s2 leaves; ratios 76, 39) by hand; all tableau entries are correct, and the stored
+  check.py (which re-verifies the tableaux exactly) prints PASS. The optimality argument from the final
+  objective row f = 51/2 - y/2 - s2/2 is valid for all solutions of the equality constraints, so the
+  characterisation of the optimal face is rigorous, not just a statement about vertices.
+suggested_fix: none
+style_observations: >-
+  Two-phase simplex is squarely in the IB Optimisation schedule. Phase I chooses z (coefficient 2)
+  rather than x (largest coefficient 4); this is legitimate (any positive entry may enter) and gives a
+  shorter route. The answer is stated in continuous kilograms, which matches the question; no mention
+  of integrality is needed. Optionally, a one-line dual certificate (multiplier 1/2 on B) would make
+  the optimum checkable at a glance, but it is not required.
+independence: >-
+  none. Before freezing the rework I opened only the packet, the rendered page 12 and the packet-listed
+  figure figures/sugar-production.png; no solution, comparison, check or meta file. File names visible in
+  the shared rework/ directory listing (other units) were not opened.

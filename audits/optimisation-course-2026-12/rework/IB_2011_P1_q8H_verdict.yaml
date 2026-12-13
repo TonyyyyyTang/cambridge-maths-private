@@ -1,0 +1,17 @@
+id: IB/2011/P1/q8H
+verdict: agree
+auditor: Claude Opus 5.5 fresh auditor subagent (did not write the stored solutions), 2026-12-13
+transcription: ok (question.tex identical to the packet; packet matches page 5 of private/raw/tripos/IB/2011/P1.pdf word for word)
+details: >-
+  Same results as the blind rework: (i) c^T x <= (Ax)^T y <= b^T y from the sign conditions;
+  (ii) maximum 12, certified by primal x* = (2,0,0) and dual y* = (0,2), both feasible with value
+  12, via the stated and proved consequence of weak duality. Dual is written down correctly.
+  Complementary slackness is used only heuristically ("suggests") to find y*, and the
+  certificate is then verified directly, so the argument does not depend on an unproved result.
+suggested_fix: none required
+style_observations: >-
+  Methods are within schedule (weak duality, complementary slackness). The solution does not
+  describe the full optimal set (segment from (2,0,0) to (0,3/2,0)); the question asks only for
+  the maximum value, so this is optional. A simplex tableau would be an equally acceptable route;
+  the certificate approach is shorter and complete.
+independence: none (Phase A used only the packet and the rendered source page; stored solution.tex, comparison.md and question.tex were opened only after both rework files were written)

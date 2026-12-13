@@ -1,0 +1,23 @@
+id: IB/2012/P3/q21H
+verdict: agree
+auditor: Claude Opus 5.5 fresh auditor subagent (2026-12-13)
+transcription: ok
+details: >-
+  Same results as the blind rework. (i) BFS A (identity) and B (x12=x23=x31=1), x = (A+B)/2 so the
+  cheaper is at least as good as x; both degenerate (6 basic variables with slacks, only 3 positive).
+  The extreme-point argument for A is correct (off-diagonal entries forced to 0 by nonnegativity,
+  then row >= 1 and column <= 1 force u_ii = 1). (ii) Lagrangian with slacks z, y and multipliers
+  lambda_i, -mu_j gives D exactly; removing sign constraints leaves the optimal value unchanged by
+  the shift (lambda+k, mu+k); weak duality transferred to D' via the shift is valid; the iff uses
+  strong duality and mu_j = lambda_j - c_jj in one direction and weak duality in the other. All
+  valid. Stored check.py runs and passes.
+suggested_fix: none
+style_observations: >-
+  (i) "We check that A is basic, that is, an extreme point" uses the equivalence of basic feasible
+  solutions and extreme points without stating it as a quoted LP fact; since the question asks that
+  facts be stated, a supervisor might prefer an explicit statement, or a direct basis check (e.g.
+  basis {x11,x22,x33,y1,y2,y3} with independent columns). The observation that every feasible point
+  has all row and column sums equal to 1 (total mass squeezed between 3 and 3) is not made; it is not
+  needed for the argument but would clarify why the sign constraints are irrelevant. All methods are
+  within the IB Optimisation schedule.
+independence: none

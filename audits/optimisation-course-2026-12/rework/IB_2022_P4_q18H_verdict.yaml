@@ -1,0 +1,17 @@
+id: IB/2022/P4/q18H
+verdict: agree
+auditor: Claude Opus 5.5 fresh auditor subagent (same model as solvers), 2026-12-13
+transcription: ok
+details: >-
+  Every result matches my blind rework. (b): A1 and A2 have saddle points of value c at (2,1) and (2,2); A3 has none, with
+  v=(cd-ab)/(c+d-a-b) strictly between b and c, so no pure strategy is optimal for either player. (c): v>=1>0, and the
+  bijection (p,w)<->x=p/w is argued in both directions. (d): the dual is max e^T y s.t. Ay<=e, y>=0. The simplex tableaux are
+  identical to mine. y*=(1/16,3/16), x*=(1/8,1/8), v=4, p*=(1/2,1/2), q*=(1/4,3/4). The saddle-point lemma is proved in both
+  directions, and the optimality of x* is justified by weak duality.
+suggested_fix: none
+style_observations: >-
+  On "is the dual in standard form?" the stored answer says "not literally" (standard form being the equality form) but notes
+  that it is the inequality form with e>=0 that some texts call standard, and becomes standard once slacks are added. My
+  rework answered "yes" under the inequality-form convention. Both readings are discussed, so this is a convention difference,
+  not an error. Methods are within the schedule. Writing the tableaux as matrix environments is acceptable.
+independence: none (no unit files, site/ or other audits opened before both reworks were written; I saw only the packet and the source page)

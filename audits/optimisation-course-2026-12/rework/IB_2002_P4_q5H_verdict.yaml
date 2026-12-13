@@ -1,0 +1,19 @@
+id: IB/2002/P4/q5H
+verdict: agree
+auditor: Claude Opus 5.5 fresh auditor subagent, 2026-12-13 (blind rework frozen before reading solution.tex)
+transcription: ok
+details: >-
+  Stored solution.tex gives correct definitions of flow, maximal flow, cut and capacity (capacity c_ij on
+  every ordered pair, 0 for non-arcs), states the theorem, and proves it by (1) summing conservation over S to
+  get v = flow(S->Sbar) - flow(Sbar->S) <= C(S), (2) existence of a maximal flow by compactness, (3) the set S
+  of vertices reachable by augmenting paths at a maximal flow excludes t (augmentation argument, with the
+  forward/backward ambiguity resolved and "no variable changed twice" justified via distinct vertices),
+  and has saturated forward / empty backward arcs, so C(S) = v. Same argument and conclusion as my rework;
+  every step justified.
+suggested_fix: none
+style_observations: >-
+  Within the IB Optimisation schedule (Ford-Fulkerson / augmenting paths). The compactness argument for
+  existence of a maximal flow is a welcome step a supervisor would want for real capacities. Notation
+  (x_ij, c_ij, C(S), S-bar) is standard. Could optionally remark that the proof yields the Ford-Fulkerson
+  algorithm, but this is not required by the question.
+independence: none (only the packet and the printed page were read before my rework was written)

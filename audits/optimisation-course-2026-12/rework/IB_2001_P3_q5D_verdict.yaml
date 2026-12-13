@@ -1,0 +1,15 @@
+id: IB/2001/P3/q5D
+verdict: agree
+auditor: Claude Opus 5.5 fresh auditor subagent (same model as solvers), 2026-12-13
+transcription: ok
+details: >-
+  Identical to my blind rework. The Lagrangian sufficiency theorem is stated correctly. L is minimised over R^n (strictly
+  convex, separable) at x_i=(lambda+mu a_i)/2. The determinant nB-A^2=n*sum(a_i-abar)^2>0 uses the "not all equal"
+  hypothesis. lambda=2B/D, mu=-2A/D, x_i*=(B-A a_i)/D, and the minimum is B/D = sum a_i^2/(n sum a_i^2-(sum a_i)^2).
+  Uniqueness is also argued correctly.
+suggested_fix: none
+style_observations: >-
+  Naming the sums A and B is slightly unusual (A often denotes a matrix) but is defined clearly. The solution could add one
+  remark on why "not all equal" is needed (the constraints are inconsistent or degenerate otherwise), but the determinant
+  argument already covers it. The method is exactly the scheduled one.
+independence: none (no unit files, site/ or other audits opened before both reworks were written)

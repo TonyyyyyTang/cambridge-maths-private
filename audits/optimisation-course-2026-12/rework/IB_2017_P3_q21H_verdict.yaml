@@ -1,0 +1,19 @@
+id: IB/2017/P3/q21H
+verdict: agree
+transcription: ok
+details: >-
+  Stored solution gives value 0 in (b) via p^T A p = 0 and the minimax theorem (stated in (a)),
+  the correct payoff matrix (0 diagonal, +1 sub-diagonal, -1 super-diagonal, -2 below, +2 above),
+  n=3 value 0 with (1/4,1/2,1/4) for both players, and for all n>=3 value 0 with
+  (1/4,1/2,1/4,0,...,0) for both players, verified directly via (p^T A)_j = 0,0,0,5/4,2,...,2.
+  All results and the optimality criterion (p^T A >= 0 iff optimal when v=0; Ap = -(p^T A)^T <= 0
+  for player II) match the blind rework exactly. The row-domination remark is correct
+  (row 1 >= row i for i>=4 entrywise) and is used only heuristically before a direct check.
+suggested_fix: none required
+style_observations: >-
+  Within the schedule (minimax theorem, dominance, antisymmetric games). Optional additions a supervisor
+  might like: note that the max/min in (a) are attained (continuous function on a compact simplex, or via
+  LP); in the n=3 case the stored text solves p^T A = 0 rather than the inequalities p^T A >= 0, which
+  suffices to exhibit an optimal strategy but does not show uniqueness (uniqueness is not asked; the
+  rework shows the strategy is in fact unique for every n by complementary slackness).
+independence: none (only the packet and the printed page were read before both reworks were frozen)

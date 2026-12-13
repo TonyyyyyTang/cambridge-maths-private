@@ -1,0 +1,14 @@
+id: IB/2017/P1/q8H
+verdict: agree
+transcription: ok
+details: >-
+  Stored simplex tableaux are identical to the rework (x2 enters, z1 leaves, ratio 10<15; final row
+  -1,0,-3,-2,0 | -20), optimum (0,10,0) with value 20. Perturbation argument (reduced costs independent
+  of b; B^{-1}b = (10-Delta, 5) >= 0 on [0,10]) gives new optimal value 20-2*Delta at (0,10-Delta,0),
+  matching the rework and the exact/scipy checks.
+suggested_fix: none required
+style_observations: >-
+  Standard simplex and sensitivity analysis, within the schedule. Could optionally mention the shadow
+  prices (2,0) as a cross-check (-Delta*(2+0)), and that the optimum is unique since the non-basic reduced
+  costs are strictly negative. No skipped steps a supervisor would mark down.
+independence: none (only the packet and the printed page were read before both reworks were frozen)

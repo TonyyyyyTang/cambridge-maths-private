@@ -1,0 +1,16 @@
+id: IB/2004/P4/q20G
+verdict: agree
+auditor: Claude Opus 5.5 fresh auditor subagent (2026-12-13)
+transcription: ok
+details: >-
+  Same results as the blind rework: maximum n^(1-c) attained only at (1/n,...,1/n), shown by
+  Lagrangian sufficiency with lambda* = c n^(1-c), uniqueness from the unique maximiser of
+  phi(t) = t^c - lambda t on [0,inf); minimum 1 attained exactly at the n vertices e_k, from
+  t^c >= t on [0,1] with equality only at t in {0,1}. The case n = 1 is covered. The argument is
+  complete and valid. Stored check.py runs and passes.
+suggested_fix: none
+style_observations: >-
+  Method (Lagrangian sufficiency plus an elementary inequality) is squarely within the IB
+  Optimisation schedule. The phrase "phi is strictly increasing on [0,t*]" relies on phi'
+  being positive on (0,t*) and continuity at 0; this is implicit but clear. No non-standard notation.
+independence: none

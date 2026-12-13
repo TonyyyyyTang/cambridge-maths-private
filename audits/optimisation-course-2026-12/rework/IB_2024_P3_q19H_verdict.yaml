@@ -1,0 +1,33 @@
+id: IB/2024/P3/q19H
+verdict: agree
+auditor: Claude Opus 5.5 fresh auditor subagent (new context), 2026-12-13
+transcription: >-
+  ok. question.tex is identical to the packet text and matches page 13 word for
+  word; figures/capacity-network.png matches the printed figure in all 17
+  edges, directions and capacities (checked against a 400-dpi render).
+details: >-
+  Same results as the blind rework: (b)(i) max flow 8 at x=4 with min cut
+  S={s,f,e} (stored labels; my {s,E,F}) of capacity x+2+2=8; (b)(ii)
+  delta*(x)=min(x+4,11), upper bounds from the same two cuts S1={s,f,e}
+  (x+4) and S2={s,r,a,b,c,e,f} (11). Stored vertex labels map to mine as
+  a=C, b=A, c=B, d=D, e=F, f=E, g=G and the stored edge list agrees with my
+  reading of the figure. I re-checked the stored x=4 flow and the parametric
+  flow (u=min(x,6), w=x-u, x_bd=min(3,x+2), x_bc=max(0,x-1)<=6 for x<=7):
+  capacities and conservation hold at every vertex and the value is x+4; the
+  x=7 flow stays feasible for x>=7. Part (a) states the theorem with
+  definitions and proves weak duality, existence of a maximal flow by
+  compactness, and the augmenting-path cut construction including all four
+  forward/backward cases; no gap found. My exhaustive symbolic enumeration of
+  all 256 cuts confirms the lower envelope min(x+4,11).
+suggested_fix: none required.
+style_observations: >-
+  Within schedule. The theorem statement could say explicitly that a maximum
+  flow exists (it is proved in the body). For (i) a supervisor might expect
+  the flow to be found by Ford-Fulkerson augmenting paths, but exhibiting a
+  flow plus an equal-capacity cut is a complete answer. Notation C(S) for the
+  cut capacity is standard.
+independence: >-
+  The packet listed the unit's own figure (tripos/IB/2024/P3/q19H/figures/
+  capacity-network.png) as an allowed question figure, so I viewed it in
+  Phase A; it contains only the printed network, no solution content. No
+  other unit-folder file was opened before both reworks were written.

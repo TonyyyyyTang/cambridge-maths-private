@@ -1,0 +1,26 @@
+id: IB/2007/P1/q8C
+verdict: agree
+transcription: ok
+details: >-
+  Same statement (finite non-negative capacities; maximum attained and equal to minimum cut capacity) and
+  the same three-step proof as my rework: (1) summing conservation over S gives
+  v = x(S,S-bar) - x(S-bar,S) <= C(S); (2) existence of a maximal flow by compactness of the non-empty
+  closed bounded feasible set and continuity of v; (3) the reachable set S via unsaturated forward /
+  positive backward steps excludes the sink (else augment by epsilon > 0 along a path with distinct
+  vertices, each arc altered once, capacity bounds and conservation preserved, value raised by epsilon),
+  and all cut arcs are saturated forward and empty backward, so v = C(S). I checked the sign bookkeeping
+  of the augmentation ("each step i->j raises net outflow of i by epsilon and lowers that of j") for both
+  forward and backward steps and it is correct; antiparallel arcs are handled because each step alters
+  only one of x_ij, x_ji and the vertices are distinct. No gap found. The stored check.py was not re-run
+  in full, but it is a sanity check only; my own check (300 random networks) also agrees.
+suggested_fix: none
+style_observations: >-
+  Within the IB schedule (max-flow min-cut via augmenting paths). Existence of a maximum flow by
+  compactness is stated briefly ("closed and bounded"); a supervisor might like the one-word reason that
+  the constraints are non-strict linear (in)equalities, but this is not a mark-losing omission. The
+  word "recursively" for the definition of S is immediately clarified as reachability, which is fine.
+  Optionally, a remark that Step 3 gives the Ford-Fulkerson optimality criterion (no augmenting path iff
+  maximal) would connect to the algorithm, but the question does not ask for it.
+independence: >-
+  none. Before freezing the rework I opened only the packet and the rendered page 3. File names visible in
+  the shared rework/ directory listing (other units) were not opened.

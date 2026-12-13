@@ -1,0 +1,30 @@
+id: IB/2009/P3/q20H
+verdict: agree
+auditor: Claude Opus 5.5 fresh auditor subagent (new context), 2026-12-13
+transcription: ok
+details: >-
+  Stored solution gives the same allocations and costs as the blind rework:
+  original x14=7, x21=8, x32=7, x34=1, x42=1, x43=8 (F2 has 4 spare), cost 120;
+  modified (add p_i to the real cells of row i, dummy column stays 0)
+  x13=3, x14=4, x21=8, x22=4, x32=4, x34=4, x43=5 (F4 has 4 spare), cost 229 =
+  102 production + 127 transport. I re-verified every displayed lambda_i+mu_j
+  table: basic cells satisfy lambda_i+mu_j=c_ij, the violations named at each
+  step are exactly the violations present, the loops and theta values are
+  right, and the final tables satisfy lambda_i+mu_j<=c_ij everywhere. The
+  stored path differs harmlessly from mine in the choice of degenerate zero
+  basic cell after the tie in the original problem ((1,5) kept instead of
+  (2,2)) and in the extra basic cell chosen for the modified start ((4,5)
+  instead of (2,2)); intermediate costs 133, 124, 120 and 234, 232, 229
+  coincide. The optimality criterion is proved from the dual inequality, not
+  merely cited.
+suggested_fix: none required.
+style_observations: >-
+  Within schedule (transportation algorithm with dummy destination). Optional
+  improvements: the opening BFS description ("fill cheap cells first ... then
+  completing the second column") is slightly informal; the solution could note
+  that both optima are unique (all nonbasic reduced costs strictly positive in
+  a dual solution; my check confirms uniqueness for both problems), though the
+  question only asks for "a" minimal-cost allocation.
+independence: >-
+  none. Only the packet and the printed page were read before both rework
+  files were written; the unit folder was opened only in Phase B.

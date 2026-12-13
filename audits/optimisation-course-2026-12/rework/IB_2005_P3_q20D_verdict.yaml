@@ -1,0 +1,22 @@
+id: IB/2005/P3/q20D
+verdict: agree
+transcription: ok
+auditor: Claude Opus 5.5 fresh auditor subagent (blind rework then comparison), 2026-12-13
+rework_results:
+  a: "pivots x2 in/z1 out, then x3 in/z2 out; optimum x=(7,22,1), slacks 0, max 41"
+  b: "dual min 11y1+16y2+29y3 s.t. -3y2+9y3>=4, y1+2y2-2y3>=1, -11y1-7y2+10y3>=-9, y>=0; y*=(1,2/3,2/3), value 41"
+  c: "2e1+4e2+5e3 >= -231, -e1+3e2+e3 >= -66, -4e1+3e2+e3 >= -33"
+details: >-
+  Both intermediate tableaux, the optimum, the dual (derived via the Lagrangian; signs re-checked), the dual
+  optimum and the three conditions in (c) coincide exactly with my blind rework. The (c) argument (y* stays dual
+  feasible; optimal iff a complementary primal-feasible x exists; y*>0 forces Ax=b+eps; A invertible) gives both
+  necessity (via strong duality) and sufficiency (via complementary slackness / weak duality). Stored check.py re-run: PASS.
+suggested_fix: none required
+style_observations: >-
+  (c) invokes "strong duality and complementary slackness" for the iff in one sentence; a supervisor might want the
+  necessity direction spelled out (dual optimum finite => primal optimum exists with equal value => complementary
+  slackness). (a) could remark that the optimum is unique because all non-basic reduced costs are strictly negative.
+  Lagrangian derivation of the dual is within the schedule. Notation lambda for dual variables is standard.
+independence: >-
+  none before freezing the rework; I saw only the rework file names of other units in the rework/ directory listing
+  (not their contents).

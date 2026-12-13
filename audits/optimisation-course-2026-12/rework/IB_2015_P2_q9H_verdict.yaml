@@ -1,0 +1,26 @@
+id: IB/2015/P2/q9H
+verdict: agree
+auditor: Claude Opus 5.5 fresh auditor subagent, 2026-12-13
+transcription: ok (packet/question.tex matches printed page 4 of private/raw/tripos/IB/2015/P2.pdf word for word; \leq/\geq render the printed \leqslant/\geqslant)
+details: >-
+  Same results as the blind rework: S convex (intersection of half-spaces, shown
+  directly); extreme points (0,0), (20,0), (6,6), (0,15/2) via the
+  active-constraint characterisation with all six pairwise intersections tested;
+  maximum = 15c2/2 for c1/c2 <= 1/4 at (0,15/2), 6(c1+c2) for 1/4 <= c1/c2 <= 3/7
+  at (6,6), 20c1 for c1/c2 >= 3/7 at (20,0). The thresholds agree with mine
+  (c2 = 4c1 and c2 = 7c1/3). The comparison logic ("whenever one of them holds,
+  the corresponding value is the largest of the three") is valid because the two
+  conditions are mutually exclusive and the failing one gives the needed third
+  inequality.
+suggested_fix: none required
+style_observations: >-
+  (1) The "at most one active constraint" step says x +- eps d is in S "for small
+  eps" without saying why the inactive constraints stay satisfied (they are strict
+  and finitely many); a supervisor might want that half-sentence. (2) It cites the
+  "fundamental theorem of linear programming" (maximum at an extreme point of a
+  bounded polyhedron), which is in the IB schedule, so acceptable; an alternative
+  that avoids citing it is an explicit dual certificate in each regime (e.g.
+  c1x1+c2x2 = y1(x1+4x2)+y2(3x1+7x2) with y1=(3c2-7c1)/5, y2=(4c1-c2)/5 >= 0 in the
+  middle regime). (3) Could note that at the boundary ratios the maximum is
+  attained along a whole edge; not required by the question.
+independence: none. Only the packet and the printed page were read before both rework files were written; the stored solution.tex was read afterwards.

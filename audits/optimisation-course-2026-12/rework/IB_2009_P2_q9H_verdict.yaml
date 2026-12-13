@@ -1,0 +1,33 @@
+id: IB/2009/P2/q9H
+verdict: agree
+auditor: Claude Opus 5.5 fresh auditor subagent, 2026-12-13
+transcription: ok (text matches printed page 5 of private/raw/tripos/IB/2009/P2.pdf word for word; figures/sewage-network.png matches the printed diagram in all capacities, arrowheads and plant numbers, checked at 300 dpi)
+details: >-
+  Same model, same value and same example assignment as the blind rework: maximum
+  62 (cut of the four plant-to-sea arcs, 16+20+14+12), attained by the identical
+  flow L->A 6, L->C 9, M->A 7, M->B 7, M->C 8, M->D 3, R->B 11, R->D 11, C->A 3,
+  D->B 2, giving towns 15/25/22. The stored solution also characterises all
+  optimal splits as l+m+r=62, l<=15, m<=30, r<=22 (triangle with vertices
+  (10,30,22), (15,25,22), (15,30,17)), exactly matching my rework. I verified its
+  two vertex flows by hand: (10,30,22): A 6+7+3=16, B 7+11+2=20, C 4+10+3-3=14,
+  D 6+11-3-2=12; (15,30,17): A 6+7+3=16, B 7+11+2=20, C 9+10-3-2=14,
+  D 6+6+2-2=12. All within pipe capacities. (My vertex flow for (15,30,17) differs,
+  using C->A 5, A->B 2, but both are valid.)
+suggested_fix: none required
+style_observations: >-
+  (1) The modelling assumption that a plant's capacity limits only the
+  plant-to-sea (treatment) arc and not sewage passing through it is used
+  implicitly; one sentence citing the question's "may be immediately pumped to
+  another plant" would make it explicit. (2) "Since the value of any flow is at
+  most the capacity of any cut" is cited, not proved; at IB level this is
+  standard bookwork and here the bound is immediate (all handled sewage crosses
+  the four sea arcs). (3) The vertex flows are given as "every pipe leaving a town
+  at full capacity, with the following exceptions", which is compact but makes the
+  reader reconstruct the full flow; listing the full flow would be clearer.
+  Methods are within the IB Optimisation schedule (max-flow/min-cut).
+independence: >-
+  Before freezing the rework I opened the question figure
+  tripos/IB/2009/P2/q9H/figures/sewage-network.png, which the packet explicitly
+  lists as openable; it is a crop of the printed diagram and contains no solution
+  content. Nothing else in the unit folder was opened before both rework files
+  were written.

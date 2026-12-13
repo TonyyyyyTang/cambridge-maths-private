@@ -1,0 +1,490 @@
+scope: Whole-course 20% audit of IB Optimisation (102 ai-draft Tripos units; no example-sheet units yet)
+date: '2026-12-13'
+auditor: Fresh Claude Opus 5.5 auditor subagents (two units each, new context); same model as the Claude
+  Opus 5.5 solvers and comparators, so this is a same-model audit
+seed: 20261231
+selector: random.Random(seed).sample per stratum (sheet, then tripos), each ceil(20%), population sorted
+  by id; population = ai-draft units with course or also_courses equal to the course
+population: 102
+sample_size: 21
+sample_fraction: 0.2059
+verdict_counts:
+  agree: 21
+  minor: 0
+  substantive: 0
+  transcription: 0
+  unsure: 0
+substantive_error_rate: 0/21
+minor_rate: 0/21
+transcription_error_rate: 0/21
+full_course_review_triggered: false
+check_scripts: 21/21 exit 0 when re-run by the main agent
+independence: Each auditor wrote and froze its blind reworks (packet with exact question text and source
+  locators, rendered source page, and any packet-listed question figure only) before opening the stored
+  solution.tex, check.py or comparison.md. One interrupted auditor left a partial check script for IB/2025/P4/q18H;
+  the main agent moved it out of the audit folder unread and a new auditor redid that unit from scratch.
+units:
+- id: IB/2009/P3/q20H
+  verdict: agree
+  transcription: ok
+  rework: rework/IB_2009_P3_q20H.md
+  check: rework/IB_2009_P3_q20H_check.py
+  check_exit: 0
+  verdict_file: rework/IB_2009_P3_q20H_verdict.yaml
+  details: 'Stored solution gives the same allocations and costs as the blind rework: original x14=7,
+    x21=8, x32=7, x34=1, x42=1, x43=8 (F2 has 4 spare), cost 120; modified (add p_i to the real cells
+    of row i, dummy column stays 0) x13=3, x14=4, x21=8, x22=4, x32=4, x34=4, x43=5 (F4 has 4 spare),
+    cost 229 = 102 production + 127 transport. I re-verified every displayed lambda_i+mu_j table: basic
+    cells satisfy lambda_i+mu_j=c_ij, the violations named at each step are exactly the violations present,
+    the loops and theta values are right, and the final tables satisfy lambda_i+mu_j<=c_ij everywhere.
+    The stored path differs harmlessly from mine in the choice of degenerate zero basic cell after the
+    tie in the original problem ((1,5) kept instead of (2,2)) and in the extra basic cell chosen for the
+    modified start ((4,5) instead of (2,2)); intermediate costs 133, 124, 120 and 234, 232, 229 coincide.
+    The optimality criterion is proved from the dual inequality, not merely cited.'
+  suggested_fix: none required.
+  style_observations: 'Within schedule (transportation algorithm with dummy destination). Optional improvements:
+    the opening BFS description ("fill cheap cells first ... then completing the second column") is slightly
+    informal; the solution could note that both optima are unique (all nonbasic reduced costs strictly
+    positive in a dual solution; my check confirms uniqueness for both problems), though the question
+    only asks for "a" minimal-cost allocation.'
+  independence: none. Only the packet and the printed page were read before both rework files were written;
+    the unit folder was opened only in Phase B.
+- id: IB/2024/P3/q19H
+  verdict: agree
+  transcription: ok. question.tex is identical to the packet text and matches page 13 word for word; figures/capacity-network.png
+    matches the printed figure in all 17 edges, directions and capacities (checked against a 400-dpi render).
+  rework: rework/IB_2024_P3_q19H.md
+  check: rework/IB_2024_P3_q19H_check.py
+  check_exit: 0
+  verdict_file: rework/IB_2024_P3_q19H_verdict.yaml
+  details: 'Same results as the blind rework: (b)(i) max flow 8 at x=4 with min cut S={s,f,e} (stored
+    labels; my {s,E,F}) of capacity x+2+2=8; (b)(ii) delta*(x)=min(x+4,11), upper bounds from the same
+    two cuts S1={s,f,e} (x+4) and S2={s,r,a,b,c,e,f} (11). Stored vertex labels map to mine as a=C, b=A,
+    c=B, d=D, e=F, f=E, g=G and the stored edge list agrees with my reading of the figure. I re-checked
+    the stored x=4 flow and the parametric flow (u=min(x,6), w=x-u, x_bd=min(3,x+2), x_bc=max(0,x-1)<=6
+    for x<=7): capacities and conservation hold at every vertex and the value is x+4; the x=7 flow stays
+    feasible for x>=7. Part (a) states the theorem with definitions and proves weak duality, existence
+    of a maximal flow by compactness, and the augmenting-path cut construction including all four forward/backward
+    cases; no gap found. My exhaustive symbolic enumeration of all 256 cuts confirms the lower envelope
+    min(x+4,11).'
+  suggested_fix: none required.
+  style_observations: Within schedule. The theorem statement could say explicitly that a maximum flow
+    exists (it is proved in the body). For (i) a supervisor might expect the flow to be found by Ford-Fulkerson
+    augmenting paths, but exhibiting a flow plus an equal-capacity cut is a complete answer. Notation
+    C(S) for the cut capacity is standard.
+  independence: The packet listed the unit's own figure (tripos/IB/2024/P3/q19H/figures/ capacity-network.png)
+    as an allowed question figure, so I viewed it in Phase A; it contains only the printed network, no
+    solution content. No other unit-folder file was opened before both reworks were written.
+- id: IB/2022/P4/q18H
+  verdict: agree
+  transcription: ok
+  rework: rework/IB_2022_P4_q18H.md
+  check: rework/IB_2022_P4_q18H_check.py
+  check_exit: 0
+  verdict_file: rework/IB_2022_P4_q18H_verdict.yaml
+  details: 'Every result matches my blind rework. (b): A1 and A2 have saddle points of value c at (2,1)
+    and (2,2); A3 has none, with v=(cd-ab)/(c+d-a-b) strictly between b and c, so no pure strategy is
+    optimal for either player. (c): v>=1>0, and the bijection (p,w)<->x=p/w is argued in both directions.
+    (d): the dual is max e^T y s.t. Ay<=e, y>=0. The simplex tableaux are identical to mine. y*=(1/16,3/16),
+    x*=(1/8,1/8), v=4, p*=(1/2,1/2), q*=(1/4,3/4). The saddle-point lemma is proved in both directions,
+    and the optimality of x* is justified by weak duality.'
+  suggested_fix: none
+  style_observations: On "is the dual in standard form?" the stored answer says "not literally" (standard
+    form being the equality form) but notes that it is the inequality form with e>=0 that some texts call
+    standard, and becomes standard once slacks are added. My rework answered "yes" under the inequality-form
+    convention. Both readings are discussed, so this is a convention difference, not an error. Methods
+    are within the schedule. Writing the tableaux as matrix environments is acceptable.
+  independence: none (no unit files, site/ or other audits opened before both reworks were written; I
+    saw only the packet and the source page)
+- id: IB/2001/P3/q5D
+  verdict: agree
+  transcription: ok
+  rework: rework/IB_2001_P3_q5D.md
+  check: rework/IB_2001_P3_q5D_check.py
+  check_exit: 0
+  verdict_file: rework/IB_2001_P3_q5D_verdict.yaml
+  details: Identical to my blind rework. The Lagrangian sufficiency theorem is stated correctly. L is
+    minimised over R^n (strictly convex, separable) at x_i=(lambda+mu a_i)/2. The determinant nB-A^2=n*sum(a_i-abar)^2>0
+    uses the "not all equal" hypothesis. lambda=2B/D, mu=-2A/D, x_i*=(B-A a_i)/D, and the minimum is B/D
+    = sum a_i^2/(n sum a_i^2-(sum a_i)^2). Uniqueness is also argued correctly.
+  suggested_fix: none
+  style_observations: Naming the sums A and B is slightly unusual (A often denotes a matrix) but is defined
+    clearly. The solution could add one remark on why "not all equal" is needed (the constraints are inconsistent
+    or degenerate otherwise), but the determinant argument already covers it. The method is exactly the
+    scheduled one.
+  independence: none (no unit files, site/ or other audits opened before both reworks were written)
+- id: IB/2015/P2/q9H
+  verdict: agree
+  transcription: ok (packet/question.tex matches printed page 4 of private/raw/tripos/IB/2015/P2.pdf word
+    for word; \leq/\geq render the printed \leqslant/\geqslant)
+  rework: rework/IB_2015_P2_q9H.md
+  check: rework/IB_2015_P2_q9H_check.py
+  check_exit: 0
+  verdict_file: rework/IB_2015_P2_q9H_verdict.yaml
+  details: 'Same results as the blind rework: S convex (intersection of half-spaces, shown directly);
+    extreme points (0,0), (20,0), (6,6), (0,15/2) via the active-constraint characterisation with all
+    six pairwise intersections tested; maximum = 15c2/2 for c1/c2 <= 1/4 at (0,15/2), 6(c1+c2) for 1/4
+    <= c1/c2 <= 3/7 at (6,6), 20c1 for c1/c2 >= 3/7 at (20,0). The thresholds agree with mine (c2 = 4c1
+    and c2 = 7c1/3). The comparison logic ("whenever one of them holds, the corresponding value is the
+    largest of the three") is valid because the two conditions are mutually exclusive and the failing
+    one gives the needed third inequality.'
+  suggested_fix: none required
+  style_observations: (1) The "at most one active constraint" step says x +- eps d is in S "for small
+    eps" without saying why the inactive constraints stay satisfied (they are strict and finitely many);
+    a supervisor might want that half-sentence. (2) It cites the "fundamental theorem of linear programming"
+    (maximum at an extreme point of a bounded polyhedron), which is in the IB schedule, so acceptable;
+    an alternative that avoids citing it is an explicit dual certificate in each regime (e.g. c1x1+c2x2
+    = y1(x1+4x2)+y2(3x1+7x2) with y1=(3c2-7c1)/5, y2=(4c1-c2)/5 >= 0 in the middle regime). (3) Could
+    note that at the boundary ratios the maximum is attained along a whole edge; not required by the question.
+  independence: none. Only the packet and the printed page were read before both rework files were written;
+    the stored solution.tex was read afterwards.
+- id: IB/2009/P2/q9H
+  verdict: agree
+  transcription: ok (text matches printed page 5 of private/raw/tripos/IB/2009/P2.pdf word for word; figures/sewage-network.png
+    matches the printed diagram in all capacities, arrowheads and plant numbers, checked at 300 dpi)
+  rework: rework/IB_2009_P2_q9H.md
+  check: rework/IB_2009_P2_q9H_check.py
+  check_exit: 0
+  verdict_file: rework/IB_2009_P2_q9H_verdict.yaml
+  details: 'Same model, same value and same example assignment as the blind rework: maximum 62 (cut of
+    the four plant-to-sea arcs, 16+20+14+12), attained by the identical flow L->A 6, L->C 9, M->A 7, M->B
+    7, M->C 8, M->D 3, R->B 11, R->D 11, C->A 3, D->B 2, giving towns 15/25/22. The stored solution also
+    characterises all optimal splits as l+m+r=62, l<=15, m<=30, r<=22 (triangle with vertices (10,30,22),
+    (15,25,22), (15,30,17)), exactly matching my rework. I verified its two vertex flows by hand: (10,30,22):
+    A 6+7+3=16, B 7+11+2=20, C 4+10+3-3=14, D 6+11-3-2=12; (15,30,17): A 6+7+3=16, B 7+11+2=20, C 9+10-3-2=14,
+    D 6+6+2-2=12. All within pipe capacities. (My vertex flow for (15,30,17) differs, using C->A 5, A->B
+    2, but both are valid.)'
+  suggested_fix: none required
+  style_observations: (1) The modelling assumption that a plant's capacity limits only the plant-to-sea
+    (treatment) arc and not sewage passing through it is used implicitly; one sentence citing the question's
+    "may be immediately pumped to another plant" would make it explicit. (2) "Since the value of any flow
+    is at most the capacity of any cut" is cited, not proved; at IB level this is standard bookwork and
+    here the bound is immediate (all handled sewage crosses the four sea arcs). (3) The vertex flows are
+    given as "every pipe leaving a town at full capacity, with the following exceptions", which is compact
+    but makes the reader reconstruct the full flow; listing the full flow would be clearer. Methods are
+    within the IB Optimisation schedule (max-flow/min-cut).
+  independence: Before freezing the rework I opened the question figure tripos/IB/2009/P2/q9H/figures/sewage-network.png,
+    which the packet explicitly lists as openable; it is a crop of the printed diagram and contains no
+    solution content. Nothing else in the unit folder was opened before both rework files were written.
+- id: IB/2002/P4/q5H
+  verdict: agree
+  transcription: ok
+  rework: rework/IB_2002_P4_q5H.md
+  check: rework/IB_2002_P4_q5H_check.py
+  check_exit: 0
+  verdict_file: rework/IB_2002_P4_q5H_verdict.yaml
+  details: Stored solution.tex gives correct definitions of flow, maximal flow, cut and capacity (capacity
+    c_ij on every ordered pair, 0 for non-arcs), states the theorem, and proves it by (1) summing conservation
+    over S to get v = flow(S->Sbar) - flow(Sbar->S) <= C(S), (2) existence of a maximal flow by compactness,
+    (3) the set S of vertices reachable by augmenting paths at a maximal flow excludes t (augmentation
+    argument, with the forward/backward ambiguity resolved and "no variable changed twice" justified via
+    distinct vertices), and has saturated forward / empty backward arcs, so C(S) = v. Same argument and
+    conclusion as my rework; every step justified.
+  suggested_fix: none
+  style_observations: Within the IB Optimisation schedule (Ford-Fulkerson / augmenting paths). The compactness
+    argument for existence of a maximal flow is a welcome step a supervisor would want for real capacities.
+    Notation (x_ij, c_ij, C(S), S-bar) is standard. Could optionally remark that the proof yields the
+    Ford-Fulkerson algorithm, but this is not required by the question.
+  independence: none (only the packet and the printed page were read before my rework was written)
+- id: IB/2019/P3/q21H
+  verdict: agree
+  transcription: ok
+  rework: rework/IB_2019_P3_q21H.md
+  check: rework/IB_2019_P3_q21H_check.py
+  check_exit: 0
+  verdict_file: rework/IB_2019_P3_q21H_verdict.yaml
+  details: (a) Definition of basic / basic feasible solution is the standard one (support inside a set
+    B of m independent columns, plus x >= 0). Using "every m columns independent" the solution shows BFS
+    = points of X(b) with at most m non-zero entries; BFS => extreme via y_i = z_i = 0 off B and independence
+    of A_B; extreme => BFS by contrapositive (|P| > m gives w != 0, supp w in P, Aw = 0, and x = (x+eps
+    w)/2 + (x-eps w)/2 with eps chosen so both are feasible). Correct and complete; matches my rework.
+    (b) Same two pivots (x3 in / z3 out, then x2 in / z2 out) and same tableaux, verified entry by entry
+    against my exact-rational simplex; maximum 16 attained uniquely at (0, 1/5, 11/5), uniqueness justified
+    from the final pay-off row 16 - 7x1 - 2z2 - 3z3. Matches my rework (dual y = (0,2,3) also certifies
+    16).
+  suggested_fix: none
+  style_observations: Within the schedule. Pay-off row convention (last entry = minus current value) is
+    stated explicitly, which avoids the usual sign confusion. The solution does not mention that row independence
+    and non-degeneracy are not needed for (a); it does note the exactly-m consequence. Optionally one
+    could state the optimal dual (0,2,3) as a certificate, but this is not asked.
+  independence: none (only the packet and the printed page were read before my rework was written)
+- id: IB/2010/P4/q20E
+  verdict: agree
+  transcription: ok
+  rework: rework/IB_2010_P4_q20E.md
+  check: rework/IB_2010_P4_q20E_check.py
+  check_exit: 0
+  verdict_file: rework/IB_2010_P4_q20E_verdict.yaml
+  details: Stored solution gives the same LP (profit = revenue, no syrup costs given), maximum 51/2 (GBP
+    25.50) and the same complete optimal set y = 0, z = 51/2 - x, 0 <= x <= 37/4, with vertices (0,0,51/2)
+    and (37/4,0,65/4). I re-derived the Phase I pivot (z enters, u leaves; ratios 44, 51/2, 6) and the
+    Phase II pivot (t enters, s2 leaves; ratios 76, 39) by hand; all tableau entries are correct, and
+    the stored check.py (which re-verifies the tableaux exactly) prints PASS. The optimality argument
+    from the final objective row f = 51/2 - y/2 - s2/2 is valid for all solutions of the equality constraints,
+    so the characterisation of the optimal face is rigorous, not just a statement about vertices.
+  suggested_fix: none
+  style_observations: Two-phase simplex is squarely in the IB Optimisation schedule. Phase I chooses z
+    (coefficient 2) rather than x (largest coefficient 4); this is legitimate (any positive entry may
+    enter) and gives a shorter route. The answer is stated in continuous kilograms, which matches the
+    question; no mention of integrality is needed. Optionally, a one-line dual certificate (multiplier
+    1/2 on B) would make the optimum checkable at a glance, but it is not required.
+  independence: none. Before freezing the rework I opened only the packet, the rendered page 12 and the
+    packet-listed figure figures/sugar-production.png; no solution, comparison, check or meta file. File
+    names visible in the shared rework/ directory listing (other units) were not opened.
+- id: IB/2007/P1/q8C
+  verdict: agree
+  transcription: ok
+  rework: rework/IB_2007_P1_q8C.md
+  check: rework/IB_2007_P1_q8C_check.py
+  check_exit: 0
+  verdict_file: rework/IB_2007_P1_q8C_verdict.yaml
+  details: 'Same statement (finite non-negative capacities; maximum attained and equal to minimum cut
+    capacity) and the same three-step proof as my rework: (1) summing conservation over S gives v = x(S,S-bar)
+    - x(S-bar,S) <= C(S); (2) existence of a maximal flow by compactness of the non-empty closed bounded
+    feasible set and continuity of v; (3) the reachable set S via unsaturated forward / positive backward
+    steps excludes the sink (else augment by epsilon > 0 along a path with distinct vertices, each arc
+    altered once, capacity bounds and conservation preserved, value raised by epsilon), and all cut arcs
+    are saturated forward and empty backward, so v = C(S). I checked the sign bookkeeping of the augmentation
+    ("each step i->j raises net outflow of i by epsilon and lowers that of j") for both forward and backward
+    steps and it is correct; antiparallel arcs are handled because each step alters only one of x_ij,
+    x_ji and the vertices are distinct. No gap found. The stored check.py was not re-run in full, but
+    it is a sanity check only; my own check (300 random networks) also agrees.'
+  suggested_fix: none
+  style_observations: Within the IB schedule (max-flow min-cut via augmenting paths). Existence of a maximum
+    flow by compactness is stated briefly ("closed and bounded"); a supervisor might like the one-word
+    reason that the constraints are non-strict linear (in)equalities, but this is not a mark-losing omission.
+    The word "recursively" for the definition of S is immediately clarified as reachability, which is
+    fine. Optionally, a remark that Step 3 gives the Ford-Fulkerson optimality criterion (no augmenting
+    path iff maximal) would connect to the algorithm, but the question does not ask for it.
+  independence: none. Before freezing the rework I opened only the packet and the rendered page 3. File
+    names visible in the shared rework/ directory listing (other units) were not opened.
+- id: IB/2025/P4/q18H
+  verdict: agree
+  transcription: ok
+  rework: rework/IB_2025_P4_q18H.md
+  check: rework/IB_2025_P4_q18H_check.py
+  check_exit: 0
+  verdict_file: rework/IB_2025_P4_q18H_verdict.yaml
+  details: 'The stored solution matches the blind rework in every part. (a) Dual: max sum lambda_i s_i
+    + sum mu_j d_j s.t. lambda_i + mu_j <= c_ij, free. Optimality = primal feasibility + complementary
+    slackness against an optimal dual; sufficiency via weak duality, necessity via LP strong duality.
+    (b) exactly m+n-1, with a proof that the rank is m+n-1 and that bases are spanning trees. (c) NW corner
+    rule (justifies that a row and a column are exhausted together only at (m,n)), u-v duals along the
+    tree, reduced-cost test, cycle pivot with the cost change theta*cbar_pq derived, theta>0 and a unique
+    leaving cell from non-degeneracy, termination by strict decrease over finitely many BFSs. (d) integrality
+    preserved by the NW rule and by every pivot. I found no wrong result, invalid step or unanswered part.'
+  suggested_fix: none required
+  style_observations: Within the IB Optimisation schedule (Lagrangian duality, transportation algorithm).
+    In (a), necessity cites "the strong duality theorem of linear programming" without proof. That is
+    acceptable bookwork, though the algorithm in (c) could be noted as proving it constructively here.
+    (d) depends on the algorithm and hence on the non-degeneracy assumption. That assumption is given,
+    so the proof is fine; the leaf-peeling argument that every BFS is integral would also remove the dependence.
+    Notation (lambda, mu, cbar) is standard.
+  independence: none. Both rework .md files were written and frozen before I opened anything in the unit
+    folders. Before freezing I read only the packet and the rendered source page.
+- id: IB/2005/P1/q8D
+  verdict: agree
+  transcription: ok
+  rework: rework/IB_2005_P1_q8D.md
+  check: rework/IB_2005_P1_q8D_check.py
+  check_exit: 0
+  verdict_file: rework/IB_2005_P1_q8D_verdict.yaml
+  details: The stored dual (max sum lambda_i a_i + sum mu_j b_j s.t. lambda_i + mu_j <= c_ij, lambda,
+    mu free), derived by the Lagrangian, matches the rework. The optimality conditions (primal feasibility,
+    dual feasibility, complementary slackness (c_ij - lambda_i - mu_j) x_ij = 0) are stated as necessary
+    and sufficient. Sufficiency is proved by the weak-duality identity, and necessity by LP strong duality
+    applied to the given optimal x. The argument is valid and complete for the question.
+  suggested_fix: none required
+  style_observations: Standard IB Optimisation bookwork. Strong duality for LP is cited, not proved, which
+    is normal for a short Section I question. The solution could note that one constraint is redundant
+    (sum a_i = sum b_j), so the dual is invariant under (lambda_i + t, mu_j - t); a supervisor would not
+    insist. No methods outside the schedule.
+  independence: none. Both rework .md files were written and frozen before I opened anything in the unit
+    folders. Before freezing I read only the packet and the rendered source page.
+- id: IB/2004/P4/q20G
+  verdict: agree
+  transcription: ok
+  rework: rework/IB_2004_P4_q20G.md
+  check: rework/IB_2004_P4_q20G_check.py
+  check_exit: 0
+  verdict_file: rework/IB_2004_P4_q20G_verdict.yaml
+  details: 'Same results as the blind rework: maximum n^(1-c) attained only at (1/n,...,1/n), shown by
+    Lagrangian sufficiency with lambda* = c n^(1-c), uniqueness from the unique maximiser of phi(t) =
+    t^c - lambda t on [0,inf); minimum 1 attained exactly at the n vertices e_k, from t^c >= t on [0,1]
+    with equality only at t in {0,1}. The case n = 1 is covered. The argument is complete and valid. Stored
+    check.py runs and passes.'
+  suggested_fix: none
+  style_observations: Method (Lagrangian sufficiency plus an elementary inequality) is squarely within
+    the IB Optimisation schedule. The phrase "phi is strictly increasing on [0,t*]" relies on phi' being
+    positive on (0,t*) and continuity at 0; this is implicit but clear. No non-standard notation.
+  independence: none
+- id: IB/2012/P3/q21H
+  verdict: agree
+  transcription: ok
+  rework: rework/IB_2012_P3_q21H.md
+  check: rework/IB_2012_P3_q21H_check.py
+  check_exit: 0
+  verdict_file: rework/IB_2012_P3_q21H_verdict.yaml
+  details: Same results as the blind rework. (i) BFS A (identity) and B (x12=x23=x31=1), x = (A+B)/2 so
+    the cheaper is at least as good as x; both degenerate (6 basic variables with slacks, only 3 positive).
+    The extreme-point argument for A is correct (off-diagonal entries forced to 0 by nonnegativity, then
+    row >= 1 and column <= 1 force u_ii = 1). (ii) Lagrangian with slacks z, y and multipliers lambda_i,
+    -mu_j gives D exactly; removing sign constraints leaves the optimal value unchanged by the shift (lambda+k,
+    mu+k); weak duality transferred to D' via the shift is valid; the iff uses strong duality and mu_j
+    = lambda_j - c_jj in one direction and weak duality in the other. All valid. Stored check.py runs
+    and passes.
+  suggested_fix: none
+  style_observations: (i) "We check that A is basic, that is, an extreme point" uses the equivalence of
+    basic feasible solutions and extreme points without stating it as a quoted LP fact; since the question
+    asks that facts be stated, a supervisor might prefer an explicit statement, or a direct basis check
+    (e.g. basis {x11,x22,x33,y1,y2,y3} with independent columns). The observation that every feasible
+    point has all row and column sums equal to 1 (total mass squeezed between 3 and 3) is not made; it
+    is not needed for the argument but would clarify why the sign constraints are irrelevant. All methods
+    are within the IB Optimisation schedule.
+  independence: none
+- id: IB/2017/P3/q21H
+  verdict: agree
+  transcription: ok
+  rework: rework/IB_2017_P3_q21H.md
+  check: rework/IB_2017_P3_q21H_check.py
+  check_exit: 0
+  verdict_file: rework/IB_2017_P3_q21H_verdict.yaml
+  details: Stored solution gives value 0 in (b) via p^T A p = 0 and the minimax theorem (stated in (a)),
+    the correct payoff matrix (0 diagonal, +1 sub-diagonal, -1 super-diagonal, -2 below, +2 above), n=3
+    value 0 with (1/4,1/2,1/4) for both players, and for all n>=3 value 0 with (1/4,1/2,1/4,0,...,0) for
+    both players, verified directly via (p^T A)_j = 0,0,0,5/4,2,...,2. All results and the optimality
+    criterion (p^T A >= 0 iff optimal when v=0; Ap = -(p^T A)^T <= 0 for player II) match the blind rework
+    exactly. The row-domination remark is correct (row 1 >= row i for i>=4 entrywise) and is used only
+    heuristically before a direct check.
+  suggested_fix: none required
+  style_observations: 'Within the schedule (minimax theorem, dominance, antisymmetric games). Optional
+    additions a supervisor might like: note that the max/min in (a) are attained (continuous function
+    on a compact simplex, or via LP); in the n=3 case the stored text solves p^T A = 0 rather than the
+    inequalities p^T A >= 0, which suffices to exhibit an optimal strategy but does not show uniqueness
+    (uniqueness is not asked; the rework shows the strategy is in fact unique for every n by complementary
+    slackness).'
+  independence: none (only the packet and the printed page were read before both reworks were frozen)
+- id: IB/2017/P1/q8H
+  verdict: agree
+  transcription: ok
+  rework: rework/IB_2017_P1_q8H.md
+  check: rework/IB_2017_P1_q8H_check.py
+  check_exit: 0
+  verdict_file: rework/IB_2017_P1_q8H_verdict.yaml
+  details: Stored simplex tableaux are identical to the rework (x2 enters, z1 leaves, ratio 10<15; final
+    row -1,0,-3,-2,0 | -20), optimum (0,10,0) with value 20. Perturbation argument (reduced costs independent
+    of b; B^{-1}b = (10-Delta, 5) >= 0 on [0,10]) gives new optimal value 20-2*Delta at (0,10-Delta,0),
+    matching the rework and the exact/scipy checks.
+  suggested_fix: none required
+  style_observations: Standard simplex and sensitivity analysis, within the schedule. Could optionally
+    mention the shadow prices (2,0) as a cross-check (-Delta*(2+0)), and that the optimum is unique since
+    the non-basic reduced costs are strictly negative. No skipped steps a supervisor would mark down.
+  independence: none (only the packet and the printed page were read before both reworks were frozen)
+- id: IB/2008/P4/q20H
+  verdict: agree
+  transcription: ok (question.tex identical to the packet; packet matches page 11 of private/raw/tripos/IB/2008/P4.pdf
+    word for word)
+  rework: rework/IB_2008_P4_q20H.md
+  check: rework/IB_2008_P4_q20H_check.py
+  check_exit: 0
+  verdict_file: rework/IB_2008_P4_q20H_verdict.yaml
+  details: 'Same results as the blind rework: K = alpha b/(alpha+beta), L = beta b/(w(alpha+beta)), phi(b)
+    = alpha^alpha beta^beta w^(-beta) (alpha+beta)^(-(alpha+beta)) b^(alpha+beta), lambda(b) = (alpha+beta)
+    phi(b)/b = phi''(b). Part (i) proof (unconstrained maximum of the Lagrangian at xbar gives vanishing
+    gradient; chain rule on f(xbar(b)) and g_k(xbar(b)) = b_k) is identical in substance to mine and valid.
+    Part (ii) optimality is established rigorously (compact segment, maximiser interior since f=0 at endpoints,
+    Lagrange multiplier theorem with constraint gradient (1,w) != 0, unique stationary point). The Hessian
+    determinant alpha beta (1-alpha-beta) K^(2alpha-2) L^(2beta-2) is correct, and the discussion that
+    the sup hypothesis of (i) holds iff alpha+beta <= 1 (sup = +infinity otherwise) matches my independent
+    finding.'
+  suggested_fix: none required
+  style_observations: Optimality in (ii) rests on the Lagrange multiplier (necessity) theorem plus compactness,
+    which is Analysis/IA Vector Calculus material rather than the IB Optimisation Lagrangian sufficiency
+    theorem; the question's "by casting the problem in Lagrangian form" is satisfied, but a supervisor
+    might prefer sufficiency applied to the log objective alpha log K + beta log L + mu(b - K - wL) (strictly
+    concave for all alpha, beta, giving mu = (alpha+beta)/b), which avoids the alpha+beta > 1 failure.
+    Optional addition only. Notation (Lambda for the Lagrangian, bar K, bar L) is clear and standard.
+  independence: none (Phase A used only the packet and the rendered source page; stored solution.tex,
+    comparison.md and question.tex were opened only after both rework files were written)
+- id: IB/2011/P1/q8H
+  verdict: agree
+  transcription: ok (question.tex identical to the packet; packet matches page 5 of private/raw/tripos/IB/2011/P1.pdf
+    word for word)
+  rework: rework/IB_2011_P1_q8H.md
+  check: rework/IB_2011_P1_q8H_check.py
+  check_exit: 0
+  verdict_file: rework/IB_2011_P1_q8H_verdict.yaml
+  details: 'Same results as the blind rework: (i) c^T x <= (Ax)^T y <= b^T y from the sign conditions;
+    (ii) maximum 12, certified by primal x* = (2,0,0) and dual y* = (0,2), both feasible with value 12,
+    via the stated and proved consequence of weak duality. Dual is written down correctly. Complementary
+    slackness is used only heuristically ("suggests") to find y*, and the certificate is then verified
+    directly, so the argument does not depend on an unproved result.'
+  suggested_fix: none required
+  style_observations: Methods are within schedule (weak duality, complementary slackness). The solution
+    does not describe the full optimal set (segment from (2,0,0) to (0,3/2,0)); the question asks only
+    for the maximum value, so this is optional. A simplex tableau would be an equally acceptable route;
+    the certificate approach is shorter and complete.
+  independence: none (Phase A used only the packet and the rendered source page; stored solution.tex,
+    comparison.md and question.tex were opened only after both rework files were written)
+- id: IB/2017/P4/q20H
+  verdict: agree
+  transcription: ok
+  rework: rework/IB_2017_P4_q20H.md
+  check: rework/IB_2017_P4_q20H_check.py
+  check_exit: 0
+  verdict_file: rework/IB_2017_P4_q20H_verdict.yaml
+  details: 'Stored solution reaches the same flow (identical arc values), the same minimum cut and the
+    same capacity 19, via a different but valid order of augmenting paths (all spare capacities quoted
+    in (c) re-verified by hand: s->c->e->t has min(5,6,8)=5, s->b->c->d->t min(4,7,2,5)=2, s->b->c->e->t
+    min(2,5,1,3)=1). Termination argument (all arcs leaving {s,a,b,c} saturated, no arc enters it) is
+    correct. (d) counterexample identical to mine and correctly justified by the cut S={s}. Stored check.py
+    re-run: PASS.'
+  suggested_fix: none required
+  style_observations: (b) asserts in step 3 that the flow is maximal when t is not labelled without the
+    one-line weak-duality argument (v = flow out of S minus flow into S <= C(S)); the question only asks
+    to describe and state, so this is acceptable, but a supervisor might like the reason given. (d) could
+    add the positive statement that the increase is always at least eps (each cut gains eps times its
+    number of forward arcs, at least one) and, as an illustration, that in the (c) network the increase
+    is 4 eps for eps <= 1. All methods within the schedule.
+  independence: none before freezing the rework; I saw only the rework file names of other units in the
+    rework/ directory listing (not their contents).
+- id: IB/2005/P3/q20D
+  verdict: agree
+  transcription: ok
+  rework: rework/IB_2005_P3_q20D.md
+  check: rework/IB_2005_P3_q20D_check.py
+  check_exit: 0
+  verdict_file: rework/IB_2005_P3_q20D_verdict.yaml
+  details: 'Both intermediate tableaux, the optimum, the dual (derived via the Lagrangian; signs re-checked),
+    the dual optimum and the three conditions in (c) coincide exactly with my blind rework. The (c) argument
+    (y* stays dual feasible; optimal iff a complementary primal-feasible x exists; y*>0 forces Ax=b+eps;
+    A invertible) gives both necessity (via strong duality) and sufficiency (via complementary slackness
+    / weak duality). Stored check.py re-run: PASS.'
+  suggested_fix: none required
+  style_observations: (c) invokes "strong duality and complementary slackness" for the iff in one sentence;
+    a supervisor might want the necessity direction spelled out (dual optimum finite => primal optimum
+    exists with equal value => complementary slackness). (a) could remark that the optimum is unique because
+    all non-basic reduced costs are strictly negative. Lagrangian derivation of the dual is within the
+    schedule. Notation lambda for dual variables is standard.
+  independence: none before freezing the rework; I saw only the rework file names of other units in the
+    rework/ directory listing (not their contents).
+- id: IB/2026/P4/q18H
+  verdict: agree
+  transcription: ok
+  rework: rework/IB_2026_P4_q18H.md
+  check: rework/IB_2026_P4_q18H_check.py
+  check_exit: 0
+  verdict_file: rework/IB_2026_P4_q18H_verdict.yaml
+  details: Every part matches the blind rework. (i) Standard definition of an extreme point. (ii) y=(u,v),
+    c=1_{2n}, M=(A -A), a=b, x*=u*-v*, with both directions of the equivalence proved via x->(x^+,x^-)
+    and |u_i-v_i|<=u_i+v_i. (iii) The extreme-point lemma (independent support columns, so |S|<=m) is
+    proved by the y±εw perturbation rather than cited, and the support of x* is correctly bounded by |S|.
+    (iv) The reduction b=A x̂, with x̂ optimal for (*) by γ>0, avoids any new existence question. I found
+    no gaps.
+  suggested_fix: none
+  style_observations: 'Within the IB Optimisation schedule (LP standard form, extreme points/basic feasible
+    solutions). The extreme-point/support lemma is proved in full, which is what a supervisor would expect.
+    One optional remark would help: the columns A_i and -A_i are dependent, so at most one of u*_i, v*_i
+    is positive. The b=0 / empty-support case is handled only implicitly (|S|=0<=m), which is acceptable.'
+  independence: none. Before freezing the rework I read only the packet and the rendered page 13 of P4.pdf.
+    I opened solution.tex, comparison.md and question.tex only after rework/IB_2026_P4_q18H.md was written.

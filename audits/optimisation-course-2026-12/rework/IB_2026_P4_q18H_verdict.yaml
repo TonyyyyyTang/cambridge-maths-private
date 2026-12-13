@@ -1,0 +1,23 @@
+id: IB/2026/P4/q18H
+verdict: agree
+auditor: Claude Opus 5.5 fresh auditor subagent (blind rework 2026-12-13)
+transcription: ok
+details: >-
+  Every part matches the blind rework. (i) Standard definition of an extreme point.
+  (ii) y=(u,v), c=1_{2n}, M=(A -A), a=b, x*=u*-v*, with both directions of the
+  equivalence proved via x->(x^+,x^-) and |u_i-v_i|<=u_i+v_i. (iii) The extreme-point
+  lemma (independent support columns, so |S|<=m) is proved by the y±εw perturbation
+  rather than cited, and the support of x* is correctly bounded by |S|. (iv) The
+  reduction b=A x̂, with x̂ optimal for (*) by γ>0, avoids any new existence
+  question. I found no gaps.
+suggested_fix: none
+style_observations: >-
+  Within the IB Optimisation schedule (LP standard form, extreme points/basic
+  feasible solutions). The extreme-point/support lemma is proved in full, which is
+  what a supervisor would expect. One optional remark would help: the columns A_i and
+  -A_i are dependent, so at most one of u*_i, v*_i is positive. The b=0 / empty-support
+  case is handled only implicitly (|S|=0<=m), which is acceptable.
+independence: >-
+  none. Before freezing the rework I read only the packet and the rendered page 13 of
+  P4.pdf. I opened solution.tex, comparison.md and question.tex only after
+  rework/IB_2026_P4_q18H.md was written.

@@ -1,0 +1,18 @@
+id: IB/2005/P1/q8D
+verdict: agree
+transcription: ok
+details: >-
+  The stored dual (max sum lambda_i a_i + sum mu_j b_j s.t. lambda_i + mu_j <= c_ij, lambda, mu free),
+  derived by the Lagrangian, matches the rework. The optimality conditions (primal feasibility,
+  dual feasibility, complementary slackness (c_ij - lambda_i - mu_j) x_ij = 0) are stated as
+  necessary and sufficient. Sufficiency is proved by the weak-duality identity, and necessity by LP
+  strong duality applied to the given optimal x. The argument is valid and complete for the question.
+suggested_fix: none required
+style_observations: >-
+  Standard IB Optimisation bookwork. Strong duality for LP is cited, not proved, which is normal for a
+  short Section I question. The solution could note that one constraint is redundant
+  (sum a_i = sum b_j), so the dual is invariant under (lambda_i + t, mu_j - t); a supervisor would not
+  insist. No methods outside the schedule.
+independence: >-
+  none. Both rework .md files were written and frozen before I opened anything in the unit folders.
+  Before freezing I read only the packet and the rendered source page.

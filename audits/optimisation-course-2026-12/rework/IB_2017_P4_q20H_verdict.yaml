@@ -1,0 +1,23 @@
+id: IB/2017/P4/q20H
+verdict: agree
+transcription: ok
+auditor: Claude Opus 5.5 fresh auditor subagent (blind rework then comparison), 2026-12-13
+rework_results:
+  c: "max flow 19; flow sa=6 sc=5 sb=8 ad=6 ca=0 cd=2 bc=3 ce=6 be=5 ed=0 dt=8 et=11; unique min cut S={s,a,b,c} (arcs ad,cd,ce,be), capacity 19"
+  d: "No; two disjoint unit paths give +2 eps; in general the increase is >= eps (when t is reachable from s)"
+details: >-
+  Stored solution reaches the same flow (identical arc values), the same minimum cut and the same capacity 19,
+  via a different but valid order of augmenting paths (all spare capacities quoted in (c) re-verified by hand:
+  s->c->e->t has min(5,6,8)=5, s->b->c->d->t min(4,7,2,5)=2, s->b->c->e->t min(2,5,1,3)=1).
+  Termination argument (all arcs leaving {s,a,b,c} saturated, no arc enters it) is correct. (d) counterexample
+  identical to mine and correctly justified by the cut S={s}. Stored check.py re-run: PASS.
+suggested_fix: none required
+style_observations: >-
+  (b) asserts in step 3 that the flow is maximal when t is not labelled without the one-line weak-duality
+  argument (v = flow out of S minus flow into S <= C(S)); the question only asks to describe and state, so this is
+  acceptable, but a supervisor might like the reason given. (d) could add the positive statement that the increase
+  is always at least eps (each cut gains eps times its number of forward arcs, at least one) and, as an
+  illustration, that in the (c) network the increase is 4 eps for eps <= 1. All methods within the schedule.
+independence: >-
+  none before freezing the rework; I saw only the rework file names of other units in the rework/ directory listing
+  (not their contents).

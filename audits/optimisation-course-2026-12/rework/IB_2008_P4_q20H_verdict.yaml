@@ -1,0 +1,25 @@
+id: IB/2008/P4/q20H
+verdict: agree
+auditor: Claude Opus 5.5 fresh auditor subagent (did not write the stored solutions), 2026-12-13
+transcription: ok (question.tex identical to the packet; packet matches page 11 of private/raw/tripos/IB/2008/P4.pdf word for word)
+details: >-
+  Same results as the blind rework: K = alpha b/(alpha+beta), L = beta b/(w(alpha+beta)),
+  phi(b) = alpha^alpha beta^beta w^(-beta) (alpha+beta)^(-(alpha+beta)) b^(alpha+beta),
+  lambda(b) = (alpha+beta) phi(b)/b = phi'(b). Part (i) proof (unconstrained maximum of the
+  Lagrangian at xbar gives vanishing gradient; chain rule on f(xbar(b)) and g_k(xbar(b)) = b_k)
+  is identical in substance to mine and valid. Part (ii) optimality is established rigorously
+  (compact segment, maximiser interior since f=0 at endpoints, Lagrange multiplier theorem with
+  constraint gradient (1,w) != 0, unique stationary point). The Hessian determinant
+  alpha beta (1-alpha-beta) K^(2alpha-2) L^(2beta-2) is correct, and the discussion that the
+  sup hypothesis of (i) holds iff alpha+beta <= 1 (sup = +infinity otherwise) matches my
+  independent finding.
+suggested_fix: none required
+style_observations: >-
+  Optimality in (ii) rests on the Lagrange multiplier (necessity) theorem plus compactness,
+  which is Analysis/IA Vector Calculus material rather than the IB Optimisation Lagrangian
+  sufficiency theorem; the question's "by casting the problem in Lagrangian form" is satisfied,
+  but a supervisor might prefer sufficiency applied to the log objective
+  alpha log K + beta log L + mu(b - K - wL) (strictly concave for all alpha, beta, giving
+  mu = (alpha+beta)/b), which avoids the alpha+beta > 1 failure. Optional addition only.
+  Notation (Lambda for the Lagrangian, bar K, bar L) is clear and standard.
+independence: none (Phase A used only the packet and the rendered source page; stored solution.tex, comparison.md and question.tex were opened only after both rework files were written)

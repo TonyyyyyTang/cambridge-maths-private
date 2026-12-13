@@ -1,0 +1,20 @@
+id: IB/2019/P3/q21H
+verdict: agree
+auditor: Claude Opus 5.5 fresh auditor subagent, 2026-12-13 (blind rework frozen before reading solution.tex)
+transcription: ok
+details: >-
+  (a) Definition of basic / basic feasible solution is the standard one (support inside a set B of m
+  independent columns, plus x >= 0). Using "every m columns independent" the solution shows BFS = points of
+  X(b) with at most m non-zero entries; BFS => extreme via y_i = z_i = 0 off B and independence of A_B;
+  extreme => BFS by contrapositive (|P| > m gives w != 0, supp w in P, Aw = 0, and x = (x+eps w)/2 +
+  (x-eps w)/2 with eps chosen so both are feasible). Correct and complete; matches my rework.
+  (b) Same two pivots (x3 in / z3 out, then x2 in / z2 out) and same tableaux, verified entry by entry against
+  my exact-rational simplex; maximum 16 attained uniquely at (0, 1/5, 11/5), uniqueness justified from the
+  final pay-off row 16 - 7x1 - 2z2 - 3z3. Matches my rework (dual y = (0,2,3) also certifies 16).
+suggested_fix: none
+style_observations: >-
+  Within the schedule. Pay-off row convention (last entry = minus current value) is stated explicitly,
+  which avoids the usual sign confusion. The solution does not mention that row independence and
+  non-degeneracy are not needed for (a); it does note the exactly-m consequence. Optionally one could state
+  the optimal dual (0,2,3) as a certificate, but this is not asked.
+independence: none (only the packet and the printed page were read before my rework was written)
