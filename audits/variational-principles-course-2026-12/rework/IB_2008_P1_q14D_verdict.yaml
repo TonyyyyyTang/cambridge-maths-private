@@ -1,0 +1,21 @@
+id: IB/2008/P1/q14D
+auditor: Claude Opus 5.5 fresh auditor subagent (v09), 2026-12-13
+verdict: agree
+transcription: ok
+details: >-
+  Same results as the blind rework. The solution gives the EL equation from fixed-endpoint
+  variations, and when f = f(x,y') the first integral f_y' = const. It uses
+  T = int sqrt(1+y'^2)/c dx and y'/(c sqrt(1+y'^2)) = C, and excludes C <= 0 using y2 > y1 and
+  x2 > x1. It then derives k > c(x), dy/dx = c/sqrt(k^2 - c^2) and
+  y2 - y1 = int_{x1}^{x2} c/sqrt(k^2 - c^2) dx. For c = ax, k = a x2 it gives the hypotheses
+  a > 0, 0 < x1, and y' = x/sqrt(x2^2 - x^2). The improper integral from x to x2 gives
+  (y2 - y)^2 = x2^2 - x^2, together with the endpoint consistency condition. The argument is valid.
+suggested_fix: none
+style_observations: >-
+  Within the schedule; the presentation is clear and properly displayed. Small points only. The
+  path is assumed to be a graph y(x), which is natural here because y' > 0. The remark that k = c
+  is allowed at an endpoint correctly covers the vertical tangent at x = x2 in the c = ax case.
+independence: >-
+  none. The rework was written and its check run before this unit's solution.tex, check.py or
+  comparison.md were opened. comparison.md (read only in Phase B) records an earlier
+  Methods-course audit repair, which did not influence the rework.

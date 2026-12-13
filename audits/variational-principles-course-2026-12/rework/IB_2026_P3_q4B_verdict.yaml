@@ -1,0 +1,19 @@
+id: IB/2026/P3/q4B
+auditor: Claude Opus 5.5 fresh auditor subagent (2026-12-13)
+verdict: agree
+transcription: ok (question.tex matches private/raw/tripos/IB/2026/P3.pdf page 3 word for word, including the printed boundary datum u = x^{y})
+details: >
+  Stored solution derives L_u - d/dx(L_{u_x}) - d/dy(L_{u_y}) = 0 in D with u = 1 on C via
+  variations vanishing on C, the divergence theorem and the fundamental lemma, and for
+  L = u^2 + u_x u_y obtains 2u - 2u_xy = 0, i.e. u_xy = u in D with u = x^y on C. This
+  matches the blind rework exactly; the argument is valid (Dirichlet data force eta = 0 on C,
+  boundary term vanishes, mixed partials commute for C^2 u). The bracketed sketch of the
+  fundamental lemma is adequate for the level.
+suggested_fix: none required
+style_observations: >
+  Within schedule. Optional: a one-line remark that the printed datum x^y is not real-valued
+  on the part of C with x < 0 (and is 0^{-1} at (0,-1)), so the boundary-value problem is
+  ill-posed as printed (likely a misprint), although the requested Euler-Lagrange equation is
+  unaffected. The fundamental-lemma proof could name an explicit C^2 bump such as
+  (delta^2 - rho^2)^3, but this is cosmetic.
+independence: none (only the packet and the printed page were read before the rework was frozen)

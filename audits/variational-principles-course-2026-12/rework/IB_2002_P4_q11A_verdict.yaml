@@ -1,0 +1,39 @@
+id: IB/2002/P4/q11A
+verdict: minor
+auditor: Claude Opus 5.5 fresh auditor subagent, 2026-12-13
+transcription: ok
+rework_answers:
+  euler_lagrange: "f_y - (f_{y'})' + (f_{y''})'' = 0"
+  reduced_equation: "(x^4 y'')'' = 0, general solution y = A/x + B/x^2 + Cx + D on (0,1]"
+  solution: "y = x + 1/x"
+details: >-
+  Results agree exactly (same EL analogue, same reduction using 4y^2y' =
+  (4y^3/3)', same general solution, same constants, y = x + 1/x, and the same
+  observation that the functional diverges at 0 on this extremal, which my
+  check also found: integrand 4(x^2+1-x^{-4}), int_eps^1 -> -infinity).
+  The only weakness is the derivation, which the question explicitly asks for
+  ("Derive an analogue of the Euler-Lagrange equation") and which is bookwork
+  worth a large share of the marks in a Section II question. The stored
+  solution compresses it to one sentence: "integrate ... by parts once for the
+  middle term and twice for the last. Boundary terms vanish, and the
+  fundamental lemma gives f_y-(f_{y'})'+(f_{y''})''=0." The boundary terms
+  [f_{y'}h]_a^b, [f_{y''}h']_a^b and [(f_{y''})'h]_a^b are never written, so
+  it is not shown that exactly the four conditions h(a)=h'(a)=h(b)=h'(b)=0 are
+  what kill them, and the fundamental lemma is cited rather than proved (for
+  this class of h one needs a bump function with h' also vanishing at the
+  ends, e.g. ((x-x0)^2-d^2)^k with k>=2). Also the step from x^4y''=ux+v to
+  y = A/x^2 + B/x + C + Dx skips the two integrations. A supervisor would mark
+  the derivation down as a sketch, though nothing in it is wrong.
+suggested_fix: >-
+  Write out delta I = int (f_y h + f_{y'} h' + f_{y''} h'') dx, display the two
+  integrations by parts with all boundary terms
+  ([f_{y'} h] + [f_{y''} h'] - [(f_{y''})' h]), state that each vanishes since
+  h = h' = 0 at a and b, and prove (or at least state precisely) the
+  fundamental lemma with a C^2 bump function vanishing with its derivative at
+  the ends. Optionally show y'' = u x^{-3} + v x^{-4} and the two integrations.
+style_observations: >-
+  Terse "proof sketch" register throughout rather than a full written answer.
+  The remark that the equation holds on the interior with compactly supported
+  variations when an endpoint is singular, and the divergence remark, are
+  good additions and within schedule. Notation is standard.
+independence: none. Phase A used only the packet and the rendered source page; no unit files, site/ or other audit files were opened before both rework .md files were written. I saw only the file names in the shared rework/ directory, none of their contents.

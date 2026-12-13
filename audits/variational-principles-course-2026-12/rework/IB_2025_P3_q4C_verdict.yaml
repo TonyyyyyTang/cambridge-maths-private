@@ -1,0 +1,29 @@
+id: IB/2025/P3/q4C
+verdict: agree
+auditor: Claude Opus 5.5 fresh auditor subagent (2026-12-13)
+transcription: ok
+details: >-
+  The stored solution matches the blind rework on every result. EL equations: xddot + omega cos omega t = 0
+  and yddot + y = 0. General solution: x = c1 t + c2 + cos(omega t)/omega (omega != 0), x = c1 t + c2
+  (omega = 0), y = c3 cos t + c4 sin t. Symmetries: x-translation; time translation iff omega = 0 (only
+  discrete period 2 pi/omega otherwise); y-only time translation; Galilean boost; y-shifts by cos t and
+  sin t; y -> -y; time reversal. First integrals: I1 = xdot + sin omega t; H = (xdot^2+ydot^2+y^2)/2 for
+  omega = 0; E_y = (ydot^2+y^2)/2 for all omega; complete time-dependent set I1..I4. The Noether
+  statement is proved inline. Every Noether total-derivative identity I re-derived (boost F = x -
+  cos(omega t)/omega; y-shifts F = y cos t and -y sin t) agrees with the stored text and with SymPy.
+  The completeness argument (every first integral is G(I1..I4), and the t-independent ones for
+  omega != 0 are functions of E_y alone) is valid.
+suggested_fix: none required
+style_observations: >-
+  Thorough, arguably more than the question needs: the complete time-dependent set of integrals and the
+  classification of t-independent integrals go beyond the IB schedule, but are correct and clearly
+  separated. Two optional additions: the modified time-translation divergence symmetry dx = xdot +
+  sin omega t, dy = ydot, whose charge is I1^2/2 + E_y and which explains why an "energy" survives for
+  omega != 0; and the discrete symmetry x -> -x with t -> t + pi/omega. For omega = 0 the text does not
+  say whether the t-independent integrals are exactly the functions of xdot and E_y. That holds only
+  globally: a multivalued local combination arg(ydot + i y) - x/xdot also exists. The text makes no
+  false claim, so this is not a defect.
+independence: >-
+  none. Before freezing the rework I opened only the packet and the rendered page image. Listing the
+  rework/ directory showed other units' filenames, but I opened none of them. I read the stored
+  solution.tex and question.tex only after both rework .md files were written.

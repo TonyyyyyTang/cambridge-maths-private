@@ -1,0 +1,33 @@
+id: IB/2008/P2/q5D
+auditor: Claude Opus 5.5 fresh auditor subagent (2026-12-13)
+verdict: minor
+transcription: ok (question.tex matches private/raw/tripos/IB/2008/P2.pdf page 3 word for word; note the printed heading is "5D Methods", a cataloguing point only)
+details: >
+  Results are correct and agree with the rework (h = 2r, r = sqrt(A/(6 pi)),
+  V_max = 2 pi (A/(6 pi))^{3/2} = A^{3/2}/(3 sqrt(6 pi)) = sqrt(A^3/(54 pi))), and the global
+  maximality argument (V = Ar/2 - pi r^3 on 0 < r < sqrt(A/(2 pi)), zero at both ends,
+  strictly concave) is valid. However the working is compressed to the point a supervisor
+  would mark it down: (1) "The $h$ equation gives $\lambda=r/2$ and the $r$ equation gives
+  $2rh=\lambda(4r+2h)$, hence $h=2r$" never writes the Lagrangian
+  F = pi r^2 h - lambda(2 pi r^2 + 2 pi r h - A) or the h-equation pi r^2 = 2 pi lambda r,
+  and skips the substitution 2rh = 2r^2 + rh => h = 2r; (2) the method description
+  "At a regular constraint point ... the tangent direction is perpendicular to $\nabla g$.
+  Stationarity means it is also perpendicular to $\nabla f$, hence solve ..." does not say
+  why (g is constant along the curve; d/dt f(r(t)) = grad f . r'), nor that in two dimensions
+  two vectors both normal to the tangent are parallel, nor the equivalent unconstrained
+  stationarity of f - lambda g in (x, y, lambda); (3) regularity grad g = (4 pi r + 2 pi h, 2 pi r)
+  != 0 for r > 0 is not checked explicitly; (4) the final volume is left unsimplified.
+  check.py verifies only the eliminated one-variable form, not the Lagrange system itself.
+suggested_fix: >
+  Write F = pi r^2 h - lambda(2 pi r^2 + 2 pi r h - A); state F_r = 2 pi r h - lambda(4 pi r + 2 pi h) = 0,
+  F_h = pi r^2 - 2 pi lambda r = 0; deduce lambda = r/2, then 2 pi r h = 2 pi r^2 + pi r h, h = 2r;
+  constraint 6 pi r^2 = A; V_max = A^{3/2}/(3 sqrt(6 pi)). Expand the method paragraph by one
+  sentence each on why grad g is normal (g constant along the curve) and why grad f is then
+  parallel (2D), mention h = f - lambda g, and note grad g != 0 for r > 0. Optionally extend
+  check.py to solve the Lagrange system with SymPy.
+style_observations: >
+  Within schedule (Lagrange multipliers appear in IB Variational Principles). Very terse
+  single-paragraph style; the Lagrange equations a supervisor expects to see are only named,
+  not written. Final answer should be given in simplified form and stated with h = 2r
+  (height equals diameter).
+independence: none (only the packet and the printed page were read before the rework was frozen)

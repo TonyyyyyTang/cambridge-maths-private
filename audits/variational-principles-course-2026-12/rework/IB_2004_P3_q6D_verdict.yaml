@@ -1,0 +1,28 @@
+id: IB/2004/P3/q6D
+verdict: agree
+auditor: Claude Opus 5.5 fresh auditor subagent, 2026-12-13
+transcription: ok
+rework_answers:
+  first_variation: "delta S = -int_0^T (xddot + omega^2 x) delta x dt, zero at x_c since xddot_c + omega^2 x_c = 0 and x_c(0)=a, x_c(T)=b (needs sin(omega T) != 0)"
+  action: "S[x_c] = [x_c xdot_c / 2]_0^T = omega/(2 sin omega T) * ((a^2+b^2) cos omega T - 2ab)"
+details: >-
+  Stored solution gives the same first variation, the same endpoint velocities
+  omega(b - a cos omega T)/sin omega T and omega(b cos omega T - a)/sin omega T,
+  and the same closed form. The boundary-form step uses the identity
+  (x_c xdot_c)' = xdot_c^2 - omega^2 x_c^2, which is integration by parts in
+  disguise and is valid. Its extra remarks (omega = 0 gives (b-a)^2/(2T);
+  at omega T = m pi solutions exist iff b = (-1)^m a, with zero action) are
+  correct; I verified them by hand (x = a cos wt + c sin wt, [x xdot]_0^T = acw - acw = 0).
+  stored check.py passes the same identities my check confirms.
+suggested_fix: none required.
+style_observations: >-
+  Very terse for a written Tripos answer: it states that x_c solves the
+  oscillator equation and lists the endpoint velocities without displaying
+  xdot_c, xddot_c or x_c(0)=a, x_c(T)=b; it writes delta S = [xdot h] - int ...
+  without saying explicitly that the boundary term vanishes because h(0)=h(T)=0,
+  and does not show where delta S comes from (linear term of S[x+h]-S[x]).
+  The question says "by using integration by parts"; quoting the derivative
+  identity is acceptable but a supervisor might prefer the explicit
+  int xdot^2 = [x xdot] - int x xddot step. The resonance/omega=0 remarks go
+  beyond what is asked (harmless). Everything is within the schedule.
+independence: none. Phase A used only the packet and the rendered source page; no unit files, site/ or other audit files were opened before both rework .md files were written. I did see the file listing of the shared rework/ directory (names of other auditors' files), but opened none of them.

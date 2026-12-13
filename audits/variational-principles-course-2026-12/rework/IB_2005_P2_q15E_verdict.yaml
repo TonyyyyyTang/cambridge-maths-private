@@ -1,0 +1,35 @@
+id: IB/2005/P2/q15E
+auditor: Claude Opus 5.5 fresh auditor subagent (v09), 2026-12-13
+verdict: minor
+transcription: ok
+details: >-
+  All results agree with the blind rework: the EL equation, the first integral F - r'F_r' = 1/k
+  via (F - r'F_r')' = F_z + r'(F_r - dF_r'/dz), r/sqrt(1+r'^2) = 1/k, rr'' = 1 + r'^2,
+  r = k^{-1} cosh kz, R/H = cosh u/u with minimum sinh A at A = coth A, and the uniqueness of A.
+  No result is wrong and no part is unanswered. However, the solution is a two-paragraph sketch in
+  which several steps a supervisor would expect are only asserted.
+  (1) "The Euler–Lagrange equation itself is $rr''=1+r'^2$" is stated without differentiating
+  F_r' = rr'/sqrt(1+r'^2), and the question asks to "find the equation governing the shape".
+  (2) "Combining the two gives $r''=k^2r$ and $r'^2=k^2r^2-1$, hence $r=k^{-1}\cosh(k(z-z_0))$"
+  skips the step from the general solution alpha cosh kz + beta sinh kz to the cosh form. That
+  step needs the first-order equation to give alpha^2 - beta^2 = 1/k^2, and r>0 to give alpha>0.
+  (3) "Equal radii at $z=\pm H$ force $z_0=0$" gives no reason (evenness and strict monotonicity
+  of cosh on [0,inf), with H>0). (4) The EL equation is not derived beyond "integration by parts
+  gives", and the fundamental lemma and the vanishing boundary term are not mentioned. Since the
+  question says "write down", this last point is acceptable.
+suggested_fix: >-
+  Display F = r sqrt(1+r'^2), F_r, F_r', and the expansion of d/dz(rr'/sqrt(1+r'^2)) = sqrt(1+r'^2)
+  to rr'' = 1 + r'^2. Then write r = alpha cosh kz + beta sinh kz from r'' = k^2 r and impose
+  r'^2 = k^2 r^2 - 1 to get alpha^2 - beta^2 = 1/k^2 with alpha > 0, i.e. r = k^{-1} cosh k(z - z0).
+  Alternatively, separate variables in the first-order equation and use EL to exclude r = 1/k.
+  Justify z0 = 0 by cosh k(H - z0) = cosh k(H + z0) => |H - z0| = |H + z0| => z0 = 0.
+style_observations: >-
+  All methods are within the IB Variational Principles schedule. The text is very compressed: no
+  displayed equations and no final boxed answers. The governing equation the question asks for is
+  never displayed as such. The remark that stationarity does not certify a minimum, and the
+  two-solution statement above threshold, are welcome extras. "Positive smooth extremal" and
+  "smooth connected axisymmetric extremal" correctly limit the non-existence claim.
+independence: >-
+  none. Both rework files were written and their check scripts run before solution.tex,
+  check.py or comparison.md for this unit were opened. Before freezing, only the packet and the
+  archived PDF page were read.

@@ -1,0 +1,25 @@
+id: IB/2025/P4/q13C
+verdict: agree
+auditor: Claude Opus 5.5 fresh auditor subagent (2026-12-13)
+transcription: ok
+details: >-
+  The stored solution matches the blind rework on every result. EL: 2a(1-cos phi) phiddot + a sin phi
+  phidot^2 - g sin phi = 0, equal to -8a sin(phi/2)(uddot + (g/4a) u). omega^2 = g/(4a).
+  f = 8 m a^2 udot^2 - 2 m g a u^2, with EL uddot + (g/4a) u = 0, identical to (*).
+  delta^2 S(eta) = int(8 m a^2 etadot^2 - 2 m g a eta^2) dt, with the 1/2 Taylor convention stated
+  explicitly. In the e_n basis it is 8 m a^2 sum c_n^2 ((n pi/T)^2 - omega^2), exact because f is
+  quadratic and the first variation vanishes. t0 = pi/omega = 2 pi sqrt(a/g). Both directions are
+  argued (strict minimum for T < t0; the e_1 perturbation lowers S for T > t0). Like my rework, the
+  stored text flags the degenerate cusp solution phi = 2 pi k, which satisfies EL but not (*), and
+  restricts the change of variables to phi in (0, 2 pi).
+suggested_fix: none required
+style_observations: >-
+  Clear and within the schedule. The Jacobi conjugate-point remark is a correct, helpful
+  cross-check. One sentence could be tightened: "a stationary point of a functional remains stationary
+  under an invertible change of dependent variable, so the two Euler-Lagrange equations are
+  equivalent" is true only where the change is invertible (phi in (0, 2 pi)). The preceding text
+  already makes this restriction, so it is not a defect.
+independence: >-
+  none. Before freezing the rework I opened only the packet and the rendered page image. Listing the
+  rework/ directory showed other units' filenames, but I opened none of them. I read the stored
+  solution.tex and question.tex only after both rework .md files were written.
