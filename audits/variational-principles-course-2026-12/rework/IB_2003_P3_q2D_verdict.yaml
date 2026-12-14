@@ -1,0 +1,29 @@
+id: IB/2003/P3/q2D
+auditor: Claude Opus 5.5 fresh auditor subagent (2026-12-14)
+verdict: minor
+transcription: ok (printed display ends "d theta ," with a trailing comma; immaterial)
+details: >-
+  The final result is correct and agrees with the blind rework: r cos((theta-theta_0) sin alpha) = C, with the
+  generator theta = const when the points share an azimuth; global minimality is argued correctly via the
+  development (chord length increasing in |Delta phi| <= pi, sweep < pi). Shortcomings a supervisor would mark down:
+  (1) The "Show that" part is asserted, not shown: "The Euclidean line element is
+  ds^2=csc^2 alpha dr^2+r^2 d theta^2" is stated without the computation
+  dx^2+dy^2+dz^2 = dr^2+r^2 d theta^2 + cot^2 alpha dr^2 and 1+cot^2 alpha = cosec^2 alpha.
+  (2) The question says "By minimizing the total arc-length"; the stored solution never minimises the given
+  functional (no Euler-Lagrange equation or first integral r^2/(r^2+r'^2 cosec^2 alpha)^{1/2} = const and its
+  integration). The development argument is valid and even proves global minimality, and check.py does verify the
+  first integral, but the written solution does not show the variational derivation the course expects.
+  (3) Notation clash: "s" is the slant radius while "ds" is also the line element, so "the metric is ds^2+s^2 d phi^2"
+  reads ambiguously. (4) "Other windings ... cannot shorten it by approaching the apex, whose broken-ray length is
+  s_1+s_2" is terse; it is correct (any path through or near the apex has length >= s_1+s_2 > chord) but compressed.
+suggested_fix: >-
+  Add the two-line metric computation from (r cos theta, r sin theta, r cot alpha). Add the variational derivation:
+  L has no explicit theta, so L - r' dL/dr' = r^2/L = k; hence r' = +-(sin alpha/k) r sqrt(r^2-k^2), integrate with
+  r = k sec u to get r cos(sin alpha (theta-theta_0)) = k; then keep the development paragraph as the proof that this
+  stationary path is the global minimum. Rename the slant radius (e.g. rho) to avoid the clash with ds.
+style_observations: >-
+  Solution is written in a compressed note style rather than full sentences with the stated-goal structure; the
+  required Variational Principles method (Euler-Lagrange / Beltrami first integral) is replaced by a geometric
+  development argument (on-schedule mathematics but not the method requested). Uses \csc rather than the printed
+  \operatorname{cosec}.
+independence: none (no unit files, site output or other audits were opened before both rework files were written)

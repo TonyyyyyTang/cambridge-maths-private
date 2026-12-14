@@ -1,0 +1,752 @@
+scope: Whole-course 20% audit of IB Variational Principles (83 ai-draft Tripos units and 22 historical
+  Methods example-sheet units that also list it)
+date: '2026-12-14'
+auditor: Fresh Claude Opus 5.5 auditor subagents (two units each, new context); the stored solutions were
+  written by Codex (GPT) for units first recorded ai-draft by 2026-11-22 and by Claude Opus 5.5 for the
+  rest, so the audit is cross-model for the former and same-model for the latter
+seed: 20261213
+selector: random.Random(seed).sample per stratum (sheet, then tripos), each ceil(20%), population sorted
+  by id; population = ai-draft units with course or also_courses equal to the course
+population: 105
+sample_size: 22
+sample_fraction: 0.2095
+verdict_counts:
+  agree: 13
+  minor: 9
+  substantive: 0
+  transcription: 0
+  unsure: 0
+substantive_error_rate: 0/22
+minor_rate: 9/22
+transcription_error_rate: 0/22
+full_course_review_triggered: false
+check_scripts: 22/22 exit 0 when re-run by the main agent
+independence: 'Each auditor wrote and froze its blind reworks (packet with exact question text and source
+  locators, rendered source page, and any packet-listed question figure only) before opening the stored
+  solution.tex, check.py or comparison.md. '
+by_solver:
+  Claude Opus 5.5:
+    agree: 9
+  Codex (GPT):
+    minor: 9
+    agree: 4
+units:
+- id: IB/methods/sheet-3/qx13
+  solver: Codex (GPT)
+  verdict: minor
+  transcription: ok
+  rework: rework/IB_methods_sheet-3_qx13.md
+  check: rework/IB_methods_sheet-3_qx13_check.py
+  check_exit: 0
+  verdict_file: rework/IB_methods_sheet-3_qx13_verdict.yaml
+  details: "The results are correct and match my blind rework. I checked the counterexamples: sin x and\
+    \ sin 2x on\n[0,pi] both have D = pi/2 and quotients 1 and 4; with Robin data y'=y, e^x has eigenvalue\
+    \ -1 but printed\nquotient 1, and subtracting [y^2]_0^1 gives -1. The stored check.py asserts both\
+    \ and runs cleanly.\nThe stationary values of Q are shown to be exactly the eigenvalues, and the minimum\
+    \ is identified as\nlambda_0, with orthogonality constraints for the higher eigenvalues. Three justification\
+    \ gaps a\nsupervisor would mark down:\n(1) \"The constrained stationary points therefore satisfy (i).\"\
+    \ This invokes the Lagrange multiplier\n    rule in function space without proving it. The solution\
+    \ only notes that \"the constraint D=C>0 has\n    nonzero derivative in the direction y\". No implicit-function\
+    \ or two-parameter-family argument is\n    given, and it never says that the multiplier equals N/D\
+    \ = Q[y].\n(2) The passage from delta(N - lambda D) = 0 for all admissible eta to the pointwise ODE\
+    \ uses the\n    fundamental lemma of the calculus of variations. The lemma is not stated, and the\
+    \ solution does not\n    note that compactly supported eta are admissible.\n(3) \"Higher eigenvalues\
+    \ ... are generally saddle values on the full space.\" This is hedged and\n    unproved. In fact,\
+    \ for a regular problem every eigenfunction y_k with k >= 1 is a saddle. The\n    exact identity Q[y_k+eps\
+    \ eta] - lambda_k = eps^2 (N[eta] - lambda_k D[eta]) / D[y_k+eps eta]\n    gives a negative value\
+    \ for eta = y_0 and a positive value for eta = y_{k+1}.\nThese are gaps in the justification of bookwork,\
+    \ not wrong results.\n"
+  suggested_fix: 'Add a short proof of the multiplier step. Take the family y + eps*eta + sigma(eps)*y,
+    with sigma
+
+    defined by the implicit function theorem from D = C, and conclude lambda = N[y]/D[y]. State the
+
+    fundamental lemma with a bump-function argument. Replace "generally saddle values" with the exact
+
+    second-order identity above and the eta = y_0 / eta = y_{k+1} sign argument. Optionally add a
+
+    Rayleigh-Ritz illustration (for example, the trial x(pi-x) on [0,pi] gives 10/pi^2 >= 1) to support
+
+    the "estimates of eigenvalues" remark.
+
+    '
+  style_observations: "- All methods are within the IB Methods / Variational Principles schedule.\n- The\
+    \ opening \"As printed, equivalence with unrestricted minimisation fails\" is correct and useful.\
+    \ A\n  supervisor would still expect the positive result first, namely the equivalence of (i) with\n\
+    \  stationarity of (ii)/(iii), and the caveat second.\n- Very terse. It omits the explicit first-variation\
+    \ expansion and the integration by parts that\n  produces the boundary term [p y' eta]. It also omits\
+    \ the converse direction for (ii), that a\n  solution of (i) is stationary under the constraint, beyond\
+    \ the delta Q computation.\n- Notation N, D, Q is fine. \"quadratic-form domain\" is not IB-level\
+    \ language.\n"
+  independence: 'None before freezing. Both reworks (IB_methods_sheet-3_qx13.md and IB_methods_sheet-4_qx16.md)
+    were
+
+    written before I opened anything in the unit folders. Before writing, I read only the packets and
+    the
+
+    rendered source pages. The rework directory listing showed the file names of other auditors'' rework
+
+    files for other units; I did not open them.
+
+    '
+- id: IB/methods/sheet-4/qx16
+  solver: Codex (GPT)
+  verdict: agree
+  transcription: ok
+  rework: rework/IB_methods_sheet-4_qx16.md
+  check: rework/IB_methods_sheet-4_qx16_check.py
+  check_exit: 0
+  verdict_file: rework/IB_methods_sheet-4_qx16_verdict.yaml
+  details: "The results agree with my blind rework:\n- stationary points: 0 and +/-(sqrt2, sqrt2, sqrt2);\n\
+    - minimum -3, attained at exactly two points;\n- a single saddle at the origin;\n- the tangent cone\
+    \ at the origin is rho = sqrt2 |s| with axis (1,1,1), semi-angle arctan sqrt2.\nI checked each step:\n\
+    - (x_i-x_j)(x_i^2+x_i x_j+x_j^2+1)=0 is correct;\n- the quadratic part (rho^2-2 s^2)/2 is correct;\n\
+    - Q(omega) = (1-3cos^2 theta)/2 is correct;\n- the implicit-function argument shows that every direction\
+    \ on the cone is a limit of zero\n  directions, so the tangent cone is exactly the double cone.\n\
+    The stored check.py runs cleanly. It asserts the stationary values and the Hessian eigenvalues {4,7,7}\n\
+    and {-2,1,1}.\nSmall remark only: \"The quartic dominates the quadratic at infinity, so a global minimum\
+    \ is attained\"\nhas no explicit inequality, but this is routine. For example,\nsum x_i^4/4 >= |x|^4/12\
+    \ and |sum x_i x_j| <= |x|^2. Alternatively, the identity\nphi + 3 = sum (x_i^2-2)^2/4 + sum_{i<j}\
+    \ (x_i-x_j)^2/2 proves the minimum and its two minimisers\ndirectly.\n"
+  suggested_fix: 'None required. Optionally replace the coercivity sentence with the sum-of-squares identity
+    above,
+
+    which gives phi >= -3 and its equality cases in one line.
+
+    '
+  style_observations: "- All methods are in the schedule.\n- The Hessian eigenvalues are verified in check.py\
+    \ but not displayed in solution.tex. The saddle is\n  shown instead by the sign of the quadratic form,\
+    \ which is adequate. A supervisor might expect the\n  Hessian at the minima to be written down, although\
+    \ global minimality makes it unnecessary.\n- The use of the implicit function theorem for the converse\
+    \ tangent-cone direction goes slightly\n  beyond what the sheet expects, but it is correct.\n"
+  independence: 'None before freezing. Both reworks were written before I opened any unit folder. I opened
+    only the
+
+    packets and the rendered source pages.
+
+    '
+- id: IB/methods/sheet-4/qx21
+  solver: Codex (GPT)
+  verdict: minor
+  transcription: ok (packet/question.tex matches sheet-4.pdf pp1-2 Q7 word for word; stored question.tex
+    identical to packet)
+  rework: rework/IB_methods_sheet-4_qx21.md
+  check: rework/IB_methods_sheet-4_qx21_check.py
+  check_exit: 0
+  verdict_file: rework/IB_methods_sheet-4_qx21_verdict.yaml
+  details: "Results agree with the blind rework: first integral via (f-y'f_p)'=y'(f_y-(f_p)')=0; multiplier\n\
+    justified (stationary graphs of length are straight, length 2a != 2L); (y-y0)/sqrt(1+y'^2)=c,\ncatenary\
+    \ y=y0+c cosh((x-x0)/c), x0=0, y0=b-c cosh(a/c), equation L=c sinh(a/c), unique positive\nroot via\
+    \ sinh(u)/u strictly increasing from 1 to infinity. The extra global-minimality argument\n(arc length,\
+    \ integration by parts, Cauchy-Schwarz c x_s + s y_s <= sqrt(c^2+s^2), equality on the\npositive catenary\
+    \ where s=c sinh(x/c)) is checked and correct. No wrong result or invalid step.\nMinor presentation/justification\
+    \ points:\n(1) \"The full Euler equation gives (y-y0)y''=1+y'^2\" is asserted without the computation;\
+    \ it carries\n    both the exclusion of c=0 and the derivation of y''/sqrt(1+y'^2)=1/c. Correct (verified),\
+    \ but a\n    supervisor would expect it written out.\n(2) \"Let L(y,p)=f(y,p)\" introduces the symbol\
+    \ L, which clashes with the half-length L used later, and\n    is never used; the E-L equation itself\
+    \ is only described (\"follows using variations which vanish\n    at each fixed endpoint\"), not derived.\n\
+    (3) \"Equal heights force x0=0\" - one line (cosh even and injective on [0,inf)) would justify it.\n"
+  suggested_fix: 'Delete "Let L(y,p)=f(y,p)"; write the E-L computation for Y sqrt(1+Y''^2) (Y''^2/w +
+    YY''''/w^3 = w, hence
+
+    YY''''=1+Y''^2); add the one-line reason x0=0 from |a-x0|=|a+x0|.
+
+    '
+  style_observations: 'The global-minimality proof is beyond what the question asks and beyond the usual
+    IB schedule level
+
+    (it is valid and short). Notation clash L. Otherwise standard.
+
+    '
+  independence: 'Before freezing the reworks I read only the two packets and the rendered source pages.
+    A directory
+
+    listing of rework/ showed the filenames of two other auditors'' check scripts (IB_2021_P1_q4D_check.py,
+
+    IB_methods_sheet-4_qx23_check.py); I did not open them. Nothing from the unit folders was seen
+
+    before both rework .md files were written.
+
+    '
+- id: IB/methods/sheet-4/qx20
+  solver: Codex (GPT)
+  verdict: minor
+  transcription: ok (packet/question.tex matches sheet-4.pdf p1 Q6 word for word; stored question.tex
+    identical to packet)
+  rework: rework/IB_methods_sheet-4_qx20.md
+  check: rework/IB_methods_sheet-4_qx20_check.py
+  check_exit: 0
+  verdict_file: rework/IB_methods_sheet-4_qx20_verdict.yaml
+  details: "All results agree with the blind rework: first integral (1-ky)/(1+y'^2)=A (stored A = my A^2),\n\
+    y''=-k/(2A), parabola y=y_v-k(x-x_v)^2/(4A) with A=1-ky_v, x_v=0 for the symmetric ray, and\n(kx0)^2=4ky0(1-ky0);\
+    \ vertical ray noted as degenerate case. No wrong result or invalid step.\nMinor justification gaps\
+    \ a supervisor would mark down:\n(1) \"The Euler equation itself gives y''=-k(1+y'^2)/(2(1-ky))\"\
+    \ - the central computation of the\n    \"show that the paths are parabolic\" part is asserted, not\
+    \ derived (F_y, d/dx F_{y'} never written).\n    The formula is correct (verified symbolically in\
+    \ the audit check).\n(2) \"For a ray that is a graph over x\" - the solution does not argue that every\
+    \ non-vertical ray is\n    globally a graph y(x). It follows from the conserved horizontal optical\
+    \ momentum\n    n(y)cos(psi)=const: if the constant is nonzero, dx/ds never vanishes so x is monotone;\
+    \ the solution\n    mentions this momentum only for the vertical ray.\n"
+  suggested_fix: 'Write out the E-L equation: F_y=-(k/2)(1-ky)^{-1/2}(1+y''^2)^{1/2}, d/dx F_{y''} = ...,
+    giving
+
+    (1-ky)y''''=-(k/2)(1+y''^2); then substitute 1-ky=A(1+y''^2). Add one sentence: by n(y)cos(psi)=const,
+
+    a ray with nonzero constant has x strictly monotone along it, hence is a graph; zero constant gives
+    the
+
+    vertical ray.
+
+    '
+  style_observations: 'Within schedule. Very terse; "optical momentum" is physics language not defined
+    in the solution.
+
+    Otherwise notation standard. The closing remark (kx0<=1, root choice y0<h) is a useful addition.
+
+    '
+  independence: 'Before freezing the reworks I read only the two packets and the rendered source pages.
+    A directory
+
+    listing of rework/ showed the filenames of two other auditors'' check scripts (IB_2021_P1_q4D_check.py,
+
+    IB_methods_sheet-4_qx23_check.py); I did not open them. Nothing from the unit folders was seen
+
+    before both rework .md files were written.
+
+    '
+- id: IB/methods/sheet-4/qx23
+  solver: Codex (GPT)
+  verdict: minor
+  transcription: ok (page 2, question 9 of private/raw/sheets/IB/methods/2006-07/sheet-4.pdf; the printed
+    typo "J is takes" is faithfully kept)
+  rework: rework/IB_methods_sheet-4_qx23.md
+  check: rework/IB_methods_sheet-4_qx23_check.py
+  check_exit: 0
+  verdict_file: rework/IB_methods_sheet-4_qx23_verdict.yaml
+  details: 'The result and method are correct and agree with the blind rework: the first variation gives
+    div(eps grad psi)=0, which reduces to Laplace''s equation for constant eps; a free boundary gives
+    eps d_n psi=0; the quadratic term shows the extremum is a minimum. Minor points a supervisor would
+    mark down: (1) "At an extremum this is zero for every such eta, so div(eps grad psi)=0" uses the fundamental
+    lemma of the calculus of variations without naming or proving it (the sibling unit IB/2021/P1/q4D
+    does prove it with a bump function). (2) "Differentiation and integration by parts give" skips the
+    identity div(eta eps grad psi) = eps grad psi . grad eta + eta div(eps grad psi) and the divergence
+    theorem with a boundary term that vanishes because eta has compact support. This is the main step
+    of a "show that" question and is asserted in one line. (3) "The energy difference at a stationary
+    field is then 1/2 int eps|grad eta|^2 dV >= 0" is correct only for the perturbation psi+eta (s=1).
+    The variable s was introduced just before, so it should read s^2/2 int ..., or the step should say
+    the perturbation is eta. Strictness (equality only when eta=0) is not stated. (4) The stored check.py
+    only asserts that one function is harmonic and checks a product-rule identity for div(eps grad psi).
+    It never tests the variational step (for example a first variation computed by explicit integration).
+    This is weak evidence, but the argument is a proof, so it does not change the verdict.'
+  suggested_fix: Write out the integration by parts explicitly (product rule, divergence theorem, boundary
+    term zero since eta=0 on dV); add a one-line justification of the fundamental lemma (a continuous
+    nonzero integrand has one sign on a small ball, and a non-negative bump eta there gives a nonzero
+    integral); write J[psi+s eta]-J[psi] = (s^2/2) int eps|grad eta|^2 dV >= 0, with equality iff eta=0.
+    Optionally strengthen check.py with an explicit first-variation computation on a cube (as in rework/IB_methods_sheet-4_qx23_check.py).
+  style_observations: 'Methods are within the IB Variational Principles schedule. The solution is very
+    terse for a "show that" question: it sets up no admissible class (boundary data) before varying, and
+    it states the hypothesis eps constant only after the derivation. A brief remark that the variation
+    must be in psi rather than E (E is constrained to be a gradient) would help. Notation is standard.'
+  independence: none. Phase A used only the packet and the rendered source page; the rework and check
+    were written and run before any unit file was opened.
+- id: IB/2021/P1/q4D
+  solver: Claude Opus 5.5
+  verdict: agree
+  transcription: ok (page 2, question 4D of private/raw/tripos/IB/2021/P1.pdf)
+  rework: rework/IB_2021_P1_q4D.md
+  check: rework/IB_2021_P1_q4D_check.py
+  check_exit: 0
+  verdict_file: rework/IB_2021_P1_q4D_verdict.yaml
+  details: 'Same results as the blind rework: stationary points satisfy lap u + lambda u = 0 with lambda
+    the Lagrange multiplier, and lambda = I[u] (the stationary value), with lambda > 0. The argument is
+    valid: an explicit first variation with eta=0 on dD, the divergence theorem, a proved fundamental
+    lemma (bump function), and the hint identity with u=0 on dD and the normalisation. The stored check.py
+    passes (re-run 2026-12-13).'
+  suggested_fix: 'None required. Optional polish: in "u would be constant and hence zero by the boundary
+    condition", say "constant on each connected component (each component has boundary in dD)", or note
+    that a region is connected. Optionally justify the Lagrange multiplier on the constraint set, e.g.
+    by differentiating I[(u+h eta)/||u+h eta||], which gives lambda = I[u] directly.'
+  style_observations: Within the IB Variational Principles schedule (Lagrange multipliers for functionals,
+    the Euler-Lagrange equation in two dimensions). The Lagrange multiplier rule for functional constraints
+    is used without justification, which is standard at this level. Clear and complete. Calling the constraint
+    functional J and the variation parameter epsilon is fine, though J is easily confused with other uses.
+  independence: none. Phase A used only the packet and the rendered source page; the rework and check
+    were written and run before any unit file was opened.
+- id: IB/2025/P1/q4C
+  solver: Claude Opus 5.5
+  verdict: agree
+  transcription: ok (packet/question.tex matches private/raw/tripos/IB/2025/P1.pdf page 3 word for word;
+    \geqslant vs \ge is typographic)
+  rework: rework/IB_2025_P1_q4C.md
+  check: rework/IB_2025_P1_q4C_check.py
+  check_exit: 0
+  verdict_file: rework/IB_2025_P1_q4C_verdict.yaml
+  details: 'Stored solution and blind rework agree on every result: x0 is an eigenvector (Lagrange multiplier
+    rule, constraint gradient 2x nonzero on the sphere, checked), E = Q(x0) = max of Q on S^{n-1}, E is
+    the largest eigenvalue (mu = Q(v) <= Q(x0) for any unit eigenvector v), and for A = [[1,t],[t,1]]
+    E(t) = max(1+t,1-t) = 1+|t|, convex as a maximum of affine functions, with maximisers and the t=0
+    case stated. The rework used a great-circle argument instead of citing the multiplier theorem; the
+    stored citation of the multiplier rule (with its regularity hypothesis verified) is acceptable at
+    IB level.
+
+    '
+  suggested_fix: 'none required. Optional: include an actual figure (\diagram) of the V-shaped graph since
+    the question says "draw a sketch"; currently the sketch is described in words only.'
+  style_observations: 'Methods are within the IB Variational Principles schedule (Lagrange multipliers,
+    convexity). Sketch is verbal rather than drawn. In check.py the loop comment "brute-force maximum
+    over many unit vectors never exceeds 1+|t|" is not what the loop does (lam_max == E(tv) is a tautology);
+    the theta-parametrisation assertion Q = 1 + t sin 2theta does cover the claim, so this is cosmetic.
+
+    '
+  independence: none (no unit-folder, site or other audit files were opened before both rework .md files
+    were written; the scratch directory listing showed only filenames of other auditors' page renders,
+    not their content).
+- id: IB/2009/P3/q15A
+  solver: Codex (GPT)
+  verdict: minor
+  transcription: ok (packet/question.tex matches private/raw/tripos/IB/2009/P3.pdf page 8 word for word)
+  rework: rework/IB_2009_P3_q15A.md
+  check: rework/IB_2009_P3_q15A_check.py
+  check_exit: 0
+  verdict_file: rework/IB_2009_P3_q15A_verdict.yaml
+  details: 'All results agree with the blind rework: EL equation d(f_{g''})/dr = f_g; 3D EL (r^2 phi'')''
+    = r^2 phi/lambda^2 equivalent to (1); general solution phi = (A e^{r/lambda} + B e^{-r/lambda})/r;
+    BVP solution phi = R1 phi1 sinh((R2-r)/lambda) / (r sinh((R2-R1)/lambda)); 2D EL (r phi'')'' = r phi/lambda^2.
+    Marked down for justification and presentation: (1) Bookwork is compressed: "0=\int(f_g\eta+f_{g''}\eta'')dr=\int(f_g-(f_{g''})'')\eta\,dr"
+    performs the integration by parts without showing the boundary term [f_{g''}\eta]_a^b or saying it
+    vanishes because eta(a)=eta(b)=0, and "The fundamental lemma yields" cites rather than proves the
+    lemma, although the question asks to "Find the Euler-Lagrange equation" (bookwork a supervisor expects
+    derived). (2) "For r>0 its left side divided by r^2 is (r\phi)''''/r" is asserted; the one-line identity
+    (r phi)'''' = 2phi'' + r phi'''' = (r^2 phi'')''/r is the content of the "show that" and should be
+    written out. (3) "The second variation is positive on every nonzero admissible variation" is asserted
+    without exhibiting delta^2 E = 2pi \int (eta''^2 + eta^2/lambda^2) r^2 dr (up to factor) > 0; true,
+    but unshown. (4) The 2D functional is given as "\pi\int_{R_1}^{R_2}\tfrac12[(\phi'')^2+\phi^2/\lambda^2]r\,dr
+    up to a constant overall factor", justified by "the angular factor changes from 4pi to 2pi". The printed
+    3D prefactor is 2pi, not 4pi, and the natural "equivalent expression in cylindrical polars" is the
+    angular integral of the same density over the area element r dr dtheta, i.e. 2pi \int [ (1/2)phi''^2
+    + phi^2/(2 lambda^2) ] r dr. The EL equation is unaffected, so this is a presentation issue, but the
+    stated prefactor and its rationale would confuse a reader.
+
+    '
+  suggested_fix: 'Write out the integration by parts with the vanishing boundary term and a one-line proof
+    (bump-function argument) of the fundamental lemma; show (r phi)'''' = (r^2 phi'')''/r; display the
+    second variation; give the 2D functional as E[phi] = 2pi \int_{R1}^{R2} [ (1/2) phi''^2 + phi^2/(2
+    lambda^2) ] r dr (area element r dr dtheta, per unit length if viewed as a cylinder), noting the overall
+    constant does not affect the EL equation. Optionally extend check.py to verify the 3D and 2D EL equations
+    symbolically (it currently checks only the BVP solution, with phi1 = 1).
+
+    '
+  style_observations: 'Methods are within schedule. Very terse throughout (written in a summary voice
+    rather than a supervision-standard derivation); notation f_g, f_{g''} undefined but standard. The
+    "4pi" in the 2D paragraph refers to a physical prefactor not printed in the question. check.py normalises
+    phi1 = 1 (fine by linearity) but does not check the EL derivations or the 2D equation.
+
+    '
+  independence: none (no unit-folder, site or other audit files were opened before both rework .md files
+    were written).
+- id: IB/2002/P4/q2A
+  solver: Codex (GPT)
+  verdict: agree
+  transcription: ok
+  rework: rework/IB_2002_P4_q2A.md
+  check: rework/IB_2002_P4_q2A_check.py
+  check_exit: 0
+  verdict_file: rework/IB_2002_P4_q2A_verdict.yaml
+  details: 'The stored solution gets the same maximum, 8abc/(3 sqrt3), attained at half-sides (a,b,c)/sqrt3.
+    Applying the multiplier to log(xyz) instead of 8xyz is valid on x,y,z>0. The second paragraph gives
+    a direct global bound: after mapping to the ball, average the eight squared vertex norms, then use
+    Hadamard''s inequality and AM-GM. That bound proves optimality on its own and covers arbitrary orientations
+    and translations. It also covers non-rectangular parallelepipeds and boxes lying inside the ellipsoid
+    rather than on it. So the argument is valid. The first paragraph''s existence step ("the boundary
+    with a zero side has zero volume, so the positive maximum is...") does not mention compactness. The
+    global bound makes that step unnecessary.'
+  suggested_fix: 'None needed. Optional: state that the constraint set is compact, so the maximum exists
+    and is interior. Optional: write out the step from 1/x = 2 lambda x/a^2 (and the analogues) to x^2/a^2
+    = y^2/b^2 = z^2/c^2 = 1/3.'
+  style_observations: 'Very terse for a Methods question that asks explicitly for Lagrange multipliers:
+    the stationary equations are only sketched ("and the analogous equations"). The orientation argument
+    uses Hadamard''s inequality |det(u,v,w)| <= |u||v||w| without naming or proving it; this is fine as
+    a supplement, since the question only needs the multiplier calculation. check.py is weak: it only
+    checks that the candidate point satisfies the constraint and gives the stated volume. It does not
+    check that the point is stationary, or compare against a numerical maximisation.'
+  independence: none. Before freezing the rework I read only the packet and the rendered source page.
+    I also saw the filenames of other units' rework files in the rework/ directory listing, but did not
+    open any of them.
+- id: IB/2016/P4/q16C
+  solver: Claude Opus 5.5
+  verdict: agree
+  transcription: ok
+  rework: rework/IB_2016_P4_q16C.md
+  check: rework/IB_2016_P4_q16C_check.py
+  check_exit: 0
+  verdict_file: rework/IB_2016_P4_q16C_verdict.yaml
+  details: Every result matches the blind rework. (a) EL equation b Vddot - a V = -lambda/2, with natural
+    BC b Vdot(T) = 0 when V(T) is free, and the degenerate b = 0 case noted. (b) V = L omega (cosh omega
+    t - 1)/(sinh omega T - omega T), omega = sqrt(a/b). (c) V_1 = 3Lt^2/T^3, V_2 = 6Lt(T-t)/T^3 and V_3
+    = 3Lt(2T-t)/(2T^3), with costs 12, 12 and 3 times bL^2/T^3, so (3) is best. The decomposition C[V]
+    = C_3 + b int etadot^2 (needing only eta(0) = 0 and int eta = 0) correctly proves that V_3 is the
+    strict global minimum. The argument is valid throughout.
+  suggested_fix: None required. Optional clarifications. (i) In (b), and in (c)(1), the stationary path
+    that satisfies V(0) = 0 and Vdot(0) = 0 does not satisfy the natural condition Vdot(T) = 0. With V(T)
+    free it is therefore a stationary path of the stated problem but not a true minimiser; the infimum
+    over that class is not attained. A one-line remark would help, though the question clearly intends
+    the computed path. (ii) "equality only if eta == 0" should say that etadot == 0 and eta(0) = 0 together
+    give eta == 0.
+  style_observations: 'Within the IB Variational Principles schedule: constrained functional with a Lagrange
+    multiplier, fundamental lemma, natural boundary conditions. The parenthetical reformulation in position
+    x(t) (fourth-order EL) is correct but not needed. The presentation is clear and matches the standard
+    examiner approach. The solution does not state that V >= 0 is needed for int V = L to be the distance,
+    though it does check positivity in (b); the quadratics in (c) are also non-negative on [0,T].'
+  independence: none. Before freezing the rework I read only the packet and the rendered source page.
+    I also saw the filenames of other units' rework files in the rework/ directory listing, but did not
+    open any of them.
+- id: IB/2012/P2/q15B
+  solver: Claude Opus 5.5
+  verdict: agree
+  transcription: ok (packet/question.tex matches private/raw/tripos/IB/2012/P2.pdf page 7 word for word,
+    both subparts, all coefficients)
+  rework: rework/IB_2012_P2_q15B.md
+  check: rework/IB_2012_P2_q15B_check.py
+  check_exit: 0
+  verdict_file: rework/IB_2012_P2_q15B_verdict.yaml
+  details: 'Stored solution and blind rework agree on every result. (i) xddot = -omega^2 x, yddot = -omega^2
+    y; dJ/dt = xddot y - yddot x = 0; general solution x = A cos wt + B sin wt, y = C cos wt + D sin wt;
+    J = omega(BC - AD). (ii) xddot = -alpha x^3 - beta x y^2, yddot = -alpha y^3 - beta x^2 y; dJ/dt =
+    (beta - alpha) x y (x^2 - y^2), shown nonzero for beta != alpha by an explicit choice of initial point
+    (1,2); conserved iff beta/alpha = 1 (alpha != 0 noted, free case alpha = beta = 0 noted); V = alpha
+    (x^2+y^2)^2 / 4 is rotation invariant, so the action is rotation invariant; Noether charge with delta
+    x = -eps y, delta y = eps x is x ydot - y xdot = -J, so J is minus the angular momentum about the
+    origin (unit mass). Sign convention handled correctly; polar-coordinate cross-check (phi ignorable)
+    is correct.
+
+    '
+  suggested_fix: none required.
+  style_observations: 'Methods are within the IB Variational Principles schedule (Euler-Lagrange equations,
+    Noether''s theorem / ignorable coordinate). Uses the shared \dd macro. The phrase "it changes along
+    every solution passing through a point with xy(x^2-y^2) != 0" is slightly loose (J is non-stationary
+    at such instants, which is what is meant) but correct. The omega > 0 assumption for the general solution
+    is stated, which is good practice.
+
+    '
+  independence: none (no unit-folder, site or other audit files were opened before both rework .md files
+    were written; the shared scratch directory listing showed only filenames of other auditors' page renders,
+    not their content).
+- id: IB/2015/P4/q16A
+  solver: Claude Opus 5.5
+  verdict: agree
+  transcription: ok (packet/question.tex matches private/raw/tripos/IB/2015/P4-full.pdf page 7 word for
+    word)
+  rework: rework/IB_2015_P4_q16A.md
+  check: rework/IB_2015_P4_q16A_check.py
+  check_exit: 0
+  verdict_file: rework/IB_2015_P4_q16A_verdict.yaml
+  details: 'Stored solution and blind rework agree on every result. Bookwork: first variation delta I
+    = -eta(x0) f_{u''}|_{x0} + int eta (f_u - (f_{u''})''), with eta(x1) = 0 and eta(x0) free; fundamental
+    lemma proved with a compactly supported bump; EL equation plus the natural condition f_{u''}|_{x0}
+    = 0, with the converse stated. Application: u = y'', f = x^4 u''^2 + 4x^2 u^2, EL (x^4 u'')'' = 4
+    x^2 u, u = A x + B x^{-4}; y(0) finite gives B = 0 (consistent with the natural condition 2x^4 u''
+    -> 0); u(1) = 1 gives A = 1; y = (x^2+1)/2; stationary value J = 1. The stored solution also justifies
+    the reduction (variations eta of y with eta(1)=eta''(1)=0 correspond exactly to variations zeta =
+    eta'' of u with zeta(1)=0), which is a nice touch. check.py additionally confirms the fourth-order
+    Euler-Poisson route and that J[y+eps eta] has zero first variation and positive second variation for
+    test perturbations.
+
+    '
+  suggested_fix: 'none required. Optional: one line noting J[y+eta] = 1 + J[eta] >= 1, so the stationary
+    value is the minimum (true and easy, not asked).'
+  style_observations: 'Methods are within the IB Variational Principles schedule (EL equation with natural
+    boundary condition, reduction of a second-order functional, equidimensional ODE). The EL equation
+    for u is solved on x > 0 and the endpoint behaviour then handled by the finiteness condition; this
+    is the expected treatment of the singular endpoint. Minor: the bump function in the lemma is named
+    with alpha, beta, which do not clash here but could be confused with question symbols in other units.
+    Uses the shared \dd macro.
+
+    '
+  independence: none (no unit-folder, site or other audit files were opened before both rework .md files
+    were written; the shared scratch directory listing showed only filenames of other auditors' page renders,
+    not their content).
+- id: IB/2026/P3/q4B
+  solver: Claude Opus 5.5
+  verdict: agree
+  transcription: ok (question.tex matches private/raw/tripos/IB/2026/P3.pdf page 3 word for word, including
+    the printed boundary datum u = x^{y})
+  rework: rework/IB_2026_P3_q4B.md
+  check: rework/IB_2026_P3_q4B_check.py
+  check_exit: 0
+  verdict_file: rework/IB_2026_P3_q4B_verdict.yaml
+  details: 'Stored solution derives L_u - d/dx(L_{u_x}) - d/dy(L_{u_y}) = 0 in D with u = 1 on C via variations
+    vanishing on C, the divergence theorem and the fundamental lemma, and for L = u^2 + u_x u_y obtains
+    2u - 2u_xy = 0, i.e. u_xy = u in D with u = x^y on C. This matches the blind rework exactly; the argument
+    is valid (Dirichlet data force eta = 0 on C, boundary term vanishes, mixed partials commute for C^2
+    u). The bracketed sketch of the fundamental lemma is adequate for the level.
+
+    '
+  suggested_fix: none required
+  style_observations: 'Within schedule. Optional: a one-line remark that the printed datum x^y is not
+    real-valued on the part of C with x < 0 (and is 0^{-1} at (0,-1)), so the boundary-value problem is
+    ill-posed as printed (likely a misprint), although the requested Euler-Lagrange equation is unaffected.
+    The fundamental-lemma proof could name an explicit C^2 bump such as (delta^2 - rho^2)^3, but this
+    is cosmetic.
+
+    '
+  independence: none (only the packet and the printed page were read before the rework was frozen)
+- id: IB/2008/P2/q5D
+  solver: Codex (GPT)
+  verdict: minor
+  transcription: ok (question.tex matches private/raw/tripos/IB/2008/P2.pdf page 3 word for word; note
+    the printed heading is "5D Methods", a cataloguing point only)
+  rework: rework/IB_2008_P2_q5D.md
+  check: rework/IB_2008_P2_q5D_check.py
+  check_exit: 0
+  verdict_file: rework/IB_2008_P2_q5D_verdict.yaml
+  details: 'Results are correct and agree with the rework (h = 2r, r = sqrt(A/(6 pi)), V_max = 2 pi (A/(6
+    pi))^{3/2} = A^{3/2}/(3 sqrt(6 pi)) = sqrt(A^3/(54 pi))), and the global maximality argument (V =
+    Ar/2 - pi r^3 on 0 < r < sqrt(A/(2 pi)), zero at both ends, strictly concave) is valid. However the
+    working is compressed to the point a supervisor would mark it down: (1) "The $h$ equation gives $\lambda=r/2$
+    and the $r$ equation gives $2rh=\lambda(4r+2h)$, hence $h=2r$" never writes the Lagrangian F = pi
+    r^2 h - lambda(2 pi r^2 + 2 pi r h - A) or the h-equation pi r^2 = 2 pi lambda r, and skips the substitution
+    2rh = 2r^2 + rh => h = 2r; (2) the method description "At a regular constraint point ... the tangent
+    direction is perpendicular to $\nabla g$. Stationarity means it is also perpendicular to $\nabla f$,
+    hence solve ..." does not say why (g is constant along the curve; d/dt f(r(t)) = grad f . r''), nor
+    that in two dimensions two vectors both normal to the tangent are parallel, nor the equivalent unconstrained
+    stationarity of f - lambda g in (x, y, lambda); (3) regularity grad g = (4 pi r + 2 pi h, 2 pi r)
+    != 0 for r > 0 is not checked explicitly; (4) the final volume is left unsimplified. check.py verifies
+    only the eliminated one-variable form, not the Lagrange system itself.
+
+    '
+  suggested_fix: 'Write F = pi r^2 h - lambda(2 pi r^2 + 2 pi r h - A); state F_r = 2 pi r h - lambda(4
+    pi r + 2 pi h) = 0, F_h = pi r^2 - 2 pi lambda r = 0; deduce lambda = r/2, then 2 pi r h = 2 pi r^2
+    + pi r h, h = 2r; constraint 6 pi r^2 = A; V_max = A^{3/2}/(3 sqrt(6 pi)). Expand the method paragraph
+    by one sentence each on why grad g is normal (g constant along the curve) and why grad f is then parallel
+    (2D), mention h = f - lambda g, and note grad g != 0 for r > 0. Optionally extend check.py to solve
+    the Lagrange system with SymPy.
+
+    '
+  style_observations: 'Within schedule (Lagrange multipliers appear in IB Variational Principles). Very
+    terse single-paragraph style; the Lagrange equations a supervisor expects to see are only named, not
+    written. Final answer should be given in simplified form and stated with h = 2r (height equals diameter).
+
+    '
+  independence: none (only the packet and the printed page were read before the rework was frozen)
+- id: IB/2004/P3/q6D
+  solver: Codex (GPT)
+  verdict: agree
+  transcription: ok
+  rework: rework/IB_2004_P3_q6D.md
+  check: rework/IB_2004_P3_q6D_check.py
+  check_exit: 0
+  verdict_file: rework/IB_2004_P3_q6D_verdict.yaml
+  details: Stored solution gives the same first variation, the same endpoint velocities omega(b - a cos
+    omega T)/sin omega T and omega(b cos omega T - a)/sin omega T, and the same closed form. The boundary-form
+    step uses the identity (x_c xdot_c)' = xdot_c^2 - omega^2 x_c^2, which is integration by parts in
+    disguise and is valid. Its extra remarks (omega = 0 gives (b-a)^2/(2T); at omega T = m pi solutions
+    exist iff b = (-1)^m a, with zero action) are correct; I verified them by hand (x = a cos wt + c sin
+    wt, [x xdot]_0^T = acw - acw = 0). stored check.py passes the same identities my check confirms.
+  suggested_fix: none required.
+  style_observations: 'Very terse for a written Tripos answer: it states that x_c solves the oscillator
+    equation and lists the endpoint velocities without displaying xdot_c, xddot_c or x_c(0)=a, x_c(T)=b;
+    it writes delta S = [xdot h] - int ... without saying explicitly that the boundary term vanishes because
+    h(0)=h(T)=0, and does not show where delta S comes from (linear term of S[x+h]-S[x]). The question
+    says "by using integration by parts"; quoting the derivative identity is acceptable but a supervisor
+    might prefer the explicit int xdot^2 = [x xdot] - int x xddot step. The resonance/omega=0 remarks
+    go beyond what is asked (harmless). Everything is within the schedule.'
+  independence: none. Phase A used only the packet and the rendered source page; no unit files, site/
+    or other audit files were opened before both rework .md files were written. I did see the file listing
+    of the shared rework/ directory (names of other auditors' files), but opened none of them.
+- id: IB/2002/P4/q11A
+  solver: Codex (GPT)
+  verdict: minor
+  transcription: ok
+  rework: rework/IB_2002_P4_q11A.md
+  check: rework/IB_2002_P4_q11A_check.py
+  check_exit: 0
+  verdict_file: rework/IB_2002_P4_q11A_verdict.yaml
+  details: 'Results agree exactly (same EL analogue, same reduction using 4y^2y'' = (4y^3/3)'', same general
+    solution, same constants, y = x + 1/x, and the same observation that the functional diverges at 0
+    on this extremal, which my check also found: integrand 4(x^2+1-x^{-4}), int_eps^1 -> -infinity). The
+    only weakness is the derivation, which the question explicitly asks for ("Derive an analogue of the
+    Euler-Lagrange equation") and which is bookwork worth a large share of the marks in a Section II question.
+    The stored solution compresses it to one sentence: "integrate ... by parts once for the middle term
+    and twice for the last. Boundary terms vanish, and the fundamental lemma gives f_y-(f_{y''})''+(f_{y''''})''''=0."
+    The boundary terms [f_{y''}h]_a^b, [f_{y''''}h'']_a^b and [(f_{y''''})''h]_a^b are never written,
+    so it is not shown that exactly the four conditions h(a)=h''(a)=h(b)=h''(b)=0 are what kill them,
+    and the fundamental lemma is cited rather than proved (for this class of h one needs a bump function
+    with h'' also vanishing at the ends, e.g. ((x-x0)^2-d^2)^k with k>=2). Also the step from x^4y''''=ux+v
+    to y = A/x^2 + B/x + C + Dx skips the two integrations. A supervisor would mark the derivation down
+    as a sketch, though nothing in it is wrong.'
+  suggested_fix: Write out delta I = int (f_y h + f_{y'} h' + f_{y''} h'') dx, display the two integrations
+    by parts with all boundary terms ([f_{y'} h] + [f_{y''} h'] - [(f_{y''})' h]), state that each vanishes
+    since h = h' = 0 at a and b, and prove (or at least state precisely) the fundamental lemma with a
+    C^2 bump function vanishing with its derivative at the ends. Optionally show y'' = u x^{-3} + v x^{-4}
+    and the two integrations.
+  style_observations: Terse "proof sketch" register throughout rather than a full written answer. The
+    remark that the equation holds on the interior with compactly supported variations when an endpoint
+    is singular, and the divergence remark, are good additions and within schedule. Notation is standard.
+  independence: none. Phase A used only the packet and the rendered source page; no unit files, site/
+    or other audit files were opened before both rework .md files were written. I saw only the file names
+    in the shared rework/ directory, none of their contents.
+- id: IB/2005/P2/q15E
+  solver: Codex (GPT)
+  verdict: minor
+  transcription: ok
+  rework: rework/IB_2005_P2_q15E.md
+  check: rework/IB_2005_P2_q15E_check.py
+  check_exit: 0
+  verdict_file: rework/IB_2005_P2_q15E_verdict.yaml
+  details: 'All results agree with the blind rework: the EL equation, the first integral F - r''F_r''
+    = 1/k via (F - r''F_r'')'' = F_z + r''(F_r - dF_r''/dz), r/sqrt(1+r''^2) = 1/k, rr'''' = 1 + r''^2,
+    r = k^{-1} cosh kz, R/H = cosh u/u with minimum sinh A at A = coth A, and the uniqueness of A. No
+    result is wrong and no part is unanswered. However, the solution is a two-paragraph sketch in which
+    several steps a supervisor would expect are only asserted. (1) "The Euler–Lagrange equation itself
+    is $rr''''=1+r''^2$" is stated without differentiating F_r'' = rr''/sqrt(1+r''^2), and the question
+    asks to "find the equation governing the shape". (2) "Combining the two gives $r''''=k^2r$ and $r''^2=k^2r^2-1$,
+    hence $r=k^{-1}\cosh(k(z-z_0))$" skips the step from the general solution alpha cosh kz + beta sinh
+    kz to the cosh form. That step needs the first-order equation to give alpha^2 - beta^2 = 1/k^2, and
+    r>0 to give alpha>0. (3) "Equal radii at $z=\pm H$ force $z_0=0$" gives no reason (evenness and strict
+    monotonicity of cosh on [0,inf), with H>0). (4) The EL equation is not derived beyond "integration
+    by parts gives", and the fundamental lemma and the vanishing boundary term are not mentioned. Since
+    the question says "write down", this last point is acceptable.'
+  suggested_fix: Display F = r sqrt(1+r'^2), F_r, F_r', and the expansion of d/dz(rr'/sqrt(1+r'^2)) =
+    sqrt(1+r'^2) to rr'' = 1 + r'^2. Then write r = alpha cosh kz + beta sinh kz from r'' = k^2 r and
+    impose r'^2 = k^2 r^2 - 1 to get alpha^2 - beta^2 = 1/k^2 with alpha > 0, i.e. r = k^{-1} cosh k(z
+    - z0). Alternatively, separate variables in the first-order equation and use EL to exclude r = 1/k.
+    Justify z0 = 0 by cosh k(H - z0) = cosh k(H + z0) => |H - z0| = |H + z0| => z0 = 0.
+  style_observations: 'All methods are within the IB Variational Principles schedule. The text is very
+    compressed: no displayed equations and no final boxed answers. The governing equation the question
+    asks for is never displayed as such. The remark that stationarity does not certify a minimum, and
+    the two-solution statement above threshold, are welcome extras. "Positive smooth extremal" and "smooth
+    connected axisymmetric extremal" correctly limit the non-existence claim.'
+  independence: none. Both rework files were written and their check scripts run before solution.tex,
+    check.py or comparison.md for this unit were opened. Before freezing, only the packet and the archived
+    PDF page were read.
+- id: IB/2008/P1/q14D
+  solver: Codex (GPT)
+  verdict: agree
+  transcription: ok
+  rework: rework/IB_2008_P1_q14D.md
+  check: rework/IB_2008_P1_q14D_check.py
+  check_exit: 0
+  verdict_file: rework/IB_2008_P1_q14D_verdict.yaml
+  details: Same results as the blind rework. The solution gives the EL equation from fixed-endpoint variations,
+    and when f = f(x,y') the first integral f_y' = const. It uses T = int sqrt(1+y'^2)/c dx and y'/(c
+    sqrt(1+y'^2)) = C, and excludes C <= 0 using y2 > y1 and x2 > x1. It then derives k > c(x), dy/dx
+    = c/sqrt(k^2 - c^2) and y2 - y1 = int_{x1}^{x2} c/sqrt(k^2 - c^2) dx. For c = ax, k = a x2 it gives
+    the hypotheses a > 0, 0 < x1, and y' = x/sqrt(x2^2 - x^2). The improper integral from x to x2 gives
+    (y2 - y)^2 = x2^2 - x^2, together with the endpoint consistency condition. The argument is valid.
+  suggested_fix: none
+  style_observations: Within the schedule; the presentation is clear and properly displayed. Small points
+    only. The path is assumed to be a graph y(x), which is natural here because y' > 0. The remark that
+    k = c is allowed at an endpoint correctly covers the vertical tangent at x = x2 in the c = ax case.
+  independence: none. The rework was written and its check run before this unit's solution.tex, check.py
+    or comparison.md were opened. comparison.md (read only in Phase B) records an earlier Methods-course
+    audit repair, which did not influence the rework.
+- id: IB/2025/P3/q4C
+  solver: Claude Opus 5.5
+  verdict: agree
+  transcription: ok
+  rework: rework/IB_2025_P3_q4C.md
+  check: rework/IB_2025_P3_q4C_check.py
+  check_exit: 0
+  verdict_file: rework/IB_2025_P3_q4C_verdict.yaml
+  details: 'The stored solution matches the blind rework on every result. EL equations: xddot + omega
+    cos omega t = 0 and yddot + y = 0. General solution: x = c1 t + c2 + cos(omega t)/omega (omega !=
+    0), x = c1 t + c2 (omega = 0), y = c3 cos t + c4 sin t. Symmetries: x-translation; time translation
+    iff omega = 0 (only discrete period 2 pi/omega otherwise); y-only time translation; Galilean boost;
+    y-shifts by cos t and sin t; y -> -y; time reversal. First integrals: I1 = xdot + sin omega t; H =
+    (xdot^2+ydot^2+y^2)/2 for omega = 0; E_y = (ydot^2+y^2)/2 for all omega; complete time-dependent set
+    I1..I4. The Noether statement is proved inline. Every Noether total-derivative identity I re-derived
+    (boost F = x - cos(omega t)/omega; y-shifts F = y cos t and -y sin t) agrees with the stored text
+    and with SymPy. The completeness argument (every first integral is G(I1..I4), and the t-independent
+    ones for omega != 0 are functions of E_y alone) is valid.'
+  suggested_fix: none required
+  style_observations: 'Thorough, arguably more than the question needs: the complete time-dependent set
+    of integrals and the classification of t-independent integrals go beyond the IB schedule, but are
+    correct and clearly separated. Two optional additions: the modified time-translation divergence symmetry
+    dx = xdot + sin omega t, dy = ydot, whose charge is I1^2/2 + E_y and which explains why an "energy"
+    survives for omega != 0; and the discrete symmetry x -> -x with t -> t + pi/omega. For omega = 0 the
+    text does not say whether the t-independent integrals are exactly the functions of xdot and E_y. That
+    holds only globally: a multivalued local combination arg(ydot + i y) - x/xdot also exists. The text
+    makes no false claim, so this is not a defect.'
+  independence: none. Before freezing the rework I opened only the packet and the rendered page image.
+    Listing the rework/ directory showed other units' filenames, but I opened none of them. I read the
+    stored solution.tex and question.tex only after both rework .md files were written.
+- id: IB/2025/P4/q13C
+  solver: Claude Opus 5.5
+  verdict: agree
+  transcription: ok
+  rework: rework/IB_2025_P4_q13C.md
+  check: rework/IB_2025_P4_q13C_check.py
+  check_exit: 0
+  verdict_file: rework/IB_2025_P4_q13C_verdict.yaml
+  details: 'The stored solution matches the blind rework on every result. EL: 2a(1-cos phi) phiddot +
+    a sin phi phidot^2 - g sin phi = 0, equal to -8a sin(phi/2)(uddot + (g/4a) u). omega^2 = g/(4a). f
+    = 8 m a^2 udot^2 - 2 m g a u^2, with EL uddot + (g/4a) u = 0, identical to (*). delta^2 S(eta) = int(8
+    m a^2 etadot^2 - 2 m g a eta^2) dt, with the 1/2 Taylor convention stated explicitly. In the e_n basis
+    it is 8 m a^2 sum c_n^2 ((n pi/T)^2 - omega^2), exact because f is quadratic and the first variation
+    vanishes. t0 = pi/omega = 2 pi sqrt(a/g). Both directions are argued (strict minimum for T < t0; the
+    e_1 perturbation lowers S for T > t0). Like my rework, the stored text flags the degenerate cusp solution
+    phi = 2 pi k, which satisfies EL but not (*), and restricts the change of variables to phi in (0,
+    2 pi).'
+  suggested_fix: none required
+  style_observations: 'Clear and within the schedule. The Jacobi conjugate-point remark is a correct,
+    helpful cross-check. One sentence could be tightened: "a stationary point of a functional remains
+    stationary under an invertible change of dependent variable, so the two Euler-Lagrange equations are
+    equivalent" is true only where the change is invertible (phi in (0, 2 pi)). The preceding text already
+    makes this restriction, so it is not a defect.'
+  independence: none. Before freezing the rework I opened only the packet and the rendered page image.
+    Listing the rework/ directory showed other units' filenames, but I opened none of them. I read the
+    stored solution.tex and question.tex only after both rework .md files were written.
+- id: IB/2022/P3/q4D
+  solver: Claude Opus 5.5
+  verdict: agree
+  transcription: ok
+  rework: rework/IB_2022_P3_q4D.md
+  check: rework/IB_2022_P3_q4D_check.py
+  check_exit: 0
+  verdict_file: rework/IB_2022_P3_q4D_verdict.yaml
+  details: 'Stored solution matches the blind rework exactly: method explained as grad F = lambda grad
+    G on G=0 (stationary points of h=F-lambda G in four variables, with grad G != 0 noted); first problem
+    has the single stationary point (0,0,1), lambda=2, minimum 1, proved global by x^2+y^2+z^2 = 1+(x+y)^2+x^2y^2
+    >= 1; second problem has stationary points (0,0,+-1), maximum 1 at (0,0,1), justified by compactness
+    plus grad G != 0 and confirmed by z-xy <= 1-(1-z)^2/2. Case analyses are complete (lambda=-2 case
+    correctly shown impossible). check.py asserts the same Lagrange solutions and identities.'
+  suggested_fix: none
+  style_observations: Within schedule. The explanation of the method could say explicitly that displacements
+    with grad G . dx = 0 are realised by curves in the surface because grad G != 0 (implicit function
+    theorem), and that points with grad G = 0 must be checked separately; it does state the grad G !=
+    0 hypothesis, which is enough at Tripos standard. Multiplier renamed mu in the second problem; harmless.
+  independence: none (no unit files, site output or other audits were opened before both rework files
+    were written)
+- id: IB/2003/P3/q2D
+  solver: Codex (GPT)
+  verdict: minor
+  transcription: ok (printed display ends "d theta ," with a trailing comma; immaterial)
+  rework: rework/IB_2003_P3_q2D.md
+  check: rework/IB_2003_P3_q2D_check.py
+  check_exit: 0
+  verdict_file: rework/IB_2003_P3_q2D_verdict.yaml
+  details: 'The final result is correct and agrees with the blind rework: r cos((theta-theta_0) sin alpha)
+    = C, with the generator theta = const when the points share an azimuth; global minimality is argued
+    correctly via the development (chord length increasing in |Delta phi| <= pi, sweep < pi). Shortcomings
+    a supervisor would mark down: (1) The "Show that" part is asserted, not shown: "The Euclidean line
+    element is ds^2=csc^2 alpha dr^2+r^2 d theta^2" is stated without the computation dx^2+dy^2+dz^2 =
+    dr^2+r^2 d theta^2 + cot^2 alpha dr^2 and 1+cot^2 alpha = cosec^2 alpha. (2) The question says "By
+    minimizing the total arc-length"; the stored solution never minimises the given functional (no Euler-Lagrange
+    equation or first integral r^2/(r^2+r''^2 cosec^2 alpha)^{1/2} = const and its integration). The development
+    argument is valid and even proves global minimality, and check.py does verify the first integral,
+    but the written solution does not show the variational derivation the course expects. (3) Notation
+    clash: "s" is the slant radius while "ds" is also the line element, so "the metric is ds^2+s^2 d phi^2"
+    reads ambiguously. (4) "Other windings ... cannot shorten it by approaching the apex, whose broken-ray
+    length is s_1+s_2" is terse; it is correct (any path through or near the apex has length >= s_1+s_2
+    > chord) but compressed.'
+  suggested_fix: 'Add the two-line metric computation from (r cos theta, r sin theta, r cot alpha). Add
+    the variational derivation: L has no explicit theta, so L - r'' dL/dr'' = r^2/L = k; hence r'' = +-(sin
+    alpha/k) r sqrt(r^2-k^2), integrate with r = k sec u to get r cos(sin alpha (theta-theta_0)) = k;
+    then keep the development paragraph as the proof that this stationary path is the global minimum.
+    Rename the slant radius (e.g. rho) to avoid the clash with ds.'
+  style_observations: Solution is written in a compressed note style rather than full sentences with the
+    stated-goal structure; the required Variational Principles method (Euler-Lagrange / Beltrami first
+    integral) is replaced by a geometric development argument (on-schedule mathematics but not the method
+    requested). Uses \csc rather than the printed \operatorname{cosec}.
+  independence: none (no unit files, site output or other audits were opened before both rework files
+    were written)

@@ -1,0 +1,18 @@
+id: IB/2022/P3/q4D
+auditor: Claude Opus 5.5 fresh auditor subagent (2026-12-14)
+verdict: agree
+transcription: ok
+details: >-
+  Stored solution matches the blind rework exactly: method explained as grad F = lambda grad G on G=0 (stationary
+  points of h=F-lambda G in four variables, with grad G != 0 noted); first problem has the single stationary point
+  (0,0,1), lambda=2, minimum 1, proved global by x^2+y^2+z^2 = 1+(x+y)^2+x^2y^2 >= 1; second problem has stationary
+  points (0,0,+-1), maximum 1 at (0,0,1), justified by compactness plus grad G != 0 and confirmed by
+  z-xy <= 1-(1-z)^2/2. Case analyses are complete (lambda=-2 case correctly shown impossible). check.py asserts the
+  same Lagrange solutions and identities.
+suggested_fix: none
+style_observations: >-
+  Within schedule. The explanation of the method could say explicitly that displacements with grad G . dx = 0 are
+  realised by curves in the surface because grad G != 0 (implicit function theorem), and that points with grad G = 0
+  must be checked separately; it does state the grad G != 0 hypothesis, which is enough at Tripos standard.
+  Multiplier renamed mu in the second problem; harmless.
+independence: none (no unit files, site output or other audits were opened before both rework files were written)
