@@ -1,0 +1,17 @@
+id: IB/2018/P3/q3E
+verdict: agree
+transcription: ok (packet question.tex matches private/raw/tripos/IB/2018/P3.pdf page 2 word for word)
+details: >-
+  The stored solution matches the blind rework in every part. It defines connectedness, then proves the lemma that a
+  union of connected subspaces with a common point is connected, directly from open sets and with the remark on
+  subspace topologies. It constructs K_x as the union of all connected subspaces containing x, a non-empty family
+  because {x} is connected, and shows K_x is connected and maximal. For the partition it shows that a common point z
+  makes K_x and K_y connected sets through z, so K_x union K_y is connected and K_x = K_y by maximality both ways.
+  Every step is justified and no case is missing. The stored check.py (all 389 topologies on at most 4 points) passes.
+suggested_fix: none required.
+style_observations: >-
+  Concise and complete at Section I standard; everything is within the schedule. The lemma's proof assumes S is
+  non-empty when it writes "p in U"; this holds because every S_i contains p and the family used is non-empty.
+independence: >-
+  none. Only the packet and the rendered page 2 were read before the blind rework was written.
+  solution.tex, comparison.md and check.py were opened only afterwards.

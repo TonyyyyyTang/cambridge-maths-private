@@ -1,0 +1,20 @@
+id: IB/2007/P4/q14A
+verdict: agree
+transcription: ok
+details: >-
+  Stored solution.tex matches the blind rework. (a): closure defined as the intersection of all
+  closed supersets; minimality, monotonicity, "closed iff cl A = A" and the neighbourhood
+  characterisation are all proved. Forward direction via cl(A) subset f^-1(cl f(A)) (a closed
+  superset of A); converse by taking A = f^-1(C) for closed C, getting cl(A) = A. (b): finite
+  1/n-nets F_n from compactness, S = union F_n countable, density via the neighbourhood
+  characterisation; M empty handled. Stored question.tex is identical to the packet and the
+  printed page. Stored check.py re-run: PASS.
+suggested_fix: none
+style_observations: >-
+  On schedule. Small nit only: (b) asserts the open balls B(x,1/n) are open without the one-line
+  triangle-inequality justification; this is standard IB Metric and Topological Spaces bookwork
+  and would not be marked down. "n in N" implicitly means n >= 1 (S is indexed from n >= 1, so
+  the intent is clear).
+independence: >-
+  none. Both reworks were written and frozen from the packets and rendered source pages only
+  before opening any file in the unit folders.

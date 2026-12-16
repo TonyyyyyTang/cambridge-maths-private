@@ -1,0 +1,25 @@
+id: IB/2025/P2/q10G
+verdict: agree
+auditor: Claude Opus 5.5 fresh auditor subagent (2026-12-16)
+transcription: ok  # packet/question.tex matches printed page 6 of private/raw/tripos/IB/2025/P2.pdf word for word; stored question.tex identical to packet text
+details: >-
+  Every part matches the blind rework. The product topology is the basis of open boxes,
+  with Pi_X^{-1}(U)=U x Y and Pi_Y^{-1}(V)=X x V. Delta is closed iff Y is Hausdorff,
+  using (U x V) cap Delta = empty iff U cap V = empty, in both directions. Gamma_f =
+  F^{-1}(Delta) with F(x,y)=(f(x),y) shown continuous on boxes. In the compact case,
+  Pi_X(Gamma_f cap (X x C)) = f^{-1}(C) is compact, hence closed. The counterexample
+  f(x)=1/x, f(0)=0 has closed graph {xy=1} u {(0,0)}. Every step is valid.
+suggested_fix: none
+style_observations: >-
+  Four lecture results are quoted without proof: a product of two compact spaces is
+  compact, a closed subset of a compact space is compact, a continuous image of a compact
+  space is compact, and a compact subset of a Hausdorff space is closed. The rubric
+  explicitly permits this, and each is clearly stated. The solution notes that the
+  product of R with itself is the Euclidean R^2, which supervisors expect. All methods are
+  within the schedule. Optional remark: Hausdorffness of Y is not used in the
+  compact-to-continuous direction; only compactness of X, Y and Hausdorffness of X are.
+  The solution does not claim otherwise, so this is not an error.
+independence: >-
+  none. Both reworks were written using only the packets and the rendered source pages.
+  Before freezing them I saw only the directory listing of the rework/ folder (file names
+  of other auditors' outputs), not their contents.

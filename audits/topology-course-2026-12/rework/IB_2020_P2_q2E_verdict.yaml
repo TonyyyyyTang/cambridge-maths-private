@@ -1,0 +1,19 @@
+id: IB/2020/P2/q2E
+verdict: agree
+transcription: ok
+details: >-
+  Stored solution.tex matches the rework: zero sets are exactly C and the finite sets, so tau is
+  {empty} u cofinite; axioms checked including Z(fg) = Z(f) u Z(g), the empty-family and
+  all-zero cases of unions; product topology correctly defined via boxes; answer "no" with
+  g(z,w) = z - w, since every nonempty box (C\S) x (C\T) meets the diagonal while (0,1) lies
+  in the complement. The stored check.py was re-run and prints PASS.
+suggested_fix: none
+style_observations: >-
+  On schedule. "A nonzero polynomial of degree k has at most k roots" is cited rather than
+  proved; it is IA Groups/Numbers-and-Sets level and fine to quote here. The finite-intersection
+  axiom is shown for two sets only (induction to finitely many is implicit, standard). The
+  solution does not verify that boxes form a basis (that unions of boxes form a topology);
+  the question only asks to define the product topology, so this is acceptable.
+independence: >-
+  none. Rework written and frozen (rework/IB_2020_P2_q2E.md, _check.py) from the packet and the
+  rendered source page only, before opening solution.tex, check.py, comparison.md and question.tex.

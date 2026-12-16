@@ -1,0 +1,20 @@
+id: IB/2010/P4/q13H
+verdict: agree
+auditor: Claude Opus 5.5 fresh auditor subagent (2026-12-16)
+transcription: ok   # question.tex and packet match page 6 of private/raw/tripos/IB/2010/P4-full.pdf word for word
+details: >-
+  (1) Standard proof, correct. (2)(i) p([0,1]^2) = X via floor reduction, Heine-Borel, continuous
+  image of compact is compact; correct. (2)(ii) bijectivity via irrationality of sqrt2, continuity
+  of the restriction, and non-openness of p(U), U = Z n B(0,1), in p(Z). The stored argument uses
+  eta = min d(k,Z) over 0<|k|<=3 and eps = min(delta, eta, 1): a density point z in Z with
+  z - k in B(0,eps) \ Z forces k != 0, |k| > 3, |z| > 2, p(z) in W n p(Z) = p(U), contradicting
+  injectivity. I verified each inequality (d(k,Z) <= |k - z| < eta; |z| >= |k| - |z-k| > 2) and the
+  exact distance formula |n - sqrt2 m|/sqrt3 used in check.py. Same conclusion as the blind rework
+  (which used U = short segment and a 1/4-ball in which p^{-1}(p(U)) reduces to U); both valid.
+suggested_fix: none
+style_observations: >-
+  Within schedule; uses the open-map property of p, proved in the solution. Heine-Borel for [0,1]^2
+  is cited, as is customary. Minor wording: in (2)(i) "{p^{-1}(W_beta)} is an open cover of Q"
+  means a cover of Q by sets open in R^2 (equivalently their traces on Q); acceptable. The solution
+  correctly reads "not homeomorphic" as "p|_Z is not a homeomorphism onto p(Z)".
+independence: none (no stored material opened before both rework files were frozen)

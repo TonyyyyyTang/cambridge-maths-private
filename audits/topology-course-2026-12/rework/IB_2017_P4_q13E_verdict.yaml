@@ -1,0 +1,21 @@
+id: IB/2017/P4/q13E
+verdict: agree
+transcription: ok
+details: >-
+  Stored solution.tex matches the blind rework step for step. (a): a cover of closed Z by open
+  sets of X plus X\Z covers compact X, finite subcover, drop X\Z; f(Z) compact by pulling a cover
+  back through the continuous f and using compactness of Z. (b): finite I_y from compactness of
+  the fibre (i); A_y = X \ U^(y) closed, V_y = Y \ f(A_y) open by (ii); y in V_y and
+  f^-1(V_y) subset U^(y) both proved correctly; finite subcover of K gives the finite index set
+  J = I_{y_1} u ... u I_{y_n}; K empty handled (n = 0). The subspace-compactness convention is
+  stated and justified. Stored question.tex is identical to the packet and the printed page.
+  Stored check.py re-run: PASS.
+suggested_fix: none
+style_observations: >-
+  Entirely on schedule (compactness via open covers, closed maps). Nothing skipped that a
+  supervisor would expect. Optional: note (as the comparison does) that continuity is not used
+  in (b), and that an empty fibre gives I_y empty; neither is required.
+independence: >-
+  none. Both reworks (rework/IB_2017_P4_q13E.md and rework/IB_2007_P4_q14A.md, with their check
+  scripts) were written and frozen from the packets and the rendered source pages only before
+  opening any file in the unit folders.

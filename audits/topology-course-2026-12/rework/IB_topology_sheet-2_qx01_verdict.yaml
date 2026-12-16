@@ -1,0 +1,22 @@
+id: IB/topology/sheet-2/qx01
+auditor: Claude Opus 5.5 fresh auditor subagent (2026-12-16)
+verdict: agree
+transcription: ok
+details: >-
+  Stored solution checks the topology axioms (including the empty union/intersection conventions),
+  density via "every nonempty open is uncountable", convergence iff eventual equality (neighbourhood
+  X minus the countable set D of off-limit values), non-metrizability via the sequential closure property
+  of metric spaces, and constancy of continuous real functions via disjoint preimages of disjoint
+  intervals plus "any two nonempty opens meet". All results coincide with the blind rework; every step is valid.
+suggested_fix: >-
+  None required. Optional clarity: state explicitly that eventually-constant sequences converge (the
+  converse direction is left implicit), that "countable" includes finite, and why Y is uncountable.
+style_observations: >-
+  Terse but complete. The metric-space step ("choose a point of a dense set in each ball of radius 1/n")
+  silently uses that open balls are open and nonempty open sets meet a dense set; a supervisor would
+  accept it. Could add the non-Hausdorff observation as a second reason for non-metrizability (it is
+  essentially present in the last paragraph). The stored check.py only checks a 7-term finite list
+  identity; it is a weak illustration rather than a meaningful check, though nothing here is computable.
+independence: >-
+  none. Both rework .md files were written and frozen before opening anything in the unit folders;
+  only the packet and the rendered source page were read beforehand.

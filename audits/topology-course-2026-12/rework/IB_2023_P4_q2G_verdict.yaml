@@ -1,0 +1,20 @@
+id: IB/2023/P4/q2G
+verdict: agree
+transcription: ok
+details: >-
+  Continuity: passes to an open neighbourhood U inside the given neighbourhood, fixes one N with
+  |f_N - f| < eps/3 on U, uses continuity of f_N to get open V subset U, then the eps/3 triangle
+  inequality. Compact part: open U_x per point of K, finite subcover, N = max N_j, empty K vacuous.
+  Same argument as my rework; correct and complete, no extra hypotheses on X used.
+suggested_fix: none required.
+style_observations: >-
+  Within schedule. Very terse: the three-term triangle inequality |f(y)-f(x)| <= |f(y)-f_N(y)| +
+  |f_N(y)-f_N(x)| + |f_N(x)-f(x)| is only named, not displayed, and "there is an open neighbourhood
+  V subset U" silently intersects the continuity neighbourhood with U. It does not state that
+  continuity at every point gives continuity of f (not asked; fine). For compactness of a subset it
+  uses covers by open sets of X, the standard equivalent of subspace compactness, without comment.
+  A supervisor would accept it; displaying the triangle inequality would improve readability.
+  The stored check.py (x/n on a finite cover of [-5,4]) is a reasonable illustration.
+independence: >-
+  none. Rework frozen (IB_2023_P4_q2G.md written) before opening any unit file; only the packet and
+  the rendered source page were read beforehand.

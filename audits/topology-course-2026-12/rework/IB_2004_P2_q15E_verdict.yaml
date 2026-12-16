@@ -1,0 +1,35 @@
+id: IB/2004/P2/q15E
+verdict: minor
+auditor: Claude Opus 5.5 fresh auditor subagent (batch07), 2026-12-16
+transcription: ok (question.tex identical to packet; packet matches printed page 6 of private/raw/tripos/IB/2004/P2.pdf word for word)
+details: |
+  All results agree with the blind rework (tau is a topology; d is a metric; B(x,2^-n) is in C_n(x)
+  and C_n(x) lies in the closed ball of radius 2^-n; hence tau_d = tau). No mathematical error.
+  The verdict is "minor" (borderline agree) only because the answer to a 20-mark "prove" question is a
+  two-paragraph sketch, and a supervisor would want the following stated explicitly:
+  1. "The empty set and whole space qualify": the empty set qualifies vacuously; this is not said.
+  2. "For a point in a finite intersection take the largest of its finitely many required prefix
+     lengths": this uses the nesting C_N(x) in C_n(x) for N >= n, which is not stated.
+  3. "if it is zero then every bit agrees": the converse d(x,x)=0 is not stated (trivial), and
+     well-definedness/finiteness is only given as "converges by comparison".
+  4. "These neighbourhood bases induce the same topology": the two inclusions tau in tau_d and
+     tau_d in tau are not written out. In particular, for the ball-to-cylinder direction the solution
+     says only "a sufficiently long cylinder". Lemma (a) gives d <= 2^-n with equality possible, so
+     one needs 2^-m < r strictly. "Sufficiently long" covers this, but implicitly.
+  5. "The stated open sets are unions of such cylinders" is asserted without proof. It is not used
+     later, so it is harmless.
+suggested_fix: |
+  Expand to a full write-up without changing the mathematics. Define C_n(x) and note that the C_n(x)
+  are nested. For (i), give the empty set (vacuous), X, unions and pairwise intersections with
+  n = max(n1,n2) explicitly. For (ii), state the lemma: (a) x,y agree in the first n places implies
+  d <= 2^-n, with equality possible; (b) d < 2^-n implies they agree in the first n places. Then prove
+  both inclusions: for tau in tau_d use B(x,2^-n) in C_n(x) in Y; for tau_d in tau pick m with
+  2^-m < r, so that C_m(x) is in B(x,r).
+style_observations: |
+  Everything is within the schedule. The answer is far terser than a supervisor would expect for a
+  Section II "prove" question: it is a proof sketch, not a write-up, and it should get a STYLE.md pass.
+  It uses x, y for points of X where the question uses (epsilon_n), (eta_n); this is acceptable, but
+  C_n(x) should be defined with a formula, not described as "its cylinder of sequences with identical
+  first n bits". check.py checks the prefix/metric bounds only on 5-bit truncations (d truncated), and
+  it is meaningful only as a sanity check.
+independence: none (no unit files, site/ or other audit outputs were opened before both rework files were written; the other files in rework/ were seen only as names in a directory listing)

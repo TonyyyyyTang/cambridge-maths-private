@@ -1,0 +1,28 @@
+id: IB/2026/P4/q11F
+verdict: agree
+transcription: ok (packet question.tex matches private/raw/tripos/IB/2026/P4.pdf page 8 word for word, including both bracketed remarks; figure consistent with the formula)
+details: >-
+  The stored solution agrees with the blind rework on every result:
+  int P = P; closure = [-1,1]^2 minus the two open small squares; dP = three disjoint square outlines.
+  Grid triangulation with V,E,F = 24,51,26 and chi = -1.
+  D is compact (Heine-Borel, continuous image) and connected (closure of P path-connected; two connected copies share a point).
+  D is locally Euclidean (half-discs glued along their diameters) and Hausdorff via the embedding (x, +-d(x,dP)) in R^3.
+  The image of the triangulation in D has 24/78/52 cells and is not a triangulation.
+  The doubled barycentric subdivision has 154/468/312 cells and chi(D) = -2; k = 2.
+  I checked every step and found no invalid step. In (v) the solution correctly states that the two copies of the triangle
+  (-1,-1),(-5/8,-1),(-5/8,-1/8) meet in an edge plus the opposite vertex. The blind rework misstated this as the whole
+  boundary circle, and an erratum has been appended to it. The verdict that the image is not a triangulation is the same in both.
+  The stored check.py runs and passes.
+suggested_fix: none required.
+style_observations: >-
+  The corner charts in (iv) are explicit polar rescalings by angles pi/2, pi and 3pi/2, which is more than the
+  question asks ("you do not need to construct explicit homeomorphisms"). This is harmless but long.
+  In (iii) compactness of the disjoint union is shown by viewing {0,1} x closure(P) as a closed bounded subset of R^3.
+  This is valid, but it uses the fact that the disjoint-union topology equals the subspace topology there, which is not stated.
+  The answer to (v) depends on the triangulation chosen in (ii). The solution says so and proves the general criterion
+  (a full boundary subcomplex), which a supervisor would welcome. Notation \R P^2 is fine.
+  All methods are within the IB Metric and Topological Spaces schedule; the barycentric-subdivision fullness argument is slightly beyond it but self-contained.
+independence: >-
+  none. Only the packet and the rendered page 8 were read before the blind rework was written. The rework's
+  (i)-(vi) text was frozen before solution.tex, comparison.md and check.py were opened. The only later change is an
+  appended, clearly labelled erratum correcting a misstatement in the rework's own (v) justification.

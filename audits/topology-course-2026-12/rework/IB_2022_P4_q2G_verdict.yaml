@@ -1,0 +1,18 @@
+id: IB/2022/P4/q2G
+verdict: agree
+auditor: Claude Opus 5.5 fresh auditor subagent (batch07), 2026-12-16
+transcription: ok (question.tex identical to packet; packet matches printed page 2 of private/raw/tripos/IB/2022/P4.pdf word for word)
+details: |
+  The definitions are correct: closure is the intersection of the closed supersets, dense means the
+  closure is X, and Hausdorff is defined correctly. The lemma that a dense set meets every non-empty
+  open set is proved. The main proof, by contradiction via W = f^-1(U) cap g^-1(V), is valid.
+  Counterexample: indiscrete two-point Y, X = R, Z = R\{0}, f constant, g changed at 0. Its density is
+  justified, and so is the continuity of every map into an indiscrete space. Answer: "does not remain
+  true". This matches the blind rework, which used the equivalent closed-equaliser argument and an
+  indiscrete-Y counterexample with Z = Q.
+suggested_fix: none
+style_observations: |
+  Within the schedule; clear and complete. Optional enrichment: the equaliser {f=g} is closed, and the
+  remark that T1 is not enough (cofinite topology example). Neither is required. check.py is a
+  meaningful exhaustive finite check (|X|,|Y| <= 3).
+independence: none (no unit files, site/ or other audit outputs were opened before both rework files were written; the other files in rework/ were seen only as names in a directory listing)

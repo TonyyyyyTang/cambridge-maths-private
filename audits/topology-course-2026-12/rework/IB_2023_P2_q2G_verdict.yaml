@@ -1,0 +1,18 @@
+id: IB/2023/P2/q2G
+verdict: agree
+auditor: Claude Opus 5.5 fresh auditor subagent (2026-12-16)
+transcription: ok   # question.tex and packet match page 2 of private/raw/tripos/IB/2023/P2.pdf word for word
+details: >-
+  Stored solution reaches the same conclusions by the same method as the blind rework: Z discrete,
+  both directions of Part 1 via the two-valued map / fibre of a value, Part 2 via common constant
+  value on pairwise-intersecting members, Part 3 via crosses C_{x,y} = ({x} x Y) u (X x {y}) with
+  intersections (x,y') in C_{x,y} n C_{x',y'} (rework used crosses through a fixed y0; equivalent).
+  Empty cases of X, Y and of the family are handled. Every step is justified.
+suggested_fix: none
+style_observations: >-
+  Within schedule. Continuity of the slice inclusion i_x is justified by the universal property of
+  the product topology ("characterised by continuity of the components"); a supervisor might prefer
+  the one-line preimage computation i_x^{-1}(U x V) = V or empty, but this is acceptable. In Part 2
+  it is implicit (not stated) that each A is non-empty, which follows from A n A != empty; harmless.
+  The solution states the converse direction of Part 1 in contrapositive form clearly.
+independence: none (no stored material opened before both rework files were frozen)

@@ -1,0 +1,17 @@
+id: IB/2019/P3/q3G
+verdict: agree
+transcription: ok
+details: >-
+  (a) Both definitions are correct and complete. (b) The stored proof argues by contradiction:
+  if no subsequence converges then every x has a ball B(x, eps_x) containing x_n for only finitely
+  many n (proved by the 1/k diagonal extraction), the balls form an open cover, a finite subcover
+  makes the index set N a finite union of finite sets, contradiction. This is exactly my argument
+  rearranged; indices (not values) are counted, so repeated terms are handled. Valid and complete.
+suggested_fix: none required.
+style_observations: >-
+  Entirely within schedule. "Open balls are open" is asserted without the one-line triangle-inequality
+  proof; acceptable for a Section I question but a supervisor might want it given the question asks to
+  "prove". The empty-space case is not mentioned in solution.tex (vacuous, harmless).
+independence: >-
+  none. Rework frozen (IB_2019_P3_q3G.md written) before opening any unit file; only the packet and the
+  rendered source page were read beforehand.

@@ -1,0 +1,22 @@
+id: IB/analysis-ii/sheet-2/qx19
+auditor: Claude Opus 5.5 fresh auditor subagent (2026-12-16)
+verdict: agree
+transcription: ok
+details: >-
+  Stored solution: delta = 1 at every point of the discrete domain (valid: d'(x,y) < 1 forces y = x);
+  for (R,d) -> (R,d'), epsilon = 1 gives local constancy, fibres are open with open complement
+  (union of other fibres), R is connected, so f is constant; "precisely the constant functions work".
+  Same results as the blind rework (all maps out of the discrete line are continuous; continuous maps
+  into the discrete line are exactly the constants). Argument valid.
+suggested_fix: >-
+  None required. Optional: one sentence that constant maps are continuous (preimages are empty or R).
+style_observations: >-
+  Very terse. Connectedness of R is cited rather than proved; acceptable in IB Metric and Topological
+  Spaces, but this is an Analysis II (2013-14) sheet where connectedness may not yet be available, so a
+  self-contained sup argument (f constant on [a,t] for t up to sup) would suit that course better.
+  The stored check.py is close to vacuous: its second assertion `all(int(7!=7)==0 for x in grid)` tests
+  nothing about the question, and the first only checks a 11-point grid with the discrete metric; it does
+  not exercise the reverse direction (e.g. a jump function failing continuity into the discrete metric).
+independence: >-
+  none. Both rework .md files were written and frozen before opening anything in the unit folders;
+  only the packet and the rendered source page were read beforehand.

@@ -1,0 +1,21 @@
+id: IB/2009/P2/q4F
+verdict: agree
+transcription: ok
+details: >-
+  Stored solution.tex matches the rework in every result: correct Hausdorff definition;
+  complete compact-in-Hausdorff-is-closed proof (handles K empty); cocountable topology not
+  Hausdorff because any two nonempty open sets have countable complements and so meet;
+  compact subsets are exactly the finite sets, via the cover U_n = (X \ S) u {x_n} with no
+  finite subcover; hence every compact subset is countable and closed. All steps valid.
+suggested_fix: none
+style_observations: >-
+  All methods are on the IB Metric and Topological Spaces schedule. Small points only:
+  "The closed sets are X and the countable subsets of X" is stated without the one-line reason
+  (complements of the open sets), and the solution does not remark that T is a topology
+  (not asked, given in the question). The proof introduces "U_x n K open in K" but then uses
+  the cover by the U_x themselves; harmless but slightly mixes the subspace and ambient
+  formulations of compactness. No check.py exists; acceptable, the question is
+  non-computational (comparison.md records this).
+independence: >-
+  none. Rework written and frozen (rework/IB_2009_P2_q4F.md, _check.py) from the packet and
+  the rendered source page only, before opening solution.tex, comparison.md and question.tex.
