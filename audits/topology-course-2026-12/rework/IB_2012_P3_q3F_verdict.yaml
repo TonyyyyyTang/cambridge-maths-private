@@ -1,0 +1,15 @@
+id: IB/2012/P3/q3F
+verdict: agree
+auditor: Claude Opus 5.5 fresh auditor subagent, 2026-12-17
+transcription: ok (stored question.tex identical to packet; packet checked word for word against rendered page 2 of private/raw/tripos/IB/2012/P3-full.pdf)
+details: >-
+  Same definition (maximal connected subset), same proof of the union lemma via continuous maps to discrete
+  {0,1} (including the remark that the subspace topologies from A and from X agree), same construction
+  C_x = union of connected sets containing x with maximality and uniqueness, and the same answer (all
+  singletons {0}, {1/n}). The separating point c = a + (b-a)/sqrt(2) is irrational, hence not in X; valid.
+  The characterisation of connectedness by maps to {0,1} is proved, not cited.
+suggested_fix: none
+style_observations: >-
+  Within schedule. "{x} is connected" is asserted without comment, which is acceptable. The closing remark
+  that X is not discrete is a nice touch.
+independence: none (both reworks were written before any stored file of either unit was opened)

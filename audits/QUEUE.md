@@ -15,3 +15,4 @@ Whole-course cross-model audits of the IB courses the user has taken, then (item
 9. `private/audits/linear-algebra-course-2026-11/TASK.md`: Linear Algebra, 49 questions
 10. `private/audits/optimisation-xmodel-2026-12/TASK.md`: Optimisation (solutions by Claude Opus 5.5), 21 questions
 11. `private/audits/complex-analysis-claude-xmodel-2026-12/TASK.md`: Complex Analysis, Claude-written units only, 12 questions
+12. `private/audits/topology-claude-xmodel-2026-12/TASK.md`: Metric and Topological Spaces, Claude-written units only, 17 questions

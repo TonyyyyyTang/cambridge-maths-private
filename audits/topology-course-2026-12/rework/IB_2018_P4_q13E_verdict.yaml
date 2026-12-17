@@ -1,0 +1,25 @@
+id: IB/2018/P4/q13E
+verdict: agree
+transcription: ok
+details: >-
+  The stored solution.tex agrees with the blind rework on every result. The topology
+  axioms are proved with U_m cap U_n = U_gcd or empty, plus distributivity of
+  intersection over union. (i) Not Hausdorff, using the points 2 and 4. (ii) Not
+  compact, because the cover {U_n} has no finite subcover: each U_n is finite and X
+  is infinite. The gluing lemma is proved via preimages of closed sets, using that a
+  set closed in a closed subspace is closed in Y. Path-connectedness is shown with the
+  path m -> mn -> n, glued on [0,1/2] and [1/2,1]. I checked the intermediate claims:
+  "open O containing n contains U_n" (via n | m implies U_n subset U_m); the reversed
+  path gamma_2(0) = mn and gamma_2(t) = n for t > 0; and well-definedness at t = 1/2.
+  All are correct. The stored question.tex is byte-identical to the packet, which
+  matches the printed page 6 of the 2018 Paper 4 PDF. The stored check.py passes when
+  re-run.
+suggested_fix: none
+style_observations: >-
+  Within the schedule. The proof uses the gluing lemma as the "Hence" requires (not a
+  direct one-piece path), and it justifies that preimages of closed sets characterise
+  continuity. It does not state explicitly that the open sets are exactly the
+  divisor-closed sets, but it proves the one direction it needs, so nothing is missing.
+independence: >-
+  none. Both rework files were written before I opened any file in the unit folder.
+  Before freezing, I read only the packet and the rendered source page.

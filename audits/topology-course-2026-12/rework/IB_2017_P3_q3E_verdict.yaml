@@ -1,0 +1,19 @@
+id: IB/2017/P3/q3E
+verdict: agree
+transcription: ok
+details: >-
+  The stored solution.tex matches the blind rework part by part. (a) defines the
+  product topology as unions of boxes U x V and checks that the boxes form a basis
+  (they cover the space and are closed under intersection). It proves p and q
+  continuous via p^{-1}(U) = U x Y and q^{-1}(V) = X x V. (b) proves both directions
+  via "U x V misses Delta iff U cap V is empty". Every step is justified and no case
+  is missing. The stored question.tex is byte-identical to the packet, which matches
+  the printed page 2 of the 2017 Paper 3 PDF. The stored check.py passes when re-run.
+suggested_fix: none
+style_observations: >-
+  Within the schedule; nothing is cited as a black box. One optional addition: for
+  |X| <= 1 the Hausdorff condition holds vacuously and the complement of Delta is empty.
+  The argument already covers this case, so nothing needs to change.
+independence: >-
+  none. Both rework files were written before I opened any file in the unit folder.
+  Before freezing, I read only the packet and the rendered source page.

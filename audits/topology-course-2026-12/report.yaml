@@ -1,0 +1,554 @@
+scope: 'IB Metric and Topological Spaces (IB/topology) whole-course 20% audit: 21 of 99 ai-draft units
+  (19 of 93 Tripos, 2 of 6 example-sheet units listing the course)'
+date: '2026-12-17'
+auditor: Fresh Claude Opus 5.5 auditor subagents (two units each, new context); the stored solutions were
+  written by Codex (GPT) for units first recorded ai-draft by 2026-11-22 and by Claude Opus 5.5 for the
+  rest, so the audit is cross-model for the former and same-model for the latter
+seed: 20261216
+selector: random.Random(seed).sample per stratum (sheet, then tripos), each ceil(20%), population sorted
+  by id; population = ai-draft units with course or also_courses equal to the course
+population: 99
+sample_size: 21
+sample_fraction: 0.2121
+verdict_counts:
+  agree: 20
+  minor: 1
+  substantive: 0
+  transcription: 0
+  unsure: 0
+substantive_error_rate: 0/21
+minor_rate: 1/21
+transcription_error_rate: 0/21
+full_course_review_triggered: false
+check_scripts: 21/21 exit 0 when re-run by the main agent
+independence: 'Each auditor wrote and froze its blind reworks (packet with exact question text and source
+  locators, rendered source page, and any packet-listed question figure only) before opening the stored
+  solution.tex, check.py or comparison.md. '
+by_solver:
+  Claude Opus 5.5:
+    agree: 17
+  Codex (GPT):
+    agree: 3
+    minor: 1
+units:
+- id: IB/analysis-ii/sheet-2/qx19
+  solver: Codex (GPT)
+  verdict: agree
+  transcription: ok
+  rework: rework/IB_analysis-ii_sheet-2_qx19.md
+  check: rework/IB_analysis-ii_sheet-2_qx19_check.py
+  check_exit: 0
+  verdict_file: rework/IB_analysis-ii_sheet-2_qx19_verdict.yaml
+  details: 'Stored solution: delta = 1 at every point of the discrete domain (valid: d''(x,y) < 1 forces
+    y = x); for (R,d) -> (R,d''), epsilon = 1 gives local constancy, fibres are open with open complement
+    (union of other fibres), R is connected, so f is constant; "precisely the constant functions work".
+    Same results as the blind rework (all maps out of the discrete line are continuous; continuous maps
+    into the discrete line are exactly the constants). Argument valid.'
+  suggested_fix: 'None required. Optional: one sentence that constant maps are continuous (preimages are
+    empty or R).'
+  style_observations: 'Very terse. Connectedness of R is cited rather than proved; acceptable in IB Metric
+    and Topological Spaces, but this is an Analysis II (2013-14) sheet where connectedness may not yet
+    be available, so a self-contained sup argument (f constant on [a,t] for t up to sup) would suit that
+    course better. The stored check.py is close to vacuous: its second assertion `all(int(7!=7)==0 for
+    x in grid)` tests nothing about the question, and the first only checks a 11-point grid with the discrete
+    metric; it does not exercise the reverse direction (e.g. a jump function failing continuity into the
+    discrete metric).'
+  independence: none. Both rework .md files were written and frozen before opening anything in the unit
+    folders; only the packet and the rendered source page were read beforehand.
+- id: IB/topology/sheet-2/qx01
+  solver: Codex (GPT)
+  verdict: agree
+  transcription: ok
+  rework: rework/IB_topology_sheet-2_qx01.md
+  check: rework/IB_topology_sheet-2_qx01_check.py
+  check_exit: 0
+  verdict_file: rework/IB_topology_sheet-2_qx01_verdict.yaml
+  details: Stored solution checks the topology axioms (including the empty union/intersection conventions),
+    density via "every nonempty open is uncountable", convergence iff eventual equality (neighbourhood
+    X minus the countable set D of off-limit values), non-metrizability via the sequential closure property
+    of metric spaces, and constancy of continuous real functions via disjoint preimages of disjoint intervals
+    plus "any two nonempty opens meet". All results coincide with the blind rework; every step is valid.
+  suggested_fix: 'None required. Optional clarity: state explicitly that eventually-constant sequences
+    converge (the converse direction is left implicit), that "countable" includes finite, and why Y is
+    uncountable.'
+  style_observations: Terse but complete. The metric-space step ("choose a point of a dense set in each
+    ball of radius 1/n") silently uses that open balls are open and nonempty open sets meet a dense set;
+    a supervisor would accept it. Could add the non-Hausdorff observation as a second reason for non-metrizability
+    (it is essentially present in the last paragraph). The stored check.py only checks a 7-term finite
+    list identity; it is a weak illustration rather than a meaningful check, though nothing here is computable.
+  independence: none. Both rework .md files were written and frozen before opening anything in the unit
+    folders; only the packet and the rendered source page were read beforehand.
+- id: IB/2009/P2/q4F
+  solver: Claude Opus 5.5
+  verdict: agree
+  transcription: ok
+  rework: rework/IB_2009_P2_q4F.md
+  check: rework/IB_2009_P2_q4F_check.py
+  check_exit: 0
+  verdict_file: rework/IB_2009_P2_q4F_verdict.yaml
+  details: 'Stored solution.tex matches the rework in every result: correct Hausdorff definition; complete
+    compact-in-Hausdorff-is-closed proof (handles K empty); cocountable topology not Hausdorff because
+    any two nonempty open sets have countable complements and so meet; compact subsets are exactly the
+    finite sets, via the cover U_n = (X \ S) u {x_n} with no finite subcover; hence every compact subset
+    is countable and closed. All steps valid.'
+  suggested_fix: none
+  style_observations: 'All methods are on the IB Metric and Topological Spaces schedule. Small points
+    only: "The closed sets are X and the countable subsets of X" is stated without the one-line reason
+    (complements of the open sets), and the solution does not remark that T is a topology (not asked,
+    given in the question). The proof introduces "U_x n K open in K" but then uses the cover by the U_x
+    themselves; harmless but slightly mixes the subspace and ambient formulations of compactness. No check.py
+    exists; acceptable, the question is non-computational (comparison.md records this).'
+  independence: none. Rework written and frozen (rework/IB_2009_P2_q4F.md, _check.py) from the packet
+    and the rendered source page only, before opening solution.tex, comparison.md and question.tex.
+- id: IB/2020/P2/q2E
+  solver: Claude Opus 5.5
+  verdict: agree
+  transcription: ok
+  rework: rework/IB_2020_P2_q2E.md
+  check: rework/IB_2020_P2_q2E_check.py
+  check_exit: 0
+  verdict_file: rework/IB_2020_P2_q2E_verdict.yaml
+  details: 'Stored solution.tex matches the rework: zero sets are exactly C and the finite sets, so tau
+    is {empty} u cofinite; axioms checked including Z(fg) = Z(f) u Z(g), the empty-family and all-zero
+    cases of unions; product topology correctly defined via boxes; answer "no" with g(z,w) = z - w, since
+    every nonempty box (C\S) x (C\T) meets the diagonal while (0,1) lies in the complement. The stored
+    check.py was re-run and prints PASS.'
+  suggested_fix: none
+  style_observations: On schedule. "A nonzero polynomial of degree k has at most k roots" is cited rather
+    than proved; it is IA Groups/Numbers-and-Sets level and fine to quote here. The finite-intersection
+    axiom is shown for two sets only (induction to finitely many is implicit, standard). The solution
+    does not verify that boxes form a basis (that unions of boxes form a topology); the question only
+    asks to define the product topology, so this is acceptable.
+  independence: none. Rework written and frozen (rework/IB_2020_P2_q2E.md, _check.py) from the packet
+    and the rendered source page only, before opening solution.tex, check.py, comparison.md and question.tex.
+- id: IB/2019/P3/q3G
+  solver: Claude Opus 5.5
+  verdict: agree
+  transcription: ok
+  rework: rework/IB_2019_P3_q3G.md
+  check: rework/IB_2019_P3_q3G_check.py
+  check_exit: 0
+  verdict_file: rework/IB_2019_P3_q3G_verdict.yaml
+  details: '(a) Both definitions are correct and complete. (b) The stored proof argues by contradiction:
+    if no subsequence converges then every x has a ball B(x, eps_x) containing x_n for only finitely many
+    n (proved by the 1/k diagonal extraction), the balls form an open cover, a finite subcover makes the
+    index set N a finite union of finite sets, contradiction. This is exactly my argument rearranged;
+    indices (not values) are counted, so repeated terms are handled. Valid and complete.'
+  suggested_fix: none required.
+  style_observations: Entirely within schedule. "Open balls are open" is asserted without the one-line
+    triangle-inequality proof; acceptable for a Section I question but a supervisor might want it given
+    the question asks to "prove". The empty-space case is not mentioned in solution.tex (vacuous, harmless).
+  independence: none. Rework frozen (IB_2019_P3_q3G.md written) before opening any unit file; only the
+    packet and the rendered source page were read beforehand.
+- id: IB/2023/P4/q2G
+  solver: Codex (GPT)
+  verdict: agree
+  transcription: ok
+  rework: rework/IB_2023_P4_q2G.md
+  check: rework/IB_2023_P4_q2G_check.py
+  check_exit: 0
+  verdict_file: rework/IB_2023_P4_q2G_verdict.yaml
+  details: 'Continuity: passes to an open neighbourhood U inside the given neighbourhood, fixes one N
+    with |f_N - f| < eps/3 on U, uses continuity of f_N to get open V subset U, then the eps/3 triangle
+    inequality. Compact part: open U_x per point of K, finite subcover, N = max N_j, empty K vacuous.
+    Same argument as my rework; correct and complete, no extra hypotheses on X used.'
+  suggested_fix: none required.
+  style_observations: 'Within schedule. Very terse: the three-term triangle inequality |f(y)-f(x)| <=
+    |f(y)-f_N(y)| + |f_N(y)-f_N(x)| + |f_N(x)-f(x)| is only named, not displayed, and "there is an open
+    neighbourhood V subset U" silently intersects the continuity neighbourhood with U. It does not state
+    that continuity at every point gives continuity of f (not asked; fine). For compactness of a subset
+    it uses covers by open sets of X, the standard equivalent of subspace compactness, without comment.
+    A supervisor would accept it; displaying the triangle inequality would improve readability. The stored
+    check.py (x/n on a finite cover of [-5,4]) is a reasonable illustration.'
+  independence: none. Rework frozen (IB_2023_P4_q2G.md written) before opening any unit file; only the
+    packet and the rendered source page were read beforehand.
+- id: IB/2026/P4/q11F
+  solver: Claude Opus 5.5
+  verdict: agree
+  transcription: ok (packet question.tex matches private/raw/tripos/IB/2026/P4.pdf page 8 word for word,
+    including both bracketed remarks; figure consistent with the formula)
+  rework: rework/IB_2026_P4_q11F.md
+  check: rework/IB_2026_P4_q11F_check.py
+  check_exit: 0
+  verdict_file: rework/IB_2026_P4_q11F_verdict.yaml
+  details: 'The stored solution agrees with the blind rework on every result: int P = P; closure = [-1,1]^2
+    minus the two open small squares; dP = three disjoint square outlines. Grid triangulation with V,E,F
+    = 24,51,26 and chi = -1. D is compact (Heine-Borel, continuous image) and connected (closure of P
+    path-connected; two connected copies share a point). D is locally Euclidean (half-discs glued along
+    their diameters) and Hausdorff via the embedding (x, +-d(x,dP)) in R^3. The image of the triangulation
+    in D has 24/78/52 cells and is not a triangulation. The doubled barycentric subdivision has 154/468/312
+    cells and chi(D) = -2; k = 2. I checked every step and found no invalid step. In (v) the solution
+    correctly states that the two copies of the triangle (-1,-1),(-5/8,-1),(-5/8,-1/8) meet in an edge
+    plus the opposite vertex. The blind rework misstated this as the whole boundary circle, and an erratum
+    has been appended to it. The verdict that the image is not a triangulation is the same in both. The
+    stored check.py runs and passes.'
+  suggested_fix: none required.
+  style_observations: The corner charts in (iv) are explicit polar rescalings by angles pi/2, pi and 3pi/2,
+    which is more than the question asks ("you do not need to construct explicit homeomorphisms"). This
+    is harmless but long. In (iii) compactness of the disjoint union is shown by viewing {0,1} x closure(P)
+    as a closed bounded subset of R^3. This is valid, but it uses the fact that the disjoint-union topology
+    equals the subspace topology there, which is not stated. The answer to (v) depends on the triangulation
+    chosen in (ii). The solution says so and proves the general criterion (a full boundary subcomplex),
+    which a supervisor would welcome. Notation \R P^2 is fine. All methods are within the IB Metric and
+    Topological Spaces schedule; the barycentric-subdivision fullness argument is slightly beyond it but
+    self-contained.
+  independence: none. Only the packet and the rendered page 8 were read before the blind rework was written.
+    The rework's (i)-(vi) text was frozen before solution.tex, comparison.md and check.py were opened.
+    The only later change is an appended, clearly labelled erratum correcting a misstatement in the rework's
+    own (v) justification.
+- id: IB/2018/P3/q3E
+  solver: Claude Opus 5.5
+  verdict: agree
+  transcription: ok (packet question.tex matches private/raw/tripos/IB/2018/P3.pdf page 2 word for word)
+  rework: rework/IB_2018_P3_q3E.md
+  check: rework/IB_2018_P3_q3E_check.py
+  check_exit: 0
+  verdict_file: rework/IB_2018_P3_q3E_verdict.yaml
+  details: The stored solution matches the blind rework in every part. It defines connectedness, then
+    proves the lemma that a union of connected subspaces with a common point is connected, directly from
+    open sets and with the remark on subspace topologies. It constructs K_x as the union of all connected
+    subspaces containing x, a non-empty family because {x} is connected, and shows K_x is connected and
+    maximal. For the partition it shows that a common point z makes K_x and K_y connected sets through
+    z, so K_x union K_y is connected and K_x = K_y by maximality both ways. Every step is justified and
+    no case is missing. The stored check.py (all 389 topologies on at most 4 points) passes.
+  suggested_fix: none required.
+  style_observations: Concise and complete at Section I standard; everything is within the schedule. The
+    lemma's proof assumes S is non-empty when it writes "p in U"; this holds because every S_i contains
+    p and the family used is non-empty.
+  independence: none. Only the packet and the rendered page 2 were read before the blind rework was written.
+    solution.tex, comparison.md and check.py were opened only afterwards.
+- id: IB/2017/P4/q13E
+  solver: Claude Opus 5.5
+  verdict: agree
+  transcription: ok
+  rework: rework/IB_2017_P4_q13E.md
+  check: rework/IB_2017_P4_q13E_check.py
+  check_exit: 0
+  verdict_file: rework/IB_2017_P4_q13E_verdict.yaml
+  details: 'Stored solution.tex matches the blind rework step for step. (a): a cover of closed Z by open
+    sets of X plus X\Z covers compact X, finite subcover, drop X\Z; f(Z) compact by pulling a cover back
+    through the continuous f and using compactness of Z. (b): finite I_y from compactness of the fibre
+    (i); A_y = X \ U^(y) closed, V_y = Y \ f(A_y) open by (ii); y in V_y and f^-1(V_y) subset U^(y) both
+    proved correctly; finite subcover of K gives the finite index set J = I_{y_1} u ... u I_{y_n}; K empty
+    handled (n = 0). The subspace-compactness convention is stated and justified. Stored question.tex
+    is identical to the packet and the printed page. Stored check.py re-run: PASS.'
+  suggested_fix: none
+  style_observations: 'Entirely on schedule (compactness via open covers, closed maps). Nothing skipped
+    that a supervisor would expect. Optional: note (as the comparison does) that continuity is not used
+    in (b), and that an empty fibre gives I_y empty; neither is required.'
+  independence: none. Both reworks (rework/IB_2017_P4_q13E.md and rework/IB_2007_P4_q14A.md, with their
+    check scripts) were written and frozen from the packets and the rendered source pages only before
+    opening any file in the unit folders.
+- id: IB/2007/P4/q14A
+  solver: Claude Opus 5.5
+  verdict: agree
+  transcription: ok
+  rework: rework/IB_2007_P4_q14A.md
+  check: rework/IB_2007_P4_q14A_check.py
+  check_exit: 0
+  verdict_file: rework/IB_2007_P4_q14A_verdict.yaml
+  details: 'Stored solution.tex matches the blind rework. (a): closure defined as the intersection of
+    all closed supersets; minimality, monotonicity, "closed iff cl A = A" and the neighbourhood characterisation
+    are all proved. Forward direction via cl(A) subset f^-1(cl f(A)) (a closed superset of A); converse
+    by taking A = f^-1(C) for closed C, getting cl(A) = A. (b): finite 1/n-nets F_n from compactness,
+    S = union F_n countable, density via the neighbourhood characterisation; M empty handled. Stored question.tex
+    is identical to the packet and the printed page. Stored check.py re-run: PASS.'
+  suggested_fix: none
+  style_observations: 'On schedule. Small nit only: (b) asserts the open balls B(x,1/n) are open without
+    the one-line triangle-inequality justification; this is standard IB Metric and Topological Spaces
+    bookwork and would not be marked down. "n in N" implicitly means n >= 1 (S is indexed from n >= 1,
+    so the intent is clear).'
+  independence: none. Both reworks were written and frozen from the packets and rendered source pages
+    only before opening any file in the unit folders.
+- id: IB/2023/P2/q2G
+  solver: Claude Opus 5.5
+  verdict: agree
+  transcription: ok
+  rework: rework/IB_2023_P2_q2G.md
+  check: rework/IB_2023_P2_q2G_check.py
+  check_exit: 0
+  verdict_file: rework/IB_2023_P2_q2G_verdict.yaml
+  details: 'Stored solution reaches the same conclusions by the same method as the blind rework: Z discrete,
+    both directions of Part 1 via the two-valued map / fibre of a value, Part 2 via common constant value
+    on pairwise-intersecting members, Part 3 via crosses C_{x,y} = ({x} x Y) u (X x {y}) with intersections
+    (x,y'') in C_{x,y} n C_{x'',y''} (rework used crosses through a fixed y0; equivalent). Empty cases
+    of X, Y and of the family are handled. Every step is justified.'
+  suggested_fix: none
+  style_observations: Within schedule. Continuity of the slice inclusion i_x is justified by the universal
+    property of the product topology ("characterised by continuity of the components"); a supervisor might
+    prefer the one-line preimage computation i_x^{-1}(U x V) = V or empty, but this is acceptable. In
+    Part 2 it is implicit (not stated) that each A is non-empty, which follows from A n A != empty; harmless.
+    The solution states the converse direction of Part 1 in contrapositive form clearly.
+  independence: none (no stored material opened before both rework files were frozen)
+- id: IB/2010/P4/q13H
+  solver: Claude Opus 5.5
+  verdict: agree
+  transcription: ok
+  rework: rework/IB_2010_P4_q13H.md
+  check: rework/IB_2010_P4_q13H_check.py
+  check_exit: 0
+  verdict_file: rework/IB_2010_P4_q13H_verdict.yaml
+  details: '(1) Standard proof, correct. (2)(i) p([0,1]^2) = X via floor reduction, Heine-Borel, continuous
+    image of compact is compact; correct. (2)(ii) bijectivity via irrationality of sqrt2, continuity of
+    the restriction, and non-openness of p(U), U = Z n B(0,1), in p(Z). The stored argument uses eta =
+    min d(k,Z) over 0<|k|<=3 and eps = min(delta, eta, 1): a density point z in Z with z - k in B(0,eps)
+    \ Z forces k != 0, |k| > 3, |z| > 2, p(z) in W n p(Z) = p(U), contradicting injectivity. I verified
+    each inequality (d(k,Z) <= |k - z| < eta; |z| >= |k| - |z-k| > 2) and the exact distance formula |n
+    - sqrt2 m|/sqrt3 used in check.py. Same conclusion as the blind rework (which used U = short segment
+    and a 1/4-ball in which p^{-1}(p(U)) reduces to U); both valid.'
+  suggested_fix: none
+  style_observations: 'Within schedule; uses the open-map property of p, proved in the solution. Heine-Borel
+    for [0,1]^2 is cited, as is customary. Minor wording: in (2)(i) "{p^{-1}(W_beta)} is an open cover
+    of Q" means a cover of Q by sets open in R^2 (equivalently their traces on Q); acceptable. The solution
+    correctly reads "not homeomorphic" as "p|_Z is not a homeomorphism onto p(Z)".'
+  independence: none (no stored material opened before both rework files were frozen)
+- id: IB/2004/P2/q15E
+  solver: Codex (GPT)
+  verdict: minor
+  transcription: ok (question.tex identical to packet; packet matches printed page 6 of private/raw/tripos/IB/2004/P2.pdf
+    word for word)
+  rework: rework/IB_2004_P2_q15E.md
+  check: rework/IB_2004_P2_q15E_check.py
+  check_exit: 0
+  verdict_file: rework/IB_2004_P2_q15E_verdict.yaml
+  details: "All results agree with the blind rework (tau is a topology; d is a metric; B(x,2^-n) is in\
+    \ C_n(x)\nand C_n(x) lies in the closed ball of radius 2^-n; hence tau_d = tau). No mathematical error.\n\
+    The verdict is \"minor\" (borderline agree) only because the answer to a 20-mark \"prove\" question\
+    \ is a\ntwo-paragraph sketch, and a supervisor would want the following stated explicitly:\n1. \"\
+    The empty set and whole space qualify\": the empty set qualifies vacuously; this is not said.\n2.\
+    \ \"For a point in a finite intersection take the largest of its finitely many required prefix\n \
+    \  lengths\": this uses the nesting C_N(x) in C_n(x) for N >= n, which is not stated.\n3. \"if it\
+    \ is zero then every bit agrees\": the converse d(x,x)=0 is not stated (trivial), and\n   well-definedness/finiteness\
+    \ is only given as \"converges by comparison\".\n4. \"These neighbourhood bases induce the same topology\"\
+    : the two inclusions tau in tau_d and\n   tau_d in tau are not written out. In particular, for the\
+    \ ball-to-cylinder direction the solution\n   says only \"a sufficiently long cylinder\". Lemma (a)\
+    \ gives d <= 2^-n with equality possible, so\n   one needs 2^-m < r strictly. \"Sufficiently long\"\
+    \ covers this, but implicitly.\n5. \"The stated open sets are unions of such cylinders\" is asserted\
+    \ without proof. It is not used\n   later, so it is harmless.\n"
+  suggested_fix: 'Expand to a full write-up without changing the mathematics. Define C_n(x) and note that
+    the C_n(x)
+
+    are nested. For (i), give the empty set (vacuous), X, unions and pairwise intersections with
+
+    n = max(n1,n2) explicitly. For (ii), state the lemma: (a) x,y agree in the first n places implies
+
+    d <= 2^-n, with equality possible; (b) d < 2^-n implies they agree in the first n places. Then prove
+
+    both inclusions: for tau in tau_d use B(x,2^-n) in C_n(x) in Y; for tau_d in tau pick m with
+
+    2^-m < r, so that C_m(x) is in B(x,r).
+
+    '
+  style_observations: 'Everything is within the schedule. The answer is far terser than a supervisor would
+    expect for a
+
+    Section II "prove" question: it is a proof sketch, not a write-up, and it should get a STYLE.md pass.
+
+    It uses x, y for points of X where the question uses (epsilon_n), (eta_n); this is acceptable, but
+
+    C_n(x) should be defined with a formula, not described as "its cylinder of sequences with identical
+
+    first n bits". check.py checks the prefix/metric bounds only on 5-bit truncations (d truncated), and
+
+    it is meaningful only as a sanity check.
+
+    '
+  independence: none (no unit files, site/ or other audit outputs were opened before both rework files
+    were written; the other files in rework/ were seen only as names in a directory listing)
+- id: IB/2022/P4/q2G
+  solver: Claude Opus 5.5
+  verdict: agree
+  transcription: ok (question.tex identical to packet; packet matches printed page 2 of private/raw/tripos/IB/2022/P4.pdf
+    word for word)
+  rework: rework/IB_2022_P4_q2G.md
+  check: rework/IB_2022_P4_q2G_check.py
+  check_exit: 0
+  verdict_file: rework/IB_2022_P4_q2G_verdict.yaml
+  details: 'The definitions are correct: closure is the intersection of the closed supersets, dense means
+    the
+
+    closure is X, and Hausdorff is defined correctly. The lemma that a dense set meets every non-empty
+
+    open set is proved. The main proof, by contradiction via W = f^-1(U) cap g^-1(V), is valid.
+
+    Counterexample: indiscrete two-point Y, X = R, Z = R\{0}, f constant, g changed at 0. Its density
+    is
+
+    justified, and so is the continuity of every map into an indiscrete space. Answer: "does not remain
+
+    true". This matches the blind rework, which used the equivalent closed-equaliser argument and an
+
+    indiscrete-Y counterexample with Z = Q.
+
+    '
+  suggested_fix: none
+  style_observations: 'Within the schedule; clear and complete. Optional enrichment: the equaliser {f=g}
+    is closed, and the
+
+    remark that T1 is not enough (cofinite topology example). Neither is required. check.py is a
+
+    meaningful exhaustive finite check (|X|,|Y| <= 3).
+
+    '
+  independence: none (no unit files, site/ or other audit outputs were opened before both rework files
+    were written; the other files in rework/ were seen only as names in a directory listing)
+- id: IB/2025/P2/q10G
+  solver: Claude Opus 5.5
+  verdict: agree
+  transcription: ok
+  rework: rework/IB_2025_P2_q10G.md
+  check: rework/IB_2025_P2_q10G_check.py
+  check_exit: 0
+  verdict_file: rework/IB_2025_P2_q10G_verdict.yaml
+  details: Every part matches the blind rework. The product topology is the basis of open boxes, with
+    Pi_X^{-1}(U)=U x Y and Pi_Y^{-1}(V)=X x V. Delta is closed iff Y is Hausdorff, using (U x V) cap Delta
+    = empty iff U cap V = empty, in both directions. Gamma_f = F^{-1}(Delta) with F(x,y)=(f(x),y) shown
+    continuous on boxes. In the compact case, Pi_X(Gamma_f cap (X x C)) = f^{-1}(C) is compact, hence
+    closed. The counterexample f(x)=1/x, f(0)=0 has closed graph {xy=1} u {(0,0)}. Every step is valid.
+  suggested_fix: none
+  style_observations: 'Four lecture results are quoted without proof: a product of two compact spaces
+    is compact, a closed subset of a compact space is compact, a continuous image of a compact space is
+    compact, and a compact subset of a Hausdorff space is closed. The rubric explicitly permits this,
+    and each is clearly stated. The solution notes that the product of R with itself is the Euclidean
+    R^2, which supervisors expect. All methods are within the schedule. Optional remark: Hausdorffness
+    of Y is not used in the compact-to-continuous direction; only compactness of X, Y and Hausdorffness
+    of X are. The solution does not claim otherwise, so this is not an error.'
+  independence: none. Both reworks were written using only the packets and the rendered source pages.
+    Before freezing them I saw only the directory listing of the rework/ folder (file names of other auditors'
+    outputs), not their contents.
+- id: IB/2003/P2/q4E
+  solver: Claude Opus 5.5
+  verdict: agree
+  transcription: ok
+  rework: rework/IB_2003_P2_q4E.md
+  check: rework/IB_2003_P2_q4E_check.py
+  check_exit: 0
+  verdict_file: rework/IB_2003_P2_q4E_verdict.yaml
+  details: 'The tau_1 and tau_2 axioms are verified exactly as in the rework: the union''s complement
+    lies inside one finite complement, (A cap B)^c = A^c u B^c, a nonempty union of I_n is I_min by well-ordering,
+    and I_m cap I_n = I_max. Continuity reduces to each {n : f(n) >= m} being empty or cofinite. Sufficiency
+    of (i) and (ii) is proved by the same case split m <= N versus m > N. For the converse the stored
+    solution takes not-(i) to give some m with f(n) < m infinitely often. That preimage is then not cofinite,
+    so it is empty, so f is bounded. It sets N = max f (attained), and f^{-1}(I_N) is nonempty, hence
+    cofinite, which gives (ii). This is equivalent to the rework''s route (least M with an empty preimage,
+    N = M-1). The negation of f(n) -> infinity is stated correctly. All valid.'
+  suggested_fix: none
+  style_observations: Closure under finite intersections is shown only for pairs; the induction to finitely
+    many is left implicit (standard, acceptable). The 0-in-N convention is addressed. All methods are
+    within the schedule.
+  independence: none. Both reworks were written using only the packets and the rendered source pages.
+    Only after writing them did I read comparison.md and learn of the earlier dispute over "n" versus
+    "N" in (i). I then re-rendered the line at 600 dpi to confirm my original reading, which was unchanged.
+- id: IB/2017/P3/q3E
+  solver: Claude Opus 5.5
+  verdict: agree
+  transcription: ok
+  rework: rework/IB_2017_P3_q3E.md
+  check: rework/IB_2017_P3_q3E_check.py
+  check_exit: 0
+  verdict_file: rework/IB_2017_P3_q3E_verdict.yaml
+  details: The stored solution.tex matches the blind rework part by part. (a) defines the product topology
+    as unions of boxes U x V and checks that the boxes form a basis (they cover the space and are closed
+    under intersection). It proves p and q continuous via p^{-1}(U) = U x Y and q^{-1}(V) = X x V. (b)
+    proves both directions via "U x V misses Delta iff U cap V is empty". Every step is justified and
+    no case is missing. The stored question.tex is byte-identical to the packet, which matches the printed
+    page 2 of the 2017 Paper 3 PDF. The stored check.py passes when re-run.
+  suggested_fix: none
+  style_observations: 'Within the schedule; nothing is cited as a black box. One optional addition: for
+    |X| <= 1 the Hausdorff condition holds vacuously and the complement of Delta is empty. The argument
+    already covers this case, so nothing needs to change.'
+  independence: none. Both rework files were written before I opened any file in the unit folder. Before
+    freezing, I read only the packet and the rendered source page.
+- id: IB/2018/P4/q13E
+  solver: Claude Opus 5.5
+  verdict: agree
+  transcription: ok
+  rework: rework/IB_2018_P4_q13E.md
+  check: rework/IB_2018_P4_q13E_check.py
+  check_exit: 0
+  verdict_file: rework/IB_2018_P4_q13E_verdict.yaml
+  details: 'The stored solution.tex agrees with the blind rework on every result. The topology axioms
+    are proved with U_m cap U_n = U_gcd or empty, plus distributivity of intersection over union. (i)
+    Not Hausdorff, using the points 2 and 4. (ii) Not compact, because the cover {U_n} has no finite subcover:
+    each U_n is finite and X is infinite. The gluing lemma is proved via preimages of closed sets, using
+    that a set closed in a closed subspace is closed in Y. Path-connectedness is shown with the path m
+    -> mn -> n, glued on [0,1/2] and [1/2,1]. I checked the intermediate claims: "open O containing n
+    contains U_n" (via n | m implies U_n subset U_m); the reversed path gamma_2(0) = mn and gamma_2(t)
+    = n for t > 0; and well-definedness at t = 1/2. All are correct. The stored question.tex is byte-identical
+    to the packet, which matches the printed page 6 of the 2018 Paper 4 PDF. The stored check.py passes
+    when re-run.'
+  suggested_fix: none
+  style_observations: Within the schedule. The proof uses the gluing lemma as the "Hence" requires (not
+    a direct one-piece path), and it justifies that preimages of closed sets characterise continuity.
+    It does not state explicitly that the open sets are exactly the divisor-closed sets, but it proves
+    the one direction it needs, so nothing is missing.
+  independence: none. Both rework files were written before I opened any file in the unit folder. Before
+    freezing, I read only the packet and the rendered source page.
+- id: IB/2012/P3/q3F
+  solver: Claude Opus 5.5
+  verdict: agree
+  transcription: ok (stored question.tex identical to packet; packet checked word for word against rendered
+    page 2 of private/raw/tripos/IB/2012/P3-full.pdf)
+  rework: rework/IB_2012_P3_q3F.md
+  check: rework/IB_2012_P3_q3F_check.py
+  check_exit: 0
+  verdict_file: rework/IB_2012_P3_q3F_verdict.yaml
+  details: Same definition (maximal connected subset), same proof of the union lemma via continuous maps
+    to discrete {0,1} (including the remark that the subspace topologies from A and from X agree), same
+    construction C_x = union of connected sets containing x with maximality and uniqueness, and the same
+    answer (all singletons {0}, {1/n}). The separating point c = a + (b-a)/sqrt(2) is irrational, hence
+    not in X; valid. The characterisation of connectedness by maps to {0,1} is proved, not cited.
+  suggested_fix: none
+  style_observations: Within schedule. "{x} is connected" is asserted without comment, which is acceptable.
+    The closing remark that X is not discrete is a nice touch.
+  independence: none (both reworks were written before any stored file of either unit was opened)
+- id: IB/2021/P3/q11F
+  solver: Claude Opus 5.5
+  verdict: agree
+  transcription: ok (stored question.tex identical to packet; packet checked word for word against rendered
+    page 6 of private/raw/tripos/IB/2021/P3.pdf)
+  rework: rework/IB_2021_P3_q11F.md
+  check: rework/IB_2021_P3_q11F_check.py
+  check_exit: 0
+  verdict_file: rework/IB_2021_P3_q11F_verdict.yaml
+  details: 'All results agree with the rework: [0,1] connected (sup argument, both cases s in U and s
+    in V handled correctly); path-connected implies connected; open subsets of R^n: connected iff path-connected
+    (P and X\P open, concatenation via pasting lemma justified); the locally Euclidean connected space
+    is path-connected (path-connected open neighbourhood Q = phi^{-1}(ball) correctly shown open in X
+    even when the given neighbourhood N is not open); X is connected (Y = A u U C_n path-connected and
+    dense in X) but not path-connected. The non-path-connectedness proof uses t0 = sup gamma^{-1}(B) and
+    the IVT on gamma_1 with the value c = 2/(2m+1), which lies strictly between 1/(m+1) and 1/m (checked),
+    a valid alternative to the rework''s clopen argument.'
+  suggested_fix: none
+  style_observations: Within schedule. The "equivalently, only clopen subsets are empty and X" in the
+    definition is stated without proof, but it is immediate. Could optionally name the path components
+    (B and A u U C_n), which is not required.
+  independence: none (both reworks were written before any stored file of either unit was opened)
+- id: IB/2015/P4/q13E
+  solver: Claude Opus 5.5
+  verdict: agree
+  transcription: ok
+  rework: rework/IB_2015_P4_q13E.md
+  check: rework/IB_2015_P4_q13E_check.py
+  check_exit: 0
+  verdict_file: rework/IB_2015_P4_q13E_verdict.yaml
+  details: 'All three parts are correct and complete. Definitions of compact and sequentially compact
+    are right. The proof of compact => sequentially compact is the same as the rework (balls containing
+    only finitely many terms, finite subcover, contradiction; then choose x_{n_k} in B(y,1/k)), with "open
+    balls are open" proved, as the question asks. Surjectivity: f(M) closed is proved via sequential compactness,
+    continuity and uniqueness of limits. The orbit f^n(y) of a point y outside f(M) has a Cauchy subsequence,
+    giving d(y,f^p y) < eps with p = n_l - n_k >= 1. That contradicts B(y,eps) n f(M) = empty. Same mathematics
+    as the rework''s contrapositive remark. Counterexample f(x)=x+1 on [0,oo), with non-compactness justified.
+    Stored check.py re-run: PASS (14349 isometries of finite metric spaces all surjective; recurrence
+    step and counterexample verified).'
+  suggested_fix: none required.
+  style_observations: 'Everything stays inside the IB Metric and Topological Spaces schedule. One small
+    implicit step: the solution shows that f(M) contains the limits of its convergent sequences, then
+    says "M \ f(M) is open". That uses "sequentially closed => closed" in a metric space without stating
+    it. The one-line proof: if no ball about y misses f(M), pick f(x_n) in B(y,1/n), so f(x_n) -> y. Most
+    supervisors would accept this. Optionally, add "(c'') a subset of a metric space containing the limits
+    of all its convergent sequences is closed" to the list of results used, since the question asks for
+    results to be stated clearly. Not a mark-losing issue at Tripos standard. Notation is standard.'
+  independence: none. Before freezing the rework I read only the packet and the rendered source page 6.
+    solution.tex, check.py and comparison.md were opened only after rework/IB_2015_P4_q13E.md and its
+    check script were written.

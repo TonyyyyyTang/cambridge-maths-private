@@ -1,0 +1,19 @@
+id: IB/2021/P3/q11F
+verdict: agree
+auditor: Claude Opus 5.5 fresh auditor subagent, 2026-12-17
+transcription: ok (stored question.tex identical to packet; packet checked word for word against rendered page 6 of private/raw/tripos/IB/2021/P3.pdf)
+details: >-
+  All results agree with the rework: [0,1] connected (sup argument, both cases s in U and s in V handled
+  correctly); path-connected implies connected; open subsets of R^n: connected iff path-connected (P and
+  X\P open, concatenation via pasting lemma justified); the locally Euclidean connected space is
+  path-connected (path-connected open neighbourhood Q = phi^{-1}(ball) correctly shown open in X even when
+  the given neighbourhood N is not open); X is connected (Y = A u U C_n path-connected and dense in X) but
+  not path-connected. The non-path-connectedness proof uses t0 = sup gamma^{-1}(B) and the IVT on
+  gamma_1 with the value c = 2/(2m+1), which lies strictly between 1/(m+1) and 1/m (checked), a valid
+  alternative to the rework's clopen argument.
+suggested_fix: none
+style_observations: >-
+  Within schedule. The "equivalently, only clopen subsets are empty and X" in the definition is stated
+  without proof, but it is immediate. Could optionally name the path components (B and A u U C_n), which is
+  not required.
+independence: none (both reworks were written before any stored file of either unit was opened)

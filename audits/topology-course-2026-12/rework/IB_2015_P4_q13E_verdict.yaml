@@ -1,0 +1,33 @@
+id: IB/2015/P4/q13E
+auditor: Claude Opus 5.5 fresh auditor subagent (2026-12-17)
+verdict: agree
+transcription: ok
+details: >-
+  All three parts are correct and complete. Definitions of compact and
+  sequentially compact are right. The proof of compact => sequentially compact
+  is the same as the rework (balls containing only finitely many terms, finite
+  subcover, contradiction; then choose x_{n_k} in B(y,1/k)), with "open balls
+  are open" proved, as the question asks. Surjectivity: f(M) closed is proved
+  via sequential compactness, continuity and uniqueness of limits. The orbit
+  f^n(y) of a point y outside f(M) has a Cauchy subsequence, giving
+  d(y,f^p y) < eps with p = n_l - n_k >= 1. That contradicts
+  B(y,eps) n f(M) = empty. Same mathematics as the rework's contrapositive
+  remark. Counterexample f(x)=x+1 on [0,oo), with non-compactness justified.
+  Stored check.py re-run: PASS (14349 isometries of finite metric spaces all
+  surjective; recurrence step and counterexample verified).
+suggested_fix: none required.
+style_observations: >-
+  Everything stays inside the IB Metric and Topological Spaces schedule. One
+  small implicit step: the solution shows that f(M) contains the limits of its
+  convergent sequences, then says "M \ f(M) is open". That uses
+  "sequentially closed => closed" in a metric space without stating it. The
+  one-line proof: if no ball about y misses f(M), pick f(x_n) in B(y,1/n), so
+  f(x_n) -> y. Most supervisors would accept this. Optionally, add "(c') a
+  subset of a metric space containing the limits of all its convergent
+  sequences is closed" to the list of results used, since the question asks
+  for results to be stated clearly. Not a mark-losing issue at Tripos
+  standard. Notation is standard.
+independence: >-
+  none. Before freezing the rework I read only the packet and the rendered
+  source page 6. solution.tex, check.py and comparison.md were opened only
+  after rework/IB_2015_P4_q13E.md and its check script were written.
