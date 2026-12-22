@@ -1,0 +1,57 @@
+id: IB/2017/P3/q16B
+verdict: minor
+requested_step_missing: true
+transcription: ok (compared with P3.pdf page 7)
+details: |
+  All results are right: M=(hbar/2)|<x_2>|, L^2 psi = 2 hbar^2 psi, l=1, <L_3>=0. The
+  commutator, every L_i x_j, L^2 psi and L_3 psi were rederived by hand and confirmed with
+  sympy, and the Cauchy-Schwarz argument in (b) is valid.
+  The gap is in (a), where the question says "Show that L_3 is Hermitian". The stored text
+  only describes the calculation in words:
+    "integration by parts moves the derivatives to the conjugate test function with a minus
+    sign, since $\partial_2x_1=\partial_1x_2=0$. Complex conjugation changes the sign of
+    $i$, giving $\langle\phi,\hat L_3\psi\rangle=\langle\hat L_3\phi,\psi\rangle$."
+  No integral is written down. The words describe a correct proof, so this is a borderline
+  presentation gap and not an error.
+  The same habit shows at two smaller places. In (b), "Acting on a test function gives
+  $[\hat L_3,\hat x_1]=i\hbar\hat x_2$" states the one computation that determines M without
+  doing it. In (c), "Each $\hat L_i$ annihilates radial functions" is asserted, and the
+  product rule needed to pass from $\hat L^2x_j$ to $\hat L^2(x_je^{-\alpha r})$ is not
+  mentioned.
+suggested_fix: |
+  Replace paragraph (a) by:
+
+  (a) $\hat L_i=\sum_{j,k}\epsilon_{ijk}\hat x_j\hat p_k$, and $\hat L^2=\hat L_1^2+\hat L_2^2+\hat L_3^2$. In particular
+  \[
+  \hat L_3=\hat x_1\hat p_2-\hat x_2\hat p_1=-i\hbar(x_1\partial_2-x_2\partial_1).
+  \]
+  Let $\phi,\psi$ be smooth wavefunctions which decay fast enough at infinity for the boundary terms below to vanish. Integrating by parts,
+  \[
+  \begin{aligned}
+  \langle\phi,\hat L_3\psi\rangle
+  &=-i\hbar\int\phi^*(x_1\partial_2\psi-x_2\partial_1\psi)\,d^3x\\
+  &=i\hbar\int\left(\partial_2(x_1\phi^*)-\partial_1(x_2\phi^*)\right)\psi\,d^3x\\
+  &=i\hbar\int(x_1\partial_2\phi^*-x_2\partial_1\phi^*)\psi\,d^3x\\
+  &=\int\left(-i\hbar(x_1\partial_2-x_2\partial_1)\phi\right)^*\psi\,d^3x
+  =\langle\hat L_3\phi,\psi\rangle,
+  \end{aligned}
+  \]
+  where the third line uses $\partial_2x_1=\partial_1x_2=0$. Hence $\hat L_3$ is Hermitian.
+
+  In (b), replace "Acting on a test function gives $[\hat L_3,\hat x_1]=i\hbar\hat x_2$." by:
+
+  For any smooth $f$,
+  \[
+  [\hat L_3,\hat x_1]f=-i\hbar(x_1\partial_2-x_2\partial_1)(x_1f)+i\hbar x_1(x_1\partial_2-x_2\partial_1)f=i\hbar x_2f,
+  \]
+  so $[A,B]=[\hat L_3,\hat x_1]=i\hbar\hat x_2$.
+
+  In (c), replace the first sentence by:
+
+  For a radial function $f(r)$ we have $\partial_kf=x_kf'(r)/r$, so $\hat L_if=-i\hbar\sum_{j,k}\epsilon_{ijk}x_jx_kf'(r)/r=0$. Since $\hat L_i$ is a first-order differential operator, the product rule gives $\hat L_i(fg)=f\hat L_ig$ for every $g$, so it is enough to act on the linear factor. Also $\hat L_ix_j=i\hbar\sum_k\epsilon_{ijk}x_k$.
+rework_errors: none
+style: |
+  Part (b) uses Cauchy-Schwarz instead of the hinted operator L_3 + i lambda x_1; this is
+  legitimate, since the hint is optional. It could say that A and B are Hermitian, which gives
+  <A psi, B psi> = <AB>. In (c) the line L_3^2 x_1 = i hbar L_3 x_2 = hbar^2 x_1 could be
+  displayed. "On its usual rotation domain" is beyond the course.

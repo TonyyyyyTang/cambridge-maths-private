@@ -1,0 +1,26 @@
+id: IB/2019/P4/q7A
+verdict: minor
+requested_step_missing: false
+transcription: ok (compared with the rendered print, 2019 P4.pdf p.3)
+details: |
+  All results are right (constraint, dispersion relation, B_0, the real fields, the Poynting vector and its meaning). There is one small gap in the existence argument the question asks for.
+  "the divergence conditions require k.E_0 = k.B_0 = 0. Faraday gives omega B_0 = k x E_0. ... Thus omega^2 = c^2|k|^2, and any transverse E_0 gives a solution with B_0 = (k x E_0)/omega."
+  The equations are used as necessary conditions, and the converse is then asserted. Three of the four reverse at once, but k.B_0 = 0 was listed as a separate requirement and is never checked for the B_0 chosen. It holds because k.(k x E_0) = 0; the solution should say so.
+suggested_fix: |
+  Replace the sentence "Thus $\omega^2=c^2|\mathbf k|^2$, and any transverse $\mathbf E_0$ gives a solution with $\mathbf B_0=(\mathbf k\times\mathbf E_0)/\omega$." by:
+
+  Thus $\omega^2=c^2|\mathbf k|^2$. Conversely, let $\mathbf k\neq\mathbf 0$ and $\mathbf k\cdot\mathbf E_0=0$, and choose
+  \[
+  \omega^2=c^2|\mathbf k|^2,\qquad \mathbf B_0=\frac1\omega\,\mathbf k\times\mathbf E_0.
+  \]
+  Then $\nabla\cdot\mathbf E=0$ by the constraint, $\nabla\cdot\mathbf B=0$ because $\mathbf k\cdot(\mathbf k\times\mathbf E_0)=0$, Faraday's law holds by the choice of $\mathbf B_0$, and
+  \[
+  \mathbf k\times\mathbf B_0=\frac1\omega\left[(\mathbf k\cdot\mathbf E_0)\mathbf k-|\mathbf k|^2\mathbf E_0\right]=-\frac{\omega}{c^2}\mathbf E_0,
+  \]
+  which is the remaining equation. So these fields are solutions.
+rework_errors: none
+style: |
+  - Write the four Maxwell equations separately, and state the constraint k.E_0 = 0 as the constraint asked for.
+  - Say that the wave is circularly polarised.
+  - The closing remark on the opposite branch is correct but hard to read; give the formulas for omega = -ck or drop it.
+  - Display B_0 = (1/c) e_z x E(1,i,0) before quoting its value.

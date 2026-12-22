@@ -1,0 +1,49 @@
+id: IB/quantum-mechanics/sheet-3/q03
+verdict: minor
+requested_step_missing: false
+transcription: ok (compared with 2025-26 sheet-3.pdf page 1, Q3)
+details: |
+  All results are right, the hermiticity proof is valid, and the case b=0 is treated correctly.
+  The gap is the expansion on which the whole deduction rests. The question says to consider
+  ||(A+i lambda B)psi||^2 and deduce the inequality; the stored text only writes the outcome:
+    "For real $\lambda$,
+     \[0\leq\|(\hat A+i\lambda\hat B)\psi\|^2=a+\lambda c+\lambda^2 b .\]"
+  The identity is true (checked by hand and on 200 random Hermitian 4x4 pairs), but it holds
+  only because A and B are hermitian and lambda is real, and this is where the commutator
+  appears. Neither the step nor the use of hermiticity is mentioned. The same applies to
+  "Then $a,b$ are non-negative and $c$ is real", which needs <A^2> = ||A psi||^2 and the
+  first part.
+  A second small point: the inequality is applied to A-<A> and B-<B> without saying that
+  these are hermitian (because the means are real), which is the hypothesis of that result.
+  This is a borderline presentation gap, not an error. It is the same gap as in IB/2008/P2/q16A
+  and is graded in the same way.
+suggested_fix: |
+  Replace the second and third paragraphs by:
+
+  Write $a=\langle\hat A^2\rangle$, $b=\langle\hat B^2\rangle$ and $c=\langle i[\hat A,\hat B]\rangle$ in the state $\psi$. Since $\hat A$ and $\hat B$ are hermitian, $a=\|\hat A\psi\|^2\geq0$ and $b=\|\hat B\psi\|^2\geq0$, and $c$ is real because $i[\hat A,\hat B]$ is hermitian. For real $\lambda$ we have $(\hat A+i\lambda\hat B)^\dagger=\hat A-i\lambda\hat B$, so
+  \[
+  \begin{aligned}
+  0\leq\|(\hat A+i\lambda\hat B)\psi\|^2
+  &=\langle(\hat A-i\lambda\hat B)(\hat A+i\lambda\hat B)\rangle\\
+  &=\langle\hat A^2\rangle+i\lambda\langle\hat A\hat B-\hat B\hat A\rangle+\lambda^2\langle\hat B^2\rangle
+  =a+\lambda c+\lambda^2 b .
+  \end{aligned}
+  \]
+  If $b>0$, taking $\lambda=-c/(2b)$ gives $a-c^2/(4b)\geq0$, that is $ab\geq c^2/4$. If $b=0$, then $a+\lambda c\geq0$ for every real $\lambda$, which forces $c=0$, and the inequality holds trivially. Hence
+  \[
+  \langle\hat A^2\rangle\langle\hat B^2\rangle\geq\tfrac14\left|\langle i[\hat A,\hat B]\rangle\right|^2 .
+  \]
+
+  Now let $\hat A_0=\hat A-\langle\hat A\rangle$ and $\hat B_0=\hat B-\langle\hat B\rangle$. The expectation values are real, so $\hat A_0$ and $\hat B_0$ are hermitian, and constants commute with every operator, so $[\hat A_0,\hat B_0]=[\hat A,\hat B]$. Also $\langle\hat A_0^2\rangle=(\Delta A)^2$ and $\langle\hat B_0^2\rangle=(\Delta B)^2$. Applying the inequality to $\hat A_0$ and $\hat B_0$ gives
+  \[
+  (\Delta A)^2(\Delta B)^2\geq\tfrac14\left|\langle i[\hat A,\hat B]\rangle\right|^2=\tfrac14\left|\langle[\hat A,\hat B]\rangle\right|^2 ,
+  \]
+  and taking non-negative square roots,
+  \[
+  \Delta A\,\Delta B\geq\tfrac12\left|\langle[\hat A,\hat B]\rangle\right| .
+  \]
+rework_errors: none
+style: |
+  The remarks on common invariant domains and self-adjointness are outside the IB course and
+  could be dropped or cut to one clause. The first inequality should be displayed when it is
+  reached, not described as "the displayed bound with |c|^2".

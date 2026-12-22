@@ -1,0 +1,21 @@
+id: IB/2026/P3/q6B
+verdict: agree
+requested_step_missing: false
+transcription: ok (compared with P3.pdf page 4)
+details: none
+suggested_fix: none
+rework_errors: none
+style: |
+  - Terse but complete, and close to the borderline: the double-epsilon contraction is described, not
+    displayed. The commutator before contraction, the identity used, the cancelling scalar terms and the
+    result are all given, and each was rederived by hand and checked with sympy for every index choice.
+    If the solution is revised, this display would be clearer:
+    \[
+    [L_a,L_b]=i\hbar\left(\epsilon_{aij}\epsilon_{bki}x_kp_j-\epsilon_{aij}\epsilon_{bjl}x_ip_l\right)
+    =i\hbar\left[(x_ap_b-\delta_{ab}x_ip_i)-(x_bp_a-\delta_{ab}x_ip_i)\right]
+    =i\hbar(x_ap_b-x_bp_a).
+    \]
+  - The last step could say why: on a common eigenbasis L_1 p_2 and p_2 L_1 act as the same product of
+    eigenvalues, so the commutator would vanish. It should also open with "No".
+  - The question names the indices a, b, c, d; the solution uses i, j, k, l, t.
+  - "on a common smooth domain" is beyond the level of the course; "diagonalization" should be British spelling.

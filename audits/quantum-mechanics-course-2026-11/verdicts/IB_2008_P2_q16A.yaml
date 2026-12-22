@@ -1,0 +1,37 @@
+id: IB/2008/P2/q16A
+verdict: minor
+requested_step_missing: false
+transcription: ok (compared with P2.pdf page 8)
+details: |
+  All results are right and every requested part is addressed, including the degenerate case
+  b=0. The one unjustified step is the expansion on which the first inequality rests:
+    "write ... $c=i\langle[A,B]\rangle$ real. Then
+    $\|(A+i\lambda B)\psi\|^2=a+c\lambda+b\lambda^2\ge0$ for all real $\lambda$."
+  Both the reality of c and the expansion are asserted. They hold only because A and B are
+  Hermitian (the hypothesis given in the question) and lambda is real, and the solution never
+  says that Hermiticity is used. The identity was checked by hand and numerically on random
+  Hermitian matrices. This is a borderline case: a one-line gap, not an error.
+  The oscillator part is complete: <x^2> = (Delta x)^2 + <x>^2, likewise for p, then the
+  AM-GM inequality.
+suggested_fix: |
+  Replace the sentence "For states in the relevant operator domains write ... for all real
+  $\lambda$." by:
+
+  Suppose $\psi$ is such that the expectation values below exist, and write
+  $a=\langle A^2\rangle_\psi$, $b=\langle B^2\rangle_\psi$ and $c=\langle i[A,B]\rangle_\psi$.
+  Since $A$ and $B$ are Hermitian, $(i[A,B])^\dagger=-i(BA-AB)=i[A,B]$, so $c$ is real. For
+  real $\lambda$, again using that $A$ and $B$ are Hermitian,
+  \[
+  \begin{aligned}
+  0\leqslant\|(A+i\lambda B)\psi\|^2
+  &=\int\psi^*(A-i\lambda B)(A+i\lambda B)\psi\,dx\\
+  &=\langle A^2\rangle_\psi+i\lambda\langle AB-BA\rangle_\psi+\lambda^2\langle B^2\rangle_\psi\\
+  &=a+c\lambda+b\lambda^2.
+  \end{aligned}
+  \]
+rework_errors: none
+style: |
+  Inline mathematics should be displayed, and the two requested inequalities should be written
+  out when reached rather than called "the first bound" and "the uncertainty relation". It is
+  worth saying that A-<A> is Hermitian because <A> is real. Applying the first inequality
+  directly to x and p avoids discarding the squared means.

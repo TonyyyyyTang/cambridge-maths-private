@@ -1,0 +1,14 @@
+id: IB/2023/P1/q14D
+verdict: agree
+requested_step_missing: false
+transcription: ok (compared with P1.pdf page 9)
+details: none
+suggested_fix: none
+rework_errors: none
+style: |
+  Terse but complete; every formula was recomputed by hand and the Gaussian integrals, the
+  energy, the variances and the converse ODE solution also with sympy.
+  Three one-line computations would help the reader: ||X psi||^2 = <A^2> - <A>^2 in the preamble;
+  |C|^2 sqrt(pi/(2 alpha)) = 1 for C; and, in the converse, z = i hbar/2 = mu (Delta x)^2, which
+  is where c = hbar/(2(Delta x)^2) comes from.
+  E = (hbar/2) sqrt(2k/m) is the same as the rework's hbar sqrt(k/(2m)).

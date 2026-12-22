@@ -1,0 +1,50 @@
+id: IB/2002/P2/q9D
+verdict: minor
+requested_step_missing: true
+transcription: ok (compared with P2.pdf page 3)
+details: |
+  All results are right: L_z F = hbar F and L^2 F = 6 hbar^2 F. The operator identity
+  L^2 = -hbar^2 [r^2 Laplacian - D^2 - D] was rederived by hand and confirmed by sympy on a
+  generic function; the stated breakdown (second-derivative terms r^2 Laplacian and
+  -(D^2 - D), first-derivative terms D - 3D = -2D) is also right.
+  The gap is that no derivative of F is ever computed, although the question asks to SHOW
+  that F is an eigenfunction. Exact steps:
+    "Then $L_z=-i\hbar(x\partial_y-y\partial_x)$ gives $L_z F=\hbar F$."
+    "and directly $\Delta F=0$."
+  The first is itself one of the two requested claims and is only asserted; the second is
+  the fact on which the L^2 claim rests. Each needs one line. This is a borderline case,
+  a presentation gap and not an error.
+suggested_fix: |
+  Put $P_j=-i\hbar\partial_j$ and $F=(x+iy)z$, so that
+  \[
+   \partial_xF=z,\qquad \partial_yF=iz,\qquad \partial_zF=x+iy.
+  \]
+  Then
+  \[
+   L_zF=-i\hbar(x\,\partial_yF-y\,\partial_xF)=-i\hbar(ix-y)z=-i\hbar\cdot i(x+iy)z=\hbar F.
+  \]
+  For $\mathbf L^2=L_x^2+L_y^2+L_z^2$ apply each operator twice. First
+  \[
+   L_xF=-i\hbar(y\,\partial_zF-z\,\partial_yF)=-i\hbar(xy+iy^2-iz^2),
+  \]
+  \[
+   L_x^2F=-\hbar^2\left[y(-2iz)-z(x+2iy)\right]=\hbar^2(xz+4iyz).
+  \]
+  Similarly
+  \[
+   L_yF=-i\hbar(z\,\partial_xF-x\,\partial_zF)=-i\hbar(z^2-x^2-ixy),
+  \]
+  \[
+   L_y^2F=-\hbar^2\left[z(-2x-iy)-x(2z)\right]=\hbar^2(4xz+iyz).
+  \]
+  Also $L_z^2F=\hbar^2F$. Adding,
+  \[
+   \mathbf L^2F=5\hbar^2(xz+iyz)+\hbar^2F=6\hbar^2F.
+  \]
+  Since $F$ is not identically zero, it is an eigenfunction of both operators, with eigenvalue
+  $6\hbar^2$ for $\mathbf L^2$ and $\hbar$ for $L_z$ (that is, $l=2$ and $m=1$).
+rework_errors: none
+style: |
+  The epsilon-contraction route is valid but heavy for a short Section I question; the
+  suggested fix applies the printed operators directly. The symbol w is introduced and used
+  only once. The eigenvalues are not restated at the end.

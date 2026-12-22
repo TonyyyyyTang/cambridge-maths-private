@@ -1,0 +1,51 @@
+id: IB/methods/sheet-3/qx12
+verdict: minor
+requested_step_missing: true
+transcription: ok (compared with the rendered print, 2001-02 sheet-3.pdf p.2, question 12)
+details: |
+  The question is a verification, and its one non-routine step is that the
+  A-terms combine into v x B. The solution only narrates this:
+  "Contracting the two alternating tensors in $\mathbf v\times(\nabla\times\mathbf A)$
+  gives exactly the last term in brackets."
+  The contraction is never written and the identity is not even displayed as
+  an equation. The statement is true (checked symbolically):
+  [v x (curl A)]_i = v_j(d_i A_j - d_j A_i).
+  Similarly "Differentiating the kinetic term with respect to $v_i$ gives
+  $m_0\gamma v_i$" states the relativistic momentum without the short chain-rule
+  computation, which is the only place the form of gamma is used.
+  All displayed formulae, signs and the conclusion are correct.
+suggested_fix: |
+  Assume differentiable potentials and $|\mathbf v|<c$. Write $\partial_i$ for the spatial derivative in direction $i$, and sum repeated spatial indices. Since $\gamma^{-1}=(1-v_jv_j/c^2)^{1/2}$,
+  \[
+   \frac{\partial}{\partial v_i}\left(-m_0c^2\gamma^{-1}\right)
+   =-m_0c^2\cdot\frac12\left(1-\frac{v^2}{c^2}\right)^{-\frac12}\left(-\frac{2v_i}{c^2}\right)
+   =m_0\gamma v_i .
+  \]
+  The potentials depend only on $\mathbf r$ and $t$, and $\gamma$ does not depend on $\mathbf r$. Thus
+  \[
+   \frac{\partial L}{\partial v_i}=m_0\gamma v_i+qA_i,\qquad
+   \frac{\partial L}{\partial r_i}=-q\partial_i\phi+qv_j\partial_i A_j .
+  \]
+  Along the particle trajectory $dA_i/dt=\partial_t A_i+v_j\partial_j A_i$. Substitution in $d(\partial L/\partial v_i)/dt=\partial L/\partial r_i$ gives
+  \[
+   \frac{d}{dt}(m_0\gamma v_i)
+   =q\big[-\partial_i\phi-\partial_t A_i+
+   v_j(\partial_i A_j-\partial_j A_i)\big].
+  \]
+  The first two terms in the bracket are $E_i$. For the last term,
+  \[
+  \begin{aligned}
+   \big[\mathbf v\times(\nabla\times\mathbf A)\big]_i
+   &=\epsilon_{ijk}v_j\,\epsilon_{klm}\partial_l A_m
+   =(\delta_{il}\delta_{jm}-\delta_{im}\delta_{jl})v_j\partial_l A_m\\
+   &=v_j(\partial_i A_j-\partial_j A_i),
+  \end{aligned}
+  \]
+  so it is $(\mathbf v\times\mathbf B)_i$. Hence
+  \[
+   \frac{d}{dt}(m_0\gamma\mathbf v)=q(\mathbf E+\mathbf v\times\mathbf B).
+  \]
+rework_errors: none
+style: |
+  - Say that r and v are treated as independent arguments of L when taking the partial derivatives.
+  - Finish with the vector equation displayed.

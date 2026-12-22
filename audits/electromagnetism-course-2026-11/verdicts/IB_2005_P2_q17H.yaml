@@ -1,0 +1,38 @@
+id: IB/2005/P2/q17H
+verdict: minor
+requested_step_missing: true
+transcription: ok (compared with the rendered print, 2005 P2.pdf p.9)
+details: |
+  All results are right (field equations, flux, force and its sign, equation of motion, terminal speed, energy balance, limit R -> 0).
+  Two things the question asks for in the first paragraph are stated and not carried out.
+  1. "Show that this satisfies the expected equations". The solution says only "The field is $b(x,y,-2z)$ so its divergence and curl vanish, as required in current-free magnetostatics." No derivative is computed and the equations div B = 0, curl B = 0 are not written.
+  2. "Calculate the magnetic flux". The solution says only "Writing $D=2\pi ba^2$, the linked flux is $\Phi=Dz$ (upward flux $-Dz$)." The step B_z = -2bz, constant over the disc of area pi a^2, is absent.
+  The force computation is terse but complete: element -e_theta a d(theta), radial field b a e_r, integrated to F_z = 2 pi a^2 b I, with the B_z part cancelling. I rechecked it symbolically.
+suggested_fix: |
+  Replace the first paragraph of solution.tex by the following. The second paragraph is unchanged.
+
+  In Cartesian coordinates with $\hat{\mathbf z}$ along the $z$-axis, $\mathbf B=b(x,y,-2z)$. In vacuum there is no current, so a static magnetic field must satisfy $\nabla\cdot\mathbf B=0$ and $\nabla\times\mathbf B=\mathbf 0$. Here
+  \[
+  \nabla\cdot\mathbf B=b(1+1-2)=0,\qquad
+  \mathbf B=\nabla\left[\tfrac12 b(x^2+y^2-2z^2)\right],
+  \]
+  and the curl of a gradient is zero, so both equations hold.
+
+  Take clockwise to mean clockwise as seen from above. The normal matched to this sense by the right-hand rule is $-\hat{\mathbf z}$. On the horizontal disc spanning the loop $B_z=-2bz$ is constant, so the flux through the loop in the direction $-\hat{\mathbf z}$ is
+  \[
+  \Phi=\pi a^2(2bz)=Dz,\qquad D=2\pi ba^2,
+  \]
+  and the upward flux is $-Dz$.
+
+  On the loop $\mathbf B=ba\,\mathbf e_r-2bz\,\hat{\mathbf z}$, and the line element along the current is $d\mathbf l=-\mathbf e_\theta\,a\,d\theta$. Since $\mathbf e_\theta\times\mathbf e_r=-\hat{\mathbf z}$ and $\mathbf e_\theta\times\hat{\mathbf z}=\mathbf e_r$, the force is
+  \[
+  \mathbf F=I\oint d\mathbf l\times\mathbf B
+  =I\int_0^{2\pi}\left(ba\,\hat{\mathbf z}+2bz\,\mathbf e_r\right)a\,d\theta
+  =2\pi ba^2I\,\hat{\mathbf z}=DI\,\hat{\mathbf z},
+  \]
+  because $\int_0^{2\pi}\mathbf e_r\,d\theta=\mathbf 0$.
+rework_errors: none
+style: |
+  - Give the terminal speed explicitly as v = mgR/(4 pi^2 a^4 b^2), not only through D.
+  - Say that the constant-speed solution comes from putting the acceleration equal to zero, and that I = mg/D is then D v/R.
+  - Answer "What happens when R -> 0?" plainly first: v -> 0, so the loop is held almost at rest. The self-inductance remark is a side comment.

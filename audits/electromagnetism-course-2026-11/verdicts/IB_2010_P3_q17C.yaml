@@ -1,0 +1,40 @@
+id: IB/2010/P3/q17C
+verdict: minor
+requested_step_missing: true
+transcription: "ok (compared with the page image, P3.pdf page 10)"
+details: |
+  All formulae and results are right: gamma^2 = omega^2/c^2 - k^2, the TM form with psi = 0 on the wall,
+  the TE form b_perp = grad chi, b_z = -i gamma^2 chi/k, e_perp = -(omega/k) z^ x grad chi with
+  d chi/dn = 0. Checked by hand and by substituting explicit product modes into all Maxwell components.
+
+  1. The question says "Show that if E, B is a solution then so is cB, -E/c". The stored text is only
+     "The interchange $(\mathbf E,\mathbf B)\mapsto(c\mathbf B,-\mathbf E/c)$ preserves both divergences
+     and takes each curl equation into the other."
+     This states the result. The two curl equations, where the signs and factors of c matter, are not computed.
+
+  2. Side case only (does not affect the generic answer): "For $\gamma^2=0$ one checks transverse
+     electromagnetic modes separately". When gamma^2 = 0 the solution goes straight to modes with
+     e_z = b_z = 0, without showing the longitudinal component must vanish. In the b_z = 0 case
+     grad e_z = 0 and the wall condition give e_z = 0; in the e_z = 0 case b_z is constant and needs
+     a flux argument (div b = 0 integrated over the cross-section with n.b = 0).
+suggested_fix: |
+  (1) Replace the sentence beginning "The interchange" in the first paragraph by:
+
+  Let $\widetilde{\mathbf E}=c\mathbf B$ and $\widetilde{\mathbf B}=-\mathbf E/c$. Then $\nabla\cdot\widetilde{\mathbf E}=c\,\nabla\cdot\mathbf B=0$ and $\nabla\cdot\widetilde{\mathbf B}=-c^{-1}\nabla\cdot\mathbf E=0$, while
+  \[
+  \begin{aligned}
+  \nabla\times\widetilde{\mathbf E}&=c\,\nabla\times\mathbf B=\frac1c\,\frac{\partial\mathbf E}{\partial t}=-\frac{\partial\widetilde{\mathbf B}}{\partial t},\\
+  \nabla\times\widetilde{\mathbf B}&=-\frac1c\,\nabla\times\mathbf E=\frac1c\,\frac{\partial\mathbf B}{\partial t}=\frac1{c^2}\,\frac{\partial\widetilde{\mathbf E}}{\partial t}.
+  \end{aligned}
+  \]
+  So $\widetilde{\mathbf E},\widetilde{\mathbf B}$ also satisfy all four equations.
+
+  (2) Replace the last two sentences, from "For $\gamma^2=0$ one checks", by:
+
+  Finally let $\gamma^2=0$ with $k,\omega\ne0$, in a hollow guide whose cross-section $\Sigma$ is simply connected. If $b_z=0$, the relation $\nabla_\perp e_z=-i\gamma^2\mathbf e_\perp/k$ shows that $e_z$ is constant, and it vanishes on the wall, so $e_z=0$. If instead $e_z=0$, the dual relation shows that $b_z$ is constant. Integrating $\nabla_\perp\cdot\mathbf b_\perp=-ikb_z$ over $\Sigma$ and using $\mathbf n\cdot\mathbf b_\perp=0$ on the wall gives $b_z=0$. In both cases $e_z=b_z=0$, so $\mathbf e_\perp$ has zero two-dimensional curl and divergence. Hence $\mathbf e_\perp=\nabla_\perp\psi$ with $\psi$ harmonic, and $\psi$ is constant on the wall because the tangential electric field vanishes there. By uniqueness $\psi$ is constant throughout $\Sigma$, so $\mathbf e=0$, and then $\mathbf b=0$ by Faraday's law. There is no nonzero mode with $\gamma^2=0$.
+rework_errors: none
+style: |
+  Very compressed. The TM form of e should be displayed as in the question, and the component Maxwell
+  equations written out or D explained as the operator replacing the gradient. The notation
+  \mathbf e_z^{\,0} for the axial unit vector is awkward beside e_z; \hat{\mathbf z} is clearer.
+  The remarks on static interior fields and k = 0 are beyond what is asked.

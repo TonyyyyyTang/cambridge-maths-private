@@ -1,0 +1,22 @@
+id: IB/2016/P2/q6D
+verdict: minor
+requested_step_missing: false
+transcription: ok (compared with the rendered print, 2016 P2.pdf p.3)
+details: |
+  All fields in (a), (b) and (c) are right. One gap in (b), inherited by (c):
+  "Use the cylindrically symmetric field of the longitudinal shell currents with no external applied field. A circular contour of radius r ... gives 2 pi r B_theta = mu_0 I_enc. ... Thus B is zero in the first region, mu_0 I e_theta/(2 pi r) in the second, ...".
+  The circular contour determines only B_theta, and only once B_theta is known to be constant on the circle. The conclusion is about the whole vector B, but the solution never says that B_r = B_z = 0 or gives a reason. Cylindrical symmetry alone does not remove B_z or B_r: a solenoid field is cylindrically symmetric. The missing input is that the current is along z (Biot-Savart, or Ampere on an axial rectangle with decay at infinity) and div B = 0.
+suggested_fix: |
+  Replace the first two sentences of (b) by:
+
+  (b) Use cylindrical polars $(r,\theta,z)$. The currents are unchanged by rotations about the $z$-axis and translations along it, so the components of $\mathbf B$ depend only on $r$. Applying $\nabla\cdot\mathbf B=0$ to a coaxial cylinder of radius $r$ and length $L$ gives $2\pi rL\,B_r=0$, so $B_r=0$. The current is parallel to $\mathbf e_z$, so by the Biot--Savart law its field has no $z$-component. Hence $\mathbf B=B_\theta(r)\mathbf e_\theta$. Ampère's law on a circle of radius $r$ about the axis, taken anticlockwise as seen from positive $z$, gives
+  \[
+  2\pi r B_\theta(r)=\mu_0 I_{\mathrm{enc}}.
+  \]
+
+  Then in (c), before "the first two fields are unchanged", add: The same symmetry argument gives $\mathbf B=B_\theta(r)\mathbf e_\theta$.
+rework_errors: none
+style: |
+  - (a) is terse but complete; write out the displacement-current term and the Stokes integral on a display line.
+  - State the three answers in (b) and (c) as a list (i), (ii), (iii).
+  - Delete the last sentence of (c) ("The question uses strict radial regions ..."); it is commentary on the question.

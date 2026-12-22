@@ -1,0 +1,56 @@
+id: IB/quantum-mechanics/sheet-1/qx05
+verdict: minor
+requested_step_missing: true
+transcription: ok (compared with 2020-21 sheet-1.pdf page 2, question 9; the print does read -U<E<0)
+details: |
+  All results are right: kappa = mU/hbar^2, the normalised state and E = -mU^2/(2 hbar^2) were
+  rederived by hand and confirmed in sympy, and the comment on the printed bound -U<E is correct
+  (U=3, m=hbar=1 gives E=-9/2).
+  The gap is in the first request, "Integrate the equation over the interval ... and hence
+  deduce" the jump. The stored text is:
+    "Integration from $-\epsilon$ to $\epsilon$ then gives the stated derivative jump, since
+    $E\int_{-\epsilon}^{\epsilon}\psi\,dx\to0$ and the delta contributes $-U\psi(0)$."
+  The integrated equation is never written and the kinetic term
+  -(hbar^2/2m)[psi'(eps)-psi'(-eps)] never appears, so the factor -2mU/hbar^2 and its sign are
+  taken from the question instead of being derived. The reasoning described is valid.
+  Borderline case: a presentation gap and not an error.
+  Smaller points: the normalising integral is not shown, and C nonzero is not said before C is
+  cancelled in the jump condition.
+suggested_fix: |
+  The time-independent Schrödinger equation is
+  \[
+  -\frac{\hbar^2}{2m}\psi''(x)-U\delta(x)\psi(x)=E\psi(x).
+  \]
+  The wavefunction is continuous at the origin: a jump in $\psi$ would introduce a delta derivative in $\psi''$ that no other term could balance. Integrating over $-\epsilon<x<\epsilon$ gives
+  \[
+  -\frac{\hbar^2}{2m}\big[\psi'(\epsilon)-\psi'(-\epsilon)\big]-U\psi(0)
+  =E\int_{-\epsilon}^{\epsilon}\psi(x)\,\mathrm dx.
+  \]
+  Since $\psi$ is bounded near $0$, the right side tends to $0$ as $\epsilon\to0$. Hence
+  \[
+  \lim_{\epsilon\to0}\big[\psi'(\epsilon)-\psi'(-\epsilon)\big]=-\frac{2mU}{\hbar^2}\psi(0).
+  \]
+
+  For $x\ne0$ the equation is $\psi''=-(2mE/\hbar^2)\psi$. If $E>0$ the solutions on each half-line oscillate, and if $E=0$ they are affine; in both cases the only square-integrable one is zero. So a bound state has $E<0$. Put $\kappa=\sqrt{-2mE}/\hbar>0$. The solutions are combinations of $e^{\pm\kappa x}$, and normalisability leaves a multiple of $e^{-\kappa x}$ for $x>0$ and of $e^{\kappa x}$ for $x<0$. Continuity at $0$ makes the two coefficients equal, so
+  \[
+  \psi(x)=Ce^{-\kappa|x|},\qquad C\ne0.
+  \]
+  Here $\psi'(0^+)-\psi'(0^-)=-2\kappa C$, so the jump condition gives
+  \[
+  -2\kappa C=-\frac{2mU}{\hbar^2}C,\qquad\text{that is,}\qquad \kappa=\frac{mU}{\hbar^2}.
+  \]
+  This is positive because $U>0$, and it is the only possible value, so there is exactly one bound state. Normalisation requires
+  \[
+  1=2|C|^2\int_0^\infty e^{-2\kappa x}\,\mathrm dx=\frac{|C|^2}{\kappa}.
+  \]
+  Up to an arbitrary phase $C=\sqrt{\kappa}$, and therefore
+  \[
+  \psi(x)=\sqrt{\frac{mU}{\hbar^2}}\,e^{-mU|x|/\hbar^2},\qquad
+  E=-\frac{\hbar^2\kappa^2}{2m}=-\frac{mU^2}{2\hbar^2}.
+  \]
+
+  The printed lower bound $-U<E$ has no general meaning for this potential, because $U$ is an integrated strength with dimensions energy times length. Even in units with $m=\hbar=1$, taking $U=3$ gives $E=-9/2<-3$. Only $E<0$ follows.
+rework_errors: none
+style: |
+  Equation written inline instead of displayed. The mathematics is the same as sheet-2/q02,
+  whose stored solution does display the integrated equation; the two could be kept in step.

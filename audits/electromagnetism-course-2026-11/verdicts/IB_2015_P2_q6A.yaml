@@ -1,0 +1,26 @@
+id: IB/2015/P2/q6A
+verdict: minor
+requested_step_missing: false
+transcription: |
+  ok (compared with P2.pdf p.3).
+details: |
+  All results are right (velocity, limit c, |x(t)|, small-time limit; recomputed symbolically) and the sketch is
+  correct. One stated reason is not a valid one, in the requested comment on t -> infinity:
+  "Its scaled slope $(1+s^2)^{-3/2}$ decreases for $s>0$, so the speed approaches $c$ from below and never
+  reaches it at finite time."
+  A positive decreasing slope shows only that the graph is increasing and concave. It implies neither that the
+  limit is c nor that the speed stays below c (log(1+s) has a positive decreasing slope and is unbounded).
+  The conclusion does follow at once from the formula s/sqrt(1+s^2) given two sentences earlier, so only the
+  reason needs replacing.
+suggested_fix: |
+  Replace the sentence beginning "Its scaled slope" by:
+
+  Its scaled slope $(1+s^2)^{-3/2}$ is positive and decreasing for $s>0$, so the graph is increasing and concave. Since
+  \[
+  \frac{s}{\sqrt{1+s^2}}=\frac{1}{\sqrt{1+s^{-2}}}<1\quad(s>0),\qquad \frac{s}{\sqrt{1+s^2}}\to1\quad(s\to\infty),
+  \]
+  the speed stays below $c$ at every finite time and tends to $c$ as $t\to\infty$, although the momentum $qEt$ grows without bound.
+rework_errors: none
+style: |
+  - The axes of the sketch are scaled (t/t_*, speed/c); this is explained in the text.
+  - The integration for |x(t)| is stated in one line; showing the integral would help.

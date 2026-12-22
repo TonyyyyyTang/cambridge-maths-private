@@ -1,0 +1,615 @@
+scope: IB Electromagnetism, all ai-draft units on 2026-11-27 (115)
+date: '2026-12-22'
+auditor: 'Claude Opus 5.6 subagents (desktop session), cross-model to the Codex (GPT) solver: one fresh agent per
+  four or five questions for the blind rework, a different fresh agent for the comparison; reviewed by the coordinating
+  Claude Opus 5.6 session'
+seed: 20261206
+selector: random.Random(seed).sample per stratum (sheet, then tripos), each ceil(20%), population sorted by id;
+  population = ai-draft units with course or also_courses equal to the course
+population: 115
+sample_size: 24
+sample_fraction: 0.2087
+strata:
+  sheet:
+    population: 1
+    sampled: 1
+  tripos:
+    population: 114
+    sampled: 23
+standard: Correctness round agreed with the user on 2026-12-22. Notation, spelling, labels and length do not lower
+  a verdict. A step the question explicitly asks for that is only asserted, narrated or missing is at least minor
+  and sets requested_step_missing.
+independence: 'Blind agents saw only the packets, the archived pages and packet-listed figures; comparators started
+  after the rework was frozen. Exposure reported: none.'
+verdict_counts:
+  agree: 16
+  minor: 8
+  substantive: 0
+  transcription: 0
+  unsure: 0
+substantive_error_rate: 0/24
+minor_error_rate: 8/24
+transcription_error_rate: 0/24
+unsure_rate: 0/24
+requested_step_missing_rate: 4/24
+full_course_review_triggered: false
+check_scripts: 24/24 pass when re-run by the coordinating session
+repairs: pending
+results:
+- id: IB/methods/sheet-3/qx12
+  verdict: minor
+  requested_step_missing: true
+  transcription: ok (compared with the rendered print, 2001-02 sheet-3.pdf p.2, question 12)
+  details: |
+    The question is a verification, and its one non-routine step is that the
+    A-terms combine into v x B. The solution only narrates this:
+    "Contracting the two alternating tensors in $\mathbf v\times(\nabla\times\mathbf A)$
+    gives exactly the last term in brackets."
+    The contraction is never written and the identity is not even displayed as
+    an equation. The statement is true (checked symbolically):
+    [v x (curl A)]_i = v_j(d_i A_j - d_j A_i).
+    Similarly "Differentiating the kinetic term with respect to $v_i$ gives
+    $m_0\gamma v_i$" states the relativistic momentum without the short chain-rule
+    computation, which is the only place the form of gamma is used.
+    All displayed formulae, signs and the conclusion are correct.
+  suggested_fix: |
+    Assume differentiable potentials and $|\mathbf v|<c$. Write $\partial_i$ for the spatial derivative in direction $i$, and sum repeated spatial indices. Since $\gamma^{-1}=(1-v_jv_j/c^2)^{1/2}$,
+    \[
+     \frac{\partial}{\partial v_i}\left(-m_0c^2\gamma^{-1}\right)
+     =-m_0c^2\cdot\frac12\left(1-\frac{v^2}{c^2}\right)^{-\frac12}\left(-\frac{2v_i}{c^2}\right)
+     =m_0\gamma v_i .
+    \]
+    The potentials depend only on $\mathbf r$ and $t$, and $\gamma$ does not depend on $\mathbf r$. Thus
+    \[
+     \frac{\partial L}{\partial v_i}=m_0\gamma v_i+qA_i,\qquad
+     \frac{\partial L}{\partial r_i}=-q\partial_i\phi+qv_j\partial_i A_j .
+    \]
+    Along the particle trajectory $dA_i/dt=\partial_t A_i+v_j\partial_j A_i$. Substitution in $d(\partial L/\partial v_i)/dt=\partial L/\partial r_i$ gives
+    \[
+     \frac{d}{dt}(m_0\gamma v_i)
+     =q\big[-\partial_i\phi-\partial_t A_i+
+     v_j(\partial_i A_j-\partial_j A_i)\big].
+    \]
+    The first two terms in the bracket are $E_i$. For the last term,
+    \[
+    \begin{aligned}
+     \big[\mathbf v\times(\nabla\times\mathbf A)\big]_i
+     &=\epsilon_{ijk}v_j\,\epsilon_{klm}\partial_l A_m
+     =(\delta_{il}\delta_{jm}-\delta_{im}\delta_{jl})v_j\partial_l A_m\\
+     &=v_j(\partial_i A_j-\partial_j A_i),
+    \end{aligned}
+    \]
+    so it is $(\mathbf v\times\mathbf B)_i$. Hence
+    \[
+     \frac{d}{dt}(m_0\gamma\mathbf v)=q(\mathbf E+\mathbf v\times\mathbf B).
+    \]
+  rework_errors: none
+  style: '- Say that r and v are treated as independent arguments of L when taking the partial derivatives.
+
+    - Finish with the vector equation displayed.'
+  rework: rework/IB_methods_sheet-3_qx12.md
+  check: rework/IB_methods_sheet-3_qx12_check.py
+- id: IB/2023/P2/q4D
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with the image of 2023 P2.pdf p.2).
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: '- The definition of capacitance could add that Q/V is a constant depending only on the geometry.
+
+    - The sign convention (+lambda inner, -lambda outer) and the meaning of "total charge" are both stated, which
+    is good.'
+  rework: rework/IB_2023_P2_q4D.md
+  check: rework/IB_2023_P2_q4D_check.py
+- id: IB/2010/P3/q17C
+  verdict: minor
+  requested_step_missing: true
+  transcription: ok (compared with the page image, P3.pdf page 10)
+  details: |
+    All formulae and results are right: gamma^2 = omega^2/c^2 - k^2, the TM form with psi = 0 on the wall,
+    the TE form b_perp = grad chi, b_z = -i gamma^2 chi/k, e_perp = -(omega/k) z^ x grad chi with
+    d chi/dn = 0. Checked by hand and by substituting explicit product modes into all Maxwell components.
+
+    1. The question says "Show that if E, B is a solution then so is cB, -E/c". The stored text is only
+       "The interchange $(\mathbf E,\mathbf B)\mapsto(c\mathbf B,-\mathbf E/c)$ preserves both divergences
+       and takes each curl equation into the other."
+       This states the result. The two curl equations, where the signs and factors of c matter, are not computed.
+
+    2. Side case only (does not affect the generic answer): "For $\gamma^2=0$ one checks transverse
+       electromagnetic modes separately". When gamma^2 = 0 the solution goes straight to modes with
+       e_z = b_z = 0, without showing the longitudinal component must vanish. In the b_z = 0 case
+       grad e_z = 0 and the wall condition give e_z = 0; in the e_z = 0 case b_z is constant and needs
+       a flux argument (div b = 0 integrated over the cross-section with n.b = 0).
+  suggested_fix: |
+    (1) Replace the sentence beginning "The interchange" in the first paragraph by:
+
+    Let $\widetilde{\mathbf E}=c\mathbf B$ and $\widetilde{\mathbf B}=-\mathbf E/c$. Then $\nabla\cdot\widetilde{\mathbf E}=c\,\nabla\cdot\mathbf B=0$ and $\nabla\cdot\widetilde{\mathbf B}=-c^{-1}\nabla\cdot\mathbf E=0$, while
+    \[
+    \begin{aligned}
+    \nabla\times\widetilde{\mathbf E}&=c\,\nabla\times\mathbf B=\frac1c\,\frac{\partial\mathbf E}{\partial t}=-\frac{\partial\widetilde{\mathbf B}}{\partial t},\\
+    \nabla\times\widetilde{\mathbf B}&=-\frac1c\,\nabla\times\mathbf E=\frac1c\,\frac{\partial\mathbf B}{\partial t}=\frac1{c^2}\,\frac{\partial\widetilde{\mathbf E}}{\partial t}.
+    \end{aligned}
+    \]
+    So $\widetilde{\mathbf E},\widetilde{\mathbf B}$ also satisfy all four equations.
+
+    (2) Replace the last two sentences, from "For $\gamma^2=0$ one checks", by:
+
+    Finally let $\gamma^2=0$ with $k,\omega\ne0$, in a hollow guide whose cross-section $\Sigma$ is simply connected. If $b_z=0$, the relation $\nabla_\perp e_z=-i\gamma^2\mathbf e_\perp/k$ shows that $e_z$ is constant, and it vanishes on the wall, so $e_z=0$. If instead $e_z=0$, the dual relation shows that $b_z$ is constant. Integrating $\nabla_\perp\cdot\mathbf b_\perp=-ikb_z$ over $\Sigma$ and using $\mathbf n\cdot\mathbf b_\perp=0$ on the wall gives $b_z=0$. In both cases $e_z=b_z=0$, so $\mathbf e_\perp$ has zero two-dimensional curl and divergence. Hence $\mathbf e_\perp=\nabla_\perp\psi$ with $\psi$ harmonic, and $\psi$ is constant on the wall because the tangential electric field vanishes there. By uniqueness $\psi$ is constant throughout $\Sigma$, so $\mathbf e=0$, and then $\mathbf b=0$ by Faraday's law. There is no nonzero mode with $\gamma^2=0$.
+  rework_errors: none
+  style: 'Very compressed. The TM form of e should be displayed as in the question, and the component Maxwell
+
+    equations written out or D explained as the operator replacing the gradient. The notation
+
+    \mathbf e_z^{\,0} for the axial unit vector is awkward beside e_z; \hat{\mathbf z} is clearer.
+
+    The remarks on static interior fields and k = 0 are beyond what is asked.'
+  rework: rework/IB_2010_P3_q17C.md
+  check: rework/IB_2010_P3_q17C_check.py
+- id: IB/2020/P2/q5D
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with the image of 2020 P2.pdf p.2).
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: '- The paragraph on the value of the field on the shells themselves is longer than needed.
+
+    - The potential is stated after "integration ... gives"; naming the matching at r=2R and r=R would help. Verified
+    by differentiation and continuity.'
+  rework: rework/IB_2020_P2_q5D.md
+  check: rework/IB_2020_P2_q5D_check.py
+- id: IB/2026/P2/q16D
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with the rendered print, 2026 P2.pdf p.13, including the diagram)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: '- Label the parts (a), (b)(i), (ii), (iii).
+
+    - In (a) name E and B as the electric and magnetic fields and the surface integral as the magnetic flux.
+
+    - Show the intermediate line w''''/w'' = -2/u - 1/u^2 before w'', and note that the integral of u^{-2} e^{1/u}
+    is -e^{1/u}; both are correct as used.
+
+    - The final x and I would read better in t as well: x = x_0 (1+t) e^{-t/(1+t)}.
+
+    - State that the bar starts at rest and its speed increases monotonically to x_0/e.'
+  rework: rework/IB_2026_P2_q16D.md
+  check: rework/IB_2026_P2_q16D_check.py
+- id: IB/2011/P4/q7C
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with the page image, P4.pdf page 3)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: 'Terse but complete. Could say explicitly that a static field from the time integration is set to zero,
+
+    and end by stating that -dA/dt = E and curl A = B.'
+  rework: rework/IB_2011_P4_q7C.md
+  check: rework/IB_2011_P4_q7C_check.py
+- id: IB/2017/P3/q17C
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with the rendered print, 2017 P3.pdf p.7)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: '- Rechecked: centre, radius, |s-d| = tR, |b-d| = R/t, the identity |x-p''| = (a/p)|x-p| on |x| = a, and
+    the force (also by integrating Coulomb''s law over the induced surface charge; agrees to 11 digits).
+
+    - (i) Display the potential and the completed square; the algebra is named and its result is right, but not
+    shown.
+
+    - (ii) Display |x-p''|^2 = (a^2/p^2)|x-p|^2 on the sphere, and say that p'' and q'' come from (i) with t = a/p.
+
+    - "hence vanishes by uniqueness" reads as circular. Say "hence vanishes by the maximum principle" or cite the
+    uniqueness theorem for the exterior Dirichlet problem.
+
+    - Give the force as a vector: F = -q^2 a p-vector / (4 pi epsilon_0 (p^2-a^2)^2).'
+  rework: rework/IB_2017_P3_q17C.md
+  check: rework/IB_2017_P3_q17C_check.py
+- id: IB/2024/P4/q5C
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with the rendered print, 2024 P4.pdf p.3)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: '- The picture (viewed from +z) has the correct field symbols, current arrows and force arrows in both
+    cases. A side view showing field lines closing round the wire would show "the magnetic field due to the induced
+    current" more fully.
+
+    - State outright "decreased inside for rdot > 0, increased inside for rdot < 0", and separate the two cases
+    into items.
+
+    - Name E and B as the electric and magnetic fields in the statement of Faraday''s law. "Material circuit" and
+    "signed magnetic flux" are heavier than needed.'
+  rework: rework/IB_2024_P4_q5C.md
+  check: rework/IB_2024_P4_q5C_check.py
+- id: IB/2012/P3/q17B
+  verdict: minor
+  requested_step_missing: false
+  transcription: ok (compared with P3-full.pdf p.8; the four Maxwell equations are set as one 2x2 array, content
+    identical).
+  details: |
+    All results are right: wave equation, div E = 0, E_t = 0 at the walls, omega = (pi c/a) sqrt(l^2+m^2+n^2),
+    l f0 + m g0 + n h0 = 0 (each recomputed symbolically).
+    One small gap, in the requested proof that E_t is continuous. solution.tex says:
+    "As its thickness tends to zero the time derivative of the magnetic flux tends to zero for bounded field
+    derivatives, so the long-side electric circulations cancel."
+    The loop integral also contains the two short sides, which involve the normal component of E (in general
+    discontinuous at the interface). They vanish only because E is bounded and their length tends to zero.
+    This contribution and its hypothesis are not mentioned, so the "so" does not follow from the flux alone.
+    The step from cancelling integrals to equality at a point (arbitrary position, length and tangential
+    direction of the long sides) is also left out.
+  suggested_fix: |
+    Replace the first three sentences of the second paragraph by:
+
+    Let $\mathbf t$ be any unit vector tangent to the interface. Integrate Faraday's law around a rectangle straddling the interface, with two sides of length $L$ parallel to $\mathbf t$, one in each medium, and two sides of length $\delta$ along the normal:
+    \[
+    \oint\mathbf E\cdot d\mathbf r=-\int\frac{\partial\mathbf B}{\partial t}\cdot d\mathbf S .
+    \]
+    The fields $\mathbf E$ and $\partial_t\mathbf B$ are bounded near the interface. As $\delta\to0$ with $L$ fixed, the right-hand side is $O(L\delta)$ and the two short sides contribute $O(\delta)$, so both tend to zero. Hence
+    \[
+    \int_0^L(\mathbf E_+-\mathbf E_-)\cdot\mathbf t\,ds=0 .
+    \]
+    This holds for every position and length of the segment, so $(\mathbf E_+-\mathbf E_-)\cdot\mathbf t=0$ at each point of the interface. Since $\mathbf t$ was any tangential direction, $\mathbf E_t$ is continuous.
+  rework_errors: none
+  style: '- The curl of Faraday''s law is described in words; displaying the one-line computation would read better.
+
+    - The y and z walls are done by cycling the coordinates. This is valid (the fields are cyclically symmetric),
+    but naming the vanishing factors would be clearer.
+
+    - State explicitly that (*) holds because omega^2/c^2 = (pi/a)^2 (l^2+m^2+n^2); only the final omega is displayed.
+
+    - For the conductor, writing E = j/sigma -> 0 is more standard than "the zero-resistivity law".'
+  rework: rework/IB_2012_P3_q17B.md
+  check: rework/IB_2012_P3_q17B_check.py
+- id: IB/2013/P3/q17D
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with P3.pdf p.8).
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: '- The two circulations and the chain rule d/dt f(a(t),t) = f_t(a,t) + a'' f_x(a,t) are given in words;
+    a displayed sum would make the verification easier to follow.
+
+    - The external power -b a'' f_x(a(t),t) is for unit anticlockwise current; the solution states this and the
+    sign change on reversal.
+
+    - "Vertical sides" means the sides x=0 and x=a; name them.'
+  rework: rework/IB_2013_P3_q17D.md
+  check: rework/IB_2013_P3_q17D_check.py
+- id: IB/2023/P1/q15D
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with the image of 2023 P1.pdf p.10).
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: '- (c) S = E x B/mu_0 is defined by formula but never called "the Poynting vector"; write "define the Poynting
+    vector S = ...".
+
+    - (b) The intermediate lines of the two curl calculations are compressed (div B = 0 is used under "likewise").
+
+    - (d) The magnitude is read off from the vector formula; E x (k x E) = k E^2 - E(k.E) could be displayed.'
+  rework: rework/IB_2023_P1_q15D.md
+  check: rework/IB_2023_P1_q15D_check.py
+- id: IB/2010/P1/q16C
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with the rendered print, 2010 P1.pdf p.6)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: '- Name AM-GM (or complete the square) where the product of two positive numbers with fixed sum is maximised
+    at equality, and write the reciprocal sum as log(c/a)/[log(b/a) log(c/b)].
+
+    - Write out the energy per unit length explicitly, pi epsilon_0 V^2 log(c/a)/[log(b/a) log(c/b)].
+
+    - "Dielectric-free gap" and the sentence on "an empty shielded coaxial cavity" are distractions; the V = 0 case
+    needs no comment.'
+  rework: rework/IB_2010_P1_q16C.md
+  check: rework/IB_2010_P1_q16C_check.py
+- id: IB/2004/P2/q18B
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with the rendered print, 2004 P2.pdf p.7)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: '- B = curl A is used but never written down; state it, and display the curl identity and the final integral.
+
+    - The remark on field points inside the current is one clause ("locally integrable gradient kernel"); correct,
+    and more than the question needs.
+
+    - Notation J'' for J(r'') is not introduced. Write "anticlockwise seen from z > 0".'
+  rework: rework/IB_2004_P2_q18B.md
+  check: rework/IB_2004_P2_q18B_check.py
+- id: IB/2015/P2/q6A
+  verdict: minor
+  requested_step_missing: false
+  transcription: ok (compared with P2.pdf p.3).
+  details: |
+    All results are right (velocity, limit c, |x(t)|, small-time limit; recomputed symbolically) and the sketch is
+    correct. One stated reason is not a valid one, in the requested comment on t -> infinity:
+    "Its scaled slope $(1+s^2)^{-3/2}$ decreases for $s>0$, so the speed approaches $c$ from below and never
+    reaches it at finite time."
+    A positive decreasing slope shows only that the graph is increasing and concave. It implies neither that the
+    limit is c nor that the speed stays below c (log(1+s) has a positive decreasing slope and is unbounded).
+    The conclusion does follow at once from the formula s/sqrt(1+s^2) given two sentences earlier, so only the
+    reason needs replacing.
+  suggested_fix: |
+    Replace the sentence beginning "Its scaled slope" by:
+
+    Its scaled slope $(1+s^2)^{-3/2}$ is positive and decreasing for $s>0$, so the graph is increasing and concave. Since
+    \[
+    \frac{s}{\sqrt{1+s^2}}=\frac{1}{\sqrt{1+s^{-2}}}<1\quad(s>0),\qquad \frac{s}{\sqrt{1+s^2}}\to1\quad(s\to\infty),
+    \]
+    the speed stays below $c$ at every finite time and tends to $c$ as $t\to\infty$, although the momentum $qEt$ grows without bound.
+  rework_errors: none
+  style: '- The axes of the sketch are scaled (t/t_*, speed/c); this is explained in the text.
+
+    - The integration for |x(t)| is stated in one line; showing the integral would help.'
+  rework: rework/IB_2015_P2_q6A.md
+  check: rework/IB_2015_P2_q6A_check.py
+- id: IB/2020/P1/q16D
+  verdict: minor
+  requested_step_missing: true
+  transcription: ok (text and figure compared with the rendered print, 2020 P1.pdf p.8; the prefactor 1/(8 pi epsilon_0)
+    is what is printed)
+  details: |
+    All results are right, including the treatment of the printed prefactor. The printed 1/(8 pi epsilon_0) is half the true interaction energy; a high-precision four-charge Coulomb sum divided by the 1/(4 pi epsilon_0) expression tends to 1. The stored solution says this correctly, explains the half share, and gives the neighbour energy both ways (-6k p^2/a^3 and -3k p^2/a^3).
+    The gap is in the "show that" for the energy:
+    "To leading dipole order this is p_2.grad Phi_1(r), giving the full mutual energy U_12 = k(p_1.p_2/r^3 - 3(p_1.r)(p_2.r)/r^5)."
+    The bracket is printed in the question, and the one calculation that produces it, the gradient of p_1.r/r^3, is not carried out. The target is quoted.
+  suggested_fix: |
+    Replace "To leading dipole order this is $\mathbf p_2\cdot\nabla\Phi_1(\mathbf r)$, giving the full mutual energy" and the display after it by:
+
+    Since $|\mathbf d_2|\ll|\mathbf r|$, Taylor expansion gives $\mathbf p_2\cdot\nabla\Phi_1(\mathbf r)$ to leading order, where $\mathbf p_2=Q_2\mathbf d_2$ and $\Phi_1(\mathbf r)=k\,\mathbf p_1\cdot\mathbf r/r^3$. By the product rule, with $\nabla(\mathbf p_1\cdot\mathbf r)=\mathbf p_1$ and $\nabla(r^{-3})=-3\mathbf r/r^5$,
+    \[
+    \nabla\Phi_1(\mathbf r)=k\left(\frac{\mathbf p_1}{r^3}-\frac{3(\mathbf p_1\cdot\mathbf r)\,\mathbf r}{r^5}\right).
+    \]
+    Taking the scalar product with $\mathbf p_2$ gives the full mutual energy
+    \[
+    U_{12}=k\left(\frac{\mathbf p_1\cdot\mathbf p_2}{r^3}
+    -\frac{3(\mathbf p_1\cdot\mathbf r)(\mathbf p_2\cdot\mathbf r)}{r^5}\right).
+    \]
+  rework_errors: none
+  style: '- Show the first-order term 1/|x+d| = 1/|x| - d.x/|x|^3 + O(|d|^2/|x|^3) explicitly.
+
+    - Put the note on the printed factor of 2 in a separate short paragraph, and state both final answers with epsilon_0:
+    -3p^2/(2 pi epsilon_0 a^3) for the full energy, -3p^2/(4 pi epsilon_0 a^3) with the printed formula.
+
+    - "The same products hold at the other sites by the sign pattern" is right; one line with a general moment (u,v),
+    horizontal neighbours (u,-v) and vertical neighbours (-u,v), would show it.'
+  rework: rework/IB_2020_P1_q16D.md
+  check: rework/IB_2020_P1_q16D_check.py
+- id: IB/2011/P3/q17C
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with the page image, P3.pdf page 8)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: 'Terse but complete. Could name E x B/mu0 as the energy flux and the integrand as the energy density
+
+    explicitly, say that V is fixed, and display the identity''s derivation. The last sentence could add that
+
+    in the steady state the inflow balances the integral of J.E.'
+  rework: rework/IB_2011_P3_q17C.md
+  check: rework/IB_2011_P3_q17C_check.py
+- id: IB/2005/P2/q17H
+  verdict: minor
+  requested_step_missing: true
+  transcription: ok (compared with the rendered print, 2005 P2.pdf p.9)
+  details: |
+    All results are right (field equations, flux, force and its sign, equation of motion, terminal speed, energy balance, limit R -> 0).
+    Two things the question asks for in the first paragraph are stated and not carried out.
+    1. "Show that this satisfies the expected equations". The solution says only "The field is $b(x,y,-2z)$ so its divergence and curl vanish, as required in current-free magnetostatics." No derivative is computed and the equations div B = 0, curl B = 0 are not written.
+    2. "Calculate the magnetic flux". The solution says only "Writing $D=2\pi ba^2$, the linked flux is $\Phi=Dz$ (upward flux $-Dz$)." The step B_z = -2bz, constant over the disc of area pi a^2, is absent.
+    The force computation is terse but complete: element -e_theta a d(theta), radial field b a e_r, integrated to F_z = 2 pi a^2 b I, with the B_z part cancelling. I rechecked it symbolically.
+  suggested_fix: |
+    Replace the first paragraph of solution.tex by the following. The second paragraph is unchanged.
+
+    In Cartesian coordinates with $\hat{\mathbf z}$ along the $z$-axis, $\mathbf B=b(x,y,-2z)$. In vacuum there is no current, so a static magnetic field must satisfy $\nabla\cdot\mathbf B=0$ and $\nabla\times\mathbf B=\mathbf 0$. Here
+    \[
+    \nabla\cdot\mathbf B=b(1+1-2)=0,\qquad
+    \mathbf B=\nabla\left[\tfrac12 b(x^2+y^2-2z^2)\right],
+    \]
+    and the curl of a gradient is zero, so both equations hold.
+
+    Take clockwise to mean clockwise as seen from above. The normal matched to this sense by the right-hand rule is $-\hat{\mathbf z}$. On the horizontal disc spanning the loop $B_z=-2bz$ is constant, so the flux through the loop in the direction $-\hat{\mathbf z}$ is
+    \[
+    \Phi=\pi a^2(2bz)=Dz,\qquad D=2\pi ba^2,
+    \]
+    and the upward flux is $-Dz$.
+
+    On the loop $\mathbf B=ba\,\mathbf e_r-2bz\,\hat{\mathbf z}$, and the line element along the current is $d\mathbf l=-\mathbf e_\theta\,a\,d\theta$. Since $\mathbf e_\theta\times\mathbf e_r=-\hat{\mathbf z}$ and $\mathbf e_\theta\times\hat{\mathbf z}=\mathbf e_r$, the force is
+    \[
+    \mathbf F=I\oint d\mathbf l\times\mathbf B
+    =I\int_0^{2\pi}\left(ba\,\hat{\mathbf z}+2bz\,\mathbf e_r\right)a\,d\theta
+    =2\pi ba^2I\,\hat{\mathbf z}=DI\,\hat{\mathbf z},
+    \]
+    because $\int_0^{2\pi}\mathbf e_r\,d\theta=\mathbf 0$.
+  rework_errors: none
+  style: '- Give the terminal speed explicitly as v = mgR/(4 pi^2 a^4 b^2), not only through D.
+
+    - Say that the constant-speed solution comes from putting the acceleration equal to zero, and that I = mg/D
+    is then D v/R.
+
+    - Answer "What happens when R -> 0?" plainly first: v -> 0, so the loop is held almost at rest. The self-inductance
+    remark is a side comment.'
+  rework: rework/IB_2005_P2_q17H.md
+  check: rework/IB_2005_P2_q17H_check.py
+- id: IB/2015/P3/q17A
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with P3.pdf p.8).
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: '- State sigma = lambda Delta/a (leading order) as a displayed answer, and say outright that lambda must
+    grow like 1/Delta; the solution gives this as "lambda Delta -> a sigma".
+
+    - "Constant and negative in the inner cavity" is for Q>0; repeat that assumption in the last part.
+
+    - "Outer minus inner normal trace" is heavier than "jump in the normal component".
+
+    - The three sketches appear together at the end; refer to them where each is asked for.'
+  rework: rework/IB_2015_P3_q17A.md
+  check: rework/IB_2015_P3_q17A_check.py
+- id: IB/2016/P2/q6D
+  verdict: minor
+  requested_step_missing: false
+  transcription: ok (compared with the rendered print, 2016 P2.pdf p.3)
+  details: |
+    All fields in (a), (b) and (c) are right. One gap in (b), inherited by (c):
+    "Use the cylindrically symmetric field of the longitudinal shell currents with no external applied field. A circular contour of radius r ... gives 2 pi r B_theta = mu_0 I_enc. ... Thus B is zero in the first region, mu_0 I e_theta/(2 pi r) in the second, ...".
+    The circular contour determines only B_theta, and only once B_theta is known to be constant on the circle. The conclusion is about the whole vector B, but the solution never says that B_r = B_z = 0 or gives a reason. Cylindrical symmetry alone does not remove B_z or B_r: a solenoid field is cylindrically symmetric. The missing input is that the current is along z (Biot-Savart, or Ampere on an axial rectangle with decay at infinity) and div B = 0.
+  suggested_fix: |
+    Replace the first two sentences of (b) by:
+
+    (b) Use cylindrical polars $(r,\theta,z)$. The currents are unchanged by rotations about the $z$-axis and translations along it, so the components of $\mathbf B$ depend only on $r$. Applying $\nabla\cdot\mathbf B=0$ to a coaxial cylinder of radius $r$ and length $L$ gives $2\pi rL\,B_r=0$, so $B_r=0$. The current is parallel to $\mathbf e_z$, so by the Biot--Savart law its field has no $z$-component. Hence $\mathbf B=B_\theta(r)\mathbf e_\theta$. Ampère's law on a circle of radius $r$ about the axis, taken anticlockwise as seen from positive $z$, gives
+    \[
+    2\pi r B_\theta(r)=\mu_0 I_{\mathrm{enc}}.
+    \]
+
+    Then in (c), before "the first two fields are unchanged", add: The same symmetry argument gives $\mathbf B=B_\theta(r)\mathbf e_\theta$.
+  rework_errors: none
+  style: '- (a) is terse but complete; write out the displacement-current term and the Stokes integral on a display
+    line.
+
+    - State the three answers in (b) and (c) as a list (i), (ii), (iii).
+
+    - Delete the last sentence of (c) ("The question uses strict radial regions ..."); it is commentary on the question.'
+  rework: rework/IB_2016_P2_q6D.md
+  check: rework/IB_2016_P2_q6D_check.py
+- id: IB/2020/P2/q15D
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with the image of 2020 P2.pdf p.8).
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: '- (a) The solution verifies the jump but does not write out e_z x e_y = -e_x; one extra equality would
+    help.
+
+    - (a) "only B_y survives" compresses the axial-vector rule (components parallel to the mirror change sign);
+    correct as it stands.
+
+    - (b) The half-angle identity is quoted; showing 1-cos = 2 sin^2, sin = 2 sin cos would take one line.'
+  rework: rework/IB_2020_P2_q15D.md
+  check: rework/IB_2020_P2_q15D_check.py
+- id: IB/2012/P1/q16B
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with the page image, P1-full.pdf page 9)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: Complete and clear. The field and potential results could be displayed.
+  rework: rework/IB_2012_P1_q16B.md
+  check: rework/IB_2012_P1_q16B_check.py
+- id: IB/2019/P4/q7A
+  verdict: minor
+  requested_step_missing: false
+  transcription: ok (compared with the rendered print, 2019 P4.pdf p.3)
+  details: |
+    All results are right (constraint, dispersion relation, B_0, the real fields, the Poynting vector and its meaning). There is one small gap in the existence argument the question asks for.
+    "the divergence conditions require k.E_0 = k.B_0 = 0. Faraday gives omega B_0 = k x E_0. ... Thus omega^2 = c^2|k|^2, and any transverse E_0 gives a solution with B_0 = (k x E_0)/omega."
+    The equations are used as necessary conditions, and the converse is then asserted. Three of the four reverse at once, but k.B_0 = 0 was listed as a separate requirement and is never checked for the B_0 chosen. It holds because k.(k x E_0) = 0; the solution should say so.
+  suggested_fix: |
+    Replace the sentence "Thus $\omega^2=c^2|\mathbf k|^2$, and any transverse $\mathbf E_0$ gives a solution with $\mathbf B_0=(\mathbf k\times\mathbf E_0)/\omega$." by:
+
+    Thus $\omega^2=c^2|\mathbf k|^2$. Conversely, let $\mathbf k\neq\mathbf 0$ and $\mathbf k\cdot\mathbf E_0=0$, and choose
+    \[
+    \omega^2=c^2|\mathbf k|^2,\qquad \mathbf B_0=\frac1\omega\,\mathbf k\times\mathbf E_0.
+    \]
+    Then $\nabla\cdot\mathbf E=0$ by the constraint, $\nabla\cdot\mathbf B=0$ because $\mathbf k\cdot(\mathbf k\times\mathbf E_0)=0$, Faraday's law holds by the choice of $\mathbf B_0$, and
+    \[
+    \mathbf k\times\mathbf B_0=\frac1\omega\left[(\mathbf k\cdot\mathbf E_0)\mathbf k-|\mathbf k|^2\mathbf E_0\right]=-\frac{\omega}{c^2}\mathbf E_0,
+    \]
+    which is the remaining equation. So these fields are solutions.
+  rework_errors: none
+  style: '- Write the four Maxwell equations separately, and state the constraint k.E_0 = 0 as the constraint asked
+    for.
+
+    - Say that the wave is circularly polarised.
+
+    - The closing remark on the opposite branch is correct but hard to read; give the formulas for omega = -ck or
+    drop it.
+
+    - Display B_0 = (1/c) e_z x E(1,i,0) before quoting its value.'
+  rework: rework/IB_2019_P4_q7A.md
+  check: rework/IB_2019_P4_q7A_check.py
+- id: IB/2024/P2/q16C
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with the rendered print, 2024 P2.pdf p.10)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: '- Components of F: show the one-line substitution F_{0i} = (1/c)(partial_t A_i + partial_i Phi) = -E_i/c
+    and F_{12} = partial_1 A_2 - partial_2 A_1 = B_3 (cyclic), and perhaps the full matrix. The values follow at
+    once from the stated definitions, so this is presentation only.
+
+    - Say rho is the charge density and J the current density when defining j^mu.
+
+    - Write F^{0i} = E_i/c and F^{ij} = epsilon_{ijk} B_k explicitly before using them in the sourced equations.
+
+    - The final claim uses that T^{mu nu}k_mu k_nu is a scalar, so may be evaluated in rotated axes; one clause
+    would help.'
+  rework: rework/IB_2024_P2_q16C.md
+  check: rework/IB_2024_P2_q16C_check.py
+- id: IB/2007/P3/q17E
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with the rendered print, 2007 P3.pdf p.7)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: '- Write the general solution phi = A log r + B once before imposing the boundary values.
+
+    - Give the range 0 < v < log 2, and complete the square, v(log 2 - v) = (log 2)^2/4 - (v - (log 2)/2)^2, so
+    that the unique maximum is visible.
+
+    - v is a poor letter next to the potential V.'
+  rework: rework/IB_2007_P3_q17E.md
+  check: rework/IB_2007_P3_q17E_check.py

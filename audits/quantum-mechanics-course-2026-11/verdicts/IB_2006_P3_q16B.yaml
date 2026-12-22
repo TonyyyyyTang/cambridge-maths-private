@@ -1,0 +1,63 @@
+id: IB/2006/P3/q16B
+verdict: minor
+requested_step_missing: true
+transcription: ok (compared with P3.pdf page 8)
+details: |
+  All results are right. The general proof is valid: with u, v as defined,
+  Im<u,v> = -(hbar/2) int (x-<x>)(|psi|^2)' dx = hbar/2, and the cutoff argument for the
+  integration by parts is sound (the error is bounded by a constant times the integral of
+  |psi|^2 over R<|x|<2R). Delta x = sqrt(1+hbar^2 t^2) and Delta p = hbar/2 were rederived
+  by hand and with sympy.
+  The question then says "hence verify explicitly that the uncertainty principle holds at
+  each time t". The stored text ends
+    "Hence $\Delta x=\sqrt{1+\hbar^2t^2}$ and $\Delta p=\hbar/2$, with equality in the bound
+    exactly at $t=0$."
+  The product (hbar/2) sqrt(1+hbar^2 t^2) is never written down and never compared with
+  hbar/2, so the requested explicit verification is only implied by the equality remark.
+  In addition the calculation of Delta x is only asserted:
+    "Its squared modulus is the centered normal density of variance $1+s^2$."
+  The exponent needed for this, 2 Re[1/(4(1+is))] = 1/(2(1+s^2)), is not shown. That is one
+  line, and the same formula is what Delta p relies on.
+  Smaller point: "Assume the indicated variances exist" restricts the claim, which is stated
+  for all normalised psi. One sentence covers the infinite case (included in the fix).
+  These are presentation gaps, not errors.
+suggested_fix: |
+  Add after the general proof:
+
+  If one of the uncertainties is infinite, the other is not zero: $\Delta x=0$ would force
+  $\psi=0$ almost everywhere, and $\Delta p=0$ would force $\psi\propto e^{ip_0x/\hbar}$,
+  which is not normalisable. The product is then infinite and the bound holds trivially.
+
+  Replace the wavepacket paragraph by:
+
+  For the wavepacket put $s=\hbar t$. Since
+  \[
+  \frac1{4(1+is)}+\frac1{4(1-is)}=\frac1{2(1+s^2)},
+  \]
+  we have
+  \[
+  |\psi|^2=\frac1{\sqrt{2\pi(1+s^2)}}\exp\left(-\frac{x^2}{2(1+s^2)}\right),
+  \]
+  which is the normal density with mean $0$ and variance $1+s^2$. Hence $\langle x\rangle=0$ and
+  \[
+  (\Delta_\psi x)^2=\langle x^2\rangle=1+\hbar^2t^2.
+  \]
+  As $\psi$ is even in $x$ and $\psi'$ is odd,
+  $\langle p\rangle=-i\hbar\int_{-\infty}^\infty\psi^*\psi'\,dx=0$. Also
+  $\psi'=-\dfrac{x\psi}{2(1+is)}$, so integrating by parts (the boundary terms vanish because
+  $\psi$ is Gaussian) gives
+  \[
+  (\Delta_\psi p)^2=\langle p^2\rangle=\hbar^2\int_{-\infty}^\infty|\psi'|^2\,dx
+  =\frac{\hbar^2}{4(1+s^2)}\int_{-\infty}^\infty x^2|\psi|^2\,dx=\frac{\hbar^2}4.
+  \]
+  Therefore $\Delta_\psi x=\sqrt{1+\hbar^2t^2}$ and $\Delta_\psi p=\hbar/2$, and
+  \[
+  (\Delta_\psi x)(\Delta_\psi p)=\frac\hbar2\sqrt{1+\hbar^2t^2}\geqslant\frac\hbar2
+  \]
+  for every $t$, with equality only at $t=0$. So the uncertainty principle holds at each time.
+rework_errors: none
+style: |
+  The proof is compressed into one paragraph; the inner product, the integration by parts and
+  the Schwarz step would read better as displays. The smooth-cutoff argument is more technical
+  than the course expects. American spellings "normalized" and "centered". The quoted
+  integrals are not used, which is allowed.

@@ -1,0 +1,1089 @@
+scope: IB Quantum Mechanics, all ai-draft units on 2026-11-27 (181)
+date: '2026-12-22'
+auditor: 'Claude Opus 5.6 subagents (desktop session), cross-model to the Codex (GPT) solver: one fresh agent per
+  four or five questions for the blind rework, a different fresh agent for the comparison; reviewed by the coordinating
+  Claude Opus 5.6 session'
+seed: 20261202
+selector: random.Random(seed).sample per stratum (sheet, then tripos), each ceil(20%), population sorted by id;
+  population = ai-draft units with course or also_courses equal to the course
+population: 181
+sample_size: 37
+sample_fraction: 0.2044
+strata:
+  sheet:
+    population: 52
+    sampled: 11
+  tripos:
+    population: 129
+    sampled: 26
+standard: Correctness round agreed with the user on 2026-12-22. Notation, spelling, labels and length do not lower
+  a verdict. A step the question explicitly asks for that is only asserted, narrated or missing is at least minor
+  and sets requested_step_missing.
+independence: 'Blind agents saw only the packets, the archived pages and packet-listed figures; comparators started
+  after the rework was frozen. Exposure reported: none.'
+verdict_counts:
+  agree: 27
+  minor: 10
+  substantive: 0
+  transcription: 0
+  unsure: 0
+substantive_error_rate: 0/37
+minor_error_rate: 10/37
+transcription_error_rate: 0/37
+unsure_rate: 0/37
+requested_step_missing_rate: 8/37
+full_course_review_triggered: false
+check_scripts: 37/37 pass when re-run by the coordinating session
+repairs: pending
+results:
+- id: IB/quantum-mechanics/sheet-1/q11
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with 2025-26 sheet-1.pdf page 2, question 11)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: 'Longer than a supervision answer needs: the H^2 domain paragraph and the closing paragraph on
+
+    walls and periodic boundary conditions are correct but could be cut to a sentence each.
+
+    The answer "Yes" to part (ii) comes only at the end of the part, after the phase argument.'
+  rework: rework/IB_quantum-mechanics_sheet-1_q11.md
+  check: rework/IB_quantum-mechanics_sheet-1_q11_check.py
+- id: IB/quantum-mechanics/sheet-3/q03
+  verdict: minor
+  requested_step_missing: false
+  transcription: ok (compared with 2025-26 sheet-3.pdf page 1, Q3)
+  details: |
+    All results are right, the hermiticity proof is valid, and the case b=0 is treated correctly.
+    The gap is the expansion on which the whole deduction rests. The question says to consider
+    ||(A+i lambda B)psi||^2 and deduce the inequality; the stored text only writes the outcome:
+      "For real $\lambda$,
+       \[0\leq\|(\hat A+i\lambda\hat B)\psi\|^2=a+\lambda c+\lambda^2 b .\]"
+    The identity is true (checked by hand and on 200 random Hermitian 4x4 pairs), but it holds
+    only because A and B are hermitian and lambda is real, and this is where the commutator
+    appears. Neither the step nor the use of hermiticity is mentioned. The same applies to
+    "Then $a,b$ are non-negative and $c$ is real", which needs <A^2> = ||A psi||^2 and the
+    first part.
+    A second small point: the inequality is applied to A-<A> and B-<B> without saying that
+    these are hermitian (because the means are real), which is the hypothesis of that result.
+    This is a borderline presentation gap, not an error. It is the same gap as in IB/2008/P2/q16A
+    and is graded in the same way.
+  suggested_fix: |
+    Replace the second and third paragraphs by:
+
+    Write $a=\langle\hat A^2\rangle$, $b=\langle\hat B^2\rangle$ and $c=\langle i[\hat A,\hat B]\rangle$ in the state $\psi$. Since $\hat A$ and $\hat B$ are hermitian, $a=\|\hat A\psi\|^2\geq0$ and $b=\|\hat B\psi\|^2\geq0$, and $c$ is real because $i[\hat A,\hat B]$ is hermitian. For real $\lambda$ we have $(\hat A+i\lambda\hat B)^\dagger=\hat A-i\lambda\hat B$, so
+    \[
+    \begin{aligned}
+    0\leq\|(\hat A+i\lambda\hat B)\psi\|^2
+    &=\langle(\hat A-i\lambda\hat B)(\hat A+i\lambda\hat B)\rangle\\
+    &=\langle\hat A^2\rangle+i\lambda\langle\hat A\hat B-\hat B\hat A\rangle+\lambda^2\langle\hat B^2\rangle
+    =a+\lambda c+\lambda^2 b .
+    \end{aligned}
+    \]
+    If $b>0$, taking $\lambda=-c/(2b)$ gives $a-c^2/(4b)\geq0$, that is $ab\geq c^2/4$. If $b=0$, then $a+\lambda c\geq0$ for every real $\lambda$, which forces $c=0$, and the inequality holds trivially. Hence
+    \[
+    \langle\hat A^2\rangle\langle\hat B^2\rangle\geq\tfrac14\left|\langle i[\hat A,\hat B]\rangle\right|^2 .
+    \]
+
+    Now let $\hat A_0=\hat A-\langle\hat A\rangle$ and $\hat B_0=\hat B-\langle\hat B\rangle$. The expectation values are real, so $\hat A_0$ and $\hat B_0$ are hermitian, and constants commute with every operator, so $[\hat A_0,\hat B_0]=[\hat A,\hat B]$. Also $\langle\hat A_0^2\rangle=(\Delta A)^2$ and $\langle\hat B_0^2\rangle=(\Delta B)^2$. Applying the inequality to $\hat A_0$ and $\hat B_0$ gives
+    \[
+    (\Delta A)^2(\Delta B)^2\geq\tfrac14\left|\langle i[\hat A,\hat B]\rangle\right|^2=\tfrac14\left|\langle[\hat A,\hat B]\rangle\right|^2 ,
+    \]
+    and taking non-negative square roots,
+    \[
+    \Delta A\,\Delta B\geq\tfrac12\left|\langle[\hat A,\hat B]\rangle\right| .
+    \]
+  rework_errors: none
+  style: 'The remarks on common invariant domains and self-adjointness are outside the IB course and
+
+    could be dropped or cut to one clause. The first inequality should be displayed when it is
+
+    reached, not described as "the displayed bound with |c|^2".'
+  rework: rework/IB_quantum-mechanics_sheet-3_q03.md
+  check: rework/IB_quantum-mechanics_sheet-3_q03_check.py
+- id: IB/quantum-mechanics/sheet-2/q02
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with 2025-26 sheet-2.pdf page 1, question 2)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: 'The exclusion of E>=0 comes after the final answer; it would read better before the E<0 case.
+
+    kappa>0 is used but not stated. The final state could be written out with kappa = mU/hbar^2.'
+  rework: rework/IB_quantum-mechanics_sheet-2_q02.md
+  check: rework/IB_quantum-mechanics_sheet-2_q02_check.py
+- id: IB/quantum-mechanics/sheet-1/q01
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with sheet-1.pdf page 1)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: "- Einstein's explanation could be put in one sentence before the formula: one electron absorbs one photon\n\
+    \  of energy h nu = hc/lambda and spends at least W in escaping.\n- Ten-figure values of e and c are out of\
+    \ place with one- and two-figure data; c = 3.0e8 m/s and\n  1 eV = 1.6e-19 J are enough.\n- A comparison with\
+    \ the accepted h = 6.63e-34 J s (about 3% low) would be a natural closing remark."
+  rework: rework/IB_quantum-mechanics_sheet-1_q01.md
+  check: rework/IB_quantum-mechanics_sheet-1_q01_check.py
+- id: IB/quantum-mechanics/sheet-3/q10
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with 2025-26 sheet-3.pdf page 2, Q10)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: 'All products, the adjoint argument for the reversed products, S^2 and the eigenvalues were
+
+    recomputed and are right. One explicit matrix product could be shown, and the result could
+
+    be summarised as [S_i,S_j] = i hbar epsilon_{ijk} S_k. Displaying S^2 and the eigenvalue
+
+    equations would read better than inline text.'
+  rework: rework/IB_quantum-mechanics_sheet-3_q10.md
+  check: rework/IB_quantum-mechanics_sheet-3_q10_check.py
+- id: IB/quantum-mechanics/sheet-1/q09
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with sheet-1.pdf page 2, including Example 8)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: "- E_0 and E_1 are quoted from Example 8, which asks for them, so this is legitimate.\n- The last paragraph\
+    \ (position densities, overlap 1/4) is correct but not needed, as is the remark that\n  literal equality \"\
+    would answer a different question\"."
+  rework: rework/IB_quantum-mechanics_sheet-1_q09.md
+  check: rework/IB_quantum-mechanics_sheet-1_q09_check.py
+- id: IB/quantum-mechanics/sheet-2/qx05
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with 2015-16 sheet-2.pdf page 2, question 11)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: 'The step from [H,xp] to 2<T> = <xV''> uses p^2/m = 2T and the zero-commutator result without
+
+    naming them; one short clause would help. Hats are dropped part way through.'
+  rework: rework/IB_quantum-mechanics_sheet-2_qx05.md
+  check: rework/IB_quantum-mechanics_sheet-2_qx05_check.py
+- id: IB/quantum-mechanics/sheet-1/qx05
+  verdict: minor
+  requested_step_missing: true
+  transcription: ok (compared with 2020-21 sheet-1.pdf page 2, question 9; the print does read -U<E<0)
+  details: |
+    All results are right: kappa = mU/hbar^2, the normalised state and E = -mU^2/(2 hbar^2) were
+    rederived by hand and confirmed in sympy, and the comment on the printed bound -U<E is correct
+    (U=3, m=hbar=1 gives E=-9/2).
+    The gap is in the first request, "Integrate the equation over the interval ... and hence
+    deduce" the jump. The stored text is:
+      "Integration from $-\epsilon$ to $\epsilon$ then gives the stated derivative jump, since
+      $E\int_{-\epsilon}^{\epsilon}\psi\,dx\to0$ and the delta contributes $-U\psi(0)$."
+    The integrated equation is never written and the kinetic term
+    -(hbar^2/2m)[psi'(eps)-psi'(-eps)] never appears, so the factor -2mU/hbar^2 and its sign are
+    taken from the question instead of being derived. The reasoning described is valid.
+    Borderline case: a presentation gap and not an error.
+    Smaller points: the normalising integral is not shown, and C nonzero is not said before C is
+    cancelled in the jump condition.
+  suggested_fix: |
+    The time-independent Schrödinger equation is
+    \[
+    -\frac{\hbar^2}{2m}\psi''(x)-U\delta(x)\psi(x)=E\psi(x).
+    \]
+    The wavefunction is continuous at the origin: a jump in $\psi$ would introduce a delta derivative in $\psi''$ that no other term could balance. Integrating over $-\epsilon<x<\epsilon$ gives
+    \[
+    -\frac{\hbar^2}{2m}\big[\psi'(\epsilon)-\psi'(-\epsilon)\big]-U\psi(0)
+    =E\int_{-\epsilon}^{\epsilon}\psi(x)\,\mathrm dx.
+    \]
+    Since $\psi$ is bounded near $0$, the right side tends to $0$ as $\epsilon\to0$. Hence
+    \[
+    \lim_{\epsilon\to0}\big[\psi'(\epsilon)-\psi'(-\epsilon)\big]=-\frac{2mU}{\hbar^2}\psi(0).
+    \]
+
+    For $x\ne0$ the equation is $\psi''=-(2mE/\hbar^2)\psi$. If $E>0$ the solutions on each half-line oscillate, and if $E=0$ they are affine; in both cases the only square-integrable one is zero. So a bound state has $E<0$. Put $\kappa=\sqrt{-2mE}/\hbar>0$. The solutions are combinations of $e^{\pm\kappa x}$, and normalisability leaves a multiple of $e^{-\kappa x}$ for $x>0$ and of $e^{\kappa x}$ for $x<0$. Continuity at $0$ makes the two coefficients equal, so
+    \[
+    \psi(x)=Ce^{-\kappa|x|},\qquad C\ne0.
+    \]
+    Here $\psi'(0^+)-\psi'(0^-)=-2\kappa C$, so the jump condition gives
+    \[
+    -2\kappa C=-\frac{2mU}{\hbar^2}C,\qquad\text{that is,}\qquad \kappa=\frac{mU}{\hbar^2}.
+    \]
+    This is positive because $U>0$, and it is the only possible value, so there is exactly one bound state. Normalisation requires
+    \[
+    1=2|C|^2\int_0^\infty e^{-2\kappa x}\,\mathrm dx=\frac{|C|^2}{\kappa}.
+    \]
+    Up to an arbitrary phase $C=\sqrt{\kappa}$, and therefore
+    \[
+    \psi(x)=\sqrt{\frac{mU}{\hbar^2}}\,e^{-mU|x|/\hbar^2},\qquad
+    E=-\frac{\hbar^2\kappa^2}{2m}=-\frac{mU^2}{2\hbar^2}.
+    \]
+
+    The printed lower bound $-U<E$ has no general meaning for this potential, because $U$ is an integrated strength with dimensions energy times length. Even in units with $m=\hbar=1$, taking $U=3$ gives $E=-9/2<-3$. Only $E<0$ follows.
+  rework_errors: none
+  style: 'Equation written inline instead of displayed. The mathematics is the same as sheet-2/q02,
+
+    whose stored solution does display the integrated equation; the two could be kept in step.'
+  rework: rework/IB_quantum-mechanics_sheet-1_qx05.md
+  check: rework/IB_quantum-mechanics_sheet-1_qx05_check.py
+- id: IB/quantum-mechanics/sheet-2/qx07
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with 2020-21 sheet-2.pdf page 2, Q9)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: 'Terse but complete. From b=qa, a=qb one could add q^2=1 since a,b are not both zero. The
+
+    amplitude (chi_+, Psi(t)) could be displayed before its modulus is squared. The zero
+
+    eigenspace could be stated as exactly the span of chi_n, n>2. Spelling "normalized" should
+
+    be British.'
+  rework: rework/IB_quantum-mechanics_sheet-2_qx07.md
+  check: rework/IB_quantum-mechanics_sheet-2_qx07_check.py
+- id: IB/quantum-mechanics/sheet-3/q08
+  verdict: minor
+  requested_step_missing: true
+  transcription: ok (compared with 2025-26 sheet-3.pdf page 2, Q8)
+  details: |
+    All results are right: E=(2j+3/2) hbar omega for l=0; the equation for f; the powers l+1 and
+    -l with E=(l+3/2) hbar omega and the inadmissible E=(1/2-l) hbar omega; the recurrence in
+    s=y^2; E=(2n_r+l+3/2) hbar omega; and l=N,N-2,... The f equation, the reduction to g, and the
+    Laguerre solutions (l,n_r = 0,1,2) were checked symbolically, and the growth argument for a
+    non-terminating series is valid.
+
+    Gap 1, part (a). The question asks to SHOW an "iff", and both directions are only narrated:
+      "The angular term $(\hat L^2Y)/Y$ then equals a function of $r$ alone, hence is constant."
+      "Calling the reduced radial function $u=rR$ ..., the radial equation becomes ..."
+      "Conversely, multiplying an admissible angular eigenfunction by $u/r$ with $u$ satisfying
+       this equation ... gives a three-dimensional eigenfunction by substitution."
+    The separated equation is never written. The identity (r^2 R')'/r^2 = (rR)''/r, which is what
+    turns the radial equation for R into the one for rR, is not mentioned, and the substitution
+    for the converse is not done. Dividing by RY also gives L^2 Y = const Y only where Y is
+    non-zero; the zeros of Y are not dealt with. (They are harmless: fix r_0 with R(r_0) non-zero
+    and do not divide by Y.)
+
+    Gap 2, part (c). The question asks for ALL solutions giving normalisable states, but the
+    second solution of the ODE is dropped without a reason:
+      "$f=y^{\ell+1}g(s)$ to select the regular solution"
+      "Regularity selects this series up to $c_0$"
+    Part (b) excludes y^{-l} only as an exact power solution at one particular energy. At a general
+    energy one must say that the other independent solution behaves like y^{-l} at the origin, so
+    the same exclusion applies.
+
+    These are gaps in the argument, not errors.
+  suggested_fix: |
+    Replace item (a) by:
+
+    \item[(a)] We quote that, for $r>0$,
+    \[
+    -\hbar^2\nabla^2\psi=-\frac{\hbar^2}{r}\frac{\partial^2}{\partial r^2}(r\psi)+\frac{1}{r^2}\hat L^2\psi ,
+    \]
+    where $\hat L^2$ acts only on $\theta,\varphi$, and that the eigenvalues of $\hat L^2$ are $\hbar^2\ell(\ell+1)$ with $\ell=0,1,2,\ldots$. Write $u(r)=rR(r)$ for the function called $\chi(r)$ in the question. For a nonzero product $RY$, the equation $\hat H(RY)=E\,RY$ is
+    \[
+    -\frac{\hbar^2}{2\mu}\frac{u''}{r}\,Y+\frac{R}{2\mu r^2}\hat L^2Y+U\,RY=E\,RY .
+    \]
+    Suppose first that this holds. Multiplying by $2\mu r^2$ gives
+    \[
+    R(r)\,\hat L^2Y=\left[\hbar^2ru''+2\mu r^2(E-U)R\right]Y .
+    \]
+    Choose $r_0$ with $R(r_0)\neq0$ and set $r=r_0$. Then $\hat L^2Y=\lambda Y$ with $\lambda$ constant, so $\lambda=\hbar^2\ell(\ell+1)$ for some $\ell$, which is (i). Substituting this back, evaluating at a direction where $Y\neq0$ and multiplying the first equation by $r/Y$, we get
+    \[
+    -\frac{\hbar^2}{2\mu}u''+\left(U(r)+\frac{\hbar^2\ell(\ell+1)}{2\mu r^2}\right)u=Eu ,
+    \]
+    which is (ii).
+
+    Conversely, suppose that (i) and (ii) hold. Multiply (ii) by $Y/r$ and use $u/r=R$ and $\hbar^2\ell(\ell+1)Y=\hat L^2Y$. This gives
+    \[
+    -\frac{\hbar^2}{2\mu}\frac{u''}{r}\,Y+\frac{R}{2\mu r^2}\hat L^2Y+U\,RY=E\,RY ,
+    \]
+    that is $\hat H(RY)=E\,RY$. In both directions the boundary conditions correspond: a bound state needs $\int_0^\infty|u|^2\,dr<\infty$, and regularity at the origin requires $u(0)=0$.
+
+    In item (c), replace the first sentence (up to "Substitution gives") by:
+
+    Near $y=0$ a series solution $f=y^\sigma(1+\cdots)$ needs $\sigma(\sigma-1)=\ell(\ell+1)$, so $\sigma=\ell+1$ or $\sigma=-\ell$. Both series exist and contain only even powers of $y$ after the factor $y^\sigma$: for $\sigma=-\ell$, writing $f=y^{-\ell}\sum_{j\geq0}d_jy^{2j}$ gives
+    \[
+    (j+1)\left(j+\tfrac12-\ell\right)d_{j+1}=\left(j-\frac{\varepsilon+\ell-1/2}{2}\right)d_j ,
+    \]
+    and the left-hand factor is never zero. The general solution is therefore a combination of the two. If the second is present, $u$ behaves like $y^{-\ell}$ at the origin, which is excluded for the reasons given in (b). So we may put $b=\ell+3/2$, $s=y^2$ and $f=y^{\ell+1}g(s)$ with $g$ a power series. Substitution gives
+
+    and replace "Regularity selects this series up to $c_0$, and a nonzero series terminates" by "This determines the series up to the constant $c_0$, and it terminates".
+  rework_errors: none
+  style: 'The question asks for a power series in y; using s=y^2 is fine but worth motivating (odd
+
+    coefficients vanish). The Laguerre name is extra. The letters u, b, s, g, nu, epsilon, n_r
+
+    and j are many for one answer. A final line could check the degeneracy (N+1)(N+2)/2, which is
+
+    not asked for.'
+  rework: rework/IB_quantum-mechanics_sheet-3_q08.md
+  check: rework/IB_quantum-mechanics_sheet-3_q08_check.py
+- id: IB/quantum-mechanics/sheet-3/qx01
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with 2006-07 sheet-3.pdf page 1, Q3)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: 'The method, matching condition, root count and strict threshold U_0 > pi^2 hbar^2/(8 m a^2)
+
+    were rederived, and the count of states was checked by finite differences at five well depths.
+
+    The question "Is there always a bound state?" deserves an explicit "No"; at present the
+
+    answer has to be read off from "first exists for". The matching condition should be
+
+    displayed, with the two equations for rho and rho'' written out. A few words could justify
+
+    that -z cot z increases (its derivative is (z - sin z cos z)/sin^2 z > 0). The first
+
+    paragraph packs the exclusion of E <= -U_0, E = 0 and E > 0 into one dense sentence. The
+
+    normalisation |A|^2 = kappa/(2 pi (1+kappa a)) could be given, but is not asked for. The
+
+    closing remark on other angular momenta is correct and not asked for.'
+  rework: rework/IB_quantum-mechanics_sheet-3_qx01.md
+  check: rework/IB_quantum-mechanics_sheet-3_qx01_check.py
+- id: IB/2016/P2/q17B
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: '- The caveat in (b) that A phi must be nonzero is correct and should stay. It could add that A phi = 0
+    forces E = hbar omega/2.
+
+    - In (d), say that (c) is applied with chi = A phi and psi = phi, and that E is real, instead of "A^* = B".
+
+    - In (f), define n by A^n phi nonzero and A^(n+1) phi = 0, then display 0 = 2m(E - n hbar omega - hbar omega/2)
+    ||A^n phi||^2.
+
+    - The operators are printed with hats; the solution drops them without saying so.
+
+    - Checked: (a) and the commutation of H with A verified symbolically, (d) on the first four states; question.tex
+    compared with P2.pdf p. 10.'
+  rework: rework/IB_2016_P2_q17B.md
+  check: rework/IB_2016_P2_q17B_check.py
+- id: IB/2025/P3/q6C
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with P3.pdf page 4)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: 'Terse but complete: (i/hbar)<[H,P]> with [V,P] = i hbar k x gives -k<Q>, rechecked by hand and
+
+    with sympy. Displaying the differentiation,
+
+    d<P>/dt = (i/hbar)(<H psi,P psi> - <psi,P H psi>), and naming Newton''s second law for the means
+
+    would help. The result itself should be displayed rather than left inline.'
+  rework: rework/IB_2025_P3_q6C.md
+  check: rework/IB_2025_P3_q6C_check.py
+- id: IB/2015/P1/q15D
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: '- The vanishing of the cross terms in j for x<0 is quoted. One line would show it: they add R^* e^{2i
+    k_1 x} - R e^{-2i k_1 x}, which is imaginary, to 1-|R|^2 in psi^* psi''/(i k_1).
+
+    - Write down the stationary equation before integrating it over [-epsilon, epsilon].
+
+    - The letter g for 2m alpha/hbar^2 is defined, but a Greek letter would be less easily confused with a function.
+
+    - Checked: currents, R, T, both probabilities and their sum verified symbolically; question.tex compared with
+    P1.pdf p. 8.'
+  rework: rework/IB_2015_P1_q15D.md
+  check: rework/IB_2015_P1_q15D_check.py
+- id: IB/2001/P3/q20F
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with P3.pdf page 9)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: 'Terse. The -25 eigenspace is one-dimensional, which is why the state after the
+
+    measurement is fixed up to phase; this could be said outright. The state at time t
+
+    could be displayed before the overlap, and the eigenvalues listed as 25, -25, 0.'
+  rework: rework/IB_2001_P3_q20F.md
+  check: rework/IB_2001_P3_q20F_check.py
+- id: IB/2023/P1/q14D
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with P1.pdf page 9)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: 'Terse but complete; every formula was recomputed by hand and the Gaussian integrals, the
+
+    energy, the variances and the converse ODE solution also with sympy.
+
+    Three one-line computations would help the reader: ||X psi||^2 = <A^2> - <A>^2 in the preamble;
+
+    |C|^2 sqrt(pi/(2 alpha)) = 1 for C; and, in the converse, z = i hbar/2 = mu (Delta x)^2, which
+
+    is where c = hbar/(2(Delta x)^2) comes from.
+
+    E = (hbar/2) sqrt(2k/m) is the same as the rework''s hbar sqrt(k/(2m)).'
+  rework: rework/IB_2023_P1_q14D.md
+  check: rework/IB_2023_P1_q14D_check.py
+- id: IB/2009/P2/q16B
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with P2.pdf page 8; only the position of a comma after the display of V differs)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: 'Terse but complete. The matching equations, D^{-1}, T and the 9/16 factor were rederived by
+
+    hand, and T was confirmed against a direct 4x4 numerical matching. Optional improvements:
+
+    say that |R|^2 is the reflection probability; say that E is real when the time phase cancels
+
+    from rho; write the Schrodinger equation out before using it; display the well solution
+
+    D[cos K(x-a) + i(k/K) sin K(x-a)] that is "propagated backwards"; restate the printed
+
+    transmission formula at the end. The distributional remark is beyond what the course needs;
+
+    integrating the equation across the jump is enough.'
+  rework: rework/IB_2009_P2_q16B.md
+  check: rework/IB_2009_P2_q16B_check.py
+- id: IB/2017/P3/q16B
+  verdict: minor
+  requested_step_missing: true
+  transcription: ok (compared with P3.pdf page 7)
+  details: |
+    All results are right: M=(hbar/2)|<x_2>|, L^2 psi = 2 hbar^2 psi, l=1, <L_3>=0. The
+    commutator, every L_i x_j, L^2 psi and L_3 psi were rederived by hand and confirmed with
+    sympy, and the Cauchy-Schwarz argument in (b) is valid.
+    The gap is in (a), where the question says "Show that L_3 is Hermitian". The stored text
+    only describes the calculation in words:
+      "integration by parts moves the derivatives to the conjugate test function with a minus
+      sign, since $\partial_2x_1=\partial_1x_2=0$. Complex conjugation changes the sign of
+      $i$, giving $\langle\phi,\hat L_3\psi\rangle=\langle\hat L_3\phi,\psi\rangle$."
+    No integral is written down. The words describe a correct proof, so this is a borderline
+    presentation gap and not an error.
+    The same habit shows at two smaller places. In (b), "Acting on a test function gives
+    $[\hat L_3,\hat x_1]=i\hbar\hat x_2$" states the one computation that determines M without
+    doing it. In (c), "Each $\hat L_i$ annihilates radial functions" is asserted, and the
+    product rule needed to pass from $\hat L^2x_j$ to $\hat L^2(x_je^{-\alpha r})$ is not
+    mentioned.
+  suggested_fix: |
+    Replace paragraph (a) by:
+
+    (a) $\hat L_i=\sum_{j,k}\epsilon_{ijk}\hat x_j\hat p_k$, and $\hat L^2=\hat L_1^2+\hat L_2^2+\hat L_3^2$. In particular
+    \[
+    \hat L_3=\hat x_1\hat p_2-\hat x_2\hat p_1=-i\hbar(x_1\partial_2-x_2\partial_1).
+    \]
+    Let $\phi,\psi$ be smooth wavefunctions which decay fast enough at infinity for the boundary terms below to vanish. Integrating by parts,
+    \[
+    \begin{aligned}
+    \langle\phi,\hat L_3\psi\rangle
+    &=-i\hbar\int\phi^*(x_1\partial_2\psi-x_2\partial_1\psi)\,d^3x\\
+    &=i\hbar\int\left(\partial_2(x_1\phi^*)-\partial_1(x_2\phi^*)\right)\psi\,d^3x\\
+    &=i\hbar\int(x_1\partial_2\phi^*-x_2\partial_1\phi^*)\psi\,d^3x\\
+    &=\int\left(-i\hbar(x_1\partial_2-x_2\partial_1)\phi\right)^*\psi\,d^3x
+    =\langle\hat L_3\phi,\psi\rangle,
+    \end{aligned}
+    \]
+    where the third line uses $\partial_2x_1=\partial_1x_2=0$. Hence $\hat L_3$ is Hermitian.
+
+    In (b), replace "Acting on a test function gives $[\hat L_3,\hat x_1]=i\hbar\hat x_2$." by:
+
+    For any smooth $f$,
+    \[
+    [\hat L_3,\hat x_1]f=-i\hbar(x_1\partial_2-x_2\partial_1)(x_1f)+i\hbar x_1(x_1\partial_2-x_2\partial_1)f=i\hbar x_2f,
+    \]
+    so $[A,B]=[\hat L_3,\hat x_1]=i\hbar\hat x_2$.
+
+    In (c), replace the first sentence by:
+
+    For a radial function $f(r)$ we have $\partial_kf=x_kf'(r)/r$, so $\hat L_if=-i\hbar\sum_{j,k}\epsilon_{ijk}x_jx_kf'(r)/r=0$. Since $\hat L_i$ is a first-order differential operator, the product rule gives $\hat L_i(fg)=f\hat L_ig$ for every $g$, so it is enough to act on the linear factor. Also $\hat L_ix_j=i\hbar\sum_k\epsilon_{ijk}x_k$.
+  rework_errors: none
+  style: 'Part (b) uses Cauchy-Schwarz instead of the hinted operator L_3 + i lambda x_1; this is
+
+    legitimate, since the hint is optional. It could say that A and B are Hermitian, which gives
+
+    <A psi, B psi> = <AB>. In (c) the line L_3^2 x_1 = i hbar L_3 x_2 = hbar^2 x_1 could be
+
+    displayed. "On its usual rotation domain" is beyond the course.'
+  rework: rework/IB_2017_P3_q16B.md
+  check: rework/IB_2017_P3_q16B_check.py
+- id: IB/2004/P3/q20D
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with P3.pdf page 9)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: 'Terse. The explanation of the flux balance could say that a, b are the incoming waves and
+
+    c, d the outgoing ones, and display
+
+    (hbar k/m)(|a|^2-|c|^2) = (hbar k/m)(|d|^2-|b|^2).
+
+    "Division gives the printed c" uses D non-zero, which follows only from the later formula
+
+    |D|^2 = 1 + (positive); a forward remark would help. In the last step K^2+k^2=U and
+
+    sinh^2(KL) ~ e^{2KL}/4 are used without being written.'
+  rework: rework/IB_2004_P3_q20D.md
+  check: rework/IB_2004_P3_q20D_check.py
+- id: IB/2026/P4/q15B
+  verdict: minor
+  requested_step_missing: true
+  transcription: ok (compared with P4.pdf page 11)
+  details: |
+    All results are right. The amplitude D^{-1} = cos qa - (i/2)(k/q+q/k) sin qa, the values F = 1/3 and
+    G = a sqrt(3m)/hbar, and the minima U_0 = hbar^2 pi^2 (n+1/2)^2/(3 m a^2) with T = 3/4 were rederived by
+    hand. The transmission formula was also checked against a direct numerical solution of the four matching
+    equations.
+    The gap is in part (ii), which asks to SHOW the continuity equation. The stored text is
+      "Use $i\hbar\partial_t\psi=-\hbar^2\partial_x^2\psi/(2m)+U\psi$ and its conjugate in
+      $\partial_t(\psi^*\psi)$. The potential terms cancel and the remaining expression is $-\partial_xj$."
+    This narrates the derivation. The conjugate equation, the expression for d rho/dt after substitution, and
+    the identity psi* psi_xx - psi psi*_xx = d/dx(psi* psi_x - psi psi*_x), which is the whole content of the
+    proof, are never written. The statement is true, so this is a missing derivation, not an error.
+  suggested_fix: |
+    Replace the paragraph beginning "Use $i\hbar\partial_t\psi$" by:
+
+    Since $U$ is real, the Schrödinger equation and its complex conjugate are
+    \[
+    i\hbar\frac{\partial\psi}{\partial t}=-\frac{\hbar^2}{2m}\frac{\partial^2\psi}{\partial x^2}+U\psi,\qquad
+    -i\hbar\frac{\partial\psi^*}{\partial t}=-\frac{\hbar^2}{2m}\frac{\partial^2\psi^*}{\partial x^2}+U\psi^*.
+    \]
+    Multiply the first by $\psi^*$ and the second by $\psi$, and subtract. The terms in $U$ cancel, so
+    \[
+    \begin{aligned}
+    i\hbar\frac{\partial\rho}{\partial t}
+    &=i\hbar\left(\psi^*\frac{\partial\psi}{\partial t}+\psi\frac{\partial\psi^*}{\partial t}\right)
+    =-\frac{\hbar^2}{2m}\left(\psi^*\frac{\partial^2\psi}{\partial x^2}-\psi\frac{\partial^2\psi^*}{\partial x^2}\right)\\
+    &=-\frac{\hbar^2}{2m}\frac{\partial}{\partial x}\left(\psi^*\frac{\partial\psi}{\partial x}-\psi\frac{\partial\psi^*}{\partial x}\right)
+    =-i\hbar\frac{\partial j}{\partial x},
+    \end{aligned}
+    \]
+    because the products $(\partial_x\psi^*)(\partial_x\psi)$ cancel and
+    $i\hbar j=\frac{\hbar^2}{2m}(\psi^*\partial_x\psi-\psi\partial_x\psi^*)$. Dividing by $i\hbar$ gives
+    \[
+    \frac{\partial\rho}{\partial t}+\frac{\partial j}{\partial x}=0.
+    \]
+    For $\psi=\Psi(x)e^{-iEt/\hbar}$ with $E$ real, $\rho=|\Psi(x)|^2$ does not depend on $t$. Hence
+    $\partial j/\partial x=-\partial\rho/\partial t=0$, so $j$ is constant in $x$.
+  rework_errors: none
+  style: "- The letter t is used for both time and the transmitted amplitude; use another letter for the amplitude.\n\
+    - The forms of Psi in the three regions should be displayed, and the matching conditions written out at\n  x=0\
+    \ and x=a: \"Psi and Psi' are continuous at x=0 and at x=a\".\n- \"Propagating the sinusoidal solution backwards\"\
+    \ means Psi(x) = D[cos q(x-a) + i(k/q) sin q(x-a)] inside\n  the well; writing this one formula would make the\
+    \ step immediate.\n- State that the minimum occurs because sin^2(qa) = 1 there and F does not depend on U_0.\n\
+    - No part labels (i) to (iv)."
+  rework: rework/IB_2026_P4_q15B.md
+  check: rework/IB_2026_P4_q15B_check.py
+- id: IB/2002/P3/q20D
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with P3.pdf page 10)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: 'Terse. The substituted equation i hbar (a_0'' chi_0 + a_1'' chi_1) = -a_0 chi_0 + a_1 chi_1
+
+    could be displayed in (a). In (b) it could be said that Psi(T) is a +1 eigenstate exactly
+
+    when a_0(T)=0. In (c) the direct answer "No, not distinguishable" should be stated in words.
+
+    Part labels (a), (b), (c) are missing.'
+  rework: rework/IB_2002_P3_q20D.md
+  check: rework/IB_2002_P3_q20D_check.py
+- id: IB/2026/P3/q6B
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with P3.pdf page 4)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: "- Terse but complete, and close to the borderline: the double-epsilon contraction is described, not\n\
+    \  displayed. The commutator before contraction, the identity used, the cancelling scalar terms and the\n  result\
+    \ are all given, and each was rederived by hand and checked with sympy for every index choice.\n  If the solution\
+    \ is revised, this display would be clearer:\n  \\[\n  [L_a,L_b]=i\\hbar\\left(\\epsilon_{aij}\\epsilon_{bki}x_kp_j-\\\
+    epsilon_{aij}\\epsilon_{bjl}x_ip_l\\right)\n  =i\\hbar\\left[(x_ap_b-\\delta_{ab}x_ip_i)-(x_bp_a-\\delta_{ab}x_ip_i)\\\
+    right]\n  =i\\hbar(x_ap_b-x_bp_a).\n  \\]\n- The last step could say why: on a common eigenbasis L_1 p_2 and\
+    \ p_2 L_1 act as the same product of\n  eigenvalues, so the commutator would vanish. It should also open with\
+    \ \"No\".\n- The question names the indices a, b, c, d; the solution uses i, j, k, l, t.\n- \"on a common smooth\
+    \ domain\" is beyond the level of the course; \"diagonalization\" should be British spelling."
+  rework: rework/IB_2026_P3_q6B.md
+  check: rework/IB_2026_P3_q6B_check.py
+- id: IB/2002/P2/q9D
+  verdict: minor
+  requested_step_missing: true
+  transcription: ok (compared with P2.pdf page 3)
+  details: |
+    All results are right: L_z F = hbar F and L^2 F = 6 hbar^2 F. The operator identity
+    L^2 = -hbar^2 [r^2 Laplacian - D^2 - D] was rederived by hand and confirmed by sympy on a
+    generic function; the stated breakdown (second-derivative terms r^2 Laplacian and
+    -(D^2 - D), first-derivative terms D - 3D = -2D) is also right.
+    The gap is that no derivative of F is ever computed, although the question asks to SHOW
+    that F is an eigenfunction. Exact steps:
+      "Then $L_z=-i\hbar(x\partial_y-y\partial_x)$ gives $L_z F=\hbar F$."
+      "and directly $\Delta F=0$."
+    The first is itself one of the two requested claims and is only asserted; the second is
+    the fact on which the L^2 claim rests. Each needs one line. This is a borderline case,
+    a presentation gap and not an error.
+  suggested_fix: |
+    Put $P_j=-i\hbar\partial_j$ and $F=(x+iy)z$, so that
+    \[
+     \partial_xF=z,\qquad \partial_yF=iz,\qquad \partial_zF=x+iy.
+    \]
+    Then
+    \[
+     L_zF=-i\hbar(x\,\partial_yF-y\,\partial_xF)=-i\hbar(ix-y)z=-i\hbar\cdot i(x+iy)z=\hbar F.
+    \]
+    For $\mathbf L^2=L_x^2+L_y^2+L_z^2$ apply each operator twice. First
+    \[
+     L_xF=-i\hbar(y\,\partial_zF-z\,\partial_yF)=-i\hbar(xy+iy^2-iz^2),
+    \]
+    \[
+     L_x^2F=-\hbar^2\left[y(-2iz)-z(x+2iy)\right]=\hbar^2(xz+4iyz).
+    \]
+    Similarly
+    \[
+     L_yF=-i\hbar(z\,\partial_xF-x\,\partial_zF)=-i\hbar(z^2-x^2-ixy),
+    \]
+    \[
+     L_y^2F=-\hbar^2\left[z(-2x-iy)-x(2z)\right]=\hbar^2(4xz+iyz).
+    \]
+    Also $L_z^2F=\hbar^2F$. Adding,
+    \[
+     \mathbf L^2F=5\hbar^2(xz+iyz)+\hbar^2F=6\hbar^2F.
+    \]
+    Since $F$ is not identically zero, it is an eigenfunction of both operators, with eigenvalue
+    $6\hbar^2$ for $\mathbf L^2$ and $\hbar$ for $L_z$ (that is, $l=2$ and $m=1$).
+  rework_errors: none
+  style: 'The epsilon-contraction route is valid but heavy for a short Section I question; the
+
+    suggested fix applies the printed operators directly. The symbol w is introduced and used
+
+    only once. The eigenvalues are not restated at the end.'
+  rework: rework/IB_2002_P2_q9D.md
+  check: rework/IB_2002_P2_q9D_check.py
+- id: IB/2018/P2/q17B
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with P2.pdf page 9)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: 'The explanation of the terms could name them: radial kinetic energy, centrifugal
+
+    (angular momentum) term, energy eigenvalue, Coulomb potential. R''/R and R''''/R could be
+
+    shown before the substituted equation. The factorials behind <r>, namely
+
+    (2n+1)!(n/2)^{2n+2} / ((2n)!(n/2)^{2n+1}), could be written out. The non-termination
+
+    argument is valid but longer than needed: c_{j+1}/c_j ~ 1/j, so F grows like e^s, is enough.'
+  rework: rework/IB_2018_P2_q17B.md
+  check: rework/IB_2018_P2_q17B_check.py
+- id: IB/2025/P4/q4C
+  verdict: minor
+  requested_step_missing: true
+  transcription: ok (compared with P4.pdf page 2)
+  details: |
+    All results are right: E_{ijk}, the sine products, degeneracies 1 and 1 for a<b<c, and 1 and 2
+    for a<b=c. The question says "Derive the energy eigenvalues and eigenfunctions", and the
+    derivation is only narrated:
+      "Separating variables makes each coordinate solve a one-dimensional Dirichlet problem. In a
+      side of length $L$ its nonzero eigenfunctions are $\sin(n\pi x/L)$ with positive integer $n$,
+      since a nonpositive eigenvalue gives no nonzero Dirichlet mode."
+    The Schrodinger equation is never separated on the page, the one-dimensional equation is not
+    written down or solved, the boundary conditions are not applied to obtain sin(kappa L)=0, and
+    the exclusion of nonpositive separation constants is asserted. That exclusion alone does not
+    give the sines or the integers n. The degeneracy argument that follows is valid.
+  suggested_fix: |
+    Replace the first paragraph and its display (down to "by completeness of the interval sine bases.") by:
+
+    The wavefunction vanishes outside the box and is continuous, so $\psi=0$ on each wall. Inside,
+    \[
+    -\frac{\hbar^2}{2m}\left(\frac{\partial^2\psi}{\partial x^2}+\frac{\partial^2\psi}{\partial y^2}+\frac{\partial^2\psi}{\partial z^2}\right)=E\psi .
+    \]
+    Try $\psi=X(x)Y(y)Z(z)$. Dividing by $\psi$ gives
+    \[
+    \frac{X''}{X}+\frac{Y''}{Y}+\frac{Z''}{Z}=-\frac{2mE}{\hbar^2}.
+    \]
+    Each term depends on a different variable, so each is constant. Write $X''=-\mu X$ with $X(0)=X(a)=0$. Multiplying by $X^*$ and integrating by parts,
+    \[
+    \mu\int_0^a|X|^2\,dx=-\int_0^aX^*X''\,dx=\int_0^a|X'|^2\,dx .
+    \]
+    The right-hand side is positive, since $X'=0$ would make $X$ constant and hence zero. So $\mu=\kappa^2$ with $\kappa>0$, and $X=A\sin\kappa x+B\cos\kappa x$. The condition $X(0)=0$ gives $B=0$, and $X(a)=0$ with $A\ne0$ gives $\sin\kappa a=0$, so $\kappa=i\pi/a$ with $i=1,2,3,\ldots$. The same argument applies to $Y$ on $[0,b]$ and $Z$ on $[0,c]$. Hence
+    \[
+    \psi_{ijk}=\sin\frac{i\pi x}{a}\sin\frac{j\pi y}{b}\sin\frac{k\pi z}{c},\qquad
+    E_{ijk}=\frac{\hbar^2\pi^2}{2m}\left(\frac{i^2}{a^2}+\frac{j^2}{b^2}+\frac{k^2}{c^2}\right),\quad i,j,k=1,2,3,\ldots .
+    \]
+    The sines are complete on each interval, so these products are complete on the box. The eigenspace of any energy $E$ is therefore spanned by the products with $E_{ijk}=E$, and its dimension is the number of such triples $(i,j,k)$.
+  rework_errors: none
+  style: 'The degeneracies and the case a<b=c would read better as separate short paragraphs, with the
+
+    first excited energies displayed: (hbar^2 pi^2/2m)(1/a^2+1/b^2+4/c^2) and
+
+    (hbar^2 pi^2/2m)(1/a^2+5/b^2).'
+  rework: rework/IB_2025_P4_q4C.md
+  check: rework/IB_2025_P4_q4C_check.py
+- id: IB/2008/P3/q7A
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with P3.pdf page 4)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: 'Terse but complete. The general bracket, the surviving terms of [L_1,L_2] and the ladder
+
+    relation were all recomputed by hand and with sympy on a generic function. The line
+
+    L_3(L_1 +- iL_2)psi = (L_1 +- iL_2)L_3 psi +- hbar(L_1 +- iL_2)psi = +- hbar(L_1 +- iL_2)psi
+
+    is described in words; displaying it, and [L_3,L_1 +- iL_2] = i hbar L_2 +- hbar L_1, would
+
+    help the reader. "Ladder image" is not standard wording.'
+  rework: rework/IB_2008_P3_q7A.md
+  check: rework/IB_2008_P3_q7A_check.py
+- id: IB/2017/P4/q6B
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with P4.pdf page 3)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: 'Terse. r=(k-p)/(k+p) could be displayed straight after the matching conditions, before R,
+
+    as it is reused for E<V_0. "Momentum eigenstate" and the picture of a uniform beam of
+
+    particles would make (a) more recognisable. The comparison could say outright that quantum
+
+    and classical results agree (R=1) for E<V_0 and differ (0<R<1 against 0) for E>V_0.'
+  rework: rework/IB_2017_P4_q6B.md
+  check: rework/IB_2017_P4_q6B_check.py
+- id: IB/2018/P1/q15B
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with P1.pdf page 8)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: 'The energy condition k cot(ka) = -kappa could be displayed. The reason that -x cot x
+
+    increases on (pi/2,pi) (product of the positive increasing functions x and -cot x) could be
+
+    given in a few words. The normalisation and the closing remark on further roots are correct
+
+    but not asked for. Normalisation simplifies to |A|^2 = kappa/(2 pi (1+kappa a)).'
+  rework: rework/IB_2018_P1_q15B.md
+  check: rework/IB_2018_P1_q15B_check.py
+- id: IB/2010/P2/q17D
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: '- The threshold is stated only as an excluded infimum; add a plain sentence "the minimum value of V_0
+    is pi^2 hbar^2/(8ma^2)".
+
+    - The intersection argument describes the curves for K<pi only. For K>=pi the root in (pi/2,pi) is equally immediate
+    (the square root stays finite there while -t cot t runs from 0 to infinity); half a sentence would cover it.
+
+    - The last paragraph could say outright "yes, it is possible" and refer to the hinted graph: ca = -ka cot ka
+    < 1 just above each zero of the graph.
+
+    - Checked numerically: normalisation, both forms of <x>, no root for K<pi/2, and <x> > a exactly when ca < 1.'
+  rework: rework/IB_2010_P2_q17D.md
+  check: rework/IB_2010_P2_q17D_check.py
+- id: IB/2013/P3/q16B
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: '- The assumption asked for is stated only in the clause "the first for a real potential". Give it its
+    own sentence: "We assumed that U is real."
+
+    - Display the conjugate equation with U^* and the step (U-U^*)/(i hbar) = (2/hbar) Im U, which is where the
+    source term comes from.
+
+    - Display the integrated law on the ball with its surface term before letting the radius tend to infinity, and
+    use the printed notation: int rho_1 dV = N''(0).
+
+    - Checked: local law with a complex potential verified symbolically in three dimensions; question.tex compared
+    with P3.pdf p. 7.'
+  rework: rework/IB_2013_P3_q16B.md
+  check: rework/IB_2013_P3_q16B_check.py
+- id: IB/2011/P2/q17C
+  verdict: minor
+  requested_step_missing: true
+  transcription: ok
+  details: |
+    All results are right and the proofs of hermiticity, of the inequality and of the equality case are valid.
+    The gap is in the last request, to verify that the eigenvalues are consistent with BOTH results. The solution says:
+      "In the spherical-harmonic basis the difference of simultaneous eigenvalues is $\hbar^2[l(l+1)-m^2]\ge\hbar^2 l$, since $|m|\le l$. Equality is possible only at $l=0$, in agreement with the argument."
+    This checks the inequality. For the second result (equality only for states with no angular dependence) it finds l=0 but never says that the l=0 state has no angular dependence (Y_00 is constant), which is the fact that gives the agreement. The agreement is therefore asserted, not verified. The eigenvalues themselves are also not stated, only their difference.
+    Smaller point: "the difference in expectations is $\|L_1\psi\|^2+\|L_2\psi\|^2\ge0$" uses the hermiticity just proved, <L_i^2> = (L_i psi, L_i psi), without saying so.
+  suggested_fix: |
+    Replace the last paragraph by:
+
+    For normalized $\psi$, hermiticity gives $\langle L_i^2\rangle=\langle\psi,L_iL_i\psi\rangle=\|L_i\psi\|^2$ for each $i$. Hence
+    \[
+    \langle\mathbf L^2\rangle-\langle L_3^2\rangle=\|L_1\psi\|^2+\|L_2\psi\|^2\ge0.
+    \]
+    Equality forces $L_1\psi=L_2\psi=0$. Since $\epsilon_{ijk}x_ix_j=0$, we have $x_iL_i=0$, so $x_3L_3\psi=-x_1L_1\psi-x_2L_2\psi=0$. Thus $L_3\psi=0$ where $x_3\ne0$, and by continuity everywhere. So $\mathbf x\times\nabla\psi=\mathbf 0$, that is, $\nabla\psi$ is radial. The derivative of $\psi$ along any curve on a sphere centred at the origin is then zero, so $\psi$ is constant on each such sphere and depends only on $r$. Conversely, if $\psi=\psi(r)$ then $\nabla\psi$ is parallel to $\mathbf x$, so $L_i\psi=0$ for every $i$ and both expectations are zero. The states with equality are therefore exactly those with no angular dependence.
+
+    The simultaneous eigenfunctions $Y_{lm}$ of $\mathbf L^2$ and $L_3^2$ have eigenvalues $\hbar^2l(l+1)$ and $\hbar^2m^2$, where $l=0,1,2,\ldots$ and $m=-l,\ldots,l$. Since $|m|\le l$,
+    \[
+    \hbar^2l(l+1)-\hbar^2m^2\ge\hbar^2l(l+1)-\hbar^2l^2=\hbar^2l\ge0,
+    \]
+    which agrees with $\langle\mathbf L^2\rangle\ge\langle L_3^2\rangle$. Equality requires $l=0$, and then $m=0$. The corresponding eigenfunction $Y_{00}=1/\sqrt{4\pi}$ is constant, so the state has no angular dependence, which agrees with the second result.
+  rework_errors: none
+  style: '- The commutator [L_1,L_2] = i hbar L_3 is quoted with "obtained by the product rule"; it is a standard
+    fact and correct (checked symbolically), so this is not counted. The suggested passage avoids needing it.
+
+    - "the angular part is constant there" would read better as "psi is constant on each sphere".'
+  rework: rework/IB_2011_P2_q17C.md
+  check: rework/IB_2011_P2_q17C_check.py
+- id: IB/2006/P3/q16B
+  verdict: minor
+  requested_step_missing: true
+  transcription: ok (compared with P3.pdf page 8)
+  details: |
+    All results are right. The general proof is valid: with u, v as defined,
+    Im<u,v> = -(hbar/2) int (x-<x>)(|psi|^2)' dx = hbar/2, and the cutoff argument for the
+    integration by parts is sound (the error is bounded by a constant times the integral of
+    |psi|^2 over R<|x|<2R). Delta x = sqrt(1+hbar^2 t^2) and Delta p = hbar/2 were rederived
+    by hand and with sympy.
+    The question then says "hence verify explicitly that the uncertainty principle holds at
+    each time t". The stored text ends
+      "Hence $\Delta x=\sqrt{1+\hbar^2t^2}$ and $\Delta p=\hbar/2$, with equality in the bound
+      exactly at $t=0$."
+    The product (hbar/2) sqrt(1+hbar^2 t^2) is never written down and never compared with
+    hbar/2, so the requested explicit verification is only implied by the equality remark.
+    In addition the calculation of Delta x is only asserted:
+      "Its squared modulus is the centered normal density of variance $1+s^2$."
+    The exponent needed for this, 2 Re[1/(4(1+is))] = 1/(2(1+s^2)), is not shown. That is one
+    line, and the same formula is what Delta p relies on.
+    Smaller point: "Assume the indicated variances exist" restricts the claim, which is stated
+    for all normalised psi. One sentence covers the infinite case (included in the fix).
+    These are presentation gaps, not errors.
+  suggested_fix: |
+    Add after the general proof:
+
+    If one of the uncertainties is infinite, the other is not zero: $\Delta x=0$ would force
+    $\psi=0$ almost everywhere, and $\Delta p=0$ would force $\psi\propto e^{ip_0x/\hbar}$,
+    which is not normalisable. The product is then infinite and the bound holds trivially.
+
+    Replace the wavepacket paragraph by:
+
+    For the wavepacket put $s=\hbar t$. Since
+    \[
+    \frac1{4(1+is)}+\frac1{4(1-is)}=\frac1{2(1+s^2)},
+    \]
+    we have
+    \[
+    |\psi|^2=\frac1{\sqrt{2\pi(1+s^2)}}\exp\left(-\frac{x^2}{2(1+s^2)}\right),
+    \]
+    which is the normal density with mean $0$ and variance $1+s^2$. Hence $\langle x\rangle=0$ and
+    \[
+    (\Delta_\psi x)^2=\langle x^2\rangle=1+\hbar^2t^2.
+    \]
+    As $\psi$ is even in $x$ and $\psi'$ is odd,
+    $\langle p\rangle=-i\hbar\int_{-\infty}^\infty\psi^*\psi'\,dx=0$. Also
+    $\psi'=-\dfrac{x\psi}{2(1+is)}$, so integrating by parts (the boundary terms vanish because
+    $\psi$ is Gaussian) gives
+    \[
+    (\Delta_\psi p)^2=\langle p^2\rangle=\hbar^2\int_{-\infty}^\infty|\psi'|^2\,dx
+    =\frac{\hbar^2}{4(1+s^2)}\int_{-\infty}^\infty x^2|\psi|^2\,dx=\frac{\hbar^2}4.
+    \]
+    Therefore $\Delta_\psi x=\sqrt{1+\hbar^2t^2}$ and $\Delta_\psi p=\hbar/2$, and
+    \[
+    (\Delta_\psi x)(\Delta_\psi p)=\frac\hbar2\sqrt{1+\hbar^2t^2}\geqslant\frac\hbar2
+    \]
+    for every $t$, with equality only at $t=0$. So the uncertainty principle holds at each time.
+  rework_errors: none
+  style: 'The proof is compressed into one paragraph; the inner product, the integration by parts and
+
+    the Schwarz step would read better as displays. The smooth-cutoff argument is more technical
+
+    than the course expects. American spellings "normalized" and "centered". The quoted
+
+    integrals are not used, which is allowed.'
+  rework: rework/IB_2006_P3_q16B.md
+  check: rework/IB_2006_P3_q16B_check.py
+- id: IB/2012/P1/q15C
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: '- The stationary-state question is answered by a correct criterion with its reason; it should open with
+    a direct "No, not in general".
+
+    - The projection step uses hermiticity of H, (chi_n, H psi) = E_n (chi_n, psi); worth a clause.
+
+    - "Domain of H" remarks are beyond the level of the course.
+
+    - The eigenvalues 2 and 0 are read off from an orthonormal basis of eigenvectors; showing the characteristic
+    equation lambda(lambda-2)=0 would match the wording "Obtain the eigenvalues".'
+  rework: rework/IB_2012_P1_q15C.md
+  check: rework/IB_2012_P1_q15C_check.py
+- id: IB/2023/P4/q15D
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with P4.pdf page 11)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: 'Terse but complete. The three commutators, both epsilon contractions, the equation for f, the
+
+    recurrence, the growth estimate, E_N, C and <r> were all recomputed (by hand and with sympy).
+
+    The passage from [L_i,r^2]=0 to [L_i,U(r)]=0 relies on U being a function of r^2; a direct line,
+
+    [L_i,U(r)] = -i hbar epsilon_ijk x_j x_k U''(r)/r = 0, would make it explicit.
+
+    The simultaneous-diagonalisation answer should open with "Yes: H, L^2, L_3 are Hermitian and
+
+    commute in pairs".
+
+    Part (b) lacks the printed labels (i), (ii), (iii). The remark on "a literal constant ratio"
+
+    in (b)(i) is a distraction. gamma = 1/a_B could be written out as m q^2/hbar^2.'
+  rework: rework/IB_2023_P4_q15D.md
+  check: rework/IB_2023_P4_q15D_check.py
+- id: IB/2014/P3/q16A
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: '- "Pairwise cancellation" could be one displayed line, for example [L,p_x^2+p_y^2] = 2i hbar p_y p_x -
+    2i hbar p_x p_y = 0.
+
+    - Show L(psi_1+i psi_2) = i hbar psi_2 + hbar psi_1 = hbar(psi_1+i psi_2) rather than only stating the eigenvalue.
+
+    - Checked: all commutators, [L,H]=0 and the eigenvalue verified symbolically; question.tex compared with P3.pdf
+    p. 8.'
+  rework: rework/IB_2014_P3_q16A.md
+  check: rework/IB_2014_P3_q16A_check.py
+- id: IB/2008/P2/q16A
+  verdict: minor
+  requested_step_missing: false
+  transcription: ok (compared with P2.pdf page 8)
+  details: |
+    All results are right and every requested part is addressed, including the degenerate case
+    b=0. The one unjustified step is the expansion on which the first inequality rests:
+      "write ... $c=i\langle[A,B]\rangle$ real. Then
+      $\|(A+i\lambda B)\psi\|^2=a+c\lambda+b\lambda^2\ge0$ for all real $\lambda$."
+    Both the reality of c and the expansion are asserted. They hold only because A and B are
+    Hermitian (the hypothesis given in the question) and lambda is real, and the solution never
+    says that Hermiticity is used. The identity was checked by hand and numerically on random
+    Hermitian matrices. This is a borderline case: a one-line gap, not an error.
+    The oscillator part is complete: <x^2> = (Delta x)^2 + <x>^2, likewise for p, then the
+    AM-GM inequality.
+  suggested_fix: |
+    Replace the sentence "For states in the relevant operator domains write ... for all real
+    $\lambda$." by:
+
+    Suppose $\psi$ is such that the expectation values below exist, and write
+    $a=\langle A^2\rangle_\psi$, $b=\langle B^2\rangle_\psi$ and $c=\langle i[A,B]\rangle_\psi$.
+    Since $A$ and $B$ are Hermitian, $(i[A,B])^\dagger=-i(BA-AB)=i[A,B]$, so $c$ is real. For
+    real $\lambda$, again using that $A$ and $B$ are Hermitian,
+    \[
+    \begin{aligned}
+    0\leqslant\|(A+i\lambda B)\psi\|^2
+    &=\int\psi^*(A-i\lambda B)(A+i\lambda B)\psi\,dx\\
+    &=\langle A^2\rangle_\psi+i\lambda\langle AB-BA\rangle_\psi+\lambda^2\langle B^2\rangle_\psi\\
+    &=a+c\lambda+b\lambda^2.
+    \end{aligned}
+    \]
+  rework_errors: none
+  style: 'Inline mathematics should be displayed, and the two requested inequalities should be written
+
+    out when reached rather than called "the first bound" and "the uncertainty relation". It is
+
+    worth saying that A-<A> is Hermitian because <A> is real. Applying the first inequality
+
+    directly to x and p avoids discarding the squared means.'
+  rework: rework/IB_2008_P2_q16A.md
+  check: rework/IB_2008_P2_q16A_check.py
+- id: IB/2011/P3/q8C
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: '- R and T are left in terms of eta = mU/(hbar^2 k). It would help to add the forms in the given quantities:
+    R = mU^2/(mU^2+2 hbar^2 E), T = 2 hbar^2 E/(mU^2+2 hbar^2 E). Checked equal to the stored ones.
+
+    - The two matching equations could be displayed.'
+  rework: rework/IB_2011_P3_q8C.md
+  check: rework/IB_2011_P3_q8C_check.py

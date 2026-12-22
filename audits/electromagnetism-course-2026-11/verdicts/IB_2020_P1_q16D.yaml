@@ -1,0 +1,26 @@
+id: IB/2020/P1/q16D
+verdict: minor
+requested_step_missing: true
+transcription: ok (text and figure compared with the rendered print, 2020 P1.pdf p.8; the prefactor 1/(8 pi epsilon_0) is what is printed)
+details: |
+  All results are right, including the treatment of the printed prefactor. The printed 1/(8 pi epsilon_0) is half the true interaction energy; a high-precision four-charge Coulomb sum divided by the 1/(4 pi epsilon_0) expression tends to 1. The stored solution says this correctly, explains the half share, and gives the neighbour energy both ways (-6k p^2/a^3 and -3k p^2/a^3).
+  The gap is in the "show that" for the energy:
+  "To leading dipole order this is p_2.grad Phi_1(r), giving the full mutual energy U_12 = k(p_1.p_2/r^3 - 3(p_1.r)(p_2.r)/r^5)."
+  The bracket is printed in the question, and the one calculation that produces it, the gradient of p_1.r/r^3, is not carried out. The target is quoted.
+suggested_fix: |
+  Replace "To leading dipole order this is $\mathbf p_2\cdot\nabla\Phi_1(\mathbf r)$, giving the full mutual energy" and the display after it by:
+
+  Since $|\mathbf d_2|\ll|\mathbf r|$, Taylor expansion gives $\mathbf p_2\cdot\nabla\Phi_1(\mathbf r)$ to leading order, where $\mathbf p_2=Q_2\mathbf d_2$ and $\Phi_1(\mathbf r)=k\,\mathbf p_1\cdot\mathbf r/r^3$. By the product rule, with $\nabla(\mathbf p_1\cdot\mathbf r)=\mathbf p_1$ and $\nabla(r^{-3})=-3\mathbf r/r^5$,
+  \[
+  \nabla\Phi_1(\mathbf r)=k\left(\frac{\mathbf p_1}{r^3}-\frac{3(\mathbf p_1\cdot\mathbf r)\,\mathbf r}{r^5}\right).
+  \]
+  Taking the scalar product with $\mathbf p_2$ gives the full mutual energy
+  \[
+  U_{12}=k\left(\frac{\mathbf p_1\cdot\mathbf p_2}{r^3}
+  -\frac{3(\mathbf p_1\cdot\mathbf r)(\mathbf p_2\cdot\mathbf r)}{r^5}\right).
+  \]
+rework_errors: none
+style: |
+  - Show the first-order term 1/|x+d| = 1/|x| - d.x/|x|^3 + O(|d|^2/|x|^3) explicitly.
+  - Put the note on the printed factor of 2 in a separate short paragraph, and state both final answers with epsilon_0: -3p^2/(2 pi epsilon_0 a^3) for the full energy, -3p^2/(4 pi epsilon_0 a^3) with the printed formula.
+  - "The same products hold at the other sites by the sign pattern" is right; one line with a general moment (u,v), horizontal neighbours (u,-v) and vertical neighbours (-u,v), would show it.

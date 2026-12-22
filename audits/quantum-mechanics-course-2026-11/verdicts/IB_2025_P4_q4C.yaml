@@ -1,0 +1,41 @@
+id: IB/2025/P4/q4C
+verdict: minor
+requested_step_missing: true
+transcription: ok (compared with P4.pdf page 2)
+details: |
+  All results are right: E_{ijk}, the sine products, degeneracies 1 and 1 for a<b<c, and 1 and 2
+  for a<b=c. The question says "Derive the energy eigenvalues and eigenfunctions", and the
+  derivation is only narrated:
+    "Separating variables makes each coordinate solve a one-dimensional Dirichlet problem. In a
+    side of length $L$ its nonzero eigenfunctions are $\sin(n\pi x/L)$ with positive integer $n$,
+    since a nonpositive eigenvalue gives no nonzero Dirichlet mode."
+  The Schrodinger equation is never separated on the page, the one-dimensional equation is not
+  written down or solved, the boundary conditions are not applied to obtain sin(kappa L)=0, and
+  the exclusion of nonpositive separation constants is asserted. That exclusion alone does not
+  give the sines or the integers n. The degeneracy argument that follows is valid.
+suggested_fix: |
+  Replace the first paragraph and its display (down to "by completeness of the interval sine bases.") by:
+
+  The wavefunction vanishes outside the box and is continuous, so $\psi=0$ on each wall. Inside,
+  \[
+  -\frac{\hbar^2}{2m}\left(\frac{\partial^2\psi}{\partial x^2}+\frac{\partial^2\psi}{\partial y^2}+\frac{\partial^2\psi}{\partial z^2}\right)=E\psi .
+  \]
+  Try $\psi=X(x)Y(y)Z(z)$. Dividing by $\psi$ gives
+  \[
+  \frac{X''}{X}+\frac{Y''}{Y}+\frac{Z''}{Z}=-\frac{2mE}{\hbar^2}.
+  \]
+  Each term depends on a different variable, so each is constant. Write $X''=-\mu X$ with $X(0)=X(a)=0$. Multiplying by $X^*$ and integrating by parts,
+  \[
+  \mu\int_0^a|X|^2\,dx=-\int_0^aX^*X''\,dx=\int_0^a|X'|^2\,dx .
+  \]
+  The right-hand side is positive, since $X'=0$ would make $X$ constant and hence zero. So $\mu=\kappa^2$ with $\kappa>0$, and $X=A\sin\kappa x+B\cos\kappa x$. The condition $X(0)=0$ gives $B=0$, and $X(a)=0$ with $A\ne0$ gives $\sin\kappa a=0$, so $\kappa=i\pi/a$ with $i=1,2,3,\ldots$. The same argument applies to $Y$ on $[0,b]$ and $Z$ on $[0,c]$. Hence
+  \[
+  \psi_{ijk}=\sin\frac{i\pi x}{a}\sin\frac{j\pi y}{b}\sin\frac{k\pi z}{c},\qquad
+  E_{ijk}=\frac{\hbar^2\pi^2}{2m}\left(\frac{i^2}{a^2}+\frac{j^2}{b^2}+\frac{k^2}{c^2}\right),\quad i,j,k=1,2,3,\ldots .
+  \]
+  The sines are complete on each interval, so these products are complete on the box. The eigenspace of any energy $E$ is therefore spanned by the products with $E_{ijk}=E$, and its dimension is the number of such triples $(i,j,k)$.
+rework_errors: none
+style: |
+  The degeneracies and the case a<b=c would read better as separate short paragraphs, with the
+  first excited energies displayed: (hbar^2 pi^2/2m)(1/a^2+1/b^2+4/c^2) and
+  (hbar^2 pi^2/2m)(1/a^2+5/b^2).

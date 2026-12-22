@@ -1,0 +1,28 @@
+id: IB/2011/P2/q17C
+verdict: minor
+requested_step_missing: true
+transcription: ok
+details: |
+  All results are right and the proofs of hermiticity, of the inequality and of the equality case are valid.
+  The gap is in the last request, to verify that the eigenvalues are consistent with BOTH results. The solution says:
+    "In the spherical-harmonic basis the difference of simultaneous eigenvalues is $\hbar^2[l(l+1)-m^2]\ge\hbar^2 l$, since $|m|\le l$. Equality is possible only at $l=0$, in agreement with the argument."
+  This checks the inequality. For the second result (equality only for states with no angular dependence) it finds l=0 but never says that the l=0 state has no angular dependence (Y_00 is constant), which is the fact that gives the agreement. The agreement is therefore asserted, not verified. The eigenvalues themselves are also not stated, only their difference.
+  Smaller point: "the difference in expectations is $\|L_1\psi\|^2+\|L_2\psi\|^2\ge0$" uses the hermiticity just proved, <L_i^2> = (L_i psi, L_i psi), without saying so.
+suggested_fix: |
+  Replace the last paragraph by:
+
+  For normalized $\psi$, hermiticity gives $\langle L_i^2\rangle=\langle\psi,L_iL_i\psi\rangle=\|L_i\psi\|^2$ for each $i$. Hence
+  \[
+  \langle\mathbf L^2\rangle-\langle L_3^2\rangle=\|L_1\psi\|^2+\|L_2\psi\|^2\ge0.
+  \]
+  Equality forces $L_1\psi=L_2\psi=0$. Since $\epsilon_{ijk}x_ix_j=0$, we have $x_iL_i=0$, so $x_3L_3\psi=-x_1L_1\psi-x_2L_2\psi=0$. Thus $L_3\psi=0$ where $x_3\ne0$, and by continuity everywhere. So $\mathbf x\times\nabla\psi=\mathbf 0$, that is, $\nabla\psi$ is radial. The derivative of $\psi$ along any curve on a sphere centred at the origin is then zero, so $\psi$ is constant on each such sphere and depends only on $r$. Conversely, if $\psi=\psi(r)$ then $\nabla\psi$ is parallel to $\mathbf x$, so $L_i\psi=0$ for every $i$ and both expectations are zero. The states with equality are therefore exactly those with no angular dependence.
+
+  The simultaneous eigenfunctions $Y_{lm}$ of $\mathbf L^2$ and $L_3^2$ have eigenvalues $\hbar^2l(l+1)$ and $\hbar^2m^2$, where $l=0,1,2,\ldots$ and $m=-l,\ldots,l$. Since $|m|\le l$,
+  \[
+  \hbar^2l(l+1)-\hbar^2m^2\ge\hbar^2l(l+1)-\hbar^2l^2=\hbar^2l\ge0,
+  \]
+  which agrees with $\langle\mathbf L^2\rangle\ge\langle L_3^2\rangle$. Equality requires $l=0$, and then $m=0$. The corresponding eigenfunction $Y_{00}=1/\sqrt{4\pi}$ is constant, so the state has no angular dependence, which agrees with the second result.
+rework_errors: none
+style: |
+  - The commutator [L_1,L_2] = i hbar L_3 is quoted with "obtained by the product rule"; it is a standard fact and correct (checked symbolically), so this is not counted. The suggested passage avoids needing it.
+  - "the angular part is constant there" would read better as "psi is constant on each sphere".

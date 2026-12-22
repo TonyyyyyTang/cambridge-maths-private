@@ -15,8 +15,6 @@ Whole-course cross-model audits of the IB courses the user has taken, then (item
 
 The solutions were written by Codex (GPT), so Claude is the cross-model auditor. The user agreed this split on 2026-12-22.
 
-- `private/audits/quantum-mechanics-course-2026-11/TASK.md`: Quantum Mechanics, 37 questions
-- `private/audits/electromagnetism-course-2026-11/TASK.md`: Electromagnetism, 24 questions
 - `private/audits/numerical-analysis-course-2026-11/TASK.md`: Numerical Analysis, 24 questions
 - `private/audits/statistics-course-2026-11/TASK.md`: Statistics, 27 questions
 - `private/audits/analysis-ii-course-2026-11/TASK.md`: Analysis II, 59 questions
@@ -27,3 +25,5 @@ The solutions were written by Codex (GPT), so Claude is the cross-model auditor.
 - `private/audits/methods-course-2026-11/TASK.md`: Methods, 68 questions
 - `private/audits/complex-methods-course-2026-11/TASK.md`: Complex Methods, 29 questions
 - `private/audits/fluid-dynamics-course-2026-11/TASK.md`: Fluid Dynamics, 27 questions
+- `private/audits/quantum-mechanics-course-2026-11/TASK.md`: Quantum Mechanics, 37 questions
+- `private/audits/electromagnetism-course-2026-11/TASK.md`: Electromagnetism, 24 questions

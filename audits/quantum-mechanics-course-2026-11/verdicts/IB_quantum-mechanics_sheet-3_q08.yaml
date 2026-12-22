@@ -1,0 +1,73 @@
+id: IB/quantum-mechanics/sheet-3/q08
+verdict: minor
+requested_step_missing: true
+transcription: ok (compared with 2025-26 sheet-3.pdf page 2, Q8)
+details: |
+  All results are right: E=(2j+3/2) hbar omega for l=0; the equation for f; the powers l+1 and
+  -l with E=(l+3/2) hbar omega and the inadmissible E=(1/2-l) hbar omega; the recurrence in
+  s=y^2; E=(2n_r+l+3/2) hbar omega; and l=N,N-2,... The f equation, the reduction to g, and the
+  Laguerre solutions (l,n_r = 0,1,2) were checked symbolically, and the growth argument for a
+  non-terminating series is valid.
+
+  Gap 1, part (a). The question asks to SHOW an "iff", and both directions are only narrated:
+    "The angular term $(\hat L^2Y)/Y$ then equals a function of $r$ alone, hence is constant."
+    "Calling the reduced radial function $u=rR$ ..., the radial equation becomes ..."
+    "Conversely, multiplying an admissible angular eigenfunction by $u/r$ with $u$ satisfying
+     this equation ... gives a three-dimensional eigenfunction by substitution."
+  The separated equation is never written. The identity (r^2 R')'/r^2 = (rR)''/r, which is what
+  turns the radial equation for R into the one for rR, is not mentioned, and the substitution
+  for the converse is not done. Dividing by RY also gives L^2 Y = const Y only where Y is
+  non-zero; the zeros of Y are not dealt with. (They are harmless: fix r_0 with R(r_0) non-zero
+  and do not divide by Y.)
+
+  Gap 2, part (c). The question asks for ALL solutions giving normalisable states, but the
+  second solution of the ODE is dropped without a reason:
+    "$f=y^{\ell+1}g(s)$ to select the regular solution"
+    "Regularity selects this series up to $c_0$"
+  Part (b) excludes y^{-l} only as an exact power solution at one particular energy. At a general
+  energy one must say that the other independent solution behaves like y^{-l} at the origin, so
+  the same exclusion applies.
+
+  These are gaps in the argument, not errors.
+suggested_fix: |
+  Replace item (a) by:
+
+  \item[(a)] We quote that, for $r>0$,
+  \[
+  -\hbar^2\nabla^2\psi=-\frac{\hbar^2}{r}\frac{\partial^2}{\partial r^2}(r\psi)+\frac{1}{r^2}\hat L^2\psi ,
+  \]
+  where $\hat L^2$ acts only on $\theta,\varphi$, and that the eigenvalues of $\hat L^2$ are $\hbar^2\ell(\ell+1)$ with $\ell=0,1,2,\ldots$. Write $u(r)=rR(r)$ for the function called $\chi(r)$ in the question. For a nonzero product $RY$, the equation $\hat H(RY)=E\,RY$ is
+  \[
+  -\frac{\hbar^2}{2\mu}\frac{u''}{r}\,Y+\frac{R}{2\mu r^2}\hat L^2Y+U\,RY=E\,RY .
+  \]
+  Suppose first that this holds. Multiplying by $2\mu r^2$ gives
+  \[
+  R(r)\,\hat L^2Y=\left[\hbar^2ru''+2\mu r^2(E-U)R\right]Y .
+  \]
+  Choose $r_0$ with $R(r_0)\neq0$ and set $r=r_0$. Then $\hat L^2Y=\lambda Y$ with $\lambda$ constant, so $\lambda=\hbar^2\ell(\ell+1)$ for some $\ell$, which is (i). Substituting this back, evaluating at a direction where $Y\neq0$ and multiplying the first equation by $r/Y$, we get
+  \[
+  -\frac{\hbar^2}{2\mu}u''+\left(U(r)+\frac{\hbar^2\ell(\ell+1)}{2\mu r^2}\right)u=Eu ,
+  \]
+  which is (ii).
+
+  Conversely, suppose that (i) and (ii) hold. Multiply (ii) by $Y/r$ and use $u/r=R$ and $\hbar^2\ell(\ell+1)Y=\hat L^2Y$. This gives
+  \[
+  -\frac{\hbar^2}{2\mu}\frac{u''}{r}\,Y+\frac{R}{2\mu r^2}\hat L^2Y+U\,RY=E\,RY ,
+  \]
+  that is $\hat H(RY)=E\,RY$. In both directions the boundary conditions correspond: a bound state needs $\int_0^\infty|u|^2\,dr<\infty$, and regularity at the origin requires $u(0)=0$.
+
+  In item (c), replace the first sentence (up to "Substitution gives") by:
+
+  Near $y=0$ a series solution $f=y^\sigma(1+\cdots)$ needs $\sigma(\sigma-1)=\ell(\ell+1)$, so $\sigma=\ell+1$ or $\sigma=-\ell$. Both series exist and contain only even powers of $y$ after the factor $y^\sigma$: for $\sigma=-\ell$, writing $f=y^{-\ell}\sum_{j\geq0}d_jy^{2j}$ gives
+  \[
+  (j+1)\left(j+\tfrac12-\ell\right)d_{j+1}=\left(j-\frac{\varepsilon+\ell-1/2}{2}\right)d_j ,
+  \]
+  and the left-hand factor is never zero. The general solution is therefore a combination of the two. If the second is present, $u$ behaves like $y^{-\ell}$ at the origin, which is excluded for the reasons given in (b). So we may put $b=\ell+3/2$, $s=y^2$ and $f=y^{\ell+1}g(s)$ with $g$ a power series. Substitution gives
+
+  and replace "Regularity selects this series up to $c_0$, and a nonzero series terminates" by "This determines the series up to the constant $c_0$, and it terminates".
+rework_errors: none
+style: |
+  The question asks for a power series in y; using s=y^2 is fine but worth motivating (odd
+  coefficients vanish). The Laguerre name is extra. The letters u, b, s, g, nu, epsilon, n_r
+  and j are many for one answer. A final line could check the degeneracy (N+1)(N+2)/2, which is
+  not asked for.
