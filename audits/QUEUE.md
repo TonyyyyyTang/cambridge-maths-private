@@ -2,17 +2,27 @@
 
 Whole-course cross-model audits of the IB courses the user has taken, then (items 10 onwards) of untaken courses whose solutions Claude wrote. Each folder below holds a prepared blind sample, packets and a `TASK.md`. Markov Chains is already done (`markov-course-2026-11`).
 
-**Instruction for Antigravity:** take the first course in this list whose folder has no `report.yaml`, and carry out its `TASK.md` exactly. If that folder already has some `rework/*.md` files, continue it (skip finished reworks). Do one course per request unless told otherwise.
+**Instruction for Antigravity:** take the first course in the "For Antigravity" list whose folder has no `report.yaml`, and carry out its `TASK.md` exactly. If that folder already has some `rework/*.md` files, continue it (skip finished reworks). Do one course per request unless told otherwise.
 
-1. `private/audits/methods-course-2026-11/TASK.md`: Methods, 68 questions
-2. `private/audits/complex-methods-course-2026-11/TASK.md`: Complex Methods, 29 questions
-3. `private/audits/fluid-dynamics-course-2026-11/TASK.md`: Fluid Dynamics, 27 questions
-4. `private/audits/quantum-mechanics-course-2026-11/TASK.md`: Quantum Mechanics, 37 questions
-5. `private/audits/electromagnetism-course-2026-11/TASK.md`: Electromagnetism, 24 questions
-6. `private/audits/numerical-analysis-course-2026-11/TASK.md`: Numerical Analysis, 24 questions
-7. `private/audits/statistics-course-2026-11/TASK.md`: Statistics, 27 questions
-8. `private/audits/analysis-ii-course-2026-11/TASK.md`: Analysis II, 59 questions
-9. `private/audits/linear-algebra-course-2026-11/TASK.md`: Linear Algebra, 49 questions
-10. `private/audits/optimisation-xmodel-2026-12/TASK.md`: Optimisation (solutions by Claude Opus 5.5), 21 questions
-11. `private/audits/complex-analysis-claude-xmodel-2026-12/TASK.md`: Complex Analysis, Claude-written units only, 12 questions
-12. `private/audits/topology-claude-xmodel-2026-12/TASK.md`: Metric and Topological Spaces, Claude-written units only, 17 questions
+## For Antigravity (solutions written by Claude, so Gemini is the cross-model auditor)
+
+1. `private/audits/optimisation-xmodel-2026-12/TASK.md`: Optimisation (solutions by Claude Opus 5.5), 21 questions
+2. `private/audits/complex-analysis-claude-xmodel-2026-12/TASK.md`: Complex Analysis, Claude-written units only, 12 questions
+3. `private/audits/topology-claude-xmodel-2026-12/TASK.md`: Metric and Topological Spaces, Claude-written units only, 17 questions
+
+## Reserved for Claude (desktop session, from 2026-12-22): Antigravity should skip these
+
+The solutions were written by Codex (GPT), so Claude is the cross-model auditor. The user agreed this split on 2026-12-22.
+
+- `private/audits/quantum-mechanics-course-2026-11/TASK.md`: Quantum Mechanics, 37 questions
+- `private/audits/electromagnetism-course-2026-11/TASK.md`: Electromagnetism, 24 questions
+- `private/audits/numerical-analysis-course-2026-11/TASK.md`: Numerical Analysis, 24 questions
+- `private/audits/statistics-course-2026-11/TASK.md`: Statistics, 27 questions
+- `private/audits/analysis-ii-course-2026-11/TASK.md`: Analysis II, 59 questions
+- `private/audits/linear-algebra-course-2026-11/TASK.md`: Linear Algebra, 49 questions
+
+## Reports finished
+
+- `private/audits/methods-course-2026-11/TASK.md`: Methods, 68 questions
+- `private/audits/complex-methods-course-2026-11/TASK.md`: Complex Methods, 29 questions
+- `private/audits/fluid-dynamics-course-2026-11/TASK.md`: Fluid Dynamics, 27 questions
