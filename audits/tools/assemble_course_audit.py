@@ -1,14 +1,16 @@
 """Assemble report.yaml for a Claude-subagent 20% course audit from its per-unit verdicts.
 
-Usage (any cwd): python3 private/audits/tools/assemble_course_audit.py AUDIT_DIR DATE "SCOPE"
-Re-runs every audit check script, attributes each unit's solver from git (Codex until 2026-11-22),
+Usage (any cwd): python3 private/audits/tools/assemble_course_audit.py AUDIT_DIR DATE "SCOPE" ["AUDITOR MODEL"]
+Re-runs every audit check script, attributes each unit's solver (Codex until 2026-11-22 by git;
+afterwards the Claude model named in the header of independent-solution.md, else Claude Opus 5.5),
 and refuses to write report.yaml while any sampled unit lacks a verdict.
 """
-import collections, subprocess, sys, yaml
+import collections, re, subprocess, sys, yaml
 from pathlib import Path
 
 ROOT = Path("/Users/tony/Cambridge All-in-one Maths")
 AUD = ROOT / sys.argv[1] if not sys.argv[1].startswith("/") else Path(sys.argv[1])
+AUDITOR = sys.argv[4] if len(sys.argv) > 4 else "Claude Opus 5.6"
 sample = yaml.safe_load((AUD / "sample.yaml").read_text())
 
 units, counts, checks, missing = [], collections.Counter(), {}, []
@@ -24,7 +26,9 @@ for s in sample["sample"]:
     checks[s["id"]] = r.returncode
     first = subprocess.run(["git", "log", "--reverse", "--format=%ad", "--date=short", "-S", "status: ai-draft",
                             "--", s["unit_dir"] + "/meta.yaml"], cwd=ROOT, capture_output=True, text=True).stdout.split()[0]
-    solver = "Codex (GPT)" if first <= "2026-11-22" else "Claude Opus 5.5"  # Codex until 2026-11-22 (CLAUDE.md)
+    ind = ROOT / s["unit_dir"] / "independent-solution.md"
+    m = re.search(r"Claude (?:Opus|Sonnet|Haiku|Fable) \d+(?:\.\d+)?", ind.read_text()[:300]) if ind.exists() else None
+    solver = "Codex (GPT)" if first <= "2026-11-22" else (m.group(0) if m else "Claude Opus 5.5")  # Codex until 2026-11-22 (CLAUDE.md)
     units.append({"id": d["id"], "solver": solver, "verdict": d["verdict"], "transcription": d["transcription"],
                   "rework": f"rework/{slug}.md", "check": f"rework/{slug}_check.py",
                   "check_exit": r.returncode, "verdict_file": f"rework/{slug}_verdict.yaml",
@@ -38,8 +42,8 @@ tr_err = sum(1 for u in units if str(u["transcription"]).strip().lower()[:2] != 
 report = {
     "scope": sys.argv[3],
     "date": sys.argv[2],
-    "auditor": "Fresh Claude Opus 5.5 auditor subagents (two units each, new context); the stored solutions were written by Codex (GPT) for units first recorded ai-draft by 2026-11-22 "
-               "and by Claude Opus 5.5 for the rest, so the audit is cross-model for the former and same-model for the latter",
+    "auditor": f"Fresh {AUDITOR} auditor subagents (at most two units each, new context). by_solver gives the model that wrote each "
+               "stored solution: the audit is cross-model only for Codex (GPT) units, and between Claude models or same-model for the rest",
     "seed": sample["seed"], "selector": sample["method"],
     "population": sample["population"], "sample_size": n,
     "sample_fraction": round(n / sample["population"], 4),

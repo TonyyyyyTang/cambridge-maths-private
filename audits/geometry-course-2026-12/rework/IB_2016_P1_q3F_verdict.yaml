@@ -1,0 +1,20 @@
+id: IB/2016/P1/q3F
+verdict: agree
+transcription: ok
+details: >-
+  All four answers match the rework: metric 4|dz|^2/(1-|z|^2)^2, f(z)=(z-a)/(1-conj(a)z),
+  distance log((1+r)/(1-r)) = 2 artanh r, area 4 pi sinh^2(rho/2) = 2 pi(cosh rho - 1).
+  Each step was checked: 1-|f|^2 identity and f'; f maps D into D and has an explicit inverse of the same form;
+  the metric is preserved; the lower bound in (c) holds for every piecewise smooth path, and starting at the
+  last visit to 0 correctly avoids the points where |gamma| is not differentiable; r=0 is covered by the
+  formula for the radial path (length 0); R=tanh(rho/2) and the polar integral are right.
+suggested_fix: >-
+  None required. Optional: use a letter other than rho for the distance function in (c), since rho is the
+  given radius in (d).
+style_observations: >-
+  Within the schedule. In (c) the distance is written rho(0,re^{i theta}) although the question reserves rho
+  for the radius in (d); d(0,re^{i theta}) would be clearer. In (d) r and theta are reused as integration
+  variables after being the fixed coordinates of the point in (c); harmless. Part (b) proves more than
+  "write down" asks for, but briefly. Length and distance are not defined in (a); a clause saying that
+  distance is the infimum of path lengths would support (c).
+independence: none

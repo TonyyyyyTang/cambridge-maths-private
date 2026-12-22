@@ -1,0 +1,516 @@
+scope: Whole-course 20% audit of IB Geometry (122 Tripos units, 2004-2025), fresh auditors, blind rework
+  then comparison
+date: '2026-12-22'
+auditor: 'Fresh Claude Opus 5.6 auditor subagents (at most two units each, new context). by_solver gives
+  the model that wrote each stored solution: the audit is cross-model only for Codex (GPT) units, and
+  between Claude models or same-model for the rest'
+seed: 20261222
+selector: random.Random(seed).sample per stratum (sheet, then tripos), each ceil(20%), population sorted
+  by id; population = ai-draft units with course or also_courses equal to the course
+population: 122
+sample_size: 25
+sample_fraction: 0.2049
+verdict_counts:
+  agree: 25
+  minor: 0
+  substantive: 0
+  transcription: 0
+  unsure: 0
+substantive_error_rate: 0/25
+minor_rate: 0/25
+transcription_error_rate: 0/25
+full_course_review_triggered: false
+check_scripts: 25/25 exit 0 when re-run by the main agent
+independence: 'Each auditor wrote and froze its blind reworks (packet with exact question text and source
+  locators, rendered source page, and any packet-listed question figure only) before opening the stored
+  solution.tex, check.py or comparison.md. '
+by_solver:
+  Claude Opus 5.5:
+    agree: 19
+  Claude Opus 5.6:
+    agree: 6
+units:
+- id: IB/2014/P4/q15F
+  solver: Claude Opus 5.5
+  verdict: agree
+  transcription: ok
+  rework: rework/IB_2014_P4_q15F.md
+  check: rework/IB_2014_P4_q15F_check.py
+  check_exit: 0
+  verdict_file: rework/IB_2014_P4_q15F_verdict.yaml
+  details: Same definitions, induced metric, geodesic equations and results as the rework. The stored
+    solution uses the same unrolling (d rho^2 + rho^2 d theta^2, theta mod pi). Its existence argument,
+    replacing q by -q when the segment meets 0, is valid; its explicit pair of geodesics between (1,0,sqrt3)
+    and (-1,0,sqrt3) is correct; and its continuation argument for the count (one geodesic on a common
+    generator, otherwise exactly two) was read step by step and has no gap, including the case where the
+    lifted line would reach the vertex.
+  suggested_fix: none
+  style_observations: All methods are within the IB Geometry schedule. The exact count at the end goes
+    beyond what the question asks; the explicit counterexample already answers the uniqueness part in
+    full.
+  independence: none
+- id: IB/2025/P1/q2F
+  solver: Claude Opus 5.6
+  verdict: agree
+  transcription: ok
+  rework: rework/IB_2025_P1_q2F.md
+  check: rework/IB_2025_P1_q2F_check.py
+  check_exit: 0
+  verdict_file: rework/IB_2025_P1_q2F_verdict.yaml
+  details: Same energy, same Euler-Lagrange derivation of the two geodesic equations, and same proof that
+    eta'' is parallel to the normal. The zero-speed case is treated, and the equivalence of the equations
+    with gamma'' normal to the surface is proved rather than quoted.
+  suggested_fix: none
+  style_observations: 'All methods are within the IB Geometry schedule. Optional: say that u, v are smooth
+    functions when eta is written as sigma(u,v), because Sigma is embedded; the solution uses this without
+    comment.'
+  independence: Before the rework, the git log lines supplied automatically with the session showed the
+    subject of commit b56b3f926, which says the first and blind solves of this unit agreed. It gave no
+    mathematical content for q2F. No file in the unit folder was opened before the rework was frozen.
+- id: IB/2007/P1/q2A
+  solver: Claude Opus 5.5
+  verdict: agree
+  transcription: ok
+  rework: rework/IB_2007_P1_q2A.md
+  check: rework/IB_2007_P1_q2A_check.py
+  check_exit: 0
+  verdict_file: rework/IB_2007_P1_q2A_verdict.yaml
+  details: 'Same statement (area = alpha+beta+gamma-pi on the unit sphere) and a valid deduction of F-E+V=2.
+    Each step was checked: cutting an n-gon by n-3 diagonals leaves F-E+V unchanged; radial projection
+    from an interior point is proved to be a homeomorphism; edges (diagonals included, since they lie
+    in face planes) project to great-circle arcs shorter than pi; the angle sum is 2 pi V; 3F=2E; the
+    final algebra is right. The rework used the polygon formula with sum n_i = 2E instead of triangulating
+    first; the results are the same.'
+  suggested_fix: 'None required. Optional: say that the triangle has sides shorter than pi, and say in
+    one clause that the whole flat triangle (not only its edges) projects onto the spherical triangle,
+    by the same non-negative-combination argument.'
+  style_observations: Within the schedule. The step "continuous bijection from compact to Hausdorff" uses
+    Analysis and Topology, which is fine at IB. F and E are reused for the triangulated polyhedron; the
+    text says so ("we may assume"), but new letters F', E' would be clearer. The projection paragraph
+    is long for a Section I question.
+  independence: none
+- id: IB/2004/P1/q3G
+  solver: Claude Opus 5.5
+  verdict: agree
+  transcription: ok
+  rework: rework/IB_2004_P1_q3G.md
+  check: rework/IB_2004_P1_q3G_check.py
+  check_exit: 0
+  verdict_file: rework/IB_2004_P1_q3G_verdict.yaml
+  details: Same definitions of length and area (area element sqrt(EG-F^2) dx dy = dx dy / y^2) and the
+    same area, 1. The improper integral is justified by positivity of the integrand. All parts are answered.
+  suggested_fix: none
+  style_observations: Tonelli's theorem is named; it is not in the IB Geometry schedule. The limit of
+    the truncated areas 1 - 1/Y as Y tends to infinity would do the same job in elementary terms. Notation
+    is standard.
+  independence: none
+- id: IB/2015/P3/q14F
+  solver: Claude Opus 5.5
+  verdict: agree
+  transcription: ok
+  rework: rework/IB_2015_P3_q14F.md
+  check: rework/IB_2015_P3_q14F_check.py
+  check_exit: 0
+  verdict_file: rework/IB_2015_P3_q14F_verdict.yaml
+  details: 'Same results and a valid argument in all three parts. Checked: the identity is excluded in
+    (i) and roots of the quadratic are shown not to be the pole; in (ii) the vertical axis is covered
+    by the stated conventions for 0 and infinity; in (iii) z_1 = infinity is treated separately, lambda
+    is shown to be neither 0 nor 1, and the cases |lambda| = 1, < 1, > 1 are all handled, including the
+    starting point infinity and the relabelling when |lambda| > 1. One difference of route: the stored
+    solution cites the theorem that rotations correspond exactly to SU(2) Mobius maps and exhibits the
+    SU(2) matrix of S; the rework proves directly that S preserves chordal distance and induces an element
+    of SO(3). The citation is of a lectured theorem that the question does not ask to be proved.'
+  suggested_fix: 'None required. Optional: in (ii), one clause on why a non-trivial rotation fixes only
+    its axis (it acts on the perpendicular plane as a plane rotation through a non-zero angle).'
+  style_observations: Within the schedule and standard notation. Part (iii) depends on the cited SU(2)
+    theorem, which is named explicitly, as a supervisor would want.
+  independence: none
+- id: IB/2007/P3/q2A
+  solver: Claude Opus 5.5
+  verdict: agree
+  transcription: ok
+  rework: rework/IB_2007_P3_q2A.md
+  check: rework/IB_2007_P3_q2A_check.py
+  check_exit: 0
+  verdict_file: rework/IB_2007_P3_q2A_verdict.yaml
+  details: 'Same result (reflection in the line m through P at angle alpha/2 from l, in the sense of tau)
+    and a valid argument. Checked by hand: the matrix of tau rho, both images (e to e, f to -f), the order
+    of composition, that m does not depend on alpha modulo 2 pi, and the special cases alpha = 0 and pi.
+    The rework used z -> e^{i alpha} conj(z) instead of matrices; the arguments are equivalent.'
+  suggested_fix: none
+  style_observations: Within the schedule and standard notation. The complex form z -> e^{i alpha} conj(z)
+    would be shorter for a Section I question. The identities used are the angle-difference formulae,
+    though the text calls them "double-angle formulae"; this is a wording slip only and does not affect
+    the proof.
+  independence: none
+- id: IB/2014/P3/q14F
+  solver: Claude Opus 5.5
+  verdict: agree
+  transcription: ok
+  rework: rework/IB_2014_P3_q14F.md
+  check: rework/IB_2014_P3_q14F_check.py
+  check_exit: 0
+  verdict_file: rework/IB_2014_P3_q14F_verdict.yaml
+  details: Same results by the same double counting. The stored solution states the finiteness and disc-face
+    conventions Euler's formula needs, counts edge sides and edge ends with multiplicity, excludes V_3
+    = F_3 = 0 correctly, and derives 6F - sum nF_n = 12 + sum (2j-6)V_j >= 12 and hence F_3 + F_4 + F_5
+    >= 4 without gaps.
+  suggested_fix: none
+  style_observations: 'All methods are within the IB Geometry schedule. Optional: remark that the tetrahedron
+    attains the bound four. No sketch is asked for and none is stored.'
+  independence: none
+- id: IB/2025/P3/q2E
+  solver: Claude Opus 5.6
+  verdict: agree
+  transcription: ok
+  rework: rework/IB_2025_P3_q2E.md
+  check: rework/IB_2025_P3_q2E_check.py
+  check_exit: 0
+  verdict_file: rework/IB_2025_P3_q2E_verdict.yaml
+  details: Same definitions, examples and fixed-point argument, with c = 0 and c != 0 both treated and
+    the point at infinity checked. The finite-order part proves diagonalisability over C before excluding
+    trace +-2, and correctly concludes that g is always elliptic, with no such g for n = 2.
+  suggested_fix: none
+  style_observations: The minimal polynomial argument comes from IB Linear Algebra, not the Geometry schedule,
+    but is acceptable and short. A purely geometric alternative is to conjugate parabolic and hyperbolic
+    elements to z -> z+b and z -> kz, which have infinite order. No sketch is asked for.
+  independence: Before the rework, the git log lines supplied automatically with the session showed the
+    subject of commit 64b70a963, which says the first and blind solves of this unit agreed. It gave no
+    mathematical content for q2E. No file in the unit folder was opened before the rework was frozen.
+- id: IB/2016/P1/q3F
+  solver: Claude Opus 5.5
+  verdict: agree
+  transcription: ok
+  rework: rework/IB_2016_P1_q3F.md
+  check: rework/IB_2016_P1_q3F_check.py
+  check_exit: 0
+  verdict_file: rework/IB_2016_P1_q3F_verdict.yaml
+  details: 'All four answers match the rework: metric 4|dz|^2/(1-|z|^2)^2, f(z)=(z-a)/(1-conj(a)z), distance
+    log((1+r)/(1-r)) = 2 artanh r, area 4 pi sinh^2(rho/2) = 2 pi(cosh rho - 1). Each step was checked:
+    1-|f|^2 identity and f''; f maps D into D and has an explicit inverse of the same form; the metric
+    is preserved; the lower bound in (c) holds for every piecewise smooth path, and starting at the last
+    visit to 0 correctly avoids the points where |gamma| is not differentiable; r=0 is covered by the
+    formula for the radial path (length 0); R=tanh(rho/2) and the polar integral are right.'
+  suggested_fix: 'None required. Optional: use a letter other than rho for the distance function in (c),
+    since rho is the given radius in (d).'
+  style_observations: Within the schedule. In (c) the distance is written rho(0,re^{i theta}) although
+    the question reserves rho for the radius in (d); d(0,re^{i theta}) would be clearer. In (d) r and
+    theta are reused as integration variables after being the fixed coordinates of the point in (c); harmless.
+    Part (b) proves more than "write down" asks for, but briefly. Length and distance are not defined
+    in (a); a clause saying that distance is the infimum of path lengths would support (c).
+  independence: none
+- id: IB/2006/P1/q2H
+  solver: Claude Opus 5.5
+  verdict: agree
+  transcription: ok
+  rework: rework/IB_2006_P1_q2H.md
+  check: rework/IB_2006_P1_q2H_check.py
+  check_exit: 0
+  verdict_file: rework/IB_2006_P1_q2H_verdict.yaml
+  details: 'Same definitions, same Gauss-Bonnet statement (area = pi - alpha - beta - gamma, angle 0 at
+    ideal vertices) and same area pi/6 - 1/2 as the rework. Each step was checked: the inner integral
+    1/sqrt(1-x^2) - 1 and its antiderivative; y=1 is correctly said not to be a geodesic; the triangle
+    with vertices i, e^{i pi/3}, infinity has angles pi/2, pi/3, 0 and area pi/6; the strip y>=1 has area
+    1/2.'
+  suggested_fix: 'None required. Optional: "R = T \ S up to a set of measure zero" can read "R = T \ S",
+    since with S = {0<x<1/2, y>=1} the equality is exact.'
+  style_observations: Within the schedule. "Equivalently, by Gauss-Bonnet." is a sentence fragment; "Alternatively,
+    use Gauss-Bonnet." would read better. The second method is a useful check but is not asked for. One
+    clause saying that the metric gives distance as the infimum of the lengths of curves would complete
+    the definition.
+  independence: none
+- id: IB/2018/P3/q5G
+  solver: Claude Opus 5.5
+  verdict: agree
+  transcription: ok
+  rework: rework/IB_2018_P3_q5G.md
+  check: rework/IB_2018_P3_q5G_check.py
+  check_exit: 0
+  verdict_file: rework/IB_2018_P3_q5G_verdict.yaml
+  details: 'Same strict inequality AD > BC, by the same argument as the rework (CD on the imaginary axis,
+    AB a semicircle orthogonal to |z|=1 at B, cos(phi) = (r^2+1)cos(theta)/(2r) > cos(theta) > 0, then
+    the given distance formula). Checked in particular: the normalisation is legitimate and covers both
+    r<1 and r>1; B is not i, so AB is not vertical; A on the same side of CD as B is derived rather than
+    assumed; monotonicity is used on the correct ranges. No missing case.'
+  suggested_fix: none
+  style_observations: Within the IB Geometry schedule; notation standard. The transitivity of isometries
+    on (line, point) pairs is quoted, which is acceptable for a Section I question.
+  independence: none
+- id: IB/2012/P1/q3G
+  solver: Claude Opus 5.5
+  verdict: agree
+  transcription: ok
+  rework: rework/IB_2012_P1_q3G.md
+  check: rework/IB_2012_P1_q3G_check.py
+  check_exit: 0
+  verdict_file: rework/IB_2012_P1_q3G_verdict.yaml
+  details: Same two charts, on (0,2pi) x R and (-pi,pi) x R, same first fundamental form R^2 du^2 + dv^2,
+    and the same local isometry via s = Ru. Injectivity, open images, continuous inverse, regularity and
+    covering are all addressed. All three parts are answered.
+  suggested_fix: none
+  style_observations: Within the schedule; notation standard. Injectivity is stated without its one-line
+    reason (v = z, and (cos u, sin u) determines u on an open interval of length 2 pi), and continuity
+    of the inverse rests on continuity of the polar angle on a slit plane; both are acceptable here.
+  independence: none
+- id: IB/2004/P3/q15G
+  solver: Claude Opus 5.5
+  verdict: agree
+  transcription: ok
+  rework: rework/IB_2004_P3_q15G.md
+  check: rework/IB_2004_P3_q15G_check.py
+  check_exit: 0
+  verdict_file: rework/IB_2004_P3_q15G_verdict.yaml
+  details: 'Same proof as the rework: both legs are written from the right-angled vertex C in an orthonormal
+    frame C, u, v, and A.B is expanded. The limit c_lambda^2/lambda^2 -> a^2 + b^2 is the same. The explicit
+    bound c_lambda <= (pi/2) lambda sqrt(a^2+b^2) was checked: it uses 1 - cos t <= t^2/2, cos(lambda
+    a) >= 0 and sin s >= 2s/pi on [0, pi/2], and all three hold where they are used. It justifies replacing
+    O(c_lambda^4) by O(lambda^4). The range of lambda for which the triangle exists, and the choice c_lambda
+    in [0, pi], are both stated.'
+  suggested_fix: none
+  style_observations: 'All methods are within the IB Geometry schedule. Optional shortening: the explicit
+    bound can be replaced by continuity of arccos (c_lambda -> 0) together with (1 - cos t)/t^2 -> 1/2.'
+  independence: none. Only the packet and the printed page were read before the rework was frozen. The
+    session's automatic git log lines did not mention this unit.
+- id: IB/2023/P3/q2E
+  solver: Claude Opus 5.6
+  verdict: agree
+  transcription: ok
+  rework: rework/IB_2023_P3_q2E.md
+  check: rework/IB_2023_P3_q2E_check.py
+  check_exit: 0
+  verdict_file: rework/IB_2023_P3_q2E_verdict.yaml
+  details: 'Same formulae for length, angle and area, same area beta - alpha, same angles alpha, pi -
+    beta, 0, and same route to Gauss-Bonnet: normalise a triangle with an ideal vertex, write ABC as ACD
+    minus BCD with D ideal, then cut the polygon into n - 2 triangles. The limits alpha = 0 and beta =
+    pi are covered. The non-convex case is reduced through the Klein model to the triangulation of a simple
+    Euclidean polygon, which is quoted as a standard fact; the rework proves it, and the use made of it
+    is correct. Quoting it is reasonable for a Section I question.'
+  suggested_fix: none
+  style_observations: 'All methods are within the IB Geometry schedule. Optional: add the one-line reason
+    why PSL_2(R) acts by isometries, |T''(z)| = 1/|cz+d|^2 and Im Tz = Im z/|cz+d|^2, since the solution
+    states this without proof.'
+  independence: none. Only the packet and the printed page were read before the rework was frozen. The
+    session's automatic git log lines did not mention this unit.
+- id: IB/2019/P1/q3E
+  solver: Claude Opus 5.5
+  verdict: agree
+  transcription: ok
+  rework: rework/IB_2019_P1_q3E.md
+  check: rework/IB_2019_P1_q3E_check.py
+  check_exit: 0
+  verdict_file: rework/IB_2019_P1_q3E_verdict.yaml
+  details: 'Same metric and same distance formula. Re-derived by hand: the identity for 1-|T|^2, the formula
+    for the inverse of T (parameters -a e^{i theta} and -theta), |T''|, and the lower bound on the length
+    of an arbitrary piecewise smooth curve after its last visit to 0. No gap found. The case z1 = z2 is
+    covered.'
+  suggested_fix: none
+  style_observations: 'Within the IB Geometry schedule, standard notation. The question only asks for
+    the isometry result to be stated; the solution also proves it, which is more than is required. Optional:
+    the improper integral from t_0 could be written as a limit from t_0 + epsilon; the solution already
+    notes that r(t) tends to 0 there.'
+  independence: none. The rework .md was written before any file in the unit folder was opened.
+- id: IB/2006/P3/q12H
+  solver: Claude Opus 5.5
+  verdict: agree
+  transcription: ok
+  rework: rework/IB_2006_P3_q12H.md
+  check: rework/IB_2006_P3_q12H_check.py
+  check_exit: 0
+  verdict_file: rework/IB_2006_P3_q12H_verdict.yaml
+  details: Same projection formula and inverse, antipodal map -1/conj(z) with both poles treated, the
+    same group PSU(2), an equivalent plane equation (the stored one is -1 times mine), and the same criterion
+    r^2 = 1+|alpha|^2 with intersection points +-i alpha/|alpha|. The solution checks that the plane is
+    non-degenerate, that N is not on it, that the section is infinite, and that alpha is non-zero because
+    C is not the unit circle. Both directions of each equivalence are proved. The aside on straight lines
+    was also checked and is correct.
+  suggested_fix: none
+  style_observations: 'Within the IB Geometry schedule, standard notation. The Mobius hint is not used;
+    the direct algebraic proof is valid, and the hint is only a permission. The aside on straight lines
+    is not asked for. Optional: say that a circle on S^2 determines its plane, so "great exactly when
+    the plane passes through 0" is unambiguous.'
+  independence: none. The rework .md was written before any file in the unit folder was opened.
+- id: IB/2010/P4/q15F
+  solver: Claude Opus 5.5
+  verdict: agree
+  transcription: ok
+  rework: rework/IB_2010_P4_q15F.md
+  check: rework/IB_2010_P4_q15F_check.py
+  check_exit: 0
+  verdict_file: rework/IB_2010_P4_q15F_verdict.yaml
+  details: 'All results match the rework: diameters gamma(t) = sin t (cos alpha, sin alpha), |t| < pi/2,
+    are unit-speed geodesics; d(P,Q) <= arcsin|P| + arcsin|Q| < pi; area of {r<R} = -pi log(1-R^2) ->
+    infinity. Each step was checked: E_x, E_y and both Euler-Lagrange equations for general alpha (the
+    rework used rotation isometries instead); the parametrisation covers the whole open diameter; the
+    side remark that geodesics have constant speed follows correctly from the first integral, so the Euclidean-linear
+    parametrisation is correctly excluded; distance is defined as an infimum and the path through 0 is
+    admissible; the area element and integral are right. There is no figure and none is asked for.'
+  suggested_fix: none required
+  style_observations: Within the schedule. The remark about non-geodesic parametrisations is not asked
+    for and could be shortened; it is correct. sin^{-1} is used for arcsin, which is clear in context.
+  independence: none
+- id: IB/2017/P3/q5G
+  solver: Claude Opus 5.5
+  verdict: agree
+  transcription: ok
+  rework: rework/IB_2017_P3_q5G.md
+  check: rework/IB_2017_P3_q5G_check.py
+  check_exit: 0
+  verdict_file: rework/IB_2017_P3_q5G_verdict.yaml
+  details: 'Same generators (z- and y-axis rotations, Euler angles stated correctly), same matrices diag(e^{i
+    theta/2}, e^{-i theta/2}) and [[c,-s],[s,c]], and essentially the same argument as the rework. Each
+    step was checked: the reduction to generators, the expansions of P Q-bar and |Q|^2, the sense of the
+    y-rotation, the case r(x,y,z) = (0,0,1), and zeta = infinity with s = 0 and s != 0. All of C_infinity
+    is covered.'
+  suggested_fix: 'None required. Optional: where Q = 0, add that P != 0 because the matrix is invertible
+    and (w, 1-z) != (0,0), so that g(zeta) = infinity rather than 0/0.'
+  style_observations: Within the schedule. The convention pi(0,0,1) = infinity is used without being stated
+    at the start; a clause would help. The representing matrix is unique only up to sign, which the question
+    does not ask about.
+  independence: none
+- id: IB/2022/P1/q2E
+  solver: Claude Opus 5.5
+  verdict: agree
+  transcription: ok
+  rework: rework/IB_2022_P1_q2E.md
+  check: rework/IB_2022_P1_q2E_check.py
+  check_exit: 0
+  verdict_file: rework/IB_2022_P1_q2E_verdict.yaml
+  details: 'Same results and same argument as the blind rework: acceleration normal to the surface; geodesics
+    (cos at, sin at, bt) with (a,b) != (0,0), complete by uniqueness for the geodesic ODEs; only the circle
+    z = 0 closed; yes for the punctured plane with (dx^2+dy^2)/(x^2+y^2), the closed geodesics being the
+    circles centred at the origin. Each step was checked, including the diffeomorphism, the pullback,
+    the transitivity of the isometries used to move from (1,0,0) to a general point, and the sense of
+    "unique".'
+  suggested_fix: none
+  style_observations: Within the schedule and standard notation. Slightly full for a Section I answer,
+    but every step is relevant. No skipped steps.
+  independence: none
+- id: IB/2006/P2/q12H
+  solver: Claude Opus 5.5
+  verdict: agree
+  transcription: ok
+  rework: rework/IB_2006_P2_q12H.md
+  check: rework/IB_2006_P2_q12H_check.py
+  check_exit: 0
+  verdict_file: rework/IB_2006_P2_q12H_verdict.yaml
+  details: 'Same results and same argument as the blind rework: II is twice the leading term of the signed
+    height above the tangent plane, equivalently normal curvature; differentiating N.sigma_u = N.sigma_v
+    = 0 and N.N = 1 shows N_u and N_v are orthogonal to the basis sigma_u, sigma_v, N, so they vanish;
+    convexity of the ball V gives N constant; sigma.N has zero partial derivatives, so U lies in x.N =
+    c. Signs, the basis claim, the Taylor statement, the normal curvature ratio and the formula for K
+    were all checked.'
+  suggested_fix: none
+  style_observations: 'Within the schedule and standard notation. The geometric-meaning paragraph is long
+    for "explain briefly": the height or normal-curvature description alone would do, and the remarks
+    on principal curvatures and K could be cut. E, F, G are used without being named as the first fundamental
+    form coefficients until the following sentence. Optional polish only.'
+  independence: none
+- id: IB/2023/P3/q12E
+  solver: Claude Opus 5.6
+  verdict: agree
+  transcription: ok
+  rework: rework/IB_2023_P3_q12E.md
+  check: rework/IB_2023_P3_q12E_check.py
+  check_exit: 0
+  verdict_file: rework/IB_2023_P3_q12E_verdict.yaml
+  details: 'Every part answered correctly. The geodesic-equation identity, constant speed and Clairaut
+    proofs are the same as in the rework, with the axis and zero-speed cases dealt with. Examples: (i)
+    parallel z=1 and (iii) plane x=1 are the same; (ii) uses x=0 where the rework uses y=0, equivalent
+    by rotation. For z>0 the stored solution uses a different geodesic (angle pi/4 at (sqrt2,0,1), Clairaut
+    constant 1); I rechecked that the initial vector is a unit tangent vector, that meeting z=0 forces
+    cos(theta)=1 and hence equality with the waist by ODE uniqueness, and that z(0)=1 contradicts this.
+    The waist argument via K=-1/(1+2z^2)^2 and the Theorema Egregium, applied to phi and its inverse,
+    is valid for all intrinsic isometries. Signs of L, N and the unit normal rechecked.'
+  suggested_fix: none
+  style_observations: 'All methods are in the IB Geometry schedule. Optional simplification only: starting
+    tangent to the parallel z=1 gives rho>=sqrt2, hence z>=1, directly from Clairaut without the uniqueness
+    theorem. The stored text works on the maximal interval of definition and does not say that the geodesic
+    is defined for all t (true, since the hyperboloid is closed in R^3); this is not needed for the statement
+    made.'
+  independence: none. The rework text was composed in full before any stored file was opened. The command
+    that saved it and the first command that read the unit folder were issued together in one step, so
+    their order rests on that and not on a separate freeze step.
+- id: IB/2024/P4/q11G
+  solver: Claude Opus 5.6
+  verdict: agree
+  transcription: ok
+  rework: rework/IB_2024_P4_q11G.md
+  check: rework/IB_2024_P4_q11G_check.py
+  check_exit: 0
+  verdict_file: rework/IB_2024_P4_q11G_verdict.yaml
+  details: 'Same results: K>0 for c<|x|<=4, K<0 for 2-a<|x|<c, K=0 on the cylinder and on |x|=c; integral
+    over R equal to -2 pi (1-a); (c) by four right angles and Gauss-Bonnet, as in the rework. The homeomorphism
+    to the sphere, the cap angle cos(theta)=a-1 and the division of R into two discs with four edges are
+    correct. Both figures were inspected: surface.png shows a dumbbell with the four circles at x=+-2+-a
+    correctly placed, right-handed axes and correct hidden lines; projection.png shows the filled region
+    |z|<=f(x), with the sign change of K at the inflection x=+-c strictly inside (2-a,2+a), not at 2+a.'
+  suggested_fix: none
+  style_observations: 'All methods are in the IB Geometry schedule. That f''''>0 on (2-a,c) and f increases
+    on the neck is stated without proof, which the question allows in (a). Optional: (b) can be confirmed
+    in one line by K dA = -d(f''/sqrt(1+f''^2)) dphi, and (c) by noting that the acceleration of the circle
+    x=2+a points to (2+a,0,0) while the normal points to (3,0,0).'
+  independence: none. The rework text was composed in full before any stored file was opened. The command
+    that saved it and the first command that read the unit folder were issued together in one step, so
+    their order rests on that and not on a separate freeze step.
+- id: IB/2008/P1/q2G
+  solver: Claude Opus 5.5
+  verdict: agree
+  transcription: ok
+  rework: rework/IB_2008_P1_q2G.md
+  check: rework/IB_2008_P1_q2G_check.py
+  check_exit: 0
+  verdict_file: rework/IB_2008_P1_q2G_verdict.yaml
+  details: None. The stored solution proves det(A-I)=0, invariance of the orthogonal plane, the rotation
+    form of the 2x2 block (sign of the second column forced by det B = 1), and A = R_{n2} R_{n1} by an
+    explicit matrix product, with the identity covered. Each step was checked against the blind rework,
+    which uses the same route; the two pairs of mirror planes differ (normals versus lines at angles 0
+    and theta/2) but both are valid.
+  suggested_fix: none
+  style_observations: Within the IB Geometry schedule; standard notation; no skipped steps.
+  independence: none
+- id: IB/2020/P1/q11E
+  solver: Claude Opus 5.5
+  verdict: agree
+  transcription: ok
+  rework: rework/IB_2020_P1_q11E.md
+  check: rework/IB_2020_P1_q11E_check.py
+  check_exit: 0
+  verdict_file: rework/IB_2020_P1_q11E_verdict.yaml
+  details: 'None. Same curve features, same cubic s^3+15s^2+15s-55 for the inflections, same eight inflection
+    points, same equation and regular value argument for S, same zero set of K (r=1 and the four circles
+    swept out by the inflections) and K=1/12 at the poles. The second fundamental form and K = kappa z''/r
+    were rechecked by hand, including at vertical tangents. The figure figures/curve-sketch.png was inspected:
+    axis points, horizontal and vertical tangents, eight inflections and the concave arcs are all placed
+    correctly.'
+  suggested_fix: none
+  style_observations: 'Within the IB Geometry schedule. The exact location of the inflections and the
+    complete zero set of K go beyond the "briefly justify" the question asks for. A shorter exam answer
+    is available: on the top arc z=h(x), h''''(0)>0 and h''''(1)<0, so there is an inflection with 0<r<1,
+    where K=0. This is optional and not a defect.'
+  independence: none
+- id: IB/2025/P2/q11F
+  solver: Claude Opus 5.6
+  verdict: agree
+  transcription: ok
+  rework: rework/IB_2025_P2_q11F.md
+  check: rework/IB_2025_P2_q11F_check.py
+  check_exit: 0
+  verdict_file: rework/IB_2025_P2_q11F_verdict.yaml
+  details: 'Same results in every part. (a) The explicit disc charts are complete: the choice of epsilon
+    makes the open sets saturated, the sectors at the two vertex classes fill the disc, and closed-ball
+    compactness gives the homeomorphism; Hausdorff and second countable are both proved. The torus argument
+    is the same nearest-lattice-point argument as in the rework. The apex and projection arguments for
+    C and C_+ are correct. (b) Same map (r/sqrt2)(cos sqrt2 theta, sin sqrt2 theta, 1). The printed question
+    is defective here: no local isometry from the whole punctured plane to C_+ exists. The rework found
+    and proved this independently, and the stored solution states and proves it correctly, then uses only
+    the restriction of pi to the cut plane. The classification of isometries fixing p uses the unique
+    inward geodesic of finite lifetime, as in the rework; the last step (agreement along segments from
+    p, which reach all of C_+) is valid and replaces the open-and-closed argument of the rework.'
+  suggested_fix: none
+  style_observations: Optional only. The non-existence proof quotes that (s,psi) -> Phi(s,psi) is a covering
+    map and lifts over a simply connected set; this language is from Part II Algebraic Topology, and "choose
+    a smooth branch of the angle on the cut plane" would keep it within IB. It also uses without proof
+    that a local isometry between plane domains is locally a rigid motion, which is standard. The proof
+    is an addition beyond what the examiner asked for, and could be marked as a remark so that the answer
+    to (b) is easier to follow. Everything else is within the IB Geometry schedule.
+  independence: none

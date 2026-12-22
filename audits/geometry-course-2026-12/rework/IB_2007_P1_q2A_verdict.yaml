@@ -1,0 +1,18 @@
+id: IB/2007/P1/q2A
+verdict: agree
+transcription: ok
+details: >-
+  Same statement (area = alpha+beta+gamma-pi on the unit sphere) and a valid deduction of F-E+V=2.
+  Each step was checked: cutting an n-gon by n-3 diagonals leaves F-E+V unchanged; radial projection from
+  an interior point is proved to be a homeomorphism; edges (diagonals included, since they lie in face
+  planes) project to great-circle arcs shorter than pi; the angle sum is 2 pi V; 3F=2E; the final algebra is right.
+  The rework used the polygon formula with sum n_i = 2E instead of triangulating first; the results are the same.
+suggested_fix: >-
+  None required. Optional: say that the triangle has sides shorter than pi, and say in one clause
+  that the whole flat triangle (not only its edges) projects onto the spherical triangle, by the same
+  non-negative-combination argument.
+style_observations: >-
+  Within the schedule. The step "continuous bijection from compact to Hausdorff" uses Analysis and Topology,
+  which is fine at IB. F and E are reused for the triangulated polyhedron; the text says so
+  ("we may assume"), but new letters F', E' would be clearer. The projection paragraph is long for a Section I question.
+independence: none

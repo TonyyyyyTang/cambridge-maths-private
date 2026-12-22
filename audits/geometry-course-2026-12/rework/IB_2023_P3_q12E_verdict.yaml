@@ -1,0 +1,22 @@
+id: IB/2023/P3/q12E
+verdict: agree
+transcription: ok
+details: >-
+  Every part answered correctly. The geodesic-equation identity, constant speed and Clairaut proofs are the
+  same as in the rework, with the axis and zero-speed cases dealt with. Examples: (i) parallel z=1 and (iii)
+  plane x=1 are the same; (ii) uses x=0 where the rework uses y=0, equivalent by rotation. For z>0 the stored
+  solution uses a different geodesic (angle pi/4 at (sqrt2,0,1), Clairaut constant 1); I rechecked that the
+  initial vector is a unit tangent vector, that meeting z=0 forces cos(theta)=1 and hence equality with the
+  waist by ODE uniqueness, and that z(0)=1 contradicts this. The waist argument via K=-1/(1+2z^2)^2 and the
+  Theorema Egregium, applied to phi and its inverse, is valid for all intrinsic isometries. Signs of L, N and
+  the unit normal rechecked.
+suggested_fix: none
+style_observations: >-
+  All methods are in the IB Geometry schedule. Optional simplification only: starting tangent to the parallel
+  z=1 gives rho>=sqrt2, hence z>=1, directly from Clairaut without the uniqueness theorem. The stored text
+  works on the maximal interval of definition and does not say that the geodesic is defined for all t (true,
+  since the hyperboloid is closed in R^3); this is not needed for the statement made.
+independence: >-
+  none. The rework text was composed in full before any stored file was opened. The command that saved it and
+  the first command that read the unit folder were issued together in one step, so their order rests on
+  that and not on a separate freeze step.

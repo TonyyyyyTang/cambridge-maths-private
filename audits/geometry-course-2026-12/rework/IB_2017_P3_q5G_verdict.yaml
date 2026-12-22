@@ -1,0 +1,15 @@
+id: IB/2017/P3/q5G
+verdict: agree
+transcription: ok
+details: >-
+  Same generators (z- and y-axis rotations, Euler angles stated correctly), same matrices
+  diag(e^{i theta/2}, e^{-i theta/2}) and [[c,-s],[s,c]], and essentially the same argument as the rework.
+  Each step was checked: the reduction to generators, the expansions of P Q-bar and |Q|^2, the sense of the
+  y-rotation, the case r(x,y,z) = (0,0,1), and zeta = infinity with s = 0 and s != 0. All of C_infinity is covered.
+suggested_fix: >-
+  None required. Optional: where Q = 0, add that P != 0 because the matrix is invertible and
+  (w, 1-z) != (0,0), so that g(zeta) = infinity rather than 0/0.
+style_observations: >-
+  Within the schedule. The convention pi(0,0,1) = infinity is used without being stated at the start; a clause
+  would help. The representing matrix is unique only up to sign, which the question does not ask about.
+independence: none

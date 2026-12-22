@@ -1,0 +1,16 @@
+id: IB/2006/P1/q2H
+verdict: agree
+transcription: ok
+details: >-
+  Same definitions, same Gauss-Bonnet statement (area = pi - alpha - beta - gamma, angle 0 at ideal vertices)
+  and same area pi/6 - 1/2 as the rework. Each step was checked: the inner integral 1/sqrt(1-x^2) - 1 and its
+  antiderivative; y=1 is correctly said not to be a geodesic; the triangle with vertices i, e^{i pi/3}, infinity
+  has angles pi/2, pi/3, 0 and area pi/6; the strip y>=1 has area 1/2.
+suggested_fix: >-
+  None required. Optional: "R = T \ S up to a set of measure zero" can read "R = T \ S", since with
+  S = {0<x<1/2, y>=1} the equality is exact.
+style_observations: >-
+  Within the schedule. "Equivalently, by Gauss-Bonnet." is a sentence fragment; "Alternatively, use
+  Gauss-Bonnet." would read better. The second method is a useful check but is not asked for. One clause saying
+  that the metric gives distance as the infimum of the lengths of curves would complete the definition.
+independence: none

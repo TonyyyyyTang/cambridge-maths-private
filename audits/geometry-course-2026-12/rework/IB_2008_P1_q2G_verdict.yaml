@@ -1,0 +1,16 @@
+id: IB/2008/P1/q2G
+verdict: agree
+transcription: ok
+auditor: Claude Opus 5.6 fresh auditor subagent
+date: '2026-12-22'
+solution_sha256: 3c815382877845f5fc42eabea399da2c7c0ace321048056f8f786dc5820bb3f2
+details: >-
+  None. The stored solution proves det(A-I)=0, invariance of the orthogonal plane, the
+  rotation form of the 2x2 block (sign of the second column forced by det B = 1), and
+  A = R_{n2} R_{n1} by an explicit matrix product, with the identity covered. Each step
+  was checked against the blind rework, which uses the same route; the two pairs of
+  mirror planes differ (normals versus lines at angles 0 and theta/2) but both are valid.
+suggested_fix: none
+style_observations: >-
+  Within the IB Geometry schedule; standard notation; no skipped steps.
+independence: none

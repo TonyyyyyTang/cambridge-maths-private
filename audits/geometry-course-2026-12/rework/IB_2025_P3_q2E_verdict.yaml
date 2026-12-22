@@ -1,0 +1,16 @@
+id: IB/2025/P3/q2E
+verdict: agree
+transcription: ok
+details: >-
+  Same definitions, examples and fixed-point argument, with c = 0 and c != 0 both treated and the
+  point at infinity checked. The finite-order part proves diagonalisability over C before excluding
+  trace +-2, and correctly concludes that g is always elliptic, with no such g for n = 2.
+suggested_fix: none
+style_observations: >-
+  The minimal polynomial argument comes from IB Linear Algebra, not the Geometry schedule, but is
+  acceptable and short. A purely geometric alternative is to conjugate parabolic and hyperbolic
+  elements to z -> z+b and z -> kz, which have infinite order. No sketch is asked for.
+independence: >-
+  Before the rework, the git log lines supplied automatically with the session showed the subject of
+  commit 64b70a963, which says the first and blind solves of this unit agreed. It gave no mathematical
+  content for q2E. No file in the unit folder was opened before the rework was frozen.

@@ -1,0 +1,20 @@
+id: IB/2024/P4/q11G
+verdict: agree
+transcription: ok
+details: >-
+  Same results: K>0 for c<|x|<=4, K<0 for 2-a<|x|<c, K=0 on the cylinder and on |x|=c; integral over R equal
+  to -2 pi (1-a); (c) by four right angles and Gauss-Bonnet, as in the rework. The homeomorphism to the sphere,
+  the cap angle cos(theta)=a-1 and the division of R into two discs with four edges are correct. Both figures
+  were inspected: surface.png shows a dumbbell with the four circles at x=+-2+-a correctly placed, right-handed
+  axes and correct hidden lines; projection.png shows the filled region |z|<=f(x), with the sign change
+  of K at the inflection x=+-c strictly inside (2-a,2+a), not at 2+a.
+suggested_fix: none
+style_observations: >-
+  All methods are in the IB Geometry schedule. That f''>0 on (2-a,c) and f increases on the neck is stated
+  without proof, which the question allows in (a). Optional: (b) can be confirmed in one line by
+  K dA = -d(f'/sqrt(1+f'^2)) dphi, and (c) by noting that the acceleration of the circle x=2+a points to
+  (2+a,0,0) while the normal points to (3,0,0).
+independence: >-
+  none. The rework text was composed in full before any stored file was opened. The command that saved it and
+  the first command that read the unit folder were issued together in one step, so their order rests on
+  that and not on a separate freeze step.

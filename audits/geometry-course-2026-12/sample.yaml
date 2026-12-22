@@ -1,0 +1,114 @@
+course: IB/geometry
+population: 122
+strata:
+  sheet:
+    population: 0
+    sampled: 0
+  tripos:
+    population: 122
+    sampled: 25
+seed: 20261222
+method: random.Random(seed).sample per stratum (sheet, then tripos), each ceil(20%),
+  population sorted by id; population = ai-draft units with course or also_courses
+  equal to the course
+sample:
+- id: IB/2014/P4/q15F
+  unit_dir: tripos/IB/2014/P4/q15F
+  packet: packets/IB_2014_P4_q15F.md
+  rework: rework/IB_2014_P4_q15F.md
+- id: IB/2025/P1/q2F
+  unit_dir: tripos/IB/2025/P1/q2F
+  packet: packets/IB_2025_P1_q2F.md
+  rework: rework/IB_2025_P1_q2F.md
+- id: IB/2007/P1/q2A
+  unit_dir: tripos/IB/2007/P1/q2A
+  packet: packets/IB_2007_P1_q2A.md
+  rework: rework/IB_2007_P1_q2A.md
+- id: IB/2004/P1/q3G
+  unit_dir: tripos/IB/2004/P1/q3G
+  packet: packets/IB_2004_P1_q3G.md
+  rework: rework/IB_2004_P1_q3G.md
+- id: IB/2015/P3/q14F
+  unit_dir: tripos/IB/2015/P3/q14F
+  packet: packets/IB_2015_P3_q14F.md
+  rework: rework/IB_2015_P3_q14F.md
+- id: IB/2007/P3/q2A
+  unit_dir: tripos/IB/2007/P3/q2A
+  packet: packets/IB_2007_P3_q2A.md
+  rework: rework/IB_2007_P3_q2A.md
+- id: IB/2014/P3/q14F
+  unit_dir: tripos/IB/2014/P3/q14F
+  packet: packets/IB_2014_P3_q14F.md
+  rework: rework/IB_2014_P3_q14F.md
+- id: IB/2025/P3/q2E
+  unit_dir: tripos/IB/2025/P3/q2E
+  packet: packets/IB_2025_P3_q2E.md
+  rework: rework/IB_2025_P3_q2E.md
+- id: IB/2016/P1/q3F
+  unit_dir: tripos/IB/2016/P1/q3F
+  packet: packets/IB_2016_P1_q3F.md
+  rework: rework/IB_2016_P1_q3F.md
+- id: IB/2006/P1/q2H
+  unit_dir: tripos/IB/2006/P1/q2H
+  packet: packets/IB_2006_P1_q2H.md
+  rework: rework/IB_2006_P1_q2H.md
+- id: IB/2018/P3/q5G
+  unit_dir: tripos/IB/2018/P3/q5G
+  packet: packets/IB_2018_P3_q5G.md
+  rework: rework/IB_2018_P3_q5G.md
+- id: IB/2012/P1/q3G
+  unit_dir: tripos/IB/2012/P1/q3G
+  packet: packets/IB_2012_P1_q3G.md
+  rework: rework/IB_2012_P1_q3G.md
+- id: IB/2004/P3/q15G
+  unit_dir: tripos/IB/2004/P3/q15G
+  packet: packets/IB_2004_P3_q15G.md
+  rework: rework/IB_2004_P3_q15G.md
+- id: IB/2023/P3/q2E
+  unit_dir: tripos/IB/2023/P3/q2E
+  packet: packets/IB_2023_P3_q2E.md
+  rework: rework/IB_2023_P3_q2E.md
+- id: IB/2019/P1/q3E
+  unit_dir: tripos/IB/2019/P1/q3E
+  packet: packets/IB_2019_P1_q3E.md
+  rework: rework/IB_2019_P1_q3E.md
+- id: IB/2006/P3/q12H
+  unit_dir: tripos/IB/2006/P3/q12H
+  packet: packets/IB_2006_P3_q12H.md
+  rework: rework/IB_2006_P3_q12H.md
+- id: IB/2010/P4/q15F
+  unit_dir: tripos/IB/2010/P4/q15F
+  packet: packets/IB_2010_P4_q15F.md
+  rework: rework/IB_2010_P4_q15F.md
+- id: IB/2017/P3/q5G
+  unit_dir: tripos/IB/2017/P3/q5G
+  packet: packets/IB_2017_P3_q5G.md
+  rework: rework/IB_2017_P3_q5G.md
+- id: IB/2022/P1/q2E
+  unit_dir: tripos/IB/2022/P1/q2E
+  packet: packets/IB_2022_P1_q2E.md
+  rework: rework/IB_2022_P1_q2E.md
+- id: IB/2006/P2/q12H
+  unit_dir: tripos/IB/2006/P2/q12H
+  packet: packets/IB_2006_P2_q12H.md
+  rework: rework/IB_2006_P2_q12H.md
+- id: IB/2023/P3/q12E
+  unit_dir: tripos/IB/2023/P3/q12E
+  packet: packets/IB_2023_P3_q12E.md
+  rework: rework/IB_2023_P3_q12E.md
+- id: IB/2024/P4/q11G
+  unit_dir: tripos/IB/2024/P4/q11G
+  packet: packets/IB_2024_P4_q11G.md
+  rework: rework/IB_2024_P4_q11G.md
+- id: IB/2008/P1/q2G
+  unit_dir: tripos/IB/2008/P1/q2G
+  packet: packets/IB_2008_P1_q2G.md
+  rework: rework/IB_2008_P1_q2G.md
+- id: IB/2020/P1/q11E
+  unit_dir: tripos/IB/2020/P1/q11E
+  packet: packets/IB_2020_P1_q11E.md
+  rework: rework/IB_2020_P1_q11E.md
+- id: IB/2025/P2/q11F
+  unit_dir: tripos/IB/2025/P2/q11F
+  packet: packets/IB_2025_P2_q11F.md
+  rework: rework/IB_2025_P2_q11F.md

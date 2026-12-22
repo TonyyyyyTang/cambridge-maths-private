@@ -1,0 +1,17 @@
+id: IB/2004/P3/q15G
+verdict: agree
+transcription: ok
+details: >-
+  Same proof as the rework: both legs are written from the right-angled vertex C in an orthonormal
+  frame C, u, v, and A.B is expanded. The limit c_lambda^2/lambda^2 -> a^2 + b^2 is the same. The
+  explicit bound c_lambda <= (pi/2) lambda sqrt(a^2+b^2) was checked: it uses 1 - cos t <= t^2/2,
+  cos(lambda a) >= 0 and sin s >= 2s/pi on [0, pi/2], and all three hold where they are used. It
+  justifies replacing O(c_lambda^4) by O(lambda^4). The range of lambda for which the triangle
+  exists, and the choice c_lambda in [0, pi], are both stated.
+suggested_fix: none
+style_observations: >-
+  All methods are within the IB Geometry schedule. Optional shortening: the explicit bound can be
+  replaced by continuity of arccos (c_lambda -> 0) together with (1 - cos t)/t^2 -> 1/2.
+independence: >-
+  none. Only the packet and the printed page were read before the rework was frozen. The session's
+  automatic git log lines did not mention this unit.
