@@ -1,0 +1,13 @@
+id: IB/2009/P1/q11E
+verdict: agree
+requested_step_missing: false
+transcription: |
+  ok (compared with 11E on page 6 of the archived 2009 P1.pdf; the print itself says "denominator 2^{-n}")
+details: none
+suggested_fix: none
+rework_errors: none
+style: |
+  State explicitly that u_n <= x <= v_n and v_n - u_n = 2^{-n} -> 0, so the second part applies to the dyadic cells.
+  State that the secant slope over the n-th cell is the sum of the n-1 signs before comparing consecutive cells.
+  The two estimates would read better as displays, and the three parts could be signposted.
+  The comparator's exact rational computation confirmed the step of size 1 and the bound N|h| + 2^{-N}.

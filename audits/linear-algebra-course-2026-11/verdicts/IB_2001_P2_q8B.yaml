@@ -1,0 +1,11 @@
+id: IB/2001/P2/q8B
+verdict: agree
+requested_step_missing: false
+transcription: ok (compared with archived page 4)
+details: none
+suggested_fix: none
+rework_errors: none
+style: |
+  Checked: B_phi(v)(u) = phi(u,v) and its inverse; phi_1(u, alpha v) = (B_1 alpha v)(u) = (B_2 v)(u) = phi_2(u,v) with alpha = B_1^{-1}B_2, in the argument order the question asks for; every equality in the symmetric chain. Random integer matrices of size 2 to 4 confirm alpha = M_1^{-1}M_2 and M_1 alpha = alpha^T M_1 in the symmetric case.
+  Could say explicitly that non-degeneracy means phi(u,v) = 0 for all u forces v = 0, which is exactly ker B_phi = 0.
+  Could recall that the adjoint is the unique alpha^* with phi_1(alpha u,v) = phi_1(u,alpha^* v), so the last identity gives alpha^* = alpha.

@@ -1,0 +1,22 @@
+id: IB/2005/P1/q9C
+verdict: minor
+requested_step_missing: false
+transcription: ok (compared with archived page 5)
+details: |
+  The result and the route are right, and the proof of the dimension formula is complete. In the deduction the one step where the rank of A enters is not stated.
+
+  "For the matrix, take $V$ to be the space of row vectors of length $n$ and $W$ the row span. Each functional on $V$ evaluates a row against a unique column $x$, by its values on coordinate rows. Thus the kernel of the system identifies with $\alpha(W)$ and has a basis of $n-r$ solutions"
+
+  1. The solution never says that dim W = r. The count n - r is exactly n - dim W, so this is the needed input. It is the theorem that row rank equals column rank (immediate only if rank is defined as row rank), and it should at least be quoted.
+  2. "Thus the kernel of the system identifies with alpha(W)" leaves out the reason: a functional vanishes on W exactly when it vanishes on the spanning rows, which is the system Ax = 0. The identification must also be linear for a basis of alpha(W) to give independent solutions.
+  Both points are true and take one line each.
+suggested_fix: |
+  Replace the text from "For the matrix, take $V$" to the end by:
+
+  For the matrix, let $V$ be the space of row vectors of length $n$ and let $W$ be the span of the rows $a_1,\ldots,a_m$ of $A$. Row rank equals column rank, so $\dim W=r$. For a column $x\in\mathbf R^n$ define $f_x\in V^*$ by $f_x(y)=\sum_{j=1}^n y_jx_j$. The map $x\mapsto f_x$ is linear. It is injective, since $f_x$ takes the value $x_j$ on the $j$th coordinate row, and $\dim V^*=n$, so it is an isomorphism $\mathbf R^n\to V^*$.
+
+  A functional vanishes on $W$ exactly when it vanishes on the spanning rows $a_1,\ldots,a_m$. Hence $f_x\in\alpha(W)$ if and only if $\sum_{j=1}^n a_{ij}x_j=0$ for $i=1,\ldots,m$. The isomorphism therefore carries the solution space of the equations onto $\alpha(W)$, and the solution space has dimension $\dim V-\dim W=n-r$. A basis of it consists of $n-r$ linearly independent solutions (the empty set when $r=n$).
+rework_errors: none
+style: |
+  The letters n = dim V and k = dim W are used without being introduced.
+  The first part could name the spanning functionals e^{k+1},...,e^n of alpha(W).

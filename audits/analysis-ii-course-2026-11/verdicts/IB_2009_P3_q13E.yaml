@@ -1,0 +1,40 @@
+id: IB/2009/P3/q13E
+verdict: minor
+requested_step_missing: true
+transcription: ok (compared with page 6 of the archived P3.pdf)
+details: |
+  The question says "State and prove the chain rule". The stored solution never states it. It starts straight on the proof,
+  "If $g$ is differentiable at $f(x)$ with derivative $B$, write $k=f(x+h)-f(x)=Ah+o(\|h\|)=O(\|h\|)$."
+  and ends with
+  "This proves the chain rule for composable finite-dimensional maps."
+  The hypothesis that f is differentiable at x is only carried over from the definition, and the conclusion (g o f is differentiable at x with derivative BA) is left to be read off the display. The requested statement is therefore missing.
+  The proof itself is valid: B applied to o(|h|) is o(|h|), k = O(|h|) turns o(|k|) into o(|h|), and the case k=0 is covered.
+  The second part is correct and complete. At the origin |g_1| <= |x^2-y^2| <= x^2+y^2 and |g_2| <= x^2+y^2 give derivative 0. On a diagonal with a != 0 the quotient is (2a+h)sin(1/(2ah+h^2)), and the two sequences give the limits 2a and -2a. Checked numerically for a=1.3 and a=-0.7: 2.600003, -2.600003 and -1.400006, 1.400006.
+suggested_fix: |
+  Replace the first paragraph of solution.tex by:
+
+  A function $f:\mathbb R^n\to\mathbb R^m$ is differentiable at $x$ if there is a linear map $A:\mathbb R^n\to\mathbb R^m$ with $f(x+h)=f(x)+Ah+o(\|h\|)$ as $h\to0$. This $A$ is unique, and is the derivative $Df(x)$.
+
+  \textbf{Chain rule.} Let $f:\mathbb R^n\to\mathbb R^m$ be differentiable at $x$ and let $g:\mathbb R^m\to\mathbb R^p$ be differentiable at $f(x)$. Then $g\circ f$ is differentiable at $x$, and
+  \[
+  D(g\circ f)(x)=Dg(f(x))\,Df(x).
+  \]
+
+  \emph{Proof.} Write $A=Df(x)$ and $B=Dg(f(x))$. Then
+  \[
+  f(x+h)=f(x)+Ah+\|h\|\,\alpha(h),\qquad g(f(x)+k)=g(f(x))+Bk+\|k\|\,\beta(k),
+  \]
+  where $\alpha(h)\to0$ as $h\to0$, $\beta(k)\to0$ as $k\to0$, and we set $\beta(0)=0$. Put $k=f(x+h)-f(x)=Ah+\|h\|\,\alpha(h)$. Then
+  \[
+  g(f(x+h))-g(f(x))-BAh=\|h\|\,B\alpha(h)+\|k\|\,\beta(k).
+  \]
+  Since $\|k\|\le(\|A\|+\|\alpha(h)\|)\|h\|$, the norm of the right-hand side divided by $\|h\|$ is at most
+  \[
+  \|B\|\,\|\alpha(h)\|+(\|A\|+\|\alpha(h)\|)\,\|\beta(k)\|.
+  \]
+  As $h\to0$ we have $\alpha(h)\to0$ and $k\to0$, so $\beta(k)\to0$; this includes any $h$ with $k=0$, because $\beta(0)=0$. The bound therefore tends to $0$. As $BA$ is linear, it is the derivative of $g\circ f$ at $x$.
+rework_errors: none
+style: |
+  - "Both functions are smooth where their sine denominator is nonzero" could name the chain rule just proved, applied to u sin(1/u) and x^2-y^2 or x^2+y^2.
+  - The final sets would read better displayed, one for each function.
+  - "Choose successive positive values" could say "of 2ah+h^2" and note that the corresponding h tend to 0.

@@ -1,0 +1,30 @@
+id: IB/2012/P1/q18D
+verdict: minor
+requested_step_missing: true
+transcription: ok (compared with the rendered print, 2012 P1-full.pdf p.10)
+details: |
+  The determination of a is correct and complete: D = 1-z/2+a^2z^2, R = N/D and |D|^2-|N|^2 = -2 Re z (1+a^2|z|^2) were all rederived and checked symbolically, and all real a give A-stability.
+
+  The defect is in the requested definitions. The stored text reads:
+  "For a one-step method the linear stability domain consists of $z$ where the step exists and its amplification factor $R(z)$ satisfies $|R(z)|\le1$, giving bounded iterates. A-stability requires the entire left half-plane; the strict decay convention uses $|R|<1$ for $\operatorname{Re}z<0$."
+  1. The question asks for the definition "for a numerical method". The stored one covers only one-step methods and is phrased through an amplification factor R, so it says nothing for, e.g., multistep methods. The definition in terms of the behaviour of y_n on the test equation is missing.
+  2. It uses |R| <= 1 (bounded iterates), then mentions a different "strict decay convention", and never fixes one definition of A-stability; "the entire left half-plane" does not say open or closed. The usual course definition is y_n -> 0. The bounded convention is also found in the literature, and the final answer is the same under either, so this does not affect the result.
+suggested_fix: |
+  Replace the first paragraph by:
+
+  Apply the method with constant step $h>0$ to the test equation $y'=\lambda y$, $y(0)=1$, where $\lambda\in\mathbb C$. The linear stability domain of the method is
+  \[
+   \mathcal D=\{h\lambda\in\mathbb C:\ y_n\to0\text{ as }n\to\infty\}.
+  \]
+  The method is A-stable if $\{z\in\mathbb C:\operatorname{Re}z<0\}\subseteq\mathcal D$, that is, if $y_n\to0$ for every $h>0$ whenever $\operatorname{Re}\lambda<0$.
+
+  Put $z=h\lambda$. For the given method we shall find $y_{n+1}=R(z)y_n$, so $y_n=R(z)^n$, and $z\in\mathcal D$ exactly when the stage equations are uniquely solvable and $|R(z)|<1$.
+
+  Replace the final paragraph (from "This is positive in the open left half-plane") by:
+
+  Since $a$ is real, $1+a^2|z|^2>0$. If $\operatorname{Re}z<0$, then $|D|^2>|N|^2\ge0$, so $D(z)\ne0$ and $|R(z)|<1$. Hence the open left half-plane lies in $\mathcal D$, and the method is A-stable for every real $a$, including $a=0$.
+rework_errors: none
+style: |
+  - The step from the matrix form to R = N/D is one line; it helps to say that the entries of adj(I-zM) sum to 2, so R = 1+z/D.
+  - The identity for |D|^2-|N|^2 is clearer with P = 1+a^2z^2, N = P+z/2, D = P-z/2.
+  - The imaginary-axis remark is correct but is needed only under the bounded-iterates convention.

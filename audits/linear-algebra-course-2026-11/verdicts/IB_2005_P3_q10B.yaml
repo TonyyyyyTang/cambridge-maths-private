@@ -1,0 +1,12 @@
+id: IB/2005/P3/q10B
+verdict: agree
+requested_step_missing: false
+transcription: ok (compared with archived page 5)
+details: none
+suggested_fix: none
+rework_errors: none
+style: |
+  Checked: the product-rule identity; ABy = y; the induction step A B^{i+1}y = B(i B^{i-1}y) + B^i y = (i+1)B^i y; the case i = 0 (covered by Ay = 0); A^n B^n y = n! y and A^n B^i y = 0 for i < n. Also checked by SymPy in the model A = d/dx + 2x, y = exp(-x^2), for i up to 7.
+  The first sentence would read better if it named the maps: (ABf)(x) - (BAf)(x) = (xf)' - xf' = f.
+  Displaying A^n B^i y = 0 for i < n and A^n B^n y = n! y would be clearer than "Lower terms are killed after reaching a multiple of y".
+  "Inductively" could show the use of the hypothesis B(i B^{i-1}y) = i B^i y.

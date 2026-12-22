@@ -1,0 +1,13 @@
+id: IB/2026/P3/q9G
+verdict: agree
+requested_step_missing: false
+transcription: ok (compared with archived page 6)
+details: none
+suggested_fix: none
+rework_errors: none
+style: |
+  Checked: definitions of V*, dual basis and adjoint; linearity, injectivity and the dimension count for phi and psi; existence, linearity and uniqueness of T*; the inner product built from an eigenbasis; invariance of the orthogonal complement and V = W + W^perp (direct). The constructions were also tested exactly on 20 random integer examples in dimensions 2 to 4.
+  Borderline point, judged terse but complete: in (b)(i) "It is an inner product" is stated without a reason. The formula is the usual dot product in coordinates, so nothing is in doubt, but as the existence of the inner product is what is asked, one more sentence is worth adding: "It is bilinear and symmetric, and $\langle x,x\rangle=\sum_i x_i^2>0$ unless $x=0$."
+  (a)(i) could say why f = sum f(v_j) v^j: both sides agree on each v_i, and evaluating at v_i gives uniqueness.
+  (a)(iii) "The adjoint satisfies ..." would be clearer as "The adjoint is the linear map T* : V -> V with ...".
+  (a)(ii) dim V** = dim V is (a)(i)'s dimension count applied twice; saying so would help.

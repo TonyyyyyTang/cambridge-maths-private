@@ -1,0 +1,14 @@
+id: IB/2005/P1/q18D
+verdict: agree
+requested_step_missing: false
+transcription: ok (compared with P1.pdf p.8)
+details: none
+suggested_fix: none
+rework_errors: none
+style: |
+  The five definitions could carry their labels (i)-(v), and the type II error could also be described in
+  words (not rejecting H_0 when H_1 is true). The best test could be displayed as "reject iff
+  |X| < sqrt(-2 log(1-alpha))", with the power written directly in alpha, and "since the ratio is
+  decreasing in |x|" added before "so reject for |X|<c".
+  Comparator check: size and power formulas confirmed by quadrature at alpha = 0.05, 0.3, 0.9; numerical
+  minimisation of the error sum gives c = 0.79788 = sqrt(2/pi) and size 0.27262 = 1 - e^{-1/pi}.

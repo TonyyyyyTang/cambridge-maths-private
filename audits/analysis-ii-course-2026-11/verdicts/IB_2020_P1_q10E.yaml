@@ -1,0 +1,11 @@
+id: IB/2020/P1/q10E
+verdict: agree
+requested_step_missing: false
+transcription: ok (compared with page 4 of the archived P1.pdf)
+details: none
+suggested_fix: none
+rework_errors: none
+style: |
+  - The proof of the local inverse uses "Choose a closed ball ... where $\|I-f'(x)\|\leq1/2$"; it could say that this is possible by continuity of f' at 0.
+  - The letter h is used for both the increment and the map x-f(x), and a is used for a radius.
+  - The last paragraph (no continuous global right inverse) goes beyond the question. It is correct: q(B) commutes with B, so q(B(t)) is diagonal, and a continuous first entry s(t) would have to take the values -1 and 2 at the same t=1. The word "Remark" would separate it from the required answer.

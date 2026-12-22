@@ -1,0 +1,13 @@
+id: IB/2021/P1/q18H
+verdict: agree
+requested_step_missing: false
+transcription: ok (compared with P1.pdf p.12)
+details: none
+suggested_fix: none
+rework_errors: none
+style: |
+  In (c) the statement and the short proof run together; separating them, and saying k >= 0 in the statement, would
+  help. In (d) the final region could be displayed as -sum log X_i <= c_alpha, with P(Gamma(n,1) <= c_alpha) = alpha.
+  Comparator check: the moment generating function, the survival function, the likelihood ratios and the direction of
+  rejection were rederived; simulation with n = 5, alpha = 0.05 gives size 0.050 and power agreeing with
+  F_{Gamma(n,1)}((1 + theta) c_alpha) at theta = 1 and 2.5.

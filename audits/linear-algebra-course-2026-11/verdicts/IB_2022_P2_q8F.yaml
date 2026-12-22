@@ -1,0 +1,17 @@
+# Rework read from /private/tmp/claude-501/s/414391246632/scratchpad/killed/ (absent from ../rework/ at comparison time, 2026-12-22).
+id: IB/2022/P2/q8F
+verdict: minor
+requested_step_missing: false
+transcription: ok (question.tex compared with P2.pdf page 4)
+details: |
+  Last part, first sentence: "For the last part there are both positive and negative basis directions in the normal form."
+  This is true, but it is asserted with no reason, and the hypotheses q(v_1)>0 and q(v_2)<0 are never mentioned. It is the only place where they are needed: the list uses e_1 and h_1, so it requires p>=1 and m>=1. The missing reason is one line: if p=0 the normal form gives q<=0 everywhere, contradicting q(v_1)>0; if m=0 it gives q>=0 everywhere, contradicting q(v_2)<0.
+  Everything else in the solution was checked and is correct, including the zero-product argument, r+|sigma|=2max(p,m), both directions of the factorisation criterion, and the isotropy, spanning and count of the final list.
+suggested_fix: |
+  For the last part, take a basis as in Sylvester's law. If $p=0$, then $q(v)\le0$ for every $v\in V$, contradicting $q(v_1)>0$. If $m=0$, then $q(v)\ge0$ for every $v\in V$, contradicting $q(v_2)<0$. So $p\ge1$ and $m\ge1$. Name orthogonal unit-sign vectors $e_1,\ldots,e_p$ and $h_1,\ldots,h_m$ of positive and negative sign. An isotropic list consists of $e_1+h_1$, $e_1-h_1$, all $e_j+h_1$ for $2\le j\le p$, all $e_1+h_j$ for $2\le j\le m$, and a basis of the radical. Every listed vector has zero quadratic value. The first two recover $e_1,h_1$, after which subtraction recovers all remaining basis directions. Thus the list spans and its length is $\dim V$, so it is a basis.
+rework_errors: none
+style: |
+  - The vector space operations on V^* (pointwise) are not mentioned in the definition.
+  - The link between q and its symmetric bilinear form is left implicit.
+  - "Unit-sign vectors" is not standard; say phi(e_i,e_i)=1 and phi(h_j,h_j)=-1.
+  - The conclusion r+|sigma|<=2 is left as the equivalent p,m<=1; one closing clause would help.

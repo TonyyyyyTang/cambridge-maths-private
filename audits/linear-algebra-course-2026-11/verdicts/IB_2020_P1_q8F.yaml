@@ -1,0 +1,12 @@
+id: IB/2020/P1/q8F
+verdict: agree
+requested_step_missing: false
+transcription: ok (compared with archived page 4)
+details: none
+suggested_fix: none
+rework_errors: none
+style: |
+  Checked: both directions of rank n iff det nonzero, invertibility of I + E_ij in both cases, extraction of a basis from the spanning set {I, I + E_ij}, the count of at least n-1 zeros, the row reduction and the determinant (-1)^{n-1}. Exhaustive search for n <= 4 gives c_n = n^2-n+1; the example was checked for n <= 7 and the spanning claim for n <= 4.
+  Could write det(AB) = det A det B in full, since the question asks for preliminary results to be stated accurately.
+  Could state the number of ones in the example, n^2-(n-1), explicitly, and answer "yes" at the start of the basis part.
+  The rework's explicit basis {I + E_ij} is a neat alternative to extracting one from a spanning set.

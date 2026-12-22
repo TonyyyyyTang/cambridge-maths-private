@@ -1,0 +1,11 @@
+id: IB/2001/P4/q6C
+verdict: agree
+requested_step_missing: false
+transcription: ok (compared with archived page 3)
+details: none
+suggested_fix: none
+rework_errors: none
+style: |
+  Checked by hand and with SymPy: the characteristic polynomial, all four column identities, det P = 1, P^{-1} M P = J, (M-I)^2 (M-2I) = 0 and (M-I)(M-2I) != 0.
+  The solution does not say in words that v_1, v_2, v_3, v_4 (in this order) is the requested basis and that they are the columns of P; one sentence would help.
+  "The largest Jordan block sizes at one and two are two and one" is hard to read; "the largest block has size 2 for eigenvalue 1 and size 1 for eigenvalue 2" is clearer.

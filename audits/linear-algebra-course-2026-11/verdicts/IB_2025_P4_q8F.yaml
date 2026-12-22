@@ -1,0 +1,55 @@
+id: IB/2025/P4/q8F
+verdict: minor
+requested_step_missing: true
+transcription: ok (compared with archived page 4)
+details: |
+  Every result is right and no step is false. The proof of the law, the isotropic subspace bound and the formula for (l^2,s^2) are valid. The gaps are in things the question asks to be stated or deduced.
+
+  1. The question says "State and prove Sylvester's law of inertia". The solution never states the law. It runs from the diagonalization lemma into the proof and then says "Thus $p$ is intrinsic. Applying the argument to $-B$ shows $q$ is intrinsic, and $r=\dim V-p-q$. This is Sylvester's law of inertia." The reader must assemble the statement (any two diagonal bases with entries 1,-1,0 give the same p and q) from the end of the proof, and "intrinsic" is not explained. The proof also leaves unsaid that B is positive definite on the positive coordinate subspace, which is what makes p the maximal dimension.
+
+  2. "Symmetrizing gives the symmetric bilinear form $B(u,v)=(A(u,v)+A(v,u))/2$." The property that makes B the form associated to Q, namely B(v,v)=Q(v), is never stated, although the question asks what the associated form is and the polarization formula in the next sentence depends on it.
+
+  3. "By diagonalization each positive semi-definite form is a sum of squares of real linear forms." Diagonalization alone gives a sum of squares minus a sum of squares. The hypothesis is used to exclude the entries -1, and this is not said. It is the only place where semi-definiteness of f and g enters the deduction.
+
+  4. "If $l\ne0$ it has rank one, signature one and inertia $(1,0,n-1)$". The signature is asserted; one clause is needed (l^2 is non-negative and has rank 1, so q=0 and p=1).
+suggested_fix: |
+  Replace the first two paragraphs by the following.
+
+  By definition $Q(v)=\psi(v,v)$ for some bilinear form $\psi$ on $V$. The symmetric bilinear form associated to $Q$ is the symmetric bilinear form $B$ with $B(v,v)=Q(v)$ for all $v\in V$. It exists, because
+  \[
+  B(u,v)=\tfrac12\bigl(\psi(u,v)+\psi(v,u)\bigr)
+  \]
+  is bilinear and symmetric and satisfies $B(v,v)=\psi(v,v)=Q(v)$. It is unique, because expanding $Q(u+v)=B(u+v,u+v)$ gives the polarization identity
+  \[
+  B(u,v)=\tfrac12\bigl(Q(u+v)-Q(u)-Q(v)\bigr).
+  \]
+  A symmetric bilinear form $B$ is positive semi-definite if $B(v,v)\ge0$ for every $v\in V$, and positive definite if $B(v,v)>0$ for every $v\ne0$.
+
+  \textbf{Auxiliary result.} Let $B$ be a symmetric bilinear form on a real vector space $V$ of finite dimension $m$. Then $V$ has a basis in which the matrix of $B$ is diagonal with every diagonal entry equal to $1$, $-1$ or $0$.
+
+  We use induction on $m$. If $B=0$, any basis will do. Otherwise polarization gives $v$ with $B(v,v)\ne0$. Let $W=\{w\in V:B(v,w)=0\}$. For every $w\in V$ the vector $w-\frac{B(w,v)}{B(v,v)}v$ lies in $W$, and $v\notin W$, so $V$ is the direct sum of the line spanned by $v$ and $W$. By induction $W$ has a basis in which $B$ is diagonal. Adjoin $v$, and divide $v$ by $|B(v,v)|^{1/2}$.
+
+  \textbf{Sylvester's law of inertia.} Let $B$ be a symmetric bilinear form on a finite-dimensional real vector space $V$. Suppose that in one basis $B$ has a diagonal matrix with $p$ entries $1$, $q$ entries $-1$ and all other entries $0$, and that in another basis it has a diagonal matrix with $p'$ entries $1$, $q'$ entries $-1$ and all other entries $0$. Then $p=p'$ and $q=q'$.
+
+  To prove this, we show that $p$ is the largest dimension of a subspace of $V$ on which $B$ is positive definite. This number does not depend on a basis, so it follows that $p=p'$. Let $P$ be the span of the basis vectors with entry $1$, and let $N$ be the span of the remaining basis vectors. A vector of $P$ with coordinates $x_1,\ldots,x_p$ satisfies $B(v,v)=x_1^2+\cdots+x_p^2$, so $B$ is positive definite on $P$, which has dimension $p$. On $N$ we have $B(v,v)\le0$. If $U$ is a subspace with $\dim U>p$, then $\dim U+\dim N>\dim V$, so $U\cap N$ contains some $v\ne0$. Since $B(v,v)\le0$, the form is not positive definite on $U$. This proves the claim. Applying it to $-B$ gives $q=q'$.
+
+  The rank of $B$ is $p+q$, and its signature is $p-q$.
+
+  In the fourth paragraph, replace the sentence "If $l\ne0$ it has rank one, signature one and inertia $(1,0,n-1)$; for $l=0$ rank and signature are zero." by the following.
+
+  If $l\ne0$, this matrix has rank one, so $p+q=1$. Since $l^2(x)\ge0$ for all $x$, no entry $-1$ can occur, so $p=1$ and $q=0$, and the signature is one. If $l=0$, the rank and signature are both zero.
+
+  Replace the last paragraph by the following.
+
+  Let $f$ and $g$ be positive semi-definite. Diagonalize $f$ as above, and let $l_1,\ldots,l_n$ be the coordinate functions of the basis, which are linear functions of $x$. An entry $-1$ would make $f$ equal to $-1$ at the corresponding basis vector, which is impossible. Hence, after numbering the entries $1$ first, $f=\sum_{\alpha=1}^{p}l_\alpha^2$. In the same way $g=\sum_{\beta=1}^{r}s_\beta^2$ with each $s_\beta$ linear. The coefficients $a_{ij}b_{ij}$ of $(f,g)$ are linear in the symmetric matrix $(a_{ij})$ and in the symmetric matrix $(b_{ij})$, so
+  \[
+  (f,g)=\sum_{\alpha=1}^{p}\sum_{\beta=1}^{r}(l_\alpha^2,s_\beta^2).
+  \]
+  Each term on the right is the square of a real linear function, so it is non-negative for every $x$. Therefore $(f,g)(x)\ge0$ for every $x$, and $(f,g)$ is positive semi-definite. Here the coefficient matrices must be the symmetric ones: writing $(x_1+x_2)^2$ as $x_1^2+2x_1x_2+x_2^2$ with $a_{12}=2$ and $a_{21}=0$, and using it for both $f$ and $g$, would give $x_1^2+4x_1x_2+x_2^2$, which is negative at $(1,-1)$.
+rework_errors: none
+style: |
+  The letter A is used for a bilinear form, close to the coefficients a_ij used later.
+  The isotropic part ends at k <= 2n-k; add "so k <= n".
+  An example such as l=x_1, s=x_2 would show how (l^2,s^2) can vanish with l and s both non-zero.
+  The closing remark on skew-symmetric matrices is correct but indirect; a two-variable example is clearer.
+  "Inertia (1,0,n-1)" is used without definition.

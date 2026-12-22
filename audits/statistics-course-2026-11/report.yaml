@@ -1,0 +1,732 @@
+scope: IB Statistics, all ai-draft units on 2026-11-27 (131)
+date: '2026-12-22'
+auditor: 'Claude Opus 5.6 subagents (desktop session), cross-model to the Codex (GPT) solver: one fresh agent per
+  three or four questions for the blind rework, a different fresh agent for the comparison; reviewed by the coordinating
+  Claude Opus 5.6 session'
+seed: 20261209
+selector: random.Random(seed).sample per stratum (sheet, then tripos), each ceil(20%), population sorted by id;
+  population = ai-draft units with course or also_courses equal to the course
+population: 131
+sample_size: 27
+sample_fraction: 0.2061
+strata:
+  sheet:
+    population: 0
+    sampled: 0
+  tripos:
+    population: 131
+    sampled: 27
+standard: Correctness round agreed with the user on 2026-12-22. Notation, spelling, labels and length do not lower
+  a verdict. A step the question explicitly asks for that is only asserted, narrated or missing is at least minor
+  and sets requested_step_missing.
+independence: 'Blind agents saw only the packets, the archived pages and packet-listed figures; comparators started
+  after the rework was frozen. Exposure reported: none.'
+verdict_counts:
+  agree: 23
+  minor: 4
+  substantive: 0
+  transcription: 0
+  unsure: 0
+substantive_error_rate: 0/27
+minor_error_rate: 4/27
+transcription_error_rate: 0/27
+unsure_rate: 0/27
+requested_step_missing_rate: 4/27
+full_course_review_triggered: false
+check_scripts: 27/27 pass when re-run by the coordinating session
+repairs: pending
+results:
+- id: IB/2015/P1/q19H
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok. Compared with P1.pdf page 11 (rendered); wording, mass function, accents and hint agree.
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: 'Checked: definition, criterion, Rao-Blackwell (statistic by sufficiency, tower law, conditional variance
+    formula,
+
+    equality case), E(X_1|T)=T/n by exchangeability, both variances and E(T|X_1)=X_1+(n-1)m theta; exact enumeration
+
+    for m=n=3 agrees. E X_1 = m theta is quoted as the standard binomial mean, which is acceptable; one line of
+
+    derivation would be friendlier. Could write explicitly theta-hat = E(X_1/m | T), state the variance ratio 1/n
+    in
+
+    words, and say directly that X_1 is not sufficient. The remark on convex loss is extra.'
+  rework: rework/IB_2015_P1_q19H.md
+  check: rework/IB_2015_P1_q19H_check.py
+- id: IB/2019/P2/q8H
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok. Compared with P2.pdf page 5 (rendered); wording and the beta density hint agree.
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: 'Checked: Beta(H+1,n-H+1), loss (a-theta)^2, posterior risk = posterior variance + (a - posterior mean)^2,
+    estimate
+
+    (H+1)/(n+2), sampling mean (n theta+1)/(n+2) and prior average 1/2; exact symbolic check for n=1 and n=4 agrees.
+
+    Part labels (a)-(c) are missing, and the posterior density and the expansion about the posterior mean would
+    read
+
+    better as displayed formulas.'
+  rework: rework/IB_2019_P2_q8H.md
+  check: rework/IB_2019_P2_q8H_check.py
+- id: IB/2022/P1/q6H
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with P1.pdf p.3)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: 'The Rao-Blackwell statement is spread over three sentences; one statement with the mean squared error
+
+    inequality and its equality case would be clearer. The final estimator is given as a function of t
+
+    and could be restated in terms of T. The uniqueness remark for n = 1 is correct but goes beyond the question.
+
+    Comparator check: conditional probabilities confirmed by exact enumeration for n = 2,...,5 and t = 0,...,7;
+
+    unbiasedness and the strict variance reduction confirmed numerically for p = 0.1, 0.5, 0.9.'
+  rework: rework/IB_2022_P1_q6H.md
+  check: rework/IB_2022_P1_q6H_check.py
+- id: IB/2014/P2/q8H
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with P2.pdf p.5)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: '"Do not reject H_0" could be said outright, and the report could add that this does not establish that
+
+    the two procedures are equally effective.
+
+    Comparator check: scipy gives X^2 = 1.46104 (= 225/154) on 1 df, p = 0.22676, expected counts 28 and 22.'
+  rework: rework/IB_2014_P2_q8H.md
+  check: rework/IB_2014_P2_q8H_check.py
+- id: IB/2016/P3/q20H
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with P3.pdf p.11)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: 'The Bayes estimator is given only as a/b; it would be clearer to write (k + S)/(lambda + n), and likewise
+    the
+
+    predictive probability as ((lambda + n)/(lambda + n + 1))^{k + S}. "Equivalently" for the Wald interval means
+
+    equivalent to first order, not identical. The variance theta used in the central limit theorem could be stated.
+
+    Comparator check: the interval endpoints match the roots of theta^2 - (2 xbar + z^2/n) theta + xbar^2 = 0; exact
+
+    Poisson coverage of both intervals is 0.948 to 0.950 at (theta, n) = (2, 400) and (0.7, 1000); the posterior
+    mean
+
+    and the predictive probability match numerical integration.'
+  rework: rework/IB_2016_P3_q20H.md
+  check: rework/IB_2016_P3_q20H_check.py
+- id: IB/2026/P1/q17H
+  verdict: agree
+  requested_step_missing: false
+  transcription: 'ok. Compared with P1.pdf page 14 (rendered); all six parts, norms, inequalities and hint agree.
+    Hats are wide in
+
+    question.tex and narrow in print (cosmetic).'
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: 'Checked: MLE with divisor n; F statistic and degrees of freedom; R=(I-P_0)epsilon; variance
+
+    ||(I-P_0)X_{1j}||^2/n <= 1 with the zero case separate; passage from > to >= at a positive threshold; union
+    bound
+
+    uniform in beta_0; scale cancellation and ||R||>0 a.s. for n>p_0. Simulation agrees for (ii), (v) and (vi).
+
+    Part (v) rightly keeps the normalisation ||X_{1j}||=sqrt n, without which the claim is false.
+
+    Part (iii) could say explicitly that epsilon/sigma ~ N_n(0,I) and that P_0 is the matrix defined in (i).
+
+    Part (vi) could add that H_0 is rejected for large values (not explicitly requested).'
+  rework: rework/IB_2026_P1_q17H.md
+  check: rework/IB_2026_P1_q17H_check.py
+- id: IB/2016/P1/q19H
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with P1.pdf p.10)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: '(a) The criterion would read better as an explicit "T is sufficient if and only if ...". In the
+
+    converse, the cancelled factor g_theta(t) (positive on a fibre of positive probability) could be shown.
+
+    (b) The Rao-Blackwell statement and its proof are run together; a separate statement followed by
+
+    "Proof" would be clearer.
+
+    (c) "Both M and the given pair T are sufficient" could name its reason: the displayed likelihood is a
+
+    function of theta and M, and M = max(-min X_i, max X_i) is a function of T, so the factorisation
+
+    criterion applies with h = 1. Both facts are already displayed, so this is not a gap. The conclusion
+
+    "T is not minimally sufficient" could be stated outright instead of ending on "a contradiction".
+
+    Comparator check: in 10^5 simulated samples with n = 3, max|X_i| = max(-min, max) always, and the
+
+    pair never equalled its reflected pair.'
+  rework: rework/IB_2016_P1_q19H.md
+  check: rework/IB_2016_P1_q19H_check.py
+- id: IB/2020/P1/q19H
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with P1.pdf p.11)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: '(b) The non-sufficiency of the mean is correct but dense: "with different ranges of maxima" means
+
+    that the maximum is near s/n on one neighbourhood and near s - (n-1) epsilon on the other. The
+
+    blind rework''s argument (comparing theta = 1 with theta = 2) is shorter. The factorisation
+
+    criterion is used by name without being written out.
+
+    (d) The survival probability could be derived in one line, P(V <= 1 - t/n) = (1 - t/n)^n, and
+
+    "for fixed t > 0 take n > t, then use the hint" added.
+
+    Comparator check: the MSE identity is exact in sympy. For n = 20, alpha = 0.1, theta = 1.7 the
+
+    simulated coverage is 0.9127 (exact 0.9134) and the mean length 0.21064 (formula 0.21065).
+
+    Conditional on the sum, the maximum has a non-degenerate law for n = 2 and n = 5.'
+  rework: rework/IB_2020_P1_q19H.md
+  check: rework/IB_2020_P1_q19H_check.py
+- id: IB/2008/P3/q8H
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with P3.pdf p.4)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: 'The answer could be displayed as n >= (3.92 sigma/epsilon)^2 = 15.37 sigma^2/epsilon^2, with the number
+
+    substituted. In the necessity argument the limit v -> sigma^2/n and the resulting inequality
+
+    0.95 <= 2 Phi(epsilon sqrt(n)/(2 sigma)) - 1 could be written out.
+
+    Comparator check: the posterior variance, the symmetric-interval bound and its limit were rederived; the bound
+
+    computed with a very flat prior passes 0.95 exactly at the stated ceiling (epsilon/sigma = 0.3 and 1).'
+  rework: rework/IB_2008_P3_q8H.md
+  check: rework/IB_2008_P3_q8H_check.py
+- id: IB/2017/P4/q19H
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with P4.pdf p.10)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: 'Part (a) treats randomised tests and existence of the threshold, which is more general than the
+
+    lectured lemma; the statement and the construction are interleaved, so a separate statement
+
+    followed by "Proof" would be easier to read. In (b) the rule "reject H_0 iff X > 1-alpha" and the
+
+    threshold k = 2(1-alpha) could be stated explicitly.
+
+    Comparator check: the lemma''s test (with ties and with f_0 = 0 regions) matched the linear-programming
+
+    optimum on up to 300 random discrete pairs; the test in (b) matched the optimum on a 1000-cell grid for
+
+    theta = 0.1, 0.6, 1 and alpha = 0.05, 0.3, 0.8; the power formula was confirmed in SymPy.'
+  rework: rework/IB_2017_P4_q19H.md
+  check: rework/IB_2017_P4_q19H_check.py
+- id: IB/2021/P1/q18H
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with P1.pdf p.12)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: 'In (c) the statement and the short proof run together; separating them, and saying k >= 0 in the statement,
+    would
+
+    help. In (d) the final region could be displayed as -sum log X_i <= c_alpha, with P(Gamma(n,1) <= c_alpha) =
+    alpha.
+
+    Comparator check: the moment generating function, the survival function, the likelihood ratios and the direction
+    of
+
+    rejection were rederived; simulation with n = 5, alpha = 0.05 gives size 0.050 and power agreeing with
+
+    F_{Gamma(n,1)}((1 + theta) c_alpha) at theta = 1 and 2.5.'
+  rework: rework/IB_2021_P1_q18H.md
+  check: rework/IB_2021_P1_q18H_check.py
+- id: IB/2001/P2/q3D
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with P2.pdf p.2, including the bold "single")
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: 'Single dense paragraph; the support theta >= x of the posterior is given by "there" and
+
+    could be written beside the density. No mathematical change needed.
+
+    Comparator check: normaliser e^{-x}, posterior mean x+1 and variance 1 recomputed in SymPy.'
+  rework: rework/IB_2001_P2_q3D.md
+  check: rework/IB_2001_P2_q3D_check.py
+- id: IB/2025/P2/q6H
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with P2.pdf p.3)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: 'In (b) it could be said that k/b is the posterior mean of the gamma law, and the result written as
+
+    (m+1)/(lambda+X). The gamma mean and moment generating function are quoted as standard facts, which is
+
+    acceptable. In (c) "the summands are equal" relies on their product being constant in a; this could be said.
+
+    Comparator check: posterior mean and the cosh-loss minimiser confirmed by quadrature and numerical
+
+    minimisation at (m,lambda,x,r) = (2.5,1.3,0.7,1.1) and (1,2,0,1.9).'
+  rework: rework/IB_2025_P2_q6H.md
+  check: rework/IB_2025_P2_q6H_check.py
+- id: IB/2006/P1/q7C
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with P1.pdf p.3)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: 'Very compressed: one paragraph with no displayed formulas. Displaying the posterior
+
+    N((n Xbar + tau mu)/(n + tau), 1/(n + tau)) and the final hat-theta_B = (n Xbar + tau mu)/(n + tau)
+
+    would make the answer easier to find.
+
+    Comparator check: the log posterior minus -(n + tau)(theta - m)^2/2 has zero theta-derivative
+
+    symbolically, with m the stated mean.'
+  rework: rework/IB_2006_P1_q7C.md
+  check: rework/IB_2006_P1_q7C_check.py
+- id: IB/2022/P2/q6H
+  verdict: minor
+  requested_step_missing: true
+  transcription: ok (compared with P2.pdf p.3; the indicator is printed with the strict inequality)
+  details: |
+    Part (a) asks to "show that the maximum likelihood estimator coincides with one of the samples". The stored
+    solution correctly proves that with the strict indicator the supremum is not attained, but then the requested
+    result is only narrated:
+      "The supremum is the largest right-hand limit at one of the order statistics, attained as a limit from above."
+      "If the indicator were $1_{\{x\le\theta\}}$, ... the right-hand value would be assigned to the sample point and
+      a maximum could be chosen there."
+    The likelihood is never evaluated at or near the order statistics, the estimator is never identified (which
+    sample it is), and it is not shown that under the version with x <= theta a maximiser exists and must be a
+    sample point; "could be chosen there" is weaker than what is true, since every maximiser is a sample point.
+    "attained as a limit from above" also sits badly with the preceding "There is no maximizer".
+    All statements made are true. Part (b) is correct and complete.
+  suggested_fix: |
+    (a) Write $N(\theta)=\#\{i:X_i<\theta\}$. Each factor of the likelihood is $\frac12(1+1/\theta)$ if $X_i<\theta$ and $\frac12$ otherwise, so by independence
+    \[
+     L(\theta)=2^{-n}\left(1+\frac1\theta\right)^{N(\theta)},\qquad 0<\theta<1 .
+    \]
+    With probability one the samples are distinct and lie in $(0,1)$. Order them as $X_{(1)}<\cdots<X_{(n)}$ and put $X_{(n+1)}=1$.
+
+    If $\theta\le X_{(1)}$ then $N(\theta)=0$ and $L(\theta)=2^{-n}$. If $X_{(k)}<\theta\le X_{(k+1)}$ with $k\ge1$ (and $\theta<1$), then $N(\theta)=k$, so $L(\theta)=2^{-n}(1+1/\theta)^k$. This is strictly decreasing in $\theta$, so on this interval
+    \[
+     L(\theta)<L_k,\qquad L_k=\lim_{\theta\downarrow X_{(k)}}L(\theta)=2^{-n}\left(1+\frac1{X_{(k)}}\right)^k .
+    \]
+    Since $L_k>2^{-n}$ for every $k$, it follows that $\sup_\theta L(\theta)=\max_{1\le k\le n}L_k$, and the supremum is approached only as $\theta$ decreases to a sample $X_{(k)}$ for which $L_k$ is largest. The maximum likelihood estimator is therefore
+    \[
+     \hat\theta=X_{(\hat k)},\qquad \hat k\ \text{maximising}\ k\log\left(1+\frac1{X_{(k)}}\right)\ \text{over}\ 1\le k\le n,
+    \]
+    which is one of the samples.
+
+    One point needs care. With the strict inequality in $1_{\{x<\theta\}}$ we have $N(X_{(k)})=k-1$, so $L(X_{(k)})<L_k$ and the supremum is a limit from the right that is not attained. For each fixed $\theta$, replacing $1_{\{x<\theta\}}$ by $1_{\{x\le\theta\}}$ changes the density at the single point $x=\theta$ and so gives the same distribution. For this version $N(\theta)=\#\{i:X_i\le\theta\}$, the interval on which $N=k$ is $X_{(k)}\le\theta<X_{(k+1)}$, and $L(X_{(k)})=L_k$. The maximum is then attained, and only at sample points, namely those $X_{(k)}$ with $L_k$ largest. This is the sense in which the maximum likelihood estimator exists and coincides with one of the samples.
+  rework_errors: none
+  style: 'In (b), the positivity of v could be justified in a few words (discriminant 36 - 100 < 0), and the statement
+
+    sqrt(n)(theta-tilde - theta) -> N(0, v(theta)) displayed. The remark about intersecting with the parameter space
+
+    is fine but optional. The phrase "disproves the printed assertion" is stronger than needed for a matter of
+
+    which version of the density is used.
+
+    Comparator check: on 3000 random samples (n = 1,...,8) the strict likelihood stayed below max L_k and the version
+
+    with x <= theta was maximised at a sample with value max L_k. The variance formula was confirmed symbolically,
+    and the
+
+    simulated coverage at n = 1000 was 0.952, 0.951, 0.948 for theta = 0.1, 0.5, 0.9.'
+  rework: rework/IB_2022_P2_q6H.md
+  check: rework/IB_2022_P2_q6H_check.py
+- id: IB/2026/P3/q18H
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with P3.pdf p.14)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: '(a)(ii) "admissible in the simple-null comparison" risks confusion with decision-theoretic
+
+    admissibility; "has level alpha for the simple null mu = 0" is plainer. The appeal to Neyman-Pearson
+
+    for each fixed mu > 0 is implicit in "the same critical region serves" and could be named.
+
+    (b)(ii) The letter f for the mixture and g for the N(0,1) density follow (a)(i); g and varphi then
+
+    denote the same density, so one symbol would do. The final appeal could cite (b)(i) with pi = 1/2.
+
+    The solution correctly treats the endpoints +-mu_0 as outside the open null, by continuity.
+
+    Comparator check: for (mu_0, alpha) = (0.5, 0.05), (1, 0.1), (2, 0.3), (0.3, 0.9) a discretised
+
+    linear programme for the best test, constrained at 60 null points, gives powers 0.05665, 0.16371,
+
+    0.86014, 0.91410, matching 2 Phi(z) - 1 to about 1e-6.'
+  rework: rework/IB_2026_P3_q18H.md
+  check: rework/IB_2026_P3_q18H_check.py
+- id: IB/2005/P1/q18D
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with P1.pdf p.8)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: 'The five definitions could carry their labels (i)-(v), and the type II error could also be described in
+
+    words (not rejecting H_0 when H_1 is true). The best test could be displayed as "reject iff
+
+    |X| < sqrt(-2 log(1-alpha))", with the power written directly in alpha, and "since the ratio is
+
+    decreasing in |x|" added before "so reject for |X|<c".
+
+    Comparator check: size and power formulas confirmed by quadrature at alpha = 0.05, 0.3, 0.9; numerical
+
+    minimisation of the error sum gives c = 0.79788 = sqrt(2/pi) and size 0.27262 = 1 - e^{-1/pi}.'
+  rework: rework/IB_2005_P1_q18D.md
+  check: rework/IB_2005_P1_q18D_check.py
+- id: IB/2019/P1/q19H
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with P1.pdf p.9)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: 'The Neyman-Pearson part places the statement after the construction of the test and before the proof;
+
+    a separate statement followed by "Proof" would be clearer. A test function should be introduced as a
+
+    conditional rejection probability in [0,1], since the sign argument uses 0 <= phi <= 1.
+
+    The letter c is used both for the likelihood-ratio cutoff and in c_alpha for the gamma quantile.
+
+    Part (c) could say outright "Yes", and that c_alpha depends only on n, lambda_0 and alpha; the
+
+    solution conveys this with "the same size-alpha upper-tail rejection region".
+
+    Comparator check: for n = 4, lambda_0 = 2, alpha = 0.05 the simulated rejection rates at
+
+    lambda = 2, 1.5, 0.7 are 0.0497, 0.1690, 0.7115 against 0.0500, 0.1685, 0.7111 from
+
+    1 - F_{n,lambda}(c_alpha).'
+  rework: rework/IB_2019_P1_q19H.md
+  check: rework/IB_2019_P1_q19H_check.py
+- id: IB/2023/P3/q18H
+  verdict: minor
+  requested_step_missing: true
+  transcription: ok (compared with P3.pdf p.10)
+  details: |
+    All results and the argument are right: the likelihood ratio and its monotonicity, the logistic tail,
+    c = log((1-alpha)/alpha), the size over theta <= 0, and the passage from the simple to the composite
+    hypotheses. One requested item is missing.
+
+    Part (b)(i) allows lecture results "without proof provided you state them clearly". The solution uses
+    "By the Neyman–Pearson lemma the largest power against the simple alternative $a=1$ at null level
+    $\alpha$ is obtained by rejecting for $X>c$."
+    and in (ii) "The same critical threshold is most powerful against each fixed $a>0$ by the same lemma."
+    The lemma is named but never stated, although the whole optimality claim rests on it. The step from the
+    region {ratio > k} in the lemma to {X > c} is also left to the reader.
+  suggested_fix: |
+    In (b), replace the sentence beginning "By the Neyman–Pearson lemma the largest power" by:
+
+    We use the Neyman–Pearson lemma. Let $f_0$ and $f_1$ be the densities of $X$ under a simple null and a simple alternative hypothesis. If the test which rejects the null hypothesis exactly when $f_1(x)/f_0(x)>k$, for some $k\ge0$, has size $\alpha$, then its power is at least that of every test of size at most $\alpha$.
+
+    For any real $c$ and any fixed $a>0$, let $k_a$ be the value of the ratio $f(x\mid a)/f(x\mid0)$ at $x=c$. Since the ratio is strictly increasing in $x$, it exceeds $k_a$ exactly when $x>c$. So the test which rejects for $X>c$ is a likelihood ratio test of $\theta=0$ against $\theta=a$, and by the lemma it is most powerful among tests of size at most its own size $\mathbb P_0(X>c)$. In particular this holds for $a=1$, which is the alternative in (i).
+  rework_errors: none
+  style: 'Parts (i) and (ii) are not labelled inside (b). "Level-alpha" and "size alpha" are both used; the
+
+    question speaks of size alpha, and (a) could say that the size of the UMP test equals alpha.
+
+    The tail P_theta(X>c) = 1/(1+e^{c-theta}) could be accompanied by the distribution function
+
+    e^{x-theta}/(1+e^{x-theta}). The remark on alpha = 0 and 1 is not needed.
+
+    Comparator check: ratio and derivative identities confirmed in SymPy; for alpha = 0.01, 0.1, 0.6 the
+
+    tail at theta = 0 equals alpha and the power increases over theta = -1, 0, 1, 3.'
+  rework: rework/IB_2023_P3_q18H.md
+  check: rework/IB_2023_P3_q18H_check.py
+- id: IB/2006/P1/q18C
+  verdict: minor
+  requested_step_missing: true
+  transcription: ok. Compared with P1.pdf page 7 (rendered); wording, density, conditions and hint agree.
+  details: |
+    The question asks to "explain, with justification, how a sufficient statistic may be found" in the discrete case.
+    solution.tex gives only: "In the discrete case a factorization $f(x\mid\theta)=g(T(x),\theta)h(x)$ suffices since
+    conditioning on a fibre cancels $g$; conversely the conditional mass times the marginal probability of $T(x)$ gives
+    such a factorization whenever $T$ is sufficient."
+    Both statements are true, but the justification is narrated rather than carried out: the conditional mass
+    P(X=x | T=t) = f(x|theta) / sum_{T(y)=t} f(y|theta) is never written, so the cancellation of g and the resulting
+    theta-free expression h(x)/sum h(y) are not shown, and the converse does not say what g and h are.
+    Everything else was checked and is right: the joint density lambda^n e^{-lambda sum x_i} e^{n lambda theta} 1{theta<=min},
+    sufficiency of min x_i, the tail P(m-theta>u)=e^{-n lambda u} by independence, and theta-hat = m - 1/(n lambda) with
+    mean theta and variance (n lambda)^{-2} (also confirmed by simulation).
+  suggested_fix: |
+    Replace the first paragraph of solution.tex by:
+
+    A statistic $T(X)$ is sufficient for $\theta$ if the conditional distribution of $X$ given $T(X)=t$ does not depend on $\theta$, for each $t$ and all $\theta$ with $\mathbb P_\theta(T(X)=t)>0$.
+
+    In the discrete case we use the factorisation criterion: $T$ is sufficient if and only if there are nonnegative functions $g$ and $h$ with
+    \[
+    f(x\mid\theta)=g(T(x),\theta)h(x)\qquad\text{for all }x,\theta .
+    \]
+    So we write down the mass function, factorise it in this form, and read off $T$.
+
+    To justify this, suppose first that the factorisation holds, and let $\mathbb P_\theta(T(X)=t)>0$. If $T(x)\ne t$ then $\mathbb P_\theta(X=x\mid T(X)=t)=0$. If $T(x)=t$ then
+    \[
+    \mathbb P_\theta(X=x\mid T(X)=t)
+    =\frac{f(x\mid\theta)}{\sum_{y:T(y)=t}f(y\mid\theta)}
+    =\frac{g(t,\theta)h(x)}{g(t,\theta)\sum_{y:T(y)=t}h(y)}
+    =\frac{h(x)}{\sum_{y:T(y)=t}h(y)},
+    \]
+    where $g(t,\theta)\ne0$ because the denominator is positive. This does not depend on $\theta$, so $T$ is sufficient.
+
+    Conversely, suppose that $T$ is sufficient. Let $g(t,\theta)=\mathbb P_\theta(T(X)=t)$ and $h(x)=\mathbb P_\theta(X=x\mid T(X)=T(x))$. By sufficiency $h(x)$ is the same for every $\theta$ with $\mathbb P_\theta(T(X)=T(x))>0$; put $h(x)=0$ if there is no such $\theta$. If $\mathbb P_\theta(T(X)=T(x))>0$ then
+    \[
+    f(x\mid\theta)=\mathbb P_\theta(X=x,\,T(X)=T(x))=g(T(x),\theta)h(x),
+    \]
+    and if this probability is zero then both sides are zero.
+  rework_errors: none
+  style: '"Fibre", "version" and "null sets" are heavier than needed for a discrete definition. The symbol m is
+    used for the
+
+    statistic min X_i; naming it T would match the question.'
+  rework: rework/IB_2006_P1_q18C.md
+  check: rework/IB_2006_P1_q18C_check.py
+- id: IB/2006/P2/q19C
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with P2.pdf p.9)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: 'The Neyman-Pearson argument is proved inline and is complete, but it is not named; naming it would show
+    that the
+
+    "you should also prove it" request is met. The identity E_{theta_1}(psi - phi) = E_0[L(psi - phi)], the fact
+    c > 0,
+
+    and the power formula P_theta(S > sqrt(n) z) = 1 - Phi(z - sqrt(n) theta) could be written out.
+
+    Comparator check: the likelihood ratio, the pointwise inequality, the size over theta <= 0 and the n = 9 region
+
+    xbar > 0.55 were rederived; the numerical size with 1.65 is 0.0495, and the power exceeds that of the two-sided
+
+    5% test at theta = 0.1, 0.5 and 1.'
+  rework: rework/IB_2006_P2_q19C.md
+  check: rework/IB_2006_P2_q19C_check.py
+- id: IB/2004/P2/q10H
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (text and the three figures compared with P2.pdf p.4)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: 'The statistic 50/7 is stated without its six terms, and the tabulated percentiles 5.99 and 9.21 are never
+
+    quoted; the exact tail probability is used instead. The hypotheses could be written in symbols
+
+    (p_1j = p_2j; p_ij = q_i r_j). The degrees of freedom of the second test could be displayed as 5 - 3 = 2.
+
+    Comparator check: X^2 = 50/7 in exact arithmetic, exp(-25/7) = 0.02812; likelihood ratio statistic 7.242
+
+    as in the rework.'
+  rework: rework/IB_2004_P2_q10H.md
+  check: rework/IB_2004_P2_q10H_check.py
+- id: IB/2006/P4/q19C
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with P4.pdf p.10)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: 'The additivity of the two independent chi-squared variables is used in "nu S_p^2/sigma^2 ~ chi^2_nu"
+
+    without being named; a few words would help. Naming the critical value, e.g. t_nu(0.01), and saying
+
+    that the size is exact for every common mean and variance would read better.
+
+    Comparator check: simulated size 0.0098 to 0.0099 (400000 runs each) for (m,n) = (2,3), (5,8), (1,4).'
+  rework: rework/IB_2006_P4_q19C.md
+  check: rework/IB_2006_P4_q19C_check.py
+- id: IB/2004/P4/q9H
+  verdict: minor
+  requested_step_missing: true
+  transcription: ok (compared with P4.pdf p.4)
+  details: |
+    All results are right: the estimator, both sampling laws, independence, the t_{n-1} null law, the
+    two-sided critical region and the excluded cases (all x_i = 0, n = 1). Two steps are only narrated.
+
+    1. The question says "Derive the least-squares estimate of beta". The solution has only
+       "Completing the square or differentiating $\sum_i(Y_i-\beta x_i)^2$ gives the unique minimum
+       $\hat\beta=\sum_i x_iY_i/D$."
+       Two possible methods are named and neither is carried out, so the requested derivation is missing.
+
+    2. The question says "Explain carefully how to test". The key distributional step is
+       "the normal model in an orthonormal basis beginning with $x/\sqrt D$ makes
+       $\hat\beta\sim N(\beta,\sigma^2/D)$, independent of $S/\sigma^2\sim\chi^2_{n-1}$."
+       The idea is correct, but the coordinates, their means (zero from the second on, because the other
+       basis vectors are orthogonal to x) and S = sum_{j>=2} Z_j^2 are not written down.
+  suggested_fix: |
+    Suppose the $x_i$ are not all zero, and let $D=\sum_i x_i^2>0$. Completing the square in $b$,
+    \[
+    \sum_i(Y_i-bx_i)^2=D\left(b-\frac{\sum_i x_iY_i}{D}\right)^2+\sum_i Y_i^2-\frac{\left(\sum_i x_iY_i\right)^2}{D}.
+    \]
+    Only the first term depends on $b$, and it is non-negative and vanishes at exactly one value of $b$. Hence the least-squares estimate is
+    \[
+    \hat\beta=\frac{\sum_i x_iY_i}{\sum_i x_i^2}.
+    \]
+
+    Now let $n\ge2$, and let $S=\sum_i(Y_i-\hat\beta x_i)^2=\sum_i Y_i^2-D\hat\beta^2$ be the residual sum of squares. Take an orthonormal basis $e_1,\ldots,e_n$ of $\mathbb R^n$ with $e_1=x/\sqrt D$, where $x=(x_1,\ldots,x_n)^T$, and put $Z_j=e_j^TY$. Since $Y\sim N(\beta x,\sigma^2I)$ and the change of basis is orthogonal, the $Z_j$ are independent normal variables with variance $\sigma^2$. Their means are $\mathbb E Z_1=\beta\sqrt D$ and $\mathbb E Z_j=\beta e_j^Tx=0$ for $j\ge2$. Moreover $Z_1=\sqrt D\,\hat\beta$, and
+    \[
+    S=\sum_{j=1}^nZ_j^2-Z_1^2=\sum_{j=2}^nZ_j^2.
+    \]
+    Therefore $\hat\beta\sim N(\beta,\sigma^2/D)$ and $S/\sigma^2\sim\chi^2_{n-1}$, and these are independent.
+
+    Under $H_0$ we have $\hat\beta\sqrt D/\sigma\sim N(0,1)$, so for every value of the unknown $\sigma^2$
+    \[
+    T=\frac{\hat\beta\sqrt D}{\sqrt{S/(n-1)}}\sim t_{n-1}.
+    \]
+    Under $H_1$ the numerator has non-zero mean $\beta\sqrt D$, so values of $|T|$ that are large are evidence against $H_0$. The test of size $\alpha$ rejects $H_0$ when $|T|>t_{n-1,1-\alpha/2}$, where $t_{n-1,1-\alpha/2}$ is the $(1-\alpha/2)$ quantile of the $t_{n-1}$ distribution.
+
+    If all $x_i=0$, the distribution of $Y$ does not depend on $\beta$, so $\beta$ can be neither estimated nor tested. If $n=1$, then $S=0$ and there are no residual degrees of freedom, so this test is not available.
+  rework_errors: none
+  style: 'The solution is one paragraph; separate the estimate from the test. "Completing the square or
+
+    differentiating" is commentary on methods rather than a step.
+
+    Comparator check: simulated size 0.0497, 0.0503, 0.0498 at nominal 0.05 for n = 2, 5, 12 (400000 runs
+
+    each), mean of S/sigma^2 equal to n-1, no correlation between beta_hat and S, and power matching
+
+    the non-central t value.'
+  rework: rework/IB_2004_P4_q9H.md
+  check: rework/IB_2004_P4_q9H_check.py
+- id: IB/2019/P1/q7H
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with P1.pdf p.3)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: 'After E Xbar = mu, the words "so mu-hat is unbiased" could be added, and var(Xbar) = sigma^2/n stated.
+
+    The remark on S = 0 and n = 1 is correct and interrupts the main line slightly.
+
+    Comparator check: derivative (S-nv)/(2v^2) rederived by hand; simulation with sigma^2 = 4 gives mean
+
+    sigma2-hat 2.000 (n = 2) and 3.198 (n = 5), against 2 and 3.2.'
+  rework: rework/IB_2019_P1_q7H.md
+  check: rework/IB_2019_P1_q7H_check.py
+- id: IB/2011/P1/q7H
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with P1.pdf p.4)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: 'Part labels (i), (ii), (iii) are missing. "Minimizing" should be "Minimising". Part (iii) could say
+
+    that the Bayes estimate is by definition the minimiser of posterior expected loss, and that the mean
+
+    comes from the Beta mean quoted in the question with M+X and N+n-X; both are clear from context.
+
+    The solution switches between x and X for the observed value.
+
+    Comparator check: exact integration of the posterior expected loss for three choices of (M,N,n,x),
+
+    including x = 0 and x = n, gives the stationary point (M+x)/(M+N+n) with second derivative 2.'
+  rework: rework/IB_2011_P1_q7H.md
+  check: rework/IB_2011_P1_q7H_check.py
+- id: IB/2018/P2/q8H
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with P2.pdf p.4)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: 'Size and power are given only through E_0 phi(X) and E_1 phi(X); adding the words "probability of rejecting
+    H0
+
+    when H0 (respectively H1) is true" would help. The lemma would read better as a separate statement,
+
+    apart from its proof. The threshold c = 1197/800 and the decimal 0.0749 could be added.
+
+    Comparator check: power 1199/16000 confirmed by exact integration.'
+  rework: rework/IB_2018_P2_q8H.md
+  check: rework/IB_2018_P2_q8H_check.py

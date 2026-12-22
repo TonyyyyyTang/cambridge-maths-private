@@ -1,0 +1,48 @@
+id: IB/2004/P4/q9H
+verdict: minor
+requested_step_missing: true
+transcription: ok (compared with P4.pdf p.4)
+details: |
+  All results are right: the estimator, both sampling laws, independence, the t_{n-1} null law, the
+  two-sided critical region and the excluded cases (all x_i = 0, n = 1). Two steps are only narrated.
+
+  1. The question says "Derive the least-squares estimate of beta". The solution has only
+     "Completing the square or differentiating $\sum_i(Y_i-\beta x_i)^2$ gives the unique minimum
+     $\hat\beta=\sum_i x_iY_i/D$."
+     Two possible methods are named and neither is carried out, so the requested derivation is missing.
+
+  2. The question says "Explain carefully how to test". The key distributional step is
+     "the normal model in an orthonormal basis beginning with $x/\sqrt D$ makes
+     $\hat\beta\sim N(\beta,\sigma^2/D)$, independent of $S/\sigma^2\sim\chi^2_{n-1}$."
+     The idea is correct, but the coordinates, their means (zero from the second on, because the other
+     basis vectors are orthogonal to x) and S = sum_{j>=2} Z_j^2 are not written down.
+suggested_fix: |
+  Suppose the $x_i$ are not all zero, and let $D=\sum_i x_i^2>0$. Completing the square in $b$,
+  \[
+  \sum_i(Y_i-bx_i)^2=D\left(b-\frac{\sum_i x_iY_i}{D}\right)^2+\sum_i Y_i^2-\frac{\left(\sum_i x_iY_i\right)^2}{D}.
+  \]
+  Only the first term depends on $b$, and it is non-negative and vanishes at exactly one value of $b$. Hence the least-squares estimate is
+  \[
+  \hat\beta=\frac{\sum_i x_iY_i}{\sum_i x_i^2}.
+  \]
+
+  Now let $n\ge2$, and let $S=\sum_i(Y_i-\hat\beta x_i)^2=\sum_i Y_i^2-D\hat\beta^2$ be the residual sum of squares. Take an orthonormal basis $e_1,\ldots,e_n$ of $\mathbb R^n$ with $e_1=x/\sqrt D$, where $x=(x_1,\ldots,x_n)^T$, and put $Z_j=e_j^TY$. Since $Y\sim N(\beta x,\sigma^2I)$ and the change of basis is orthogonal, the $Z_j$ are independent normal variables with variance $\sigma^2$. Their means are $\mathbb E Z_1=\beta\sqrt D$ and $\mathbb E Z_j=\beta e_j^Tx=0$ for $j\ge2$. Moreover $Z_1=\sqrt D\,\hat\beta$, and
+  \[
+  S=\sum_{j=1}^nZ_j^2-Z_1^2=\sum_{j=2}^nZ_j^2.
+  \]
+  Therefore $\hat\beta\sim N(\beta,\sigma^2/D)$ and $S/\sigma^2\sim\chi^2_{n-1}$, and these are independent.
+
+  Under $H_0$ we have $\hat\beta\sqrt D/\sigma\sim N(0,1)$, so for every value of the unknown $\sigma^2$
+  \[
+  T=\frac{\hat\beta\sqrt D}{\sqrt{S/(n-1)}}\sim t_{n-1}.
+  \]
+  Under $H_1$ the numerator has non-zero mean $\beta\sqrt D$, so values of $|T|$ that are large are evidence against $H_0$. The test of size $\alpha$ rejects $H_0$ when $|T|>t_{n-1,1-\alpha/2}$, where $t_{n-1,1-\alpha/2}$ is the $(1-\alpha/2)$ quantile of the $t_{n-1}$ distribution.
+
+  If all $x_i=0$, the distribution of $Y$ does not depend on $\beta$, so $\beta$ can be neither estimated nor tested. If $n=1$, then $S=0$ and there are no residual degrees of freedom, so this test is not available.
+rework_errors: none
+style: |
+  The solution is one paragraph; separate the estimate from the test. "Completing the square or
+  differentiating" is commentary on methods rather than a step.
+  Comparator check: simulated size 0.0497, 0.0503, 0.0498 at nominal 0.05 for n = 2, 5, 12 (400000 runs
+  each), mean of S/sigma^2 equal to n-1, no correlation between beta_hat and S, and power matching
+  the non-central t value.

@@ -1,0 +1,13 @@
+id: IB/2014/P1/q6C
+verdict: agree
+requested_step_missing: false
+transcription: ok (compared with the rendered print, 2014 P1.pdf p.3)
+details: none
+suggested_fix: none
+rework_errors: none
+style: |
+  - No part label (i).
+  - The necessity test could show its one-line computation: for y = (t-t_n)^j the residual is exactly j! d_j h^j (confirmed symbolically for j = 0,...,5, s = 3), so O(h^{p+1}) with j <= p forces d_j = 0.
+  - The convergence theorem could be named (Dahlquist equivalence theorem).
+  - For a > 1 it could say "so some root has modulus greater than one".
+  - The identity of d_j with the z^j coefficient, the factorization of rho, and the root condition at 11 sample values of a (including 0, 1/4, 1 and values just outside [0,1]) were confirmed by computation.

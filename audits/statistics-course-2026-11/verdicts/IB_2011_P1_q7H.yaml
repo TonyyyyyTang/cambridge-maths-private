@@ -1,0 +1,14 @@
+id: IB/2011/P1/q7H
+verdict: agree
+requested_step_missing: false
+transcription: ok (compared with P1.pdf p.4)
+details: none
+suggested_fix: none
+rework_errors: none
+style: |
+  Part labels (i), (ii), (iii) are missing. "Minimizing" should be "Minimising". Part (iii) could say
+  that the Bayes estimate is by definition the minimiser of posterior expected loss, and that the mean
+  comes from the Beta mean quoted in the question with M+X and N+n-X; both are clear from context.
+  The solution switches between x and X for the observed value.
+  Comparator check: exact integration of the posterior expected loss for three choices of (M,N,n,x),
+  including x = 0 and x = n, gives the stationary point (M+x)/(M+N+n) with second derivative 2.

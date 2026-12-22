@@ -1,0 +1,24 @@
+id: IB/2023/P3/q11G
+verdict: minor
+requested_step_missing: false
+transcription: ok (compared with page 6 of the archived P3.pdf)
+details: |
+  The question asks for a statement of the inverse function theorem. The stored statement is:
+  "a continuously differentiable map between open subsets of equal-dimensional Euclidean spaces, with an invertible derivative at a point, has a continuously differentiable local inverse there."
+  The conclusion is left in the undefined phrase "local inverse". It should say that there are open sets V containing a and W containing f(a) such that f restricts to a bijection V -> W with continuously differentiable inverse. This matters for the next step, which uses exactly the omitted content: W open is what allows a product I x J inside the image, and V open is what makes U open.
+  The statement is present and correct in substance, but too imprecise for a theorem the question asks to be stated.
+  Everything else was checked and is correct: the definitions, linear maps, mean value inequality and proof, constancy on a connected set, H(0,0)=(0,0), DH(0,0)=I, and the graph equality in both directions.
+suggested_fix: |
+  Replace the first sentence of the third paragraph of solution.tex by:
+
+  The inverse function theorem says the following. Let $W_0\subset\mathbb R^n$ be open, let $f:W_0\to\mathbb R^n$ be continuously differentiable, and let $a\in W_0$ be a point at which $Df|_a$ is invertible. Then there are open sets $V$ and $W$ with $a\in V\subset W_0$ and $f(a)\in W$ such that $f$ restricts to a bijection $V\to W$ whose inverse $W\to V$ is continuously differentiable.
+
+  Then replace the sentence beginning "Choose the inverse neighbourhood" by:
+
+  By the theorem there are open sets $V\ni(0,0)$ and $W\ni(0,0)$ such that $H:V\to W$ is a bijection with continuously differentiable inverse. As $W$ is open, it contains a product $I\times J$ of open intervals containing zero. Put $U=\{p\in V:H(p)\in I\times J\}$, which is open because $H$ is continuous, and contains $(0,0)$. Then $H:U\to I\times J$ is a bijection.
+rework_errors: none
+style: |
+  The three definitions, the statement of the mean value inequality and its proof run together; separate paragraphs would help.
+  D f(a) is used where the question writes Df|_a.
+  "The endpoint difference" would be clearer as f(b)-f(a).
+  Checked by computation: F(0,0)=0, F_x(0,0)=0, F_y(0,0)=1.

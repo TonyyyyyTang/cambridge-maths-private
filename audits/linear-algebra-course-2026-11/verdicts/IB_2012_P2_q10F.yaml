@@ -1,0 +1,32 @@
+id: IB/2012/P2/q10F
+verdict: minor
+requested_step_missing: false
+transcription: ok (compared with archived page 5)
+details: |
+  All results are right, including the exact condition, and part (ii) is complete. One step in (i) has no justification.
+
+  "Its matrix in the reversed original bases is $G_V^{-1}A^{\mathsf T}G_W$, where the $G$ are Gram matrices. In orthonormal bases it is the transpose; for a particular $A$ the precise condition is $G_V A^{\mathsf T}=A^{\mathsf T}G_W$."
+
+  Both answers to "under what conditions is the adjoint of T represented by the transpose of A?" rest entirely on this matrix formula, which is stated with no derivation; the Gram matrices are not defined either. It follows in two lines, either from the defining identity in coordinates or from T^dagger = R_V^{-1} T^* R_W once one notes that the matrix of R_V from the basis of V to its dual basis is G_V. The solution does neither.
+
+  The rest was checked: the matrix of T^* (entry (i,j) is A_{ji}), the injectivity of R_V, the identity T^dagger = R_V^{-1} T^* R_W, the exchange of the order of integration, and uniqueness in (ii). The Gram formula was confirmed with random integer bases, and (ii) on monomials.
+suggested_fix: |
+  Replace the two sentences from "Its matrix in the reversed original bases" to "$G_V A^{\mathsf T}=A^{\mathsf T}G_W$." by the following.
+
+  Let $A$ represent $T$ with respect to bases $e_1,\ldots,e_n$ of $V$ and $f_1,\ldots,f_m$ of $W$, and let $B$ be the matrix of $T^\dagger$ with respect to the same bases. Define the Gram matrices $G_V$ and $G_W$ by $(G_V)_{ij}=\langle e_i,e_j\rangle_V$ and $(G_W)_{ij}=\langle f_i,f_j\rangle_W$. Take $x=e_i$ and $w=f_j$ in the defining identity. Since $Te_i=\sum_k A_{ki}f_k$ and $T^\dagger f_j=\sum_k B_{kj}e_k$,
+  \[
+  \langle Te_i,f_j\rangle_W=\sum_k A_{ki}(G_W)_{kj}=(A^{\mathsf T}G_W)_{ij},
+  \qquad
+  \langle e_i,T^\dagger f_j\rangle_V=\sum_k (G_V)_{ik}B_{kj}=(G_VB)_{ij}.
+  \]
+  Hence $G_VB=A^{\mathsf T}G_W$. The matrix $G_V$ is invertible, because $G_Vc=0$ gives $\|\sum_i c_ie_i\|^2=c^{\mathsf T}G_Vc=0$ and so $c=0$. Therefore
+  \[
+  B=G_V^{-1}A^{\mathsf T}G_W .
+  \]
+  If both bases are orthonormal, then $G_V$ and $G_W$ are identity matrices and $B=A^{\mathsf T}$. So the adjoint is represented by the transpose of $A$ whenever $A$ is taken with respect to orthonormal bases of $V$ and $W$. For a particular $A$ and arbitrary bases, $B=A^{\mathsf T}$ holds exactly when $G_VA^{\mathsf T}=A^{\mathsf T}G_W$.
+rework_errors: none
+style: |
+  "the reversed original bases" is unclear; "the same bases of W and V" is better.
+  The basis e_i of V used in the sentence on dual bases is never introduced, nor is the convention that A represents T in chosen bases.
+  The definition of the adjoint could say "the unique linear map"; existence and uniqueness do follow from the formula with R_V^{-1}.
+  Part (i) is one long paragraph; splitting it as the question does would help.

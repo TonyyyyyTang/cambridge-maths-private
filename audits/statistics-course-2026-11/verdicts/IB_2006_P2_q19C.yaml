@@ -1,0 +1,14 @@
+id: IB/2006/P2/q19C
+verdict: agree
+requested_step_missing: false
+transcription: ok (compared with P2.pdf p.9)
+details: none
+suggested_fix: none
+rework_errors: none
+style: |
+  The Neyman-Pearson argument is proved inline and is complete, but it is not named; naming it would show that the
+  "you should also prove it" request is met. The identity E_{theta_1}(psi - phi) = E_0[L(psi - phi)], the fact c > 0,
+  and the power formula P_theta(S > sqrt(n) z) = 1 - Phi(z - sqrt(n) theta) could be written out.
+  Comparator check: the likelihood ratio, the pointwise inequality, the size over theta <= 0 and the n = 9 region
+  xbar > 0.55 were rederived; the numerical size with 1.65 is 0.0495, and the power exceeds that of the two-sided
+  5% test at theta = 0.1, 0.5 and 1.

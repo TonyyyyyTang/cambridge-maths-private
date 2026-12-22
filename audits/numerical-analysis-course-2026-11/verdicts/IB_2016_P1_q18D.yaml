@@ -1,0 +1,26 @@
+id: IB/2016/P1/q18D
+verdict: minor
+requested_step_missing: false
+transcription: ok (compared with the rendered print, 2016 P1.pdf p.10)
+details: |
+  Parts (b), (c) and (d) are right. The Taylor coefficients, the four moment equations, the sigma_i, the factorisation of rho and the range -2 < theta <= 0 (with both endpoints) were rederived; the coefficients were also solved symbolically.
+
+  The one defect is in the definition requested in (a). The stored text reads:
+  "For convergent starting values, convergence on $[0,T]$ means $\max_{0\le nh\le T}\|y_n-y(nh)\|\to0$ as $h\to0$."
+  It never says for which problems this must hold. Convergence of a method requires it for every ODE with f Lipschitz in y, and for all starting values that tend to y(0). The quantifier carries content: for the single problem y' = 0 the inconsistent method y_{n+1} - y_n = 2h f_n gives the exact solution, so without "for every f" the "only if" half of the theorem in (c), and hence the necessity half of the answer in (d), would be false.
+
+  This is a mild point: the question speaks of a general f, so a generous reader would supply the quantifier. The definition of order in the same paragraph does quantify over exact solutions.
+suggested_fix: |
+  Replace the first sentence of (a) by:
+
+  Write $t_n=nh$, and let $\mathbf y_n$ be the numerical solution computed with step $h>0$. The method converges on $[0,T]$ if, for every ODE $\mathbf y'=\mathbf f(t,\mathbf y)$ with $\mathbf f$ continuous and Lipschitz in $\mathbf y$, and for all starting values that tend to $\mathbf y(0)$ as $h\to0$,
+  \[
+   \lim_{h\to0^+}\ \max_{0\le nh\le T}\|\mathbf y_n-\mathbf y(t_n)\|=0,
+  \]
+  where $\mathbf y$ is the exact solution.
+rework_errors: none
+style: |
+  - In (b) the necessity step is correct but compressed. For y = t^k (that is, y' = k t^{k-1}) expanded at t = 0, the residual is exactly h^k (sum l^k rho_l - k sum l^{k-1} sigma_l); this is O(h^{p+1}) with k <= p only if the bracket is zero. Writing that line would help.
+  - The convention 0^0 = 1 is used for k = 1, l = 0.
+  - In (c), "usual well-posedness assumptions" could be made explicit: f Lipschitz, rho_s nonzero, starting values tending to y(0).
+  - In (d), say that order at least three gives consistency for every theta, so only the root condition is left; name theta = -2 as the excluded double root.

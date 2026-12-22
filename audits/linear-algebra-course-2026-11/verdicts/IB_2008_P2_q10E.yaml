@@ -1,0 +1,55 @@
+id: IB/2008/P2/q10E
+verdict: minor
+requested_step_missing: false
+transcription: ok (compared with archived page 5)
+details: |
+  All results are true and the route is sound, but the proof that det(AB) = det(A)det(B) rests on facts that are not established.
+
+  1. "Existence is given by the signed permutation sum"
+  The determinant is defined as the unique alternating multilinear function with value one on the standard basis, so the definition needs such a function to exist. That the permutation sum is alternating is the non-trivial part, and it is only asserted.
+
+  2. "multilinear expansion in basis vectors leaves precisely the terms corresponding to permutations, proving uniqueness"
+  The surviving terms are F(e_{sigma(1)},...,e_{sigma(n)}). Uniqueness also needs these to equal sgn(sigma) F(e_1,...,e_n), i.e. that an alternating multilinear function changes sign when two arguments are exchanged. This is not mentioned.
+
+  3. "is alternating multilinear in $b_j$ and its value on the standard basis is $\det A$. Hence $\det(AB)=\det A\det B$, including singular $A$."
+  The uniqueness stated earlier is for functions with value one on the standard basis. What is used here is the stronger statement F(b_1,...,b_n) = F(e_1,...,e_n) det(b_1,...,b_n) for every alternating multilinear F. It cannot be obtained from the stated version by dividing by det A when A is singular. It does follow from the expansion in item 2 once the sign rule is supplied, so the gap is repairable and nothing false is claimed.
+
+  The rest is correct: the similarity CB = C(BC)C^{-1}, the polynomial identity in t, the coefficient (-1)^{n-1} tr A (a term of degree n-1 needs n-1 fixed points, hence the identity permutation), the counterexample in (i), and (ii).
+suggested_fix: |
+  Replace the first paragraph of the solution by the following.
+
+  For an $n\times n$ matrix $A=(a_{ij})$ define
+  \[
+  \det A=\sum_{\sigma\in S_n}\operatorname{sgn}(\sigma)\prod_{k=1}^n a_{\sigma(k)k}.
+  \]
+  We regard $\det$ as a function of the columns of $A$. It is multilinear, since each product contains exactly one entry from each column, and $\det I=1$, since only the identity permutation contributes.
+
+  It is also alternating, that is, it vanishes when two columns are equal. Suppose that columns $i$ and $j$ of $A$ are equal, where $i\ne j$, and let $\tau$ be the transposition of $i$ and $j$. Pair each $\sigma$ with $\sigma\tau$. The factors with $k\ne i,j$ are the same for both, and
+  \[
+  a_{\sigma\tau(i)i}\,a_{\sigma\tau(j)j}=a_{\sigma(j)i}\,a_{\sigma(i)j}=a_{\sigma(j)j}\,a_{\sigma(i)i}
+  \]
+  because the two columns agree. The products for $\sigma$ and $\sigma\tau$ are therefore equal, while the signs are opposite, so the terms cancel in pairs and $\det A=0$.
+
+  Now let $F$ be any alternating multilinear function of $n$ vectors in $\mathbb C^n$. We show that
+  \[
+  F(b_1,\ldots,b_n)=F(e_1,\ldots,e_n)\det B,
+  \]
+  where $B=(b_{ij})$ has columns $b_1,\ldots,b_n$ and $e_1,\ldots,e_n$ is the standard basis. Putting $x+y$ in two of the arguments and expanding, with the other arguments fixed, gives
+  \[
+  0=F(\ldots,x+y,\ldots,x+y,\ldots)=F(\ldots,x,\ldots,y,\ldots)+F(\ldots,y,\ldots,x,\ldots),
+  \]
+  since the terms with a repeated argument vanish. So $F$ changes sign when two arguments are exchanged, and hence $F(e_{\sigma(1)},\ldots,e_{\sigma(n)})=\operatorname{sgn}(\sigma)F(e_1,\ldots,e_n)$ for every $\sigma\in S_n$. Writing $b_k=\sum_i b_{ik}e_i$ and expanding by multilinearity, every term with a repeated basis vector vanishes. The remaining terms correspond to permutations, so
+  \[
+  F(b_1,\ldots,b_n)=\sum_{\sigma\in S_n}\Big(\prod_{k=1}^n b_{\sigma(k)k}\Big)F(e_{\sigma(1)},\ldots,e_{\sigma(n)})=F(e_1,\ldots,e_n)\det B.
+  \]
+
+  Finally, fix $A$ and put $F(b_1,\ldots,b_n)=\det(Ab_1,\ldots,Ab_n)$. This is multilinear because $x\mapsto Ax$ is linear, and it is alternating because $b_i=b_j$ implies $Ab_i=Ab_j$. The columns of $AB$ are $Ab_1,\ldots,Ab_n$, and $Ae_1,\ldots,Ae_n$ are the columns of $A$. Hence
+  \[
+  \det(AB)=F(b_1,\ldots,b_n)=F(e_1,\ldots,e_n)\det B=\det A\det B.
+  \]
+rework_errors: none
+style: |
+  In (i) the solution stops at ABC = E_11 and ACB = 0; adding "these have traces 1 and 0, so the characteristic polynomials differ" would finish the point.
+  The counterexample is given for n = 2, which is enough to refute the statement; the same matrix units work for every n >= 2, and for n = 1 the statement holds trivially.
+  "every affected diagonal position" in the trace step is hard to follow; "at least n-1 of the indices" is clearer.
+  (ii) could display p_{A(BC)} = p_{(BC)A}.

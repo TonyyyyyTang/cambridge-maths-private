@@ -1,0 +1,13 @@
+id: IB/2008/P3/q8H
+verdict: agree
+requested_step_missing: false
+transcription: ok (compared with P3.pdf p.4)
+details: none
+suggested_fix: none
+rework_errors: none
+style: |
+  The answer could be displayed as n >= (3.92 sigma/epsilon)^2 = 15.37 sigma^2/epsilon^2, with the number
+  substituted. In the necessity argument the limit v -> sigma^2/n and the resulting inequality
+  0.95 <= 2 Phi(epsilon sqrt(n)/(2 sigma)) - 1 could be written out.
+  Comparator check: the posterior variance, the symmetric-interval bound and its limit were rederived; the bound
+  computed with a very flat prior passes 0.95 exactly at the stated ceiling (epsilon/sigma = 0.3 and 1).

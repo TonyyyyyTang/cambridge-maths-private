@@ -1,0 +1,13 @@
+id: IB/2018/P1/q18D
+verdict: agree
+requested_step_missing: false
+transcription: ok (compared with the rendered print, 2018 P1.pdf p.9)
+details: none
+suggested_fix: none
+rework_errors: none
+style: |
+  - H_k is used in R = H_n...H_1 A before it is named; it is the step-k reflector extended by the identity on the first k-1 rows. Q = H_1...H_n uses H_k^{-1} = H_k, which could be said.
+  - The reason earlier zeros survive could be given: the earlier columns are zero in all the rows being combined.
+  - In the example, the arithmetic for the second and third columns, and the matrices H_1 and H_2, could be shown for the reader.
+  - The case a = b, where the printed expression is undefined, is handled correctly.
+  - Checked in exact arithmetic: H_1 A is the displayed intermediate matrix, H_2 H_1 A = R, H_1 H_2 = Q, QR = A and Q^T Q = I.

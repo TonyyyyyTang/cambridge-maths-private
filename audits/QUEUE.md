@@ -11,15 +11,6 @@ Whole-course cross-model audits of the IB courses the user has taken, then (item
 3. `private/audits/topology-claude-xmodel-2026-12/TASK.md`: Metric and Topological Spaces, Claude-written units only, 17 questions
 4. `private/audits/geometry-claude-xmodel-2026-12/TASK.md`: Geometry (all solutions by Claude Opus 5.5 and 5.6), 25 questions
 
-## Reserved for Claude (desktop session, from 2026-12-22): Antigravity should skip these
-
-The solutions were written by Codex (GPT), so Claude is the cross-model auditor. The user agreed this split on 2026-12-22.
-
-- `private/audits/numerical-analysis-course-2026-11/TASK.md`: Numerical Analysis, 24 questions
-- `private/audits/statistics-course-2026-11/TASK.md`: Statistics, 27 questions
-- `private/audits/analysis-ii-course-2026-11/TASK.md`: Analysis II, 59 questions
-- `private/audits/linear-algebra-course-2026-11/TASK.md`: Linear Algebra, 49 questions
-
 ## Reports finished
 
 - `private/audits/methods-course-2026-11/TASK.md`: Methods, 68 questions
@@ -27,3 +18,9 @@ The solutions were written by Codex (GPT), so Claude is the cross-model auditor.
 - `private/audits/fluid-dynamics-course-2026-11/TASK.md`: Fluid Dynamics, 27 questions
 - `private/audits/quantum-mechanics-course-2026-11/TASK.md`: Quantum Mechanics, 37 questions
 - `private/audits/electromagnetism-course-2026-11/TASK.md`: Electromagnetism, 24 questions
+- `private/audits/numerical-analysis-course-2026-11/TASK.md`: Numerical Analysis, 24 questions
+- `private/audits/statistics-course-2026-11/TASK.md`: Statistics, 27 questions
+- `private/audits/analysis-ii-course-2026-11/TASK.md`: Analysis II, 59 questions
+- `private/audits/linear-algebra-course-2026-11/TASK.md`: Linear Algebra, 49 questions
+
+Open repairs from these reports are listed in `REPAIRS-2026-12-22.md`.

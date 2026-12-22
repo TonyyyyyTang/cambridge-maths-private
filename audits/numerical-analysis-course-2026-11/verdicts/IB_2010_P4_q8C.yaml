@@ -1,0 +1,31 @@
+id: IB/2010/P4/q8C
+verdict: minor
+requested_step_missing: false
+transcription: ok (compared with the rendered print, 2010 P4-full.pdf p.4)
+details: |
+  Borderline between agree and minor. All formulas and the final cubic are right; the gap is in the set-up of the induction.
+  Quoted step: "Inductively the two lower interpolants each have degree at most $k-1$ ... At any shared node the two values coincide with $f$".
+  The statement being proved by induction is never written down. The claim in the question, taken at k-1, concerns only I_{0,1,...,k-1}. The recurrence also uses I_{0,1,...,k-2,k}, whose index list skips k-1, and the claim at k-1 says nothing about that polynomial. The proof needs its degree bound, its values at x_0,...,x_{k-2} and its value at x_k, so the induction must run over all lists 0,1,...,m-1,j with j >= m (equivalently, over relabelled nodes). The solution does not say this. The base case, which covers I_{0,k} for every k, suggests that it was intended.
+  Everything else was checked. The weights (x_k-x)/(x_k-x_{k-1}) and -(x_{k-1}-x)/(x_k-x_{k-1}) sum to 1 and take the values (1,0) at x_{k-1} and (0,1) at x_k. The divided differences are -28, 2, 442; 10, 88; 13. The Newton form expands to 13x^3-3x^2-44x+5, which takes the values 33, 5, 9, 1335 (SymPy). The remark that constant data rule out "exact degree k" is right.
+suggested_fix: |
+  Replace the first paragraph by:
+
+  Here “order $k$” is read as degree at most $k$, since constant data give a constant polynomial for every $k$. The recurrence uses index lists that skip a node, so we prove the following for $m=1,2,\ldots,n$: for every $j\ge m$, the polynomial $I_{0,1,\ldots,m-1,j}$ has degree at most $m$ and takes the value $f(x_i)$ at $x_i$ for $i=0,1,\ldots,m-1$ and $i=j$. The case $j=m=k$ is the required result.
+
+  For $m=1$, the polynomial $I_{0,j}$ has degree at most one, and substituting $x=x_0$ and $x=x_j$ gives $f(x_0)$ and $f(x_j)$.
+
+  Let $m\ge2$ and suppose the claim holds for $m-1$. For $j\ge m$, the recurrence with last node $x_j$ is
+  \[
+  I_{0,\ldots,m-1,j}(x)=\frac{x_j-x}{x_j-x_{m-1}}\,I_{0,\ldots,m-2,m-1}(x)+\frac{x-x_{m-1}}{x_j-x_{m-1}}\,I_{0,\ldots,m-2,j}(x).
+  \]
+  The claim for $m-1$ applies to both polynomials on the right. Each has degree at most $m-1$ and is multiplied by a factor of degree one, so the left-hand side has degree at most $m$. The two weights sum to one.
+  \begin{itemize}
+  \item At $x_i$ with $i\le m-2$, both polynomials equal $f(x_i)$, so their weighted sum is $f(x_i)$.
+  \item At $x_{m-1}$ the weights are $1$ and $0$, and the first polynomial equals $f(x_{m-1})$.
+  \item At $x_j$ the weights are $0$ and $1$, and the second polynomial equals $f(x_j)$.
+  \end{itemize}
+  This proves the claim for $m$. The interpolating polynomial is unique: the difference of two of them has degree at most $k$ and $k+1$ distinct zeros, so it is zero.
+rework_errors: none
+style: |
+  - The second part uses Newton divided differences instead of the recurrence just proved. This is allowed, because the question only says "determine" and uniqueness is proved. A sentence naming the Newton form would help, since the divided differences appear without definition.
+  - The order remark comes at the end of the proof; it reads better at the start.

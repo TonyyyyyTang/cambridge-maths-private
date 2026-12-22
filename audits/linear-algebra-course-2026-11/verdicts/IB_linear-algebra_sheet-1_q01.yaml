@@ -1,0 +1,12 @@
+id: IB/linear-algebra/sheet-1/q01
+verdict: agree
+requested_step_missing: false
+transcription: ok (compared with archived page 1)
+details: none
+suggested_fix: none
+rework_errors: none
+style: |
+  Checked by hand, and by exact determinants for n = 1,...,10: (a) 1; (b) 2 for n odd, 0 for n even; (c) 0 for n odd, 2^{n/2} for n even. The stored edge case n = 1 is right in all three parts.
+  In (c), w_i has columns (1,(-1)^i) and w_j has ((-1)^j,1) in the basis e_i, e_j, so the determinant 1-(-1)^{i+j} = 2 is correct because i+j = n+1 is odd.
+  "There are no fixed indices" would be clearer as "i is never equal to j, since i+j = n+1 is odd"; that also explains "the two signs are opposite".
+  In (b), "the coefficients alternate" means a_i = -a_{i-1}; writing it so would avoid ambiguity. Vectors are bold e_i but plain v_i, w_i.

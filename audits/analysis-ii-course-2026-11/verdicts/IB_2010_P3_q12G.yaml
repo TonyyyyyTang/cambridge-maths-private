@@ -1,0 +1,30 @@
+id: IB/2010/P3/q12G
+verdict: minor
+requested_step_missing: true
+transcription: ok (compared with page 6 of the archived P3.pdf)
+details: |
+  The question asks for a proof of the Chain Rule. After the expansion of k the stored proof ends:
+  "Substitution in the first expansion and boundedness of $L$ give the result, taking the remainder at $k=0$ to be zero."
+  This describes the concluding calculation instead of doing it. The composite expansion is never written, and the decisive estimate, that the remainder o(||k||) of f is o(||h||) because k -> 0 and ||k|| = O(||h||), is never stated. The statement also gives only the formula for D(fg)(b), without saying that fg is differentiable at b.
+  Every ingredient named is correct and the gap is routine, so this is a completeness point, not a mathematical error.
+  The last part (G, the mean value theorem in each of y_1,...,y_{n-1}, h(t)=F(0,...,0,t), the substitution y_n = sum x_i, and n=1) is correct and complete.
+suggested_fix: |
+  Replace the first paragraph of solution.tex by:
+
+  Differentiability of $f$ at $a\in U$ means that there is a linear map $L:\mathbf R^m\to\mathbf R^n$ with $f(a+k)=f(a)+Lk+\|k\|\,\eta(k)$, where $\eta(k)\to0$ as $k\to0$. We write $L=Df(a)$ and set $\eta(0)=0$. The map $f$ is differentiable on $U$ if this holds at every point of $U$.
+
+  \textbf{Chain Rule.} The composite $fg$ is differentiable on $V$, and $D(fg)(b)=Df(g(b))\,Dg(b)$ for every $b\in V$.
+
+  To prove this, fix $b\in V$ and put $a=g(b)$, $L=Df(a)$, $M=Dg(b)$. For small $h$ let
+  \[
+  k(h)=g(b+h)-g(b)=Mh+\|h\|\,\xi(h),\qquad \xi(h)\to0\text{ as }h\to0.
+  \]
+  Since $a+k(h)=g(b+h)\in U$, we may substitute $k=k(h)$ in the expansion of $f$ at $a$:
+  \[
+  f(g(b+h))=f(a)+LMh+\|h\|\,L\xi(h)+\|k(h)\|\,\eta(k(h)).
+  \]
+  Linear maps between finite-dimensional spaces are bounded, so $\|L\xi(h)\|\le\|L\|\,\|\xi(h)\|\to0$. Also $\|k(h)\|\le(\|M\|+\|\xi(h)\|)\|h\|$. Hence $k(h)\to0$, so $\eta(k(h))\to0$; this includes any $h$ with $k(h)=0$, because $\eta(0)=0$. As $\|k(h)\|/\|h\|$ stays bounded, the last two terms are together $o(\|h\|)$. Therefore $fg$ is differentiable at $b$ with derivative $LM$.
+rework_errors: none
+style: |
+  No label separates the statement of the Chain Rule from its proof.
+  In the last part it would help to say that G is differentiable by the Chain Rule, which justifies both the formula for D_iG and the use of the mean value theorem.

@@ -1,0 +1,13 @@
+id: IB/2026/P2/q10F
+verdict: agree
+requested_step_missing: false
+transcription: ok (compared with page 7 of the archived P2.pdf; the printed hint does have sup over B_r(x) of ||A^{-1}h|| <= r/2)
+details: none
+suggested_fix: none
+rework_errors: none
+style: |
+  The stored solution does not use the printed hint, and it is right not to. The hint's hypothesis sup ||A^{-1}h|| <= r/2 fails already for h=f, A=A_k, because ||A_k^{-1}f(y)|| >= (3/4)||y-x_k||. The solution needs only the value at the centre, ||A_k^{-1}g(x_k)|| < r_k/4, and proves the contraction and sign statements itself. A short remark saying why the hint is not quoted would help the reader.
+  The parts (i), (ii), (iii) are not labelled.
+  Two short reasons could be written out: DT = -A_k^{-1}(Dg-A_k), with norm at most 1/4+1/4; and T(x_k)-x_k = -A_k^{-1}(g-f)(x_k), because f(x_k)=0.
+  "neighborhoods" should be "neighbourhoods".
+  Checked numerically with the stored choice of delta: 200 affine perturbations each of (x^2-y^2-1, 2xy) and (x^2-1, y) on the disc of radius 2 keep N=2 and N=0, with each iteration staying within 3r_k/4 of x_k.

@@ -1,0 +1,11 @@
+id: IB/linear-algebra/sheet-2/q02
+verdict: agree
+requested_step_missing: false
+transcription: ok (compared with archived page 1; the misprint 'there is are bases' is in the original)
+details: none
+suggested_fix: none
+rework_errors: none
+style: |
+  Checked: with subscript = input basis, T_C^{-1}T_B = (T_B P^{-1})^{-1}T_B = P and T_B^{-1}T_D = P; with superscript = input basis the swapped choices T_C = T_B P, T_D = T_B P^{-1} give T_B^{-1}T_C = P and T_D^{-1}T_B = P. Confirmed on random integer matrices for n = 1, 2, 3.
+  The solution's main convention is opposite to the rework's, so C and D appear exchanged; both conventions are treated in both texts, so there is no disagreement.
+  Writing the bases as vectors, e.g. d_j = sum_i P_ij b_i, would make the choice easier to read, and P is used without comment as the map u -> Pu.

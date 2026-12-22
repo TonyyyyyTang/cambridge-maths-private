@@ -1,0 +1,17 @@
+id: IB/2019/P1/q19H
+verdict: agree
+requested_step_missing: false
+transcription: ok (compared with P1.pdf p.9)
+details: none
+suggested_fix: none
+rework_errors: none
+style: |
+  The Neyman-Pearson part places the statement after the construction of the test and before the proof;
+  a separate statement followed by "Proof" would be clearer. A test function should be introduced as a
+  conditional rejection probability in [0,1], since the sign argument uses 0 <= phi <= 1.
+  The letter c is used both for the likelihood-ratio cutoff and in c_alpha for the gamma quantile.
+  Part (c) could say outright "Yes", and that c_alpha depends only on n, lambda_0 and alpha; the
+  solution conveys this with "the same size-alpha upper-tail rejection region".
+  Comparator check: for n = 4, lambda_0 = 2, alpha = 0.05 the simulated rejection rates at
+  lambda = 2, 1.5, 0.7 are 0.0497, 0.1690, 0.7115 against 0.0500, 0.1685, 0.7111 from
+  1 - F_{n,lambda}(c_alpha).

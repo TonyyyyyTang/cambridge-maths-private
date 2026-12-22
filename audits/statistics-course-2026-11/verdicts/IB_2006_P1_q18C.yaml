@@ -1,0 +1,45 @@
+id: IB/2006/P1/q18C
+verdict: minor
+requested_step_missing: true
+transcription: |
+  ok. Compared with P1.pdf page 7 (rendered); wording, density, conditions and hint agree.
+details: |
+  The question asks to "explain, with justification, how a sufficient statistic may be found" in the discrete case.
+  solution.tex gives only: "In the discrete case a factorization $f(x\mid\theta)=g(T(x),\theta)h(x)$ suffices since
+  conditioning on a fibre cancels $g$; conversely the conditional mass times the marginal probability of $T(x)$ gives
+  such a factorization whenever $T$ is sufficient."
+  Both statements are true, but the justification is narrated rather than carried out: the conditional mass
+  P(X=x | T=t) = f(x|theta) / sum_{T(y)=t} f(y|theta) is never written, so the cancellation of g and the resulting
+  theta-free expression h(x)/sum h(y) are not shown, and the converse does not say what g and h are.
+  Everything else was checked and is right: the joint density lambda^n e^{-lambda sum x_i} e^{n lambda theta} 1{theta<=min},
+  sufficiency of min x_i, the tail P(m-theta>u)=e^{-n lambda u} by independence, and theta-hat = m - 1/(n lambda) with
+  mean theta and variance (n lambda)^{-2} (also confirmed by simulation).
+suggested_fix: |
+  Replace the first paragraph of solution.tex by:
+
+  A statistic $T(X)$ is sufficient for $\theta$ if the conditional distribution of $X$ given $T(X)=t$ does not depend on $\theta$, for each $t$ and all $\theta$ with $\mathbb P_\theta(T(X)=t)>0$.
+
+  In the discrete case we use the factorisation criterion: $T$ is sufficient if and only if there are nonnegative functions $g$ and $h$ with
+  \[
+  f(x\mid\theta)=g(T(x),\theta)h(x)\qquad\text{for all }x,\theta .
+  \]
+  So we write down the mass function, factorise it in this form, and read off $T$.
+
+  To justify this, suppose first that the factorisation holds, and let $\mathbb P_\theta(T(X)=t)>0$. If $T(x)\ne t$ then $\mathbb P_\theta(X=x\mid T(X)=t)=0$. If $T(x)=t$ then
+  \[
+  \mathbb P_\theta(X=x\mid T(X)=t)
+  =\frac{f(x\mid\theta)}{\sum_{y:T(y)=t}f(y\mid\theta)}
+  =\frac{g(t,\theta)h(x)}{g(t,\theta)\sum_{y:T(y)=t}h(y)}
+  =\frac{h(x)}{\sum_{y:T(y)=t}h(y)},
+  \]
+  where $g(t,\theta)\ne0$ because the denominator is positive. This does not depend on $\theta$, so $T$ is sufficient.
+
+  Conversely, suppose that $T$ is sufficient. Let $g(t,\theta)=\mathbb P_\theta(T(X)=t)$ and $h(x)=\mathbb P_\theta(X=x\mid T(X)=T(x))$. By sufficiency $h(x)$ is the same for every $\theta$ with $\mathbb P_\theta(T(X)=T(x))>0$; put $h(x)=0$ if there is no such $\theta$. If $\mathbb P_\theta(T(X)=T(x))>0$ then
+  \[
+  f(x\mid\theta)=\mathbb P_\theta(X=x,\,T(X)=T(x))=g(T(x),\theta)h(x),
+  \]
+  and if this probability is zero then both sides are zero.
+rework_errors: none
+style: |
+  "Fibre", "version" and "null sets" are heavier than needed for a discrete definition. The symbol m is used for the
+  statistic min X_i; naming it T would match the question.

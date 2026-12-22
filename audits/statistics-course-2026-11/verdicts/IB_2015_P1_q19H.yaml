@@ -1,0 +1,14 @@
+id: IB/2015/P1/q19H
+verdict: agree
+requested_step_missing: false
+transcription: |
+  ok. Compared with P1.pdf page 11 (rendered); wording, mass function, accents and hint agree.
+details: none
+suggested_fix: none
+rework_errors: none
+style: |
+  Checked: definition, criterion, Rao-Blackwell (statistic by sufficiency, tower law, conditional variance formula,
+  equality case), E(X_1|T)=T/n by exchangeability, both variances and E(T|X_1)=X_1+(n-1)m theta; exact enumeration
+  for m=n=3 agrees. E X_1 = m theta is quoted as the standard binomial mean, which is acceptable; one line of
+  derivation would be friendlier. Could write explicitly theta-hat = E(X_1/m | T), state the variance ratio 1/n in
+  words, and say directly that X_1 is not sufficient. The remark on convex loss is extra.

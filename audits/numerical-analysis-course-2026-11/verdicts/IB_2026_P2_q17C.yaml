@@ -1,0 +1,12 @@
+id: IB/2026/P2/q17C
+verdict: agree
+requested_step_missing: false
+transcription: ok (compared with the rendered print, 2026 P2.pdf p.14)
+details: none
+suggested_fix: none
+rework_errors: none
+style: |
+  - The solution puts the factor 1/n! inside K; the blind rework leaves it outside. Both are consistent: int K = 1/135 here and 2/45 = 6/135 there.
+  - The kernel is left with truncated powers, which is explicit enough. A piecewise form would show its symmetry: (1-|t|)^4/24 for s <= |t| <= 1 and (1-t)^4/24-(s-t)^3/6 for |t| <= s.
+  - The bound |L(f)| <= max|f''''| int |K| = max|f''''| int K could be displayed, to show where non-negativity is used.
+  - Part labels (i)-(iii) are missing.

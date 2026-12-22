@@ -1,0 +1,589 @@
+scope: IB Numerical Analysis, all ai-draft units on 2026-11-27 (119)
+date: '2026-12-22'
+auditor: 'Claude Opus 5.6 subagents (desktop session), cross-model to the Codex (GPT) solver: one fresh agent per
+  three or four questions for the blind rework, a different fresh agent for the comparison; reviewed by the coordinating
+  Claude Opus 5.6 session'
+seed: 20261208
+selector: random.Random(seed).sample per stratum (sheet, then tripos), each ceil(20%), population sorted by id;
+  population = ai-draft units with course or also_courses equal to the course
+population: 119
+sample_size: 24
+sample_fraction: 0.2017
+strata:
+  sheet:
+    population: 0
+    sampled: 0
+  tripos:
+    population: 119
+    sampled: 24
+standard: Correctness round agreed with the user on 2026-12-22. Notation, spelling, labels and length do not lower
+  a verdict. A step the question explicitly asks for that is only asserted, narrated or missing is at least minor
+  and sets requested_step_missing.
+independence: 'Blind agents saw only the packets, the archived pages and packet-listed figures; comparators started
+  after the rework was frozen. Exposure reported: IB/2015/P4/q8D: No solution material seen. Opened the audit folder''s
+  general TASK.md, which was outside the permitted reading list; it contains no question, answer or verdict.; IB/2008/P2/q18D:
+  No solution material seen. Opened the audit folder''s general TASK.md, which was outside the permitted reading
+  list; it contains no question, answer or verdict.; IB/2018/P1/q18D: No solution material seen. Opened the audit
+  folder''s general TASK.md, which was outside the permitted reading list; it contains no question, answer or verdict.;
+  IB/2024/P1/q5A: No solution material seen. Opened the audit folder''s general TASK.md, which was outside the permitted
+  reading list; it contains no question, answer or verdict..'
+verdict_counts:
+  agree: 20
+  minor: 4
+  substantive: 0
+  transcription: 0
+  unsure: 0
+substantive_error_rate: 0/24
+minor_error_rate: 4/24
+transcription_error_rate: 0/24
+unsure_rate: 0/24
+requested_step_missing_rate: 2/24
+full_course_review_triggered: false
+check_scripts: 24/24 pass when re-run by the coordinating session
+repairs: pending
+results:
+- id: IB/2015/P4/q8D
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with the rendered print, 2015 P4-full.pdf p.4)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: '- "Leading coefficient of degree j-i" should read "coefficient of x^{j-i}", since it may be zero.
+
+    - The step to P_{0,k}-P_{0,k-1} = f[x_0,...,x_k] prod(x-x_i) could say that the difference has degree at most
+    k and that P_{0,k-1} contributes nothing to x^k. The sum starts from P_{0,0} = f(x_0).
+
+    - "Requires only a new divided difference" means one new Newton coefficient. Finding it from the stored table
+    takes a new diagonal of n+1 differences, O(n) work. The one-off O(n^2) cost of the table could also be stated.
+
+    - It could be said explicitly that a new node changes every Lagrange basis polynomial.
+
+    - Defining the divided difference as the coefficient of x^k in p_k would remove the need for the recurrence.
+    The barycentric remark is not needed.
+
+    - The recurrence for P_{i,j} was checked symbolically for index ranges of length 1, 2 and 3, and by hand at
+    the end and interior nodes in general.'
+  rework: rework/IB_2015_P4_q8D.md
+  check: rework/IB_2015_P4_q8D_check.py
+- id: IB/2006/P2/q18D
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with the rendered print, 2006 P2.pdf p.9)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: '- No part labels (a), (b).
+
+    - In (a) the evaluation sum_j a_j l_i(x_j)^2 = a_i and the degree count 2n <= 2n+1 could be displayed.
+
+    - In (b) the two bounds |I(f-Q)| <= W eps and |I_n(f-Q)| <= eps sum a_i^{(n)} = W eps could be written separately.
+
+    - Checked numerically for w = 1+x, 1 to 5 nodes: a_i equals the integral of l_i^2 w, and the a_i are positive
+    with sum W.'
+  rework: rework/IB_2006_P2_q18D.md
+  check: rework/IB_2006_P2_q18D_check.py
+- id: IB/2020/P1/q18C
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with the rendered print, 2020 P1.pdf p.10)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: '- In (b) the final chain (integral of F = integral of R = sum w_k R(c_k) = sum w_k F(c_k)) could be displayed.
+
+    - In (c) say why there are four nodes: 2s-1 = 7 gives s = 4. The number of nodes is not printed; with five nodes
+    other rules (e.g. Lobatto) also have precision exactly 7, so the Gaussian reading suggested by (b) is the intended
+    one. The stored text does not claim uniqueness.
+
+    - In (c) the expansion (x^2-1)^4 = x^8-4x^6+6x^4-4x^2+1 and its fourth derivative could be shown, and the decimals
+    +-0.861136, +-0.339981 given.
+
+    - Confirmed by computation: q_4, its four zeros, zero error for x^0,...,x^7, error about -0.01161 for x^8, and
+    integral of q_4^2 = 2/9.'
+  rework: rework/IB_2020_P1_q18C.md
+  check: rework/IB_2020_P1_q18C_check.py
+- id: IB/2002/P2/q14B
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with the rendered print, 2002 P2.pdf p.6)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: '- (b) says the combined polynomial "takes the required data at the two endpoints and all common nodes"
+    without showing it. The check is immediate (at x_0 it equals P_n(x_0), at x_n it equals P_0(x_n), at a common
+    node the weights (x-x_0) and -(x-x_n) sum to x_n-x_0), but one line displaying it would help.
+
+    - Could say that P_0, P_n have degree at most n-1, and that existence and uniqueness of the interpolant come
+    from the Lagrange formula and zero counting.
+
+    - "Leading coefficient" should read "coefficient of x^n", since it may vanish. The last step of (d) could be
+    displayed: D_i = D_0-(x_i-x_0)D = D_0-gamma(D_0-D_n).
+
+    - No part labels (a), (d); the recurrence and (c) are never displayed.
+
+    - Formulas (b), (c), (d) also confirmed in exact rational arithmetic on 200 random node sets, n = 2,...,6.'
+  rework: rework/IB_2002_P2_q14B.md
+  check: rework/IB_2002_P2_q14B_check.py
+- id: IB/2016/P2/q19D
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with the rendered print, 2016 P2.pdf p.11)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: '- (c)(i) gives Q as the product G_23^T G_34^T of two fully specified rotations but does not multiply it
+    out. This is a valid factorisation, but the explicit matrix is worth displaying: Q = (1/25)[[25,0,0,0],[0,20,-12,9],[0,15,16,-12],[0,0,15,20]]
+    (checked exactly).
+
+    - The second rotation, (1,3/4) -> (5/4,0), and the intermediate b -> (98/25,35,5,0) could be shown.
+
+    - (b) could say why zeros survive: in earlier columns both rows involved already have zeros, and in the current
+    column only the pivot row and the target row change.
+
+    - "Upper trapezoidal" could be glossed as R_ij = 0 for i > j. Split (c) into (i) and (ii).
+
+    - R, Q^Tb, x*, the normal equations and the residual norm 3 were confirmed in exact arithmetic.'
+  rework: rework/IB_2016_P2_q19D.md
+  check: rework/IB_2016_P2_q19D_check.py
+- id: IB/2024/P3/q17A
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with the rendered print, 2024 P3.pdf p.11)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: '- One elimination line for the weights would help; as printed they are stated after uniqueness, and they
+    do satisfy all four equations.
+
+    - The stored kernel includes the factor 1/3!, the rework''s does not; both give c = 11/12.
+
+    - Checked exactly: e annihilates 1, x, x^2, x^3; e((x+1)^4/24) = 11/12; the direct integral of K over [-1,2]
+    is 11/12. The assumed K >= 0 also holds (rework''s factorisations rechecked).'
+  rework: rework/IB_2024_P3_q17A.md
+  check: rework/IB_2024_P3_q17A_check.py
+- id: IB/2026/P2/q17C
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with the rendered print, 2026 P2.pdf p.14)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: '- The solution puts the factor 1/n! inside K; the blind rework leaves it outside. Both are consistent:
+    int K = 1/135 here and 2/45 = 6/135 there.
+
+    - The kernel is left with truncated powers, which is explicit enough. A piecewise form would show its symmetry:
+    (1-|t|)^4/24 for s <= |t| <= 1 and (1-t)^4/24-(s-t)^3/6 for |t| <= s.
+
+    - The bound |L(f)| <= max|f''''''''| int |K| = max|f''''''''| int K could be displayed, to show where non-negativity
+    is used.
+
+    - Part labels (i)-(iii) are missing.'
+  rework: rework/IB_2026_P2_q17C.md
+  check: rework/IB_2026_P2_q17C_check.py
+- id: IB/2012/P1/q18D
+  verdict: minor
+  requested_step_missing: true
+  transcription: ok (compared with the rendered print, 2012 P1-full.pdf p.10)
+  details: |
+    The determination of a is correct and complete: D = 1-z/2+a^2z^2, R = N/D and |D|^2-|N|^2 = -2 Re z (1+a^2|z|^2) were all rederived and checked symbolically, and all real a give A-stability.
+
+    The defect is in the requested definitions. The stored text reads:
+    "For a one-step method the linear stability domain consists of $z$ where the step exists and its amplification factor $R(z)$ satisfies $|R(z)|\le1$, giving bounded iterates. A-stability requires the entire left half-plane; the strict decay convention uses $|R|<1$ for $\operatorname{Re}z<0$."
+    1. The question asks for the definition "for a numerical method". The stored one covers only one-step methods and is phrased through an amplification factor R, so it says nothing for, e.g., multistep methods. The definition in terms of the behaviour of y_n on the test equation is missing.
+    2. It uses |R| <= 1 (bounded iterates), then mentions a different "strict decay convention", and never fixes one definition of A-stability; "the entire left half-plane" does not say open or closed. The usual course definition is y_n -> 0. The bounded convention is also found in the literature, and the final answer is the same under either, so this does not affect the result.
+  suggested_fix: |
+    Replace the first paragraph by:
+
+    Apply the method with constant step $h>0$ to the test equation $y'=\lambda y$, $y(0)=1$, where $\lambda\in\mathbb C$. The linear stability domain of the method is
+    \[
+     \mathcal D=\{h\lambda\in\mathbb C:\ y_n\to0\text{ as }n\to\infty\}.
+    \]
+    The method is A-stable if $\{z\in\mathbb C:\operatorname{Re}z<0\}\subseteq\mathcal D$, that is, if $y_n\to0$ for every $h>0$ whenever $\operatorname{Re}\lambda<0$.
+
+    Put $z=h\lambda$. For the given method we shall find $y_{n+1}=R(z)y_n$, so $y_n=R(z)^n$, and $z\in\mathcal D$ exactly when the stage equations are uniquely solvable and $|R(z)|<1$.
+
+    Replace the final paragraph (from "This is positive in the open left half-plane") by:
+
+    Since $a$ is real, $1+a^2|z|^2>0$. If $\operatorname{Re}z<0$, then $|D|^2>|N|^2\ge0$, so $D(z)\ne0$ and $|R(z)|<1$. Hence the open left half-plane lies in $\mathcal D$, and the method is A-stable for every real $a$, including $a=0$.
+  rework_errors: none
+  style: '- The step from the matrix form to R = N/D is one line; it helps to say that the entries of adj(I-zM)
+    sum to 2, so R = 1+z/D.
+
+    - The identity for |D|^2-|N|^2 is clearer with P = 1+a^2z^2, N = P+z/2, D = P-z/2.
+
+    - The imaginary-axis remark is correct but is needed only under the bounded-iterates convention.'
+  rework: rework/IB_2012_P1_q18D.md
+  check: rework/IB_2012_P1_q18D_check.py
+- id: IB/2010/P4/q8C
+  verdict: minor
+  requested_step_missing: false
+  transcription: ok (compared with the rendered print, 2010 P4-full.pdf p.4)
+  details: |
+    Borderline between agree and minor. All formulas and the final cubic are right; the gap is in the set-up of the induction.
+    Quoted step: "Inductively the two lower interpolants each have degree at most $k-1$ ... At any shared node the two values coincide with $f$".
+    The statement being proved by induction is never written down. The claim in the question, taken at k-1, concerns only I_{0,1,...,k-1}. The recurrence also uses I_{0,1,...,k-2,k}, whose index list skips k-1, and the claim at k-1 says nothing about that polynomial. The proof needs its degree bound, its values at x_0,...,x_{k-2} and its value at x_k, so the induction must run over all lists 0,1,...,m-1,j with j >= m (equivalently, over relabelled nodes). The solution does not say this. The base case, which covers I_{0,k} for every k, suggests that it was intended.
+    Everything else was checked. The weights (x_k-x)/(x_k-x_{k-1}) and -(x_{k-1}-x)/(x_k-x_{k-1}) sum to 1 and take the values (1,0) at x_{k-1} and (0,1) at x_k. The divided differences are -28, 2, 442; 10, 88; 13. The Newton form expands to 13x^3-3x^2-44x+5, which takes the values 33, 5, 9, 1335 (SymPy). The remark that constant data rule out "exact degree k" is right.
+  suggested_fix: |
+    Replace the first paragraph by:
+
+    Here “order $k$” is read as degree at most $k$, since constant data give a constant polynomial for every $k$. The recurrence uses index lists that skip a node, so we prove the following for $m=1,2,\ldots,n$: for every $j\ge m$, the polynomial $I_{0,1,\ldots,m-1,j}$ has degree at most $m$ and takes the value $f(x_i)$ at $x_i$ for $i=0,1,\ldots,m-1$ and $i=j$. The case $j=m=k$ is the required result.
+
+    For $m=1$, the polynomial $I_{0,j}$ has degree at most one, and substituting $x=x_0$ and $x=x_j$ gives $f(x_0)$ and $f(x_j)$.
+
+    Let $m\ge2$ and suppose the claim holds for $m-1$. For $j\ge m$, the recurrence with last node $x_j$ is
+    \[
+    I_{0,\ldots,m-1,j}(x)=\frac{x_j-x}{x_j-x_{m-1}}\,I_{0,\ldots,m-2,m-1}(x)+\frac{x-x_{m-1}}{x_j-x_{m-1}}\,I_{0,\ldots,m-2,j}(x).
+    \]
+    The claim for $m-1$ applies to both polynomials on the right. Each has degree at most $m-1$ and is multiplied by a factor of degree one, so the left-hand side has degree at most $m$. The two weights sum to one.
+    \begin{itemize}
+    \item At $x_i$ with $i\le m-2$, both polynomials equal $f(x_i)$, so their weighted sum is $f(x_i)$.
+    \item At $x_{m-1}$ the weights are $1$ and $0$, and the first polynomial equals $f(x_{m-1})$.
+    \item At $x_j$ the weights are $0$ and $1$, and the second polynomial equals $f(x_j)$.
+    \end{itemize}
+    This proves the claim for $m$. The interpolating polynomial is unique: the difference of two of them has degree at most $k$ and $k+1$ distinct zeros, so it is zero.
+  rework_errors: none
+  style: '- The second part uses Newton divided differences instead of the recurrence just proved. This is allowed,
+    because the question only says "determine" and uniqueness is proved. A sentence naming the Newton form would
+    help, since the divided differences appear without definition.
+
+    - The order remark comes at the end of the proof; it reads better at the start.'
+  rework: rework/IB_2010_P4_q8C.md
+  check: rework/IB_2010_P4_q8C_check.py
+- id: IB/2004/P3/q22A
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: 'Terse but complete. Lines 1 and 5 could be opened out: the values L[1]=L[x]=L[x^2]=0 are left to the reader,
+    and the chain |L[f]| <= ||f''''''|| int|K| = ||f''''''|| int K = ||f''''''|| L[x^3/6] is compressed into "the
+    absolute operator bound".
+
+    The kernel is not written out piecewise on [1/3,1/2] and [1/2,1]; this is not needed for the argument.'
+  rework: rework/IB_2004_P3_q22A.md
+  check: rework/IB_2004_P3_q22A_check.py
+- id: IB/2018/P2/q19D
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with the rendered print, 2018 P2.pdf p.10)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: '- The solution names the assumption <xp,q> = <p,xq>, which the printed question leaves tacit. This is
+    right: the three-term form is false for a general inner product. Its counterexample was run through exact Gram-Schmidt
+    with q_{n+1} = x p_n and gives 1, x, x^2, x^3+1, where x^3+1 is not of the form (x-a)x^2 - bx. The rework''s
+    different counterexample (integral of pq + p''q'') is also correct.
+
+    - The substitutions p_2 = x*x - 1/3 and p_3 = x(x^2-1/3) - (4/15)x could be displayed.
+
+    - The parity induction (p_n has the parity of n, so x p_n^2 is odd) is stated in two words; one more clause
+    would help.
+
+    - alpha_n holds for n >= 0 and beta_n for n >= 1; only the second range is printed.'
+  rework: rework/IB_2018_P2_q19D.md
+  check: rework/IB_2018_P2_q19D_check.py
+- id: IB/2014/P1/q6C
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with the rendered print, 2014 P1.pdf p.3)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: '- No part label (i).
+
+    - The necessity test could show its one-line computation: for y = (t-t_n)^j the residual is exactly j! d_j h^j
+    (confirmed symbolically for j = 0,...,5, s = 3), so O(h^{p+1}) with j <= p forces d_j = 0.
+
+    - The convergence theorem could be named (Dahlquist equivalence theorem).
+
+    - For a > 1 it could say "so some root has modulus greater than one".
+
+    - The identity of d_j with the z^j coefficient, the factorization of rho, and the root condition at 11 sample
+    values of a (including 0, 1/4, 1 and values just outside [0,1]) were confirmed by computation.'
+  rework: rework/IB_2014_P1_q6C.md
+  check: rework/IB_2014_P1_q6C_check.py
+- id: IB/2008/P2/q18D
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with the rendered print, 2008 P2.pdf p.10)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: '- Parts (a), (b), (c) are not labelled.
+
+    - H = I - 2P is used in (a) without being written down.
+
+    - In (c), HA and Hb are not displayed. Writing ||Ax-b||^2 = (x_1+2x_2-1)^2 + (6x_2-2/3)^2 + 50/9 would show
+    at a glance that the last two residual entries, 7/3 and -1/3, do not depend on x, and would give the minimum
+    value.
+
+    - The use of (b) with Q = H in (c) is implicit.
+
+    - Checked in exact arithmetic: with u = (0,-2,2,4)^T, HA has rows (1,2),(0,6),(0,0),(0,0), Hb = (1,2/3,7/3,-1/3)^T,
+    and the normal equations give x = (7/9,1/9)^T.'
+  rework: rework/IB_2008_P2_q18D.md
+  check: rework/IB_2008_P2_q18D_check.py
+- id: IB/2018/P1/q18D
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with the rendered print, 2018 P1.pdf p.9)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: '- H_k is used in R = H_n...H_1 A before it is named; it is the step-k reflector extended by the identity
+    on the first k-1 rows. Q = H_1...H_n uses H_k^{-1} = H_k, which could be said.
+
+    - The reason earlier zeros survive could be given: the earlier columns are zero in all the rows being combined.
+
+    - In the example, the arithmetic for the second and third columns, and the matrices H_1 and H_2, could be shown
+    for the reader.
+
+    - The case a = b, where the printed expression is undefined, is handled correctly.
+
+    - Checked in exact arithmetic: H_1 A is the displayed intermediate matrix, H_2 H_1 A = R, H_1 H_2 = Q, QR =
+    A and Q^T Q = I.'
+  rework: rework/IB_2018_P1_q18D.md
+  check: rework/IB_2018_P1_q18D_check.py
+- id: IB/2016/P1/q18D
+  verdict: minor
+  requested_step_missing: false
+  transcription: ok (compared with the rendered print, 2016 P1.pdf p.10)
+  details: |
+    Parts (b), (c) and (d) are right. The Taylor coefficients, the four moment equations, the sigma_i, the factorisation of rho and the range -2 < theta <= 0 (with both endpoints) were rederived; the coefficients were also solved symbolically.
+
+    The one defect is in the definition requested in (a). The stored text reads:
+    "For convergent starting values, convergence on $[0,T]$ means $\max_{0\le nh\le T}\|y_n-y(nh)\|\to0$ as $h\to0$."
+    It never says for which problems this must hold. Convergence of a method requires it for every ODE with f Lipschitz in y, and for all starting values that tend to y(0). The quantifier carries content: for the single problem y' = 0 the inconsistent method y_{n+1} - y_n = 2h f_n gives the exact solution, so without "for every f" the "only if" half of the theorem in (c), and hence the necessity half of the answer in (d), would be false.
+
+    This is a mild point: the question speaks of a general f, so a generous reader would supply the quantifier. The definition of order in the same paragraph does quantify over exact solutions.
+  suggested_fix: |
+    Replace the first sentence of (a) by:
+
+    Write $t_n=nh$, and let $\mathbf y_n$ be the numerical solution computed with step $h>0$. The method converges on $[0,T]$ if, for every ODE $\mathbf y'=\mathbf f(t,\mathbf y)$ with $\mathbf f$ continuous and Lipschitz in $\mathbf y$, and for all starting values that tend to $\mathbf y(0)$ as $h\to0$,
+    \[
+     \lim_{h\to0^+}\ \max_{0\le nh\le T}\|\mathbf y_n-\mathbf y(t_n)\|=0,
+    \]
+    where $\mathbf y$ is the exact solution.
+  rework_errors: none
+  style: '- In (b) the necessity step is correct but compressed. For y = t^k (that is, y'' = k t^{k-1}) expanded
+    at t = 0, the residual is exactly h^k (sum l^k rho_l - k sum l^{k-1} sigma_l); this is O(h^{p+1}) with k <=
+    p only if the bracket is zero. Writing that line would help.
+
+    - The convention 0^0 = 1 is used for k = 1, l = 0.
+
+    - In (c), "usual well-posedness assumptions" could be made explicit: f Lipschitz, rho_s nonzero, starting values
+    tending to y(0).
+
+    - In (d), say that order at least three gives consistency for every theta, so only the root condition is left;
+    name theta = -2 as the excluded double root.'
+  rework: rework/IB_2016_P1_q18D.md
+  check: rework/IB_2016_P1_q18D_check.py
+- id: IB/2016/P1/q6D
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with the rendered print, 2016 P1.pdf p.3)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: '- The step <p_n, x p_j> = 0 for j <= n-2 uses that p_n is orthogonal to every polynomial of degree at
+    most n-1. This follows from the basis statement two sentences earlier, but could be said in one clause.
+
+    - The expansion x p_n = p_{n+1} + alpha_n p_n + beta_n p_{n-1} is used but not displayed; showing it would make
+    the "Hence" easier to follow.
+
+    - h_j > 0 holds because w is positive and p_j is a non-zero polynomial; the solution states only the inequality.'
+  rework: rework/IB_2016_P1_q6D.md
+  check: rework/IB_2016_P1_q6D_check.py
+- id: IB/2024/P1/q5A
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with the rendered print, 2024 P1.pdf p.3)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: '- Uniqueness of the interpolant, which makes the divided difference well defined, is taken from the question''s
+    wording ("the real polynomial"). One line would cover it: two interpolants differ by a polynomial of degree
+    at most k with k+1 distinct zeros.
+
+    - The recurrence would be easier to read in the question''s notation, f[x_i,...,x_j], than through D_{i,j}.
+    The diagram could carry the same labels.
+
+    - The figure was opened: a correct triangular table for three nodes, with the right two arrows into each of
+    D_{0,1}, D_{1,2} and D_{0,2}.'
+  rework: rework/IB_2024_P1_q5A.md
+  check: rework/IB_2024_P1_q5A_check.py
+- id: IB/2019/P1/q6C
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with the rendered print, 2019 P1.pdf p.3)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: '- The telescoping sum starts from P_{0,0} = f[x_0]; this could be said explicitly, and the resulting p_n
+    displayed.
+
+    - "Leading coefficient" should read "coefficient of x^m", since it may vanish (the solution notes this itself).
+
+    - The endpoint check could be written out: the right side is P_{0,m-1}(x_0) = f(x_0) at x_0 and P_{1,m}(x_m)
+    = f(x_m) at x_m.
+
+    - Newton form and recursion also confirmed in exact rational arithmetic on 200 random node sets, n = 2,...,6.'
+  rework: rework/IB_2019_P1_q6C.md
+  check: rework/IB_2019_P1_q6C_check.py
+- id: IB/2019/P2/q19C
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: 'The requested definition is the single sentence "Minimise ||Ax-b||_2". It does state the problem, but
+    it would read better as "find x in R^n minimising the Euclidean norm ||Ax-b||_2".
+
+    The Gram-Schmidt step is described in words (coefficients 1, 1, then 0, norms 1, 1); showing a_2-q_1 and a_3-q_1
+    as displayed vectors would be easier to follow.'
+  rework: rework/IB_2019_P2_q19C.md
+  check: rework/IB_2019_P2_q19C_check.py
+- id: IB/2018/P3/q19D
+  verdict: minor
+  requested_step_missing: true
+  transcription: ok (compared with the rendered print, 2018 P3.pdf p.10)
+  details: |
+    All results are right, but two things the question explicitly asks to be shown are only stated.
+    1. "For $k\ge1$, integrate the proposed integral by parts in $\theta$, taking $f^{(k+1)}$ as the derivative. Its value is the analogous remainder of order $k-1$ minus $(x-a)^kf^{(k)}(a)/k!$." The question says "Use integration by parts to show that ...". The integration by parts is described and its outcome quoted, but it is not carried out: neither the boundary term, nor its vanishing at theta = x (which needs k >= 1), nor the remaining integral is written. The quoted outcome R_k = R_{k-1} - (x-a)^k f^{(k)}(a)/k! is correct.
+    2. "The midpoint rule integrates $1$ and $x$ exactly." The question asks to show that e[p]=0 for linear p. This sentence restates the claim without the one-line calculation.
+    The rest was checked. The passage to (dagger) and the remark about extending the functional to truncated powers are sound. K = theta^2/2 on [0,1/2] and (1-theta)^2/2 on [1/2,1] is correct, int_0^1 K = 1/24, and both sides equal 1/12 for f = x^2. The kernel formula was also confirmed for f = x^3, where both sides are 1/8.
+  suggested_fix: |
+    Replace the first paragraph by:
+
+    For $0\le j\le k$ put
+    \[
+    R_j(x)=\frac1{j!}\int_a^x(x-\theta)^jf^{(j+1)}(\theta)\,d\theta .
+    \]
+    Let $1\le j\le k$. Since $f^{(j)}$ is continuously differentiable, integration by parts gives
+    \[
+    \begin{aligned}
+    R_j(x)&=\frac1{j!}\left[(x-\theta)^jf^{(j)}(\theta)\right]_{\theta=a}^{\theta=x}+\frac1{(j-1)!}\int_a^x(x-\theta)^{j-1}f^{(j)}(\theta)\,d\theta\\
+    &=-\frac{(x-a)^j}{j!}f^{(j)}(a)+R_{j-1}(x),
+    \end{aligned}
+    \]
+    where the boundary term at $\theta=x$ vanishes because $j\ge1$. Also $R_0(x)=\int_a^xf'(\theta)\,d\theta=f(x)-f(a)$. Adding these relations for $j=1,\ldots,k$ gives
+    \[
+    R_k(x)=f(x)-f(a)-\sum_{j=1}^k\frac{(x-a)^j}{j!}f^{(j)}(a),
+    \]
+    which is exactly the remainder $R(x)$ in Taylor's theorem. Hence $R=R_k$, as required.
+
+    Replace the sentence "The midpoint rule integrates $1$ and $x$ exactly." by:
+
+    Let $p(x)=mx+c$. Then
+    \[
+    e[p]=\int_0^1(mx+c)\,dx-\left(\frac m2+c\right)=\frac m2+c-\frac m2-c=0,
+    \]
+    so $e$ annihilates $\mathbb{P}_1$ and $(\dagger)$ applies with $k=1$.
+  rework_errors: none
+  style: '- The kernel would be easier to check with int_0^1 (x-theta)_+ dx = (1-theta)^2/2 written out, and the
+    case theta <= 1/2 simplified in one line.
+
+    - In the verification, int_0^1 K = 1/48 + 1/48 = 1/24 could be shown before doubling.
+
+    - The remark on extending the functional to truncated powers is correct and worth keeping.'
+  rework: rework/IB_2018_P3_q19D.md
+  check: rework/IB_2018_P3_q19D_check.py
+- id: IB/2009/P2/q18C
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with the rendered print, 2009 P2.pdf p.10)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: '- Displaying (Omega A)_{qj} = -s u + c v would show at once why the choice works; "the new pair is (r,0)"
+    is correct and leaves this one-line product to the reader.
+
+    - The angle pi/4 of both rotations could be named.
+
+    - Checked in exact arithmetic: Omega^[1,3] Omega^[1,2] A = R, Q is its transpose, Q^T Q = I and QR = A.'
+  rework: rework/IB_2009_P2_q18C.md
+  check: rework/IB_2009_P2_q18C_check.py
+- id: IB/2017/P2/q19C
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: Clear and complete. The intermediate arithmetic for HA is given as "direct multiplication", which is adequate.
+  rework: rework/IB_2017_P2_q19C.md
+  check: rework/IB_2017_P2_q19C_check.py
+- id: IB/2014/P1/q18C
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: 'Q is given only as the product H_1 H_3 of two explicitly defined factors. Multiplying it out would help
+    the reader: Q = (1/10)[[5,5,1,-7],[5,5,-1,7],[-5,5,7,1],[5,-5,7,1]].
+
+    The general explanation could add that a later reflection leaves the earlier columns alone because they vanish
+    in the rows it acts on.
+
+    The solution at lambda = 2, x = (-5/12, 1/2, 1/3), is not requested. "factorization" versus the question''s
+    "factorisation".'
+  rework: rework/IB_2014_P1_q18C.md
+  check: rework/IB_2014_P1_q18C_check.py
+- id: IB/2017/P4/q8C
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with the rendered print, 2017 P4.pdf p.4)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: '- Could state that (L D L^T)_{ij} = d_1 + ... + d_{min(i,j)}, which is what the opening sentence uses.
+
+    - The direction with x^T A x = lambda - 14 could be given explicitly: x = (0,0,-1,1)^T.
+
+    - Both products, L D L^T for symbolic lambda and C C^T at lambda = 30, were confirmed symbolically.'
+  rework: rework/IB_2017_P4_q8C.md
+  check: rework/IB_2017_P4_q8C_check.py

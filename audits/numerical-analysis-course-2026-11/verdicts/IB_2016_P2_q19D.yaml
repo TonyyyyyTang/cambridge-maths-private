@@ -1,0 +1,13 @@
+id: IB/2016/P2/q19D
+verdict: agree
+requested_step_missing: false
+transcription: ok (compared with the rendered print, 2016 P2.pdf p.11)
+details: none
+suggested_fix: none
+rework_errors: none
+style: |
+  - (c)(i) gives Q as the product G_23^T G_34^T of two fully specified rotations but does not multiply it out. This is a valid factorisation, but the explicit matrix is worth displaying: Q = (1/25)[[25,0,0,0],[0,20,-12,9],[0,15,16,-12],[0,0,15,20]] (checked exactly).
+  - The second rotation, (1,3/4) -> (5/4,0), and the intermediate b -> (98/25,35,5,0) could be shown.
+  - (b) could say why zeros survive: in earlier columns both rows involved already have zeros, and in the current column only the pivot row and the target row change.
+  - "Upper trapezoidal" could be glossed as R_ij = 0 for i > j. Split (c) into (i) and (ii).
+  - R, Q^Tb, x*, the normal equations and the residual norm 3 were confirmed in exact arithmetic.

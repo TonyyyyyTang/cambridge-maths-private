@@ -1,0 +1,16 @@
+id: IB/2011/P3/q12E
+verdict: agree
+requested_step_missing: false
+transcription: ok (compared with P3.pdf page 6)
+details: none
+suggested_fix: none
+rework_errors: none
+style: |
+  - Very compressed for a Section II answer. The first part would read better with the displayed
+    quotient D_xf(v) + o(|t| ||v||)/t; L is not introduced as D_xf, and its linearity is used silently.
+  - The converse should end with the conclusion: by the first part a derivative would have to equal
+    this non-linear map, so g is not differentiable at 0.
+  - The bound O(||H||^2) uses a submultiplicative norm (or equivalence of norms on M_k); worth a clause.
+  - State D_Af(H) = HA^2 + AHA + A^2H as the conclusion, by uniqueness of the derivative.
+  - American spelling "neighborhood"; STYLE.md asks for "neighbourhood".
+  - The counterexample u^3/(u^2+w^2) differs from the rework's x^2y/(x^4+y^2); both are valid.

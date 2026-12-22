@@ -1,0 +1,13 @@
+id: IB/2023/P1/q1F
+verdict: agree
+requested_step_missing: false
+transcription: ok (compared with archived page 2; the print's slanted inequality sign is typed as \leq, same meaning)
+details: none
+suggested_fix: none
+rework_errors: |
+  No mathematical error. Notation only: u is used both for dim U and for the basis vectors u_1, ..., u_u, and one sanity check writes "vv" for v^2.
+style: |
+  Checked: both formulas by exact rank computation of the defining linear constraints (81 cases for X with v, w <= 3; 34 cases for Y with 1 <= v <= 4). The stored dim Y equals the rework's v^2 + s^2 + t^2 - v(s+t) after substituting d = s+t-v.
+  The answer for Y is left in terms of d with d = s+t-v alongside; the expanded form v^2 + s^2 + t^2 - v(s+t) would answer "in terms of the dimensions of V, S and T" more directly.
+  The matrix identification could name the map phi -> (phi(e_1), ..., phi(e_v)) and the matrix-unit basis, since the first part is bookwork.
+  It could say explicitly that phi(A) <= B holds if and only if the basis vectors of A map into B.

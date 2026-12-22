@@ -1,0 +1,11 @@
+id: IB/2024/P1/q5A
+verdict: agree
+requested_step_missing: false
+transcription: ok (compared with the rendered print, 2024 P1.pdf p.3)
+details: none
+suggested_fix: none
+rework_errors: none
+style: |
+  - Uniqueness of the interpolant, which makes the divided difference well defined, is taken from the question's wording ("the real polynomial"). One line would cover it: two interpolants differ by a polynomial of degree at most k with k+1 distinct zeros.
+  - The recurrence would be easier to read in the question's notation, f[x_i,...,x_j], than through D_{i,j}. The diagram could carry the same labels.
+  - The figure was opened: a correct triangular table for three nodes, with the right two arrows into each of D_{0,1}, D_{1,2} and D_{0,2}.

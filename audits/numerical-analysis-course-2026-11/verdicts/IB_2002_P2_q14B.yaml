@@ -1,0 +1,13 @@
+id: IB/2002/P2/q14B
+verdict: agree
+requested_step_missing: false
+transcription: ok (compared with the rendered print, 2002 P2.pdf p.6)
+details: none
+suggested_fix: none
+rework_errors: none
+style: |
+  - (b) says the combined polynomial "takes the required data at the two endpoints and all common nodes" without showing it. The check is immediate (at x_0 it equals P_n(x_0), at x_n it equals P_0(x_n), at a common node the weights (x-x_0) and -(x-x_n) sum to x_n-x_0), but one line displaying it would help.
+  - Could say that P_0, P_n have degree at most n-1, and that existence and uniqueness of the interpolant come from the Lagrange formula and zero counting.
+  - "Leading coefficient" should read "coefficient of x^n", since it may vanish. The last step of (d) could be displayed: D_i = D_0-(x_i-x_0)D = D_0-gamma(D_0-D_n).
+  - No part labels (a), (d); the recurrence and (c) are never displayed.
+  - Formulas (b), (c), (d) also confirmed in exact rational arithmetic on 200 random node sets, n = 2,...,6.

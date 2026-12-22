@@ -1,0 +1,17 @@
+id: IB/2026/P3/q18H
+verdict: agree
+requested_step_missing: false
+transcription: ok (compared with P3.pdf p.14)
+details: none
+suggested_fix: none
+rework_errors: none
+style: |
+  (a)(ii) "admissible in the simple-null comparison" risks confusion with decision-theoretic
+  admissibility; "has level alpha for the simple null mu = 0" is plainer. The appeal to Neyman-Pearson
+  for each fixed mu > 0 is implicit in "the same critical region serves" and could be named.
+  (b)(ii) The letter f for the mixture and g for the N(0,1) density follow (a)(i); g and varphi then
+  denote the same density, so one symbol would do. The final appeal could cite (b)(i) with pi = 1/2.
+  The solution correctly treats the endpoints +-mu_0 as outside the open null, by continuity.
+  Comparator check: for (mu_0, alpha) = (0.5, 0.05), (1, 0.1), (2, 0.3), (0.3, 0.9) a discretised
+  linear programme for the best test, constrained at 60 null points, gives powers 0.05665, 0.16371,
+  0.86014, 0.91410, matching 2 Phi(z) - 1 to about 1e-6.

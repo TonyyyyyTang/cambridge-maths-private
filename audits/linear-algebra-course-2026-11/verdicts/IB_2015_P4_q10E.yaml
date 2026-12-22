@@ -1,0 +1,24 @@
+id: IB/2015/P4/q10E
+verdict: minor
+requested_step_missing: true
+transcription: ok (compared with archived page 5; all four vectors agree)
+details: |
+  All results are right: dim W = 3, the matrix, (i) 12 and (ii) 23. The first requested proof is only asserted.
+
+  "The zero vector belongs to each, and linear combinations remain in each by the subspace axioms."
+
+  The question says "show that both of these are subspaces of V". For U + W the point to show is that a combination of u+w and u'+w' can be regrouped as an element of U plus an element of W; for the intersection, that the combination lies in U and in W separately. Neither is written down. The sentence restates the claim.
+
+  The rest was checked and is complete: the kernel {(z,-z)} and rank-nullity; the 3x3 determinant 25 and d = a+b-c; the matrix (rank 3, columns in W, column sum 0); the factorisation through the quotient in (i); and 20+15-12 = 23 in (ii). The dimensions 20, 15 and 23 were confirmed by exact rank computations.
+suggested_fix: |
+  Replace the second sentence ("The zero vector belongs to each, and linear combinations remain in each by the subspace axioms.") by:
+
+  Both contain $0=0+0$. Let $\lambda,\mu$ be scalars. If $x,y\in U\cap W$, then $\lambda x+\mu y$ lies in $U$ because $U$ is a subspace, and in $W$ because $W$ is a subspace, so it lies in $U\cap W$. If $u,u'\in U$ and $w,w'\in W$, then
+  \[
+  \lambda(u+w)+\mu(u'+w')=(\lambda u+\mu u')+(\lambda w+\mu w')\in U+W.
+  \]
+  Hence $U\cap W$ and $U+W$ are subspaces of $V$.
+rework_errors: none
+style: |
+  The stored matrix has columns (a, b, c, 0, -a-b-c) and the rework's has (v1, v2, -v3, -v4, 0); both are valid.
+  In (ii), one could add that both sets are subspaces, so the span of their union is their sum.

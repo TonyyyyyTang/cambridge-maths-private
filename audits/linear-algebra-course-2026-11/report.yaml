@@ -1,0 +1,1178 @@
+scope: IB Linear Algebra, all ai-draft units on 2026-11-27 (240)
+date: '2026-12-22'
+auditor: 'Claude Opus 5.6 subagents (desktop session), cross-model to the Codex (GPT) solver: one fresh agent per
+  three or four questions for the blind rework, a different fresh agent for the comparison; reviewed by the coordinating
+  Claude Opus 5.6 session'
+seed: 20261204
+selector: random.Random(seed).sample per stratum (sheet, then tripos), each ceil(20%), population sorted by id;
+  population = ai-draft units with course or also_courses equal to the course
+population: 240
+sample_size: 49
+sample_fraction: 0.2042
+strata:
+  sheet:
+    population: 52
+    sampled: 11
+  tripos:
+    population: 188
+    sampled: 38
+standard: Correctness round agreed with the user on 2026-12-22. Notation, spelling, labels and length do not lower
+  a verdict. A step the question explicitly asks for that is only asserted, narrated or missing is at least minor
+  and sets requested_step_missing.
+independence: 'Blind agents saw only the packets, the archived pages and packet-listed figures; comparators started
+  after the rework was frozen. Exposure reported: none. The run was interrupted and resumed. The coordinating session
+  then moved four finished reworks (2002/P3/q17F, 2012/P4/q1F, 2022/P2/q8F, sheet-3/q10) to its scratch folder by
+  mistake; the blind agent and the comparator used them there unchanged, and they have been put back.'
+verdict_counts:
+  agree: 40
+  minor: 9
+  substantive: 0
+  transcription: 0
+  unsure: 0
+substantive_error_rate: 0/49
+minor_error_rate: 9/49
+transcription_error_rate: 0/49
+unsure_rate: 0/49
+requested_step_missing_rate: 4/49
+full_course_review_triggered: false
+check_scripts: 49/49 pass when re-run by the coordinating session
+repairs: pending
+results:
+- id: IB/linear-algebra/sheet-4/q07
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with archived page 1; the print sets (i) and (ii) as plain lines, wording identical)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: 'Checked: positivity of the eigenvalues; self-adjointness and positivity of R; uniqueness through T alpha
+    = T^3 = alpha T, invariance of each eigenspace, and t^2 = lambda with t > 0, so the restriction of T is sqrt(lambda)
+    times the identity; in (ii), positivity of alpha* alpha from invertibility, and beta* beta = I.
+
+    The computation of beta* uses that gamma^{-1} is self-adjoint because gamma is; this could be said in half a
+    line.
+
+    Uniqueness here goes by commuting with alpha, while the rework counts dimensions of eigenspaces; both are valid.'
+  rework: rework/IB_linear-algebra_sheet-4_q07.md
+  check: rework/IB_linear-algebra_sheet-4_q07_check.py
+- id: IB/linear-algebra/sheet-3/q08
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with archived page 1, question 8)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: 'Checked: both matrices are 4x4 (in diag(J,0,0) the two zeros are 1x1 blocks), with characteristic polynomial
+    t^4, minimal polynomial t^2, and ranks 2 and 1.
+
+    Writing the two matrices out in full, or giving the block sizes 2,2 and 2,1,1, would make the example easier
+    to read.'
+  rework: rework/IB_linear-algebra_sheet-3_q08.md
+  check: rework/IB_linear-algebra_sheet-3_q08_check.py
+- id: IB/linear-algebra/sheet-1/q01
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with archived page 1)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: 'Checked by hand, and by exact determinants for n = 1,...,10: (a) 1; (b) 2 for n odd, 0 for n even; (c)
+    0 for n odd, 2^{n/2} for n even. The stored edge case n = 1 is right in all three parts.
+
+    In (c), w_i has columns (1,(-1)^i) and w_j has ((-1)^j,1) in the basis e_i, e_j, so the determinant 1-(-1)^{i+j}
+    = 2 is correct because i+j = n+1 is odd.
+
+    "There are no fixed indices" would be clearer as "i is never equal to j, since i+j = n+1 is odd"; that also
+    explains "the two signs are opposite".
+
+    In (b), "the coefficients alternate" means a_i = -a_{i-1}; writing it so would avoid ambiguity. Vectors are
+    bold e_i but plain v_i, w_i.'
+  rework: rework/IB_linear-algebra_sheet-1_q01.md
+  check: rework/IB_linear-algebra_sheet-1_q01_check.py
+- id: IB/linear-algebra/sheet-2/q11
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with archived sheet-2 page 2)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: 'Checked: the two inverse constructions, all four coordinate formulas (also by computer for k < 12) and
+    both composite identities coordinate by coordinate.
+
+    (c) and (d) give only the general coordinate; displaying (0, 2a_1, 4a_3, 6a_5, ...) and (0, a_0, 2a_2, 3a_4,
+    ...) would match (a) and (b).
+
+    In (c) the conclusion (DS)^* = S^*D^* could be written out as in (d).
+
+    In (a) and (b) say explicitly that the displayed sequences are D^*a and S^*a.'
+  rework: rework/IB_linear-algebra_sheet-2_q11.md
+  check: rework/IB_linear-algebra_sheet-2_q11_check.py
+- id: IB/linear-algebra/sheet-1/q06
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with archived page 1)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: 'Checked: both chains; image and kernel of the restriction of alpha to im alpha^k; the inequality of rank
+    drops from k = 0; the integer solutions (3,1,1) and (2,2,1) of the drop conditions; both examples and their
+    ranks.
+
+    "d_2 = 1" follows from 3 d_2 <= 5; the solution leaves this to the reader.
+
+    The uppercase Ker follows the sheet.'
+  rework: rework/IB_linear-algebra_sheet-1_q06.md
+  check: rework/IB_linear-algebra_sheet-1_q06_check.py
+- id: IB/linear-algebra/sheet-2/q02
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with archived page 1; the misprint 'there is are bases' is in the original)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: 'Checked: with subscript = input basis, T_C^{-1}T_B = (T_B P^{-1})^{-1}T_B = P and T_B^{-1}T_D = P; with
+    superscript = input basis the swapped choices T_C = T_B P, T_D = T_B P^{-1} give T_B^{-1}T_C = P and T_D^{-1}T_B
+    = P. Confirmed on random integer matrices for n = 1, 2, 3.
+
+    The solution''s main convention is opposite to the rework''s, so C and D appear exchanged; both conventions
+    are treated in both texts, so there is no disagreement.
+
+    Writing the bases as vectors, e.g. d_j = sum_i P_ij b_i, would make the choice easier to read, and P is used
+    without comment as the map u -> Pu.'
+  rework: rework/IB_linear-algebra_sheet-2_q02.md
+  check: rework/IB_linear-algebra_sheet-2_q02_check.py
+- id: IB/linear-algebra/sheet-1/q12
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with archived page 2)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: 'Checked: linearity in arbitrary dimension; every composite factors as h o alpha with h : im(alpha) ->
+    im(beta) linear; injectivity of h -> h o alpha; the lift theta of an arbitrary h by extending a basis; dimension
+    rs, including r = 0 or s = 0 (rank also confirmed numerically on Kronecker matrices).
+
+    It is left implicit that beta o theta o alpha is itself linear, so that Phi lands in L(T, W).'
+  rework: rework/IB_linear-algebra_sheet-1_q12.md
+  check: rework/IB_linear-algebra_sheet-1_q12_check.py
+- id: IB/linear-algebra/sheet-1/q07
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with archived page 2)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: 'Checked: the three images and their expansions, the change-of-basis product with SymPy, and determinant
+    8.
+
+    Column vectors are written as rows such as (3,3,2); a transpose or column notation would match the question.
+
+    It could mention that the second answer is not unique.'
+  rework: rework/IB_linear-algebra_sheet-1_q07.md
+  check: rework/IB_linear-algebra_sheet-1_q07_check.py
+- id: IB/linear-algebra/sheet-3/q10
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (question.tex compared with sheet-3.pdf page 1)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: '- Displaying the matrices of alpha and beta would be easier to read than entry formulas.
+
+    - The powers of L are stated without the one-line reason alpha^k(alpha^{j-1}y) = alpha^{j+k-1}y.
+
+    - The matrix of beta could be described as constant along diagonals (Toeplitz), with first column the coordinates
+    of beta(y).'
+  rework: rework/IB_linear-algebra_sheet-3_q10.md
+  check: rework/IB_linear-algebra_sheet-3_q10_check.py
+- id: IB/linear-algebra/sheet-3/q12
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with archived page 2)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: 'Checked: f(i) = det C, PC = CQ gives PA = AQ and PB = BQ, hence PS = SQ and Q = S^{-1}PS (also verified
+    exactly on random examples with n = 2, 3, 4). The stored solution uses PC = CQ and the rework CP = QC; both
+    conventions are consistent.
+
+    A clause saying that the determinant is a polynomial in the entries, so f is a real polynomial of degree at
+    most n and may be evaluated at t = i, would help.
+
+    "Intertwine P, Q" is not schedule vocabulary; writing P(A+tB) = (A+tB)Q is clearer.'
+  rework: rework/IB_linear-algebra_sheet-3_q12.md
+  check: rework/IB_linear-algebra_sheet-3_q12_check.py
+- id: IB/linear-algebra/sheet-4/q12
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with archived page 2)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: 'Checked: the dependent case; unnormalised Gram-Schmidt as a unit lower triangular row operation, so det
+    U = det A; det(UU^T) = (det A)^2 = prod ||u_i||^2; ||u_i|| <= ||r_i|| by Pythagoras; ||r_i||^2 <= nk^2.
+
+    The added equality claim is not asked for and is correct: orthogonal rows with all entries of magnitude k are
+    non-zero, hence independent, and equality in each factor forces r_i orthogonal to the earlier span. Confirmed
+    exhaustively for entries in {-1,0,1} with n <= 3.
+
+    The reasons for the two inequalities come after the display; giving them before it would read better.
+
+    A few words of proof for the equality claim would help, or it could be marked as a remark.'
+  rework: rework/IB_linear-algebra_sheet-4_q12.md
+  check: rework/IB_linear-algebra_sheet-4_q12_check.py
+- id: IB/2012/P2/q10F
+  verdict: minor
+  requested_step_missing: false
+  transcription: ok (compared with archived page 5)
+  details: |
+    All results are right, including the exact condition, and part (ii) is complete. One step in (i) has no justification.
+
+    "Its matrix in the reversed original bases is $G_V^{-1}A^{\mathsf T}G_W$, where the $G$ are Gram matrices. In orthonormal bases it is the transpose; for a particular $A$ the precise condition is $G_V A^{\mathsf T}=A^{\mathsf T}G_W$."
+
+    Both answers to "under what conditions is the adjoint of T represented by the transpose of A?" rest entirely on this matrix formula, which is stated with no derivation; the Gram matrices are not defined either. It follows in two lines, either from the defining identity in coordinates or from T^dagger = R_V^{-1} T^* R_W once one notes that the matrix of R_V from the basis of V to its dual basis is G_V. The solution does neither.
+
+    The rest was checked: the matrix of T^* (entry (i,j) is A_{ji}), the injectivity of R_V, the identity T^dagger = R_V^{-1} T^* R_W, the exchange of the order of integration, and uniqueness in (ii). The Gram formula was confirmed with random integer bases, and (ii) on monomials.
+  suggested_fix: |
+    Replace the two sentences from "Its matrix in the reversed original bases" to "$G_V A^{\mathsf T}=A^{\mathsf T}G_W$." by the following.
+
+    Let $A$ represent $T$ with respect to bases $e_1,\ldots,e_n$ of $V$ and $f_1,\ldots,f_m$ of $W$, and let $B$ be the matrix of $T^\dagger$ with respect to the same bases. Define the Gram matrices $G_V$ and $G_W$ by $(G_V)_{ij}=\langle e_i,e_j\rangle_V$ and $(G_W)_{ij}=\langle f_i,f_j\rangle_W$. Take $x=e_i$ and $w=f_j$ in the defining identity. Since $Te_i=\sum_k A_{ki}f_k$ and $T^\dagger f_j=\sum_k B_{kj}e_k$,
+    \[
+    \langle Te_i,f_j\rangle_W=\sum_k A_{ki}(G_W)_{kj}=(A^{\mathsf T}G_W)_{ij},
+    \qquad
+    \langle e_i,T^\dagger f_j\rangle_V=\sum_k (G_V)_{ik}B_{kj}=(G_VB)_{ij}.
+    \]
+    Hence $G_VB=A^{\mathsf T}G_W$. The matrix $G_V$ is invertible, because $G_Vc=0$ gives $\|\sum_i c_ie_i\|^2=c^{\mathsf T}G_Vc=0$ and so $c=0$. Therefore
+    \[
+    B=G_V^{-1}A^{\mathsf T}G_W .
+    \]
+    If both bases are orthonormal, then $G_V$ and $G_W$ are identity matrices and $B=A^{\mathsf T}$. So the adjoint is represented by the transpose of $A$ whenever $A$ is taken with respect to orthonormal bases of $V$ and $W$. For a particular $A$ and arbitrary bases, $B=A^{\mathsf T}$ holds exactly when $G_VA^{\mathsf T}=A^{\mathsf T}G_W$.
+  rework_errors: none
+  style: '"the reversed original bases" is unclear; "the same bases of W and V" is better.
+
+    The basis e_i of V used in the sentence on dual bases is never introduced, nor is the convention that A represents
+    T in chosen bases.
+
+    The definition of the adjoint could say "the unique linear map"; existence and uniqueness do follow from the
+    formula with R_V^{-1}.
+
+    Part (i) is one long paragraph; splitting it as the question does would help.'
+  rework: rework/IB_2012_P2_q10F.md
+  check: rework/IB_2012_P2_q10F_check.py
+- id: IB/2005/P1/q9C
+  verdict: minor
+  requested_step_missing: false
+  transcription: ok (compared with archived page 5)
+  details: |
+    The result and the route are right, and the proof of the dimension formula is complete. In the deduction the one step where the rank of A enters is not stated.
+
+    "For the matrix, take $V$ to be the space of row vectors of length $n$ and $W$ the row span. Each functional on $V$ evaluates a row against a unique column $x$, by its values on coordinate rows. Thus the kernel of the system identifies with $\alpha(W)$ and has a basis of $n-r$ solutions"
+
+    1. The solution never says that dim W = r. The count n - r is exactly n - dim W, so this is the needed input. It is the theorem that row rank equals column rank (immediate only if rank is defined as row rank), and it should at least be quoted.
+    2. "Thus the kernel of the system identifies with alpha(W)" leaves out the reason: a functional vanishes on W exactly when it vanishes on the spanning rows, which is the system Ax = 0. The identification must also be linear for a basis of alpha(W) to give independent solutions.
+    Both points are true and take one line each.
+  suggested_fix: |
+    Replace the text from "For the matrix, take $V$" to the end by:
+
+    For the matrix, let $V$ be the space of row vectors of length $n$ and let $W$ be the span of the rows $a_1,\ldots,a_m$ of $A$. Row rank equals column rank, so $\dim W=r$. For a column $x\in\mathbf R^n$ define $f_x\in V^*$ by $f_x(y)=\sum_{j=1}^n y_jx_j$. The map $x\mapsto f_x$ is linear. It is injective, since $f_x$ takes the value $x_j$ on the $j$th coordinate row, and $\dim V^*=n$, so it is an isomorphism $\mathbf R^n\to V^*$.
+
+    A functional vanishes on $W$ exactly when it vanishes on the spanning rows $a_1,\ldots,a_m$. Hence $f_x\in\alpha(W)$ if and only if $\sum_{j=1}^n a_{ij}x_j=0$ for $i=1,\ldots,m$. The isomorphism therefore carries the solution space of the equations onto $\alpha(W)$, and the solution space has dimension $\dim V-\dim W=n-r$. A basis of it consists of $n-r$ linearly independent solutions (the empty set when $r=n$).
+  rework_errors: none
+  style: 'The letters n = dim V and k = dim W are used without being introduced.
+
+    The first part could name the spanning functionals e^{k+1},...,e^n of alpha(W).'
+  rework: rework/IB_2005_P1_q9C.md
+  check: rework/IB_2005_P1_q9C_check.py
+- id: IB/2018/P4/q1E
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with archived page 2)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: 'Checked by hand and with SymPy: the completed square, the inverse coordinates (u-v+w, v-w, w), the basis
+    read off from them, det P = 1 and P^T A P = diag(1,1,2). Same basis as the rework.
+
+    The definition does not repeat that V is finite dimensional and real; it is clear from the question.
+
+    "All three diagonal entries are positive" could be followed by: q = u^2 + v^2 + 2w^2 > 0 unless u = v = w =
+    0.'
+  rework: rework/IB_2018_P4_q1E.md
+  check: rework/IB_2018_P4_q1E_check.py
+- id: IB/2023/P1/q1F
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with archived page 2; the print's slanted inequality sign is typed as \leq, same meaning)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: 'No mathematical error. Notation only: u is used both for dim U and for the basis vectors u_1,
+    ..., u_u, and one sanity check writes "vv" for v^2.'
+  style: 'Checked: both formulas by exact rank computation of the defining linear constraints (81 cases for X with
+    v, w <= 3; 34 cases for Y with 1 <= v <= 4). The stored dim Y equals the rework''s v^2 + s^2 + t^2 - v(s+t)
+    after substituting d = s+t-v.
+
+    The answer for Y is left in terms of d with d = s+t-v alongside; the expanded form v^2 + s^2 + t^2 - v(s+t)
+    would answer "in terms of the dimensions of V, S and T" more directly.
+
+    The matrix identification could name the map phi -> (phi(e_1), ..., phi(e_v)) and the matrix-unit basis, since
+    the first part is bookwork.
+
+    It could say explicitly that phi(A) <= B holds if and only if the basis vectors of A map into B.'
+  rework: rework/IB_2023_P1_q1F.md
+  check: rework/IB_2023_P1_q1F_check.py
+- id: IB/2010/P4/q1F
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with archived page 2)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: 'Checked: both definitions, positivity, ((1-t^2)f'')'' = (1-t^2)f'''' - 2t f'', the sign after integration
+    by parts and the zero endpoint term. Exact integration on monomials up to degree 5 confirms the identity and
+    a positive definite Gram matrix.
+
+    "A nonzero polynomial is nonzero somewhere in [-1,1]" is a standard fact, but the reason (only finitely many
+    roots) is worth adding.
+
+    The last line stops at "symmetric in f, g"; finishing with <alpha f,g> = <alpha g,f> = <f,alpha g> would close
+    the argument in words.'
+  rework: rework/IB_2010_P4_q1F.md
+  check: rework/IB_2010_P4_q1F_check.py
+- id: IB/2001/P2/q8B
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with archived page 4)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: 'Checked: B_phi(v)(u) = phi(u,v) and its inverse; phi_1(u, alpha v) = (B_1 alpha v)(u) = (B_2 v)(u) = phi_2(u,v)
+    with alpha = B_1^{-1}B_2, in the argument order the question asks for; every equality in the symmetric chain.
+    Random integer matrices of size 2 to 4 confirm alpha = M_1^{-1}M_2 and M_1 alpha = alpha^T M_1 in the symmetric
+    case.
+
+    Could say explicitly that non-degeneracy means phi(u,v) = 0 for all u forces v = 0, which is exactly ker B_phi
+    = 0.
+
+    Could recall that the adjoint is the unique alpha^* with phi_1(alpha u,v) = phi_1(u,alpha^* v), so the last
+    identity gives alpha^* = alpha.'
+  rework: rework/IB_2001_P2_q8B.md
+  check: rework/IB_2001_P2_q8B_check.py
+- id: IB/2026/P4/q8G
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with archived page 5; wording and the matrix H agree)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: 'Checked: (a) v*Av real and v*v > 0; (b) c_j > 0, B Hermitian, B^2 = C, x*Bx > 0 for x nonzero; (c) H(-i,1)^T
+    = (-i,1)^T and H(i,1)^T = 3(i,1)^T, U*U = I and U^{-1}HU = diag(1,3) (computed exactly); (d) upper bound and
+    attainment.
+
+    The rework orders the columns of U the other way and gets diag(3,1); both answers are correct.
+
+    The spectral theorem is quoted by name in (b), which is standard bookwork here; (d) uses it again and could
+    name it when introducing the orthonormal eigenbasis.
+
+    In (b), y nonzero because U* is invertible could be stated; in (c), the characteristic polynomial (t-1)(t-3)
+    could be shown.'
+  rework: rework/IB_2026_P4_q8G.md
+  check: rework/IB_2026_P4_q8G_check.py
+- id: IB/2022/P2/q8F
+  verdict: minor
+  requested_step_missing: false
+  transcription: ok (question.tex compared with P2.pdf page 4)
+  details: |
+    Last part, first sentence: "For the last part there are both positive and negative basis directions in the normal form."
+    This is true, but it is asserted with no reason, and the hypotheses q(v_1)>0 and q(v_2)<0 are never mentioned. It is the only place where they are needed: the list uses e_1 and h_1, so it requires p>=1 and m>=1. The missing reason is one line: if p=0 the normal form gives q<=0 everywhere, contradicting q(v_1)>0; if m=0 it gives q>=0 everywhere, contradicting q(v_2)<0.
+    Everything else in the solution was checked and is correct, including the zero-product argument, r+|sigma|=2max(p,m), both directions of the factorisation criterion, and the isotropy, spanning and count of the final list.
+  suggested_fix: |
+    For the last part, take a basis as in Sylvester's law. If $p=0$, then $q(v)\le0$ for every $v\in V$, contradicting $q(v_1)>0$. If $m=0$, then $q(v)\ge0$ for every $v\in V$, contradicting $q(v_2)<0$. So $p\ge1$ and $m\ge1$. Name orthogonal unit-sign vectors $e_1,\ldots,e_p$ and $h_1,\ldots,h_m$ of positive and negative sign. An isotropic list consists of $e_1+h_1$, $e_1-h_1$, all $e_j+h_1$ for $2\le j\le p$, all $e_1+h_j$ for $2\le j\le m$, and a basis of the radical. Every listed vector has zero quadratic value. The first two recover $e_1,h_1$, after which subtraction recovers all remaining basis directions. Thus the list spans and its length is $\dim V$, so it is a basis.
+  rework_errors: none
+  style: '- The vector space operations on V^* (pointwise) are not mentioned in the definition.
+
+    - The link between q and its symmetric bilinear form is left implicit.
+
+    - "Unit-sign vectors" is not standard; say phi(e_i,e_i)=1 and phi(h_j,h_j)=-1.
+
+    - The conclusion r+|sigma|<=2 is left as the equivalent p,m<=1; one closing clause would help.'
+  rework: rework/IB_2022_P2_q8F.md
+  check: rework/IB_2022_P2_q8F_check.py
+- id: IB/2002/P2/q8F
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with archived page 3)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: 'Checked in the stored convention (conjugate-linear first): h(v,iw) = i h(v,w) and h(iw,v) = -i h(w,v),
+    so expanding on v+iw gives i h(v,w) - i h(w,v) = 0 as stated; with h(v,w) + h(w,v) = 0 both entries vanish.
+    The pullback is sesquilinear and the first part applies.
+
+    The rework uses the opposite convention; the argument is the same.
+
+    The definition is given in words only. Displaying it as a map V x V -> C with the two scalar laws written out
+    would answer "Explain what is meant" more clearly.'
+  rework: rework/IB_2002_P2_q8F.md
+  check: rework/IB_2002_P2_q8F_check.py
+- id: IB/2020/P2/q8F
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with archived page 4)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: 'Checked: the image-kernel decomposition, the algebra in (iii) including the characteristic 2 counterexample,
+    and the matrices in (i), (ii), (iv) over every field (in (iv) the difference (alpha+beta)^2 - (alpha+beta) is
+    beta alpha, which has the entry 1).
+
+    In the first part, "alpha(v - alpha v) = 0" and the closing sentence "so alpha is the projection onto its image
+    along its kernel" are left to the reader; writing them out would help.
+
+    A definition of projection onto a subspace at the start would make the equivalence clearer.
+
+    (ii) and (iii) should open with the verdict ("False", "False in general; true if the characteristic is not 2"),
+    as (i) and (iv) do.'
+  rework: rework/IB_2020_P2_q8F.md
+  check: rework/IB_2020_P2_q8F_check.py
+- id: IB/2025/P4/q8F
+  verdict: minor
+  requested_step_missing: true
+  transcription: ok (compared with archived page 4)
+  details: |
+    Every result is right and no step is false. The proof of the law, the isotropic subspace bound and the formula for (l^2,s^2) are valid. The gaps are in things the question asks to be stated or deduced.
+
+    1. The question says "State and prove Sylvester's law of inertia". The solution never states the law. It runs from the diagonalization lemma into the proof and then says "Thus $p$ is intrinsic. Applying the argument to $-B$ shows $q$ is intrinsic, and $r=\dim V-p-q$. This is Sylvester's law of inertia." The reader must assemble the statement (any two diagonal bases with entries 1,-1,0 give the same p and q) from the end of the proof, and "intrinsic" is not explained. The proof also leaves unsaid that B is positive definite on the positive coordinate subspace, which is what makes p the maximal dimension.
+
+    2. "Symmetrizing gives the symmetric bilinear form $B(u,v)=(A(u,v)+A(v,u))/2$." The property that makes B the form associated to Q, namely B(v,v)=Q(v), is never stated, although the question asks what the associated form is and the polarization formula in the next sentence depends on it.
+
+    3. "By diagonalization each positive semi-definite form is a sum of squares of real linear forms." Diagonalization alone gives a sum of squares minus a sum of squares. The hypothesis is used to exclude the entries -1, and this is not said. It is the only place where semi-definiteness of f and g enters the deduction.
+
+    4. "If $l\ne0$ it has rank one, signature one and inertia $(1,0,n-1)$". The signature is asserted; one clause is needed (l^2 is non-negative and has rank 1, so q=0 and p=1).
+  suggested_fix: |
+    Replace the first two paragraphs by the following.
+
+    By definition $Q(v)=\psi(v,v)$ for some bilinear form $\psi$ on $V$. The symmetric bilinear form associated to $Q$ is the symmetric bilinear form $B$ with $B(v,v)=Q(v)$ for all $v\in V$. It exists, because
+    \[
+    B(u,v)=\tfrac12\bigl(\psi(u,v)+\psi(v,u)\bigr)
+    \]
+    is bilinear and symmetric and satisfies $B(v,v)=\psi(v,v)=Q(v)$. It is unique, because expanding $Q(u+v)=B(u+v,u+v)$ gives the polarization identity
+    \[
+    B(u,v)=\tfrac12\bigl(Q(u+v)-Q(u)-Q(v)\bigr).
+    \]
+    A symmetric bilinear form $B$ is positive semi-definite if $B(v,v)\ge0$ for every $v\in V$, and positive definite if $B(v,v)>0$ for every $v\ne0$.
+
+    \textbf{Auxiliary result.} Let $B$ be a symmetric bilinear form on a real vector space $V$ of finite dimension $m$. Then $V$ has a basis in which the matrix of $B$ is diagonal with every diagonal entry equal to $1$, $-1$ or $0$.
+
+    We use induction on $m$. If $B=0$, any basis will do. Otherwise polarization gives $v$ with $B(v,v)\ne0$. Let $W=\{w\in V:B(v,w)=0\}$. For every $w\in V$ the vector $w-\frac{B(w,v)}{B(v,v)}v$ lies in $W$, and $v\notin W$, so $V$ is the direct sum of the line spanned by $v$ and $W$. By induction $W$ has a basis in which $B$ is diagonal. Adjoin $v$, and divide $v$ by $|B(v,v)|^{1/2}$.
+
+    \textbf{Sylvester's law of inertia.} Let $B$ be a symmetric bilinear form on a finite-dimensional real vector space $V$. Suppose that in one basis $B$ has a diagonal matrix with $p$ entries $1$, $q$ entries $-1$ and all other entries $0$, and that in another basis it has a diagonal matrix with $p'$ entries $1$, $q'$ entries $-1$ and all other entries $0$. Then $p=p'$ and $q=q'$.
+
+    To prove this, we show that $p$ is the largest dimension of a subspace of $V$ on which $B$ is positive definite. This number does not depend on a basis, so it follows that $p=p'$. Let $P$ be the span of the basis vectors with entry $1$, and let $N$ be the span of the remaining basis vectors. A vector of $P$ with coordinates $x_1,\ldots,x_p$ satisfies $B(v,v)=x_1^2+\cdots+x_p^2$, so $B$ is positive definite on $P$, which has dimension $p$. On $N$ we have $B(v,v)\le0$. If $U$ is a subspace with $\dim U>p$, then $\dim U+\dim N>\dim V$, so $U\cap N$ contains some $v\ne0$. Since $B(v,v)\le0$, the form is not positive definite on $U$. This proves the claim. Applying it to $-B$ gives $q=q'$.
+
+    The rank of $B$ is $p+q$, and its signature is $p-q$.
+
+    In the fourth paragraph, replace the sentence "If $l\ne0$ it has rank one, signature one and inertia $(1,0,n-1)$; for $l=0$ rank and signature are zero." by the following.
+
+    If $l\ne0$, this matrix has rank one, so $p+q=1$. Since $l^2(x)\ge0$ for all $x$, no entry $-1$ can occur, so $p=1$ and $q=0$, and the signature is one. If $l=0$, the rank and signature are both zero.
+
+    Replace the last paragraph by the following.
+
+    Let $f$ and $g$ be positive semi-definite. Diagonalize $f$ as above, and let $l_1,\ldots,l_n$ be the coordinate functions of the basis, which are linear functions of $x$. An entry $-1$ would make $f$ equal to $-1$ at the corresponding basis vector, which is impossible. Hence, after numbering the entries $1$ first, $f=\sum_{\alpha=1}^{p}l_\alpha^2$. In the same way $g=\sum_{\beta=1}^{r}s_\beta^2$ with each $s_\beta$ linear. The coefficients $a_{ij}b_{ij}$ of $(f,g)$ are linear in the symmetric matrix $(a_{ij})$ and in the symmetric matrix $(b_{ij})$, so
+    \[
+    (f,g)=\sum_{\alpha=1}^{p}\sum_{\beta=1}^{r}(l_\alpha^2,s_\beta^2).
+    \]
+    Each term on the right is the square of a real linear function, so it is non-negative for every $x$. Therefore $(f,g)(x)\ge0$ for every $x$, and $(f,g)$ is positive semi-definite. Here the coefficient matrices must be the symmetric ones: writing $(x_1+x_2)^2$ as $x_1^2+2x_1x_2+x_2^2$ with $a_{12}=2$ and $a_{21}=0$, and using it for both $f$ and $g$, would give $x_1^2+4x_1x_2+x_2^2$, which is negative at $(1,-1)$.
+  rework_errors: none
+  style: 'The letter A is used for a bilinear form, close to the coefficients a_ij used later.
+
+    The isotropic part ends at k <= 2n-k; add "so k <= n".
+
+    An example such as l=x_1, s=x_2 would show how (l^2,s^2) can vanish with l and s both non-zero.
+
+    The closing remark on skew-symmetric matrices is correct but indirect; a two-variable example is clearer.
+
+    "Inertia (1,0,n-1)" is used without definition.'
+  rework: rework/IB_2025_P4_q8F.md
+  check: rework/IB_2025_P4_q8F_check.py
+- id: IB/2005/P2/q10C
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with archived page 5; all matrix entries agree)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: 'Checked: the three definitions, including the transposition in adj(A)_{ij} = C_{ji} and the n=1 convention;
+    the entry sum_k C_{ki} a_{kj} as the expansion down column i of A with column i replaced by column j; the eigenvector
+    identity, with last coordinate lambda^4 = 1; four distinct eigenvalues of a 4x4 matrix, so there are no others.
+    adj(A)A = det(A)I was also confirmed symbolically for n=3.
+
+    One clause could say why the altered matrix has the same cofactors C_{ki}: only column i changes, and it is
+    deleted.
+
+    "The duplicate columns give zero" uses the standard fact that a matrix with two equal columns has determinant
+    0; name it.
+
+    The four eigenvectors could be written out: (1,1,1,1), (1,-1,1,-1), (1,i,-1,-i), (1,-i,-1,i).
+
+    Parts (i) and (ii) are not labelled.'
+  rework: rework/IB_2005_P2_q10C.md
+  check: rework/IB_2005_P2_q10C_check.py
+- id: IB/2012/P2/q1F
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with archived page 2)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: 'Checked: with row index i and column pi(i), the zero block forces pi(i) > n for each i > n, so the last
+    m columns are used up and pi preserves both blocks. For i <= n < j we have pi(i) <= n < pi(j), so there are
+    no cross-block inversions and the sign is the product of the two signs. The double sum factorises.
+
+    The final factorisation could be displayed as a double sum over S_n x S_m; the words are complete as they stand.'
+  rework: rework/IB_2012_P2_q1F.md
+  check: rework/IB_2012_P2_q1F_check.py
+- id: IB/2020/P1/q8F
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with archived page 4)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: 'Checked: both directions of rank n iff det nonzero, invertibility of I + E_ij in both cases, extraction
+    of a basis from the spanning set {I, I + E_ij}, the count of at least n-1 zeros, the row reduction and the determinant
+    (-1)^{n-1}. Exhaustive search for n <= 4 gives c_n = n^2-n+1; the example was checked for n <= 7 and the spanning
+    claim for n <= 4.
+
+    Could write det(AB) = det A det B in full, since the question asks for preliminary results to be stated accurately.
+
+    Could state the number of ones in the example, n^2-(n-1), explicitly, and answer "yes" at the start of the basis
+    part.
+
+    The rework''s explicit basis {I + E_ij} is a neat alternative to extracting one from a spanning set.'
+  rework: rework/IB_2020_P1_q8F.md
+  check: rework/IB_2020_P1_q8F_check.py
+- id: IB/2001/P1/q5C
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with archived page 3)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: 'Checked: all nine cofactors by hand and with SymPy, M adj M = 3(x-1) I, the first-row expansion, and the
+    2x2 minor -1 at x = 1.
+
+    The solution never writes "M is invertible if and only if x != 1" as a sentence, although both directions are
+    there; a plain statement would help.
+
+    The nine minors are not displayed; showing one or two would make the adjugate easier to follow.'
+  rework: rework/IB_2001_P1_q5C.md
+  check: rework/IB_2001_P1_q5C_check.py
+- id: IB/2015/P4/q10E
+  verdict: minor
+  requested_step_missing: true
+  transcription: ok (compared with archived page 5; all four vectors agree)
+  details: |
+    All results are right: dim W = 3, the matrix, (i) 12 and (ii) 23. The first requested proof is only asserted.
+
+    "The zero vector belongs to each, and linear combinations remain in each by the subspace axioms."
+
+    The question says "show that both of these are subspaces of V". For U + W the point to show is that a combination of u+w and u'+w' can be regrouped as an element of U plus an element of W; for the intersection, that the combination lies in U and in W separately. Neither is written down. The sentence restates the claim.
+
+    The rest was checked and is complete: the kernel {(z,-z)} and rank-nullity; the 3x3 determinant 25 and d = a+b-c; the matrix (rank 3, columns in W, column sum 0); the factorisation through the quotient in (i); and 20+15-12 = 23 in (ii). The dimensions 20, 15 and 23 were confirmed by exact rank computations.
+  suggested_fix: |
+    Replace the second sentence ("The zero vector belongs to each, and linear combinations remain in each by the subspace axioms.") by:
+
+    Both contain $0=0+0$. Let $\lambda,\mu$ be scalars. If $x,y\in U\cap W$, then $\lambda x+\mu y$ lies in $U$ because $U$ is a subspace, and in $W$ because $W$ is a subspace, so it lies in $U\cap W$. If $u,u'\in U$ and $w,w'\in W$, then
+    \[
+    \lambda(u+w)+\mu(u'+w')=(\lambda u+\mu u')+(\lambda w+\mu w')\in U+W.
+    \]
+    Hence $U\cap W$ and $U+W$ are subspaces of $V$.
+  rework_errors: none
+  style: 'The stored matrix has columns (a, b, c, 0, -a-b-c) and the rework''s has (v1, v2, -v3, -v4, 0); both are
+    valid.
+
+    In (ii), one could add that both sets are subspaces, so the span of their union is their sum.'
+  rework: rework/IB_2015_P4_q10E.md
+  check: rework/IB_2015_P4_q10E_check.py
+- id: IB/2017/P1/q1F
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with archived page 2)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: 'Checked: the exchange step, including that a remaining v with nonzero coefficient must exist (so m <=
+    k is really proved, not assumed); that the new list spans; finiteness of S in (i)+(ii), which follows from "no
+    independent set can contain n+1 elements"; all three implications; det = lambda^2 - 1 and both exceptional values.
+
+    In (ii)+(iii) => (i) the contradiction is left to the reader: the n-1 remaining vectors would span, against
+    "every finite spanning list has at least n elements" two sentences earlier. Adding "contradicting the bound
+    just proved" would finish it.
+
+    The three implications could be labelled (i)+(ii) => (iii), and so on.
+
+    The lemma would be easier to read with its statement set apart from the proof.'
+  rework: rework/IB_2017_P1_q1F.md
+  check: rework/IB_2017_P1_q1F_check.py
+- id: IB/2026/P3/q9G
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with archived page 6)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: 'Checked: definitions of V*, dual basis and adjoint; linearity, injectivity and the dimension count for
+    phi and psi; existence, linearity and uniqueness of T*; the inner product built from an eigenbasis; invariance
+    of the orthogonal complement and V = W + W^perp (direct). The constructions were also tested exactly on 20 random
+    integer examples in dimensions 2 to 4.
+
+    Borderline point, judged terse but complete: in (b)(i) "It is an inner product" is stated without a reason.
+    The formula is the usual dot product in coordinates, so nothing is in doubt, but as the existence of the inner
+    product is what is asked, one more sentence is worth adding: "It is bilinear and symmetric, and $\langle x,x\rangle=\sum_i
+    x_i^2>0$ unless $x=0$."
+
+    (a)(i) could say why f = sum f(v_j) v^j: both sides agree on each v_i, and evaluating at v_i gives uniqueness.
+
+    (a)(iii) "The adjoint satisfies ..." would be clearer as "The adjoint is the linear map T* : V -> V with ...".
+
+    (a)(ii) dim V** = dim V is (a)(i)''s dimension count applied twice; saying so would help.'
+  rework: rework/IB_2026_P3_q9G.md
+  check: rework/IB_2026_P3_q9G_check.py
+- id: IB/2013/P2/q10E
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with archived page 5)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: 'Checked: the induction from n-1 to n including the base case n = 0, both cases of the elimination, and
+    that the relation on the originals keeps the nonzero coefficient. The modified vectors may coincide; the opening
+    remark on indexed families covers this.
+
+    Checked: the second basis is shown to be finite before the roles are reversed, and h_j(2k) = delta_jk (also
+    by computation for j, k up to 19).
+
+    The induction is told entirely in words. Displaying w_i = v_i - (a_i/a) v and the expanded relation would make
+    it easier to check.
+
+    "Identifies V with coordinate space" could name the isomorphism x -> sum x_j e_j.
+
+    Continuity and the bound 0 <= h_j <= 1 are clear from the formula but could be stated.'
+  rework: rework/IB_2013_P2_q10E.md
+  check: rework/IB_2013_P2_q10E_check.py
+- id: IB/2005/P4/q1B
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with archived page 2; wording agrees)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: 'Checked: both definitions; v*Av is self-conjugate for A = A* and v*v > 0, so lambda is real; |lambda|^2
+    = 1 from A*A = I; mu v*w = conj(lambda) v*w, with the reality of lambda then used to conclude v*w = 0.
+
+    Everything is in one paragraph; one paragraph per claim would read better.
+
+    "the left side equals its conjugate" could show the line (v*Av)* = v*A*v = v*Av, and v*v > 0 could be said aloud.
+
+    v*w could be named as the standard inner product.'
+  rework: rework/IB_2005_P4_q1B.md
+  check: rework/IB_2005_P4_q1B_check.py
+- id: IB/2001/P1/q14C
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with archived page 7)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: 'Checked: characteristic and minimal polynomials of M, M_1, M_2; eigenspace dimensions 3 and 4 at eigenvalue
+    3; the partition count; the signs in the two-root decomposition; the Lagrange identity (also valid for m = 1);
+    directness from L_i acting as delta_ij; both directions of the criterion.
+
+    The Lagrange-polynomial proof is allowed by "by induction or otherwise".
+
+    "Diagonalizable" is read as diagonalizable over R; saying so once would help.
+
+    The solution says the eigenspace dimensions at 3 differ without giving them (3 and 4) and does not end with
+    a plain "No, there is no such M_3".
+
+    The question writes iota for the identity; the solution writes I.'
+  rework: rework/IB_2001_P1_q14C.md
+  check: rework/IB_2001_P1_q14C_check.py
+- id: IB/2019/P2/q10F
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with archived page 6)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: 'Checked: the similarity in (a); the polynomial-in-s argument in (b); the products in (c), AB = E_12 and
+    BA = 0; B p(AB) A = (BA) p(BA) including the constant term; the multiplicity comparison at zero and non-zero
+    roots; the divisibility m_BA(t) | q(t^2), including opposite eigenvalues and S empty.
+
+    The example in (c) is the rework''s with A and B interchanged; both are right.
+
+    The last sentence stops at "the minimal polynomial of (BA)^2 does also"; adding "so (BA)^2 is diagonalisable"
+    would state the conclusion asked for.
+
+    The similarity in (a) could be displayed as tI - BA = A^{-1}(tI - AB)A.'
+  rework: rework/IB_2019_P2_q10F.md
+  check: rework/IB_2019_P2_q10F_check.py
+- id: IB/2009/P2/q1G
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with archived page 2)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: 'Checked: dimension count; eigenvalues i(i-1)+j(j-1); kernel monomials, with xy correctly dropped for n
+    = 1 by the degree condition; image from the nonzero eigenvalues; layer sums 0,0,4,16,40 and cumulative traces
+    0,4,20,60 (recomputed).
+
+    The kernel for n = 1 (all of V, with image 0) and for n >= 2 could be displayed separately.
+
+    The image could be stated explicitly as the span of x^i y^j with i >= 2 or j >= 2.
+
+    The remark about other fields is not needed.'
+  rework: rework/IB_2009_P2_q1G.md
+  check: rework/IB_2009_P2_q1G_check.py
+- id: IB/2008/P2/q1E
+  verdict: minor
+  requested_step_missing: true
+  transcription: ok (compared with archived page 2)
+  details: |
+    All statements are true and the route is right, but two of the three requested proofs are asserted or only described.
+
+    1. "When domain and codomain coincide, surjectivity is therefore equivalent to zero kernel, which is injectivity."
+    This single sentence is the whole answer to "prove that psi is surjective if, and only if, it is injective". The reasons are absent: that im psi = V exactly when dim im psi = dim V (a subspace of full dimension in a finite-dimensional space is the whole space), and that ker psi = 0 is equivalent to injectivity. The second is asserted as if it were the definition.
+
+    2. "Apply the result to the maps on $\mathbb R^n$ determined by $A,B$."
+    This is an instruction, not a proof. The question says "Prove that BA = I", but the solution does not say that AB = I gives psi phi = id, does not pass from phi psi = id back to matrices, and never states the conclusion BA = I.
+
+    The middle part (right inverse implies left inverse) is complete: psi is surjective, hence injective, and psi(phi psi v) = psi v can be cancelled.
+  suggested_fix: |
+    A map $\psi:V\to W$ is linear if $\psi(av+bw)=a\psi(v)+b\psi(w)$ for all $v,w\in V$ and all $a,b\in\mathbb R$. The rank-nullity formula states that, for such a map,
+    \[
+    \dim V=\dim\ker\psi+\dim\operatorname{im}\psi.
+    \]
+
+    Let $\psi:V\to V$ be linear. We first show that $\psi$ is injective if and only if $\ker\psi=\{0\}$. If $\psi$ is injective and $\psi(v)=0=\psi(0)$, then $v=0$. Conversely, if $\ker\psi=\{0\}$ and $\psi(u)=\psi(v)$, then $\psi(u-v)=0$, so $u=v$.
+
+    Next, $\operatorname{im}\psi$ is a subspace of the finite-dimensional space $V$, so $\operatorname{im}\psi=V$ if and only if $\dim\operatorname{im}\psi=\dim V$, since a basis of a subspace of full dimension is a linearly independent set of $\dim V$ vectors and hence a basis of $V$. By rank-nullity, $\dim\operatorname{im}\psi=\dim V$ if and only if $\dim\ker\psi=0$. Hence $\psi$ is surjective if and only if it is injective.
+
+    Now suppose that $\psi\phi=\mathrm{id}_V$. Every $v\in V$ satisfies $v=\psi(\phi(v))$, so $\psi$ is surjective, and therefore injective. For every $v\in V$,
+    \[
+    \psi(\phi\psi(v))=(\psi\phi)(\psi(v))=\psi(v),
+    \]
+    so $\phi\psi(v)=v$ by injectivity. Hence $\phi\psi=\mathrm{id}_V$.
+
+    Finally, let $AB=I$, and define linear maps $\psi,\phi:\mathbb R^n\to\mathbb R^n$ by $\psi(x)=Ax$ and $\phi(x)=Bx$. Then $\psi\phi(x)=ABx=x$ for all $x$, so $\psi\phi=\mathrm{id}$. By the previous part $\phi\psi=\mathrm{id}$, that is, $BAx=x$ for all $x\in\mathbb R^n$. Taking $x$ to be the $j$th standard basis vector shows that the $j$th column of $BA$ is the $j$th column of $I$, for each $j$. Hence $BA=I$.
+  rework_errors: none
+  style: 'The solution writes I for the identity map where the question uses id_V.
+
+    All parts run together in one paragraph; separate paragraphs following the question would be clearer.'
+  rework: rework/IB_2008_P2_q1E.md
+  check: rework/IB_2008_P2_q1E_check.py
+- id: IB/2004/P3/q1E
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with archived page 2)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: 'Checked: definition, linearity of the coordinate functionals, independence by evaluation at e_j, f = sum
+    f(e_i) e^i (both sides agree on each e_j), and the case n = 0.
+
+    The spanning step says only "linearity gives"; writing f(sum x_j e_j) = sum x_j f(e_j) = sum f(e_j) e^j(v) would
+    show it in one line.
+
+    The solution would read better in short paragraphs: definition, independence, spanning.'
+  rework: rework/IB_2004_P3_q1E.md
+  check: rework/IB_2004_P3_q1E_check.py
+- id: IB/2016/P4/q1F
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with archived page 2)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: 'Checked: M = (x-1)I + J has eigenvalue x+3 on the line of u and x-1 on H, so det M = (x+3)(x-1)^3; the
+    image is the line of u at x=1 and H at x=-3, where M acts as -4 on H and 0 on u; both bases and both extensions.
+    All confirmed with exact arithmetic.
+
+    The basis e_i - e_4 of H differs from the rework''s choice (three of the given vectors); both are valid.
+
+    e_1,...,e_4 are not introduced as the standard basis.
+
+    It could say that R^4 is the direct sum of the line of u and H, so M is invertible exactly when both eigenvalues
+    are non-zero.'
+  rework: rework/IB_2016_P4_q1F.md
+  check: rework/IB_2016_P4_q1F_check.py
+- id: IB/2001/P4/q6C
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with archived page 3)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: 'Checked by hand and with SymPy: the characteristic polynomial, all four column identities, det P = 1,
+    P^{-1} M P = J, (M-I)^2 (M-2I) = 0 and (M-I)(M-2I) != 0.
+
+    The solution does not say in words that v_1, v_2, v_3, v_4 (in this order) is the requested basis and that they
+    are the columns of P; one sentence would help.
+
+    "The largest Jordan block sizes at one and two are two and one" is hard to read; "the largest block has size
+    2 for eigenvalue 1 and size 1 for eigenvalue 2" is clearer.'
+  rework: rework/IB_2001_P4_q6C.md
+  check: rework/IB_2001_P4_q6C_check.py
+- id: IB/2019/P3/q10F
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with archived page 5)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: 'Checked line by line: polarisation, the orthogonal splitting and induction, invariance of p and m, well-definedness
+    of q'' and phi'', the block matrix for R + K, q(g) = 0, phi(e,g) = 1, q(e+g) = 2, q(e-g) = -2, phi(e+g,e-g)
+    = 0, and the projection onto span(e,f). Exact random tests also confirm that span(e,f) and U span V and that
+    the signatures agree.
+
+    The signature is correctly taken as p - m; with the pair (p,m) the last part would fail.
+
+    Terse in places. It could say that any basis is diagonal when phi = 0, that q(r) = phi(r,r) = 0 in the quotient
+    part, that phi'' inherits bilinearity and symmetry, and that e-g and e+g are orthogonal because q(e) = q(g)
+    = 0.
+
+    "Nonisotropic basis elements" could be "basis vectors v with q(v) != 0".'
+  rework: rework/IB_2019_P3_q10F.md
+  check: rework/IB_2019_P3_q10F_check.py
+- id: IB/2006/P1/q1H
+  verdict: minor
+  requested_step_missing: true
+  transcription: ok (compared with archived page 2)
+  details: |
+    All results are right and the example is correct, but the first instruction, "Define what is meant by the minimal polynomial", is not carried out as a definition.
+
+    1. "Among the nonzero polynomials annihilating $A$, choose one of least degree and make it monic."
+    This describes a construction. The solution never says that the resulting polynomial is what is called the minimal polynomial of A. The name first appears two sentences later, already in use ("Division by the minimal polynomial shows ..."), and A is never introduced. The content of the definition can be inferred, but it is not stated.
+
+    2. "If $A$ is real, conjugating coefficients produces another monic minimal-degree annihilator, which must be identical."
+    True, but the only place where the hypothesis that A is real is used is left out: the conjugate polynomial annihilates A because the entrywise conjugate of m(A) equals mbar(conj(A)) = mbar(A). One line is needed, since this is the whole content of the requested deduction.
+
+    The uniqueness argument (the difference of two monic polynomials of equal least degree annihilates A and has smaller degree, so is zero) is valid, and existence is justified by linear dependence of the powers of A. The example has size 2 + 1 + (n-3) = n. SymPy confirms for n = 3,...,8 that (A-I)^2(A+I) = 0 while (A-I)(A+I) and (A-I)^2 are non-zero.
+  suggested_fix: |
+    Let $A$ be a complex $n\times n$ matrix. The \emph{minimal polynomial} of $A$ is the monic polynomial $m$ of least degree such that $m(A)=0$. Such a polynomial exists: the space of complex $n\times n$ matrices has dimension $n^2$, so $I,A,\ldots,A^{n^2}$ are linearly dependent, which gives a nonzero polynomial annihilating $A$, and we may divide it by its leading coefficient.
+
+    It is unique. Suppose that $m_1$ and $m_2$ are both monic of least degree $d$ with $m_1(A)=m_2(A)=0$. Then $r=m_1-m_2$ satisfies $r(A)=0$, and the leading terms cancel, so $r$ is zero or has degree less than $d$. If $r\ne0$, dividing by its leading coefficient would give a monic polynomial of degree less than $d$ annihilating $A$, a contradiction. Hence $m_1=m_2$.
+
+    Now let $A$ be real, with minimal polynomial $m(t)=t^d+a_{d-1}t^{d-1}+\cdots+a_0$, and let $\overline m(t)=t^d+\overline{a_{d-1}}t^{d-1}+\cdots+\overline{a_0}$. Since $\overline A=A$, taking the complex conjugate of every entry of $m(A)=0$ gives
+    \[
+    0=\overline{m(A)}=\overline m(\overline A)=\overline m(A).
+    \]
+    Thus $\overline m$ is also monic of degree $d$ and annihilates $A$. By uniqueness $\overline m=m$, so every coefficient of $m$ is real.
+
+    For $n>2$, let $A$ be the block diagonal matrix with blocks
+    \[
+    J=\begin{pmatrix}1&1\\0&1\end{pmatrix},\qquad -1,\qquad I_{n-3},
+    \]
+    where the last block is absent if $n=3$. A polynomial annihilates $A$ if and only if it annihilates every block, so the minimal polynomial of $A$ is the least common multiple of those of the blocks. Since $(J-I)^2=0$ but $J-I\ne0$, the minimal polynomial of $J$ is $(t-1)^2$. The block $-1$ has minimal polynomial $t+1$, and $I_{n-3}$, if present, has minimal polynomial $t-1$. The least common multiple is $(t-1)^2(t+1)$.
+  rework_errors: none
+  style: 'The rework''s example J_2(1) + (-I_{n-2}) differs from the stored one; both are correct.
+
+    The divisibility sentence in the first paragraph is not needed for uniqueness; it is used only for the least
+    common multiple step. Displaying the example matrix would help.
+
+    The first paragraph runs definition, existence, uniqueness, divisibility and the real case together; short paragraphs
+    would read better.'
+  rework: rework/IB_2006_P1_q1H.md
+  check: rework/IB_2006_P1_q1H_check.py
+- id: IB/2002/P3/q17F
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (question.tex compared with P3.pdf page 8)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: '- The symbol epsilon(pi) is used for the sign of a permutation without being named.
+
+    - The first argument for a repeated row (interchange negates, so the determinant vanishes) divides by 2; the
+    bracketed remark on pairing summands is the one valid over every field and could be the main argument.
+
+    - "0" is used for the zero block where the question prints O.'
+  rework: rework/IB_2002_P3_q17F.md
+  check: rework/IB_2002_P3_q17F_check.py
+- id: IB/2001/P2/q6C
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with archived page 3)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: 'Checked: linearity; the matrix diag(A^T, A^T) with images of basis vectors as columns (recomputed symbolically);
+    chi_rho = chi_A^2 (symbolic difference zero); p(rho_A)X = X p(A) including the constant term; both directions
+    of the annihilating-polynomial equivalence.
+
+    The four images such as E_11 A = a E_11 + b E_12 could be displayed instead of described in words.
+
+    det M^T = det M is used without being named.'
+  rework: rework/IB_2001_P2_q6C.md
+  check: rework/IB_2001_P2_q6C_check.py
+- id: IB/2008/P2/q10E
+  verdict: minor
+  requested_step_missing: false
+  transcription: ok (compared with archived page 5)
+  details: |
+    All results are true and the route is sound, but the proof that det(AB) = det(A)det(B) rests on facts that are not established.
+
+    1. "Existence is given by the signed permutation sum"
+    The determinant is defined as the unique alternating multilinear function with value one on the standard basis, so the definition needs such a function to exist. That the permutation sum is alternating is the non-trivial part, and it is only asserted.
+
+    2. "multilinear expansion in basis vectors leaves precisely the terms corresponding to permutations, proving uniqueness"
+    The surviving terms are F(e_{sigma(1)},...,e_{sigma(n)}). Uniqueness also needs these to equal sgn(sigma) F(e_1,...,e_n), i.e. that an alternating multilinear function changes sign when two arguments are exchanged. This is not mentioned.
+
+    3. "is alternating multilinear in $b_j$ and its value on the standard basis is $\det A$. Hence $\det(AB)=\det A\det B$, including singular $A$."
+    The uniqueness stated earlier is for functions with value one on the standard basis. What is used here is the stronger statement F(b_1,...,b_n) = F(e_1,...,e_n) det(b_1,...,b_n) for every alternating multilinear F. It cannot be obtained from the stated version by dividing by det A when A is singular. It does follow from the expansion in item 2 once the sign rule is supplied, so the gap is repairable and nothing false is claimed.
+
+    The rest is correct: the similarity CB = C(BC)C^{-1}, the polynomial identity in t, the coefficient (-1)^{n-1} tr A (a term of degree n-1 needs n-1 fixed points, hence the identity permutation), the counterexample in (i), and (ii).
+  suggested_fix: |
+    Replace the first paragraph of the solution by the following.
+
+    For an $n\times n$ matrix $A=(a_{ij})$ define
+    \[
+    \det A=\sum_{\sigma\in S_n}\operatorname{sgn}(\sigma)\prod_{k=1}^n a_{\sigma(k)k}.
+    \]
+    We regard $\det$ as a function of the columns of $A$. It is multilinear, since each product contains exactly one entry from each column, and $\det I=1$, since only the identity permutation contributes.
+
+    It is also alternating, that is, it vanishes when two columns are equal. Suppose that columns $i$ and $j$ of $A$ are equal, where $i\ne j$, and let $\tau$ be the transposition of $i$ and $j$. Pair each $\sigma$ with $\sigma\tau$. The factors with $k\ne i,j$ are the same for both, and
+    \[
+    a_{\sigma\tau(i)i}\,a_{\sigma\tau(j)j}=a_{\sigma(j)i}\,a_{\sigma(i)j}=a_{\sigma(j)j}\,a_{\sigma(i)i}
+    \]
+    because the two columns agree. The products for $\sigma$ and $\sigma\tau$ are therefore equal, while the signs are opposite, so the terms cancel in pairs and $\det A=0$.
+
+    Now let $F$ be any alternating multilinear function of $n$ vectors in $\mathbb C^n$. We show that
+    \[
+    F(b_1,\ldots,b_n)=F(e_1,\ldots,e_n)\det B,
+    \]
+    where $B=(b_{ij})$ has columns $b_1,\ldots,b_n$ and $e_1,\ldots,e_n$ is the standard basis. Putting $x+y$ in two of the arguments and expanding, with the other arguments fixed, gives
+    \[
+    0=F(\ldots,x+y,\ldots,x+y,\ldots)=F(\ldots,x,\ldots,y,\ldots)+F(\ldots,y,\ldots,x,\ldots),
+    \]
+    since the terms with a repeated argument vanish. So $F$ changes sign when two arguments are exchanged, and hence $F(e_{\sigma(1)},\ldots,e_{\sigma(n)})=\operatorname{sgn}(\sigma)F(e_1,\ldots,e_n)$ for every $\sigma\in S_n$. Writing $b_k=\sum_i b_{ik}e_i$ and expanding by multilinearity, every term with a repeated basis vector vanishes. The remaining terms correspond to permutations, so
+    \[
+    F(b_1,\ldots,b_n)=\sum_{\sigma\in S_n}\Big(\prod_{k=1}^n b_{\sigma(k)k}\Big)F(e_{\sigma(1)},\ldots,e_{\sigma(n)})=F(e_1,\ldots,e_n)\det B.
+    \]
+
+    Finally, fix $A$ and put $F(b_1,\ldots,b_n)=\det(Ab_1,\ldots,Ab_n)$. This is multilinear because $x\mapsto Ax$ is linear, and it is alternating because $b_i=b_j$ implies $Ab_i=Ab_j$. The columns of $AB$ are $Ab_1,\ldots,Ab_n$, and $Ae_1,\ldots,Ae_n$ are the columns of $A$. Hence
+    \[
+    \det(AB)=F(b_1,\ldots,b_n)=F(e_1,\ldots,e_n)\det B=\det A\det B.
+    \]
+  rework_errors: none
+  style: 'In (i) the solution stops at ABC = E_11 and ACB = 0; adding "these have traces 1 and 0, so the characteristic
+    polynomials differ" would finish the point.
+
+    The counterexample is given for n = 2, which is enough to refute the statement; the same matrix units work for
+    every n >= 2, and for n = 1 the statement holds trivially.
+
+    "every affected diagonal position" in the trace step is hard to follow; "at least n-1 of the indices" is clearer.
+
+    (ii) could display p_{A(BC)} = p_{(BC)A}.'
+  rework: rework/IB_2008_P2_q10E.md
+  check: rework/IB_2008_P2_q10E_check.py
+- id: IB/2019/P4/q10F
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with archived page 5)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: 'Checked: injectivity and the dimension count for phi; definition, existence and uniqueness of the adjoint;
+    index bookkeeping giving A^T; (Im alpha)^perp = Ker alpha^*; the l^2 counterexample; the expansion of the squared
+    error and both directions of the least-squares criterion; the normal equations and x = 1/3, y = 7/3 (recomputed).
+
+    The double-complement fact X^{perp perp} = X is quoted as standard; one line (dimension count from W = X + X^perp,
+    direct) would make the proof self-contained.
+
+    Taking v = alpha^* w, and h = alpha^* r, could be named where the vectors are concluded to be zero.
+
+    The l^2 example is an aside and interrupts the proof.'
+  rework: rework/IB_2019_P4_q10F.md
+  check: rework/IB_2019_P4_q10F_check.py
+- id: IB/2024/P4/q1G
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with archived page 2; all matrix entries agree)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: 'Checked: the Jordan theorem with uniqueness; both definitions; the block contributions to the characteristic
+    polynomial and to the eigenspace; the argument that a polynomial annihilates J_s(lambda) exactly when (t-lambda)^s
+    divides it; the characteristic polynomial (t+1)^2(t-2); the kernels of A+I and A-2I; and (A+I)(A-2I) nonzero,
+    so the minimal polynomial is the full cubic.
+
+    The eigenvectors (0,1,0)^T and (1,0,-1)^T could be stated, and the eigenvalues -1 and 2 named in a sentence
+    before the multiplicities.
+
+    "s_lambda the largest size of a lambda-block" is the part of the answer worth displaying.'
+  rework: rework/IB_2024_P4_q1G.md
+  check: rework/IB_2024_P4_q1G_check.py
+- id: IB/2005/P3/q10B
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with archived page 5)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: 'Checked: the product-rule identity; ABy = y; the induction step A B^{i+1}y = B(i B^{i-1}y) + B^i y = (i+1)B^i
+    y; the case i = 0 (covered by Ay = 0); A^n B^n y = n! y and A^n B^i y = 0 for i < n. Also checked by SymPy in
+    the model A = d/dx + 2x, y = exp(-x^2), for i up to 7.
+
+    The first sentence would read better if it named the maps: (ABf)(x) - (BAf)(x) = (xf)'' - xf'' = f.
+
+    Displaying A^n B^i y = 0 for i < n and A^n B^n y = n! y would be clearer than "Lower terms are killed after
+    reaching a multiple of y".
+
+    "Inductively" could show the use of the hypothesis B(i B^{i-1}y) = i B^i y.'
+  rework: rework/IB_2005_P3_q10B.md
+  check: rework/IB_2005_P3_q10B_check.py
+- id: IB/2012/P4/q1F
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (question.tex compared with P4.pdf page 2)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: '- S = I - T is called the cyclic shift without writing S(e_i) = e_{i+1}, S(e_n) = e_1.
+
+    - The answer could end by saying explicitly that an eigenbasis means T is diagonalizable, and that each eigenvalue
+    is simple.'
+  rework: rework/IB_2012_P4_q1F.md
+  check: rework/IB_2012_P4_q1F_check.py
+- id: IB/2022/P1/q8F
+  verdict: minor
+  requested_step_missing: false
+  transcription: ok (compared with archived page 4)
+  details: |
+    The construction and the block are right (checked by hand and numerically, with repeated and zero eigenvalues). The gap is in the proof that R is orthogonal, in (b)(ii).
+    1. Quote: "Add a real orthonormal basis of the real kernel, whose complexification is the complex kernel. The paired nonzero eigenspaces and kernel exhaust the complex dimension, so these real vectors form a basis of $\mathbb R^n$. Its column matrix is the required orthogonal $R$."
+       The solution never says that the kernel vectors are orthogonal to the vectors sqrt2 u, sqrt2 v. It concludes only that the vectors form a basis, which does not make R orthogonal.
+    2. Quote: "For $z=u+iv$ in the chosen basis its conjugate is orthogonal to it by (a)", and then "both $\langle z,w\rangle$ and $\langle z,\overline w\rangle$ vanish."
+       These use the orthogonality of eigenspaces of a normal operator for distinct eigenvalues. Part (a) as written proves only that an orthonormal eigenbasis exists and never states this fact. It follows in one line from (a)(i).
+    Both gaps close with the same one-line lemma. No result changes.
+  suggested_fix: |
+    Replace the paragraph (b)(ii) by:
+
+    (ii) Eigenvectors of a normal $\alpha$ with distinct eigenvalues are orthogonal: if $\alpha x=\lambda x$ and $\alpha y=\mu y$, then $\alpha^*y=\overline\mu y$ by (a)(i), so
+    \[\overline\lambda\langle x,y\rangle=\langle\alpha x,y\rangle=\langle x,\alpha^*y\rangle=\overline\mu\langle x,y\rangle,\]
+    and $\langle x,y\rangle=0$ if $\lambda\ne\mu$. By (a)(ii), $\mathbb C^n$ is therefore the orthogonal direct sum of the eigenspaces of $A$, and by (i) every eigenvalue is of the form $it$ with $t\in\mathbb R$.
+
+    For each $t>0$ with $it$ an eigenvalue, choose an orthonormal basis of its eigenspace. Since $A$ is real, conjugation maps this basis to an orthonormal basis of the $-it$ eigenspace. Let $z=u+iv$ be a chosen vector, with $u,v$ real. Then $\langle z,\overline z\rangle=0$ and $\|z\|=1$ give $u\cdot u=v\cdot v=\frac12$ and $u\cdot v=0$. For two different chosen vectors $z=u+iv$ and $w=a+ib$, both $\langle z,w\rangle$ and $\langle z,\overline w\rangle$ vanish, that is
+    \[u\cdot a+v\cdot b=0,\quad u\cdot b-v\cdot a=0,\quad u\cdot a-v\cdot b=0,\quad u\cdot b+v\cdot a=0,\]
+    so $u\cdot a=v\cdot b=u\cdot b=v\cdot a=0$. Hence all the vectors $\sqrt2u,\sqrt2v$ together are orthonormal in $\mathbb R^n$.
+
+    Taking real and imaginary parts of $A(u+iv)=it(u+iv)$ gives $Au=-tv$ and $Av=tu$. So on the ordered pair $\sqrt2u,\sqrt2v$ the matrix of $A$ is $\begin{pmatrix}0&t\\-t&0\end{pmatrix}$.
+
+    Finally take a real orthonormal basis of the kernel of $A$ on $\mathbb R^n$. As $A$ is real, this is also a basis of its complex kernel. A real kernel vector $k$ satisfies $0=\langle k,z\rangle=k\cdot u+i\,k\cdot v$ for each chosen $z$, so it is orthogonal to every $u$ and $v$. The eigenspaces for $\pm it$ and the kernel have total dimension $n$, so we have $n$ orthonormal vectors in $\mathbb R^n$. Let $R$ have these as columns, with each pair $\sqrt2u,\sqrt2v$ adjacent. Then $R\in O(n)$, and $R^TAR$ is block-diagonal with the blocks $\begin{pmatrix}0&t\\-t&0\end{pmatrix}$ followed by a zero block.
+  rework_errors: none
+  style: '(a)(i): correct in the stored convention, since |T*v|^2 = <T*v,T*v> = <v,TT*v>. It could say in words
+    that the two eigenvalues are complex conjugates, and that T is normal because T* = alpha* - conj(lambda) I.
+
+    (b)(i): open with "No"; the answer is only implied by "a real eigenvalue must be zero".
+
+    (a)(ii): the empty basis for V = 0 is mentioned in (i) but belongs in (ii) as the base case of the induction.'
+  rework: rework/IB_2022_P1_q8F.md
+  check: rework/IB_2022_P1_q8F_check.py
+- id: IB/2018/P2/q1E
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with archived page 2; wording and all coefficients agree)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: 'Checked: the three definitions; well-definedness and linearity of x_i^*; spanning and independence; the
+    elimination b_1+b_2+b_3+b_4 = 0, b_2 = -2b_3-3b_4, b_1 = b_3+2b_4; both basis functionals vanish on both generators,
+    and the dimension is 4-2 = 2 (computed exactly).
+
+    The basis agrees with the rework''s.
+
+    A one-line check of the two functionals on the generators would be a useful finish.'
+  rework: rework/IB_2018_P2_q1E.md
+  check: rework/IB_2018_P2_q1E_check.py

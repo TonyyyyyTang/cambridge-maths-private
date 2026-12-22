@@ -1,0 +1,12 @@
+# Rework read from /private/tmp/claude-501/s/414391246632/scratchpad/killed/ (absent from ../rework/ at comparison time, 2026-12-22).
+id: IB/linear-algebra/sheet-3/q10
+verdict: agree
+requested_step_missing: false
+transcription: ok (question.tex compared with sheet-3.pdf page 1)
+details: none
+suggested_fix: none
+rework_errors: none
+style: |
+  - Displaying the matrices of alpha and beta would be easier to read than entry formulas.
+  - The powers of L are stated without the one-line reason alpha^k(alpha^{j-1}y) = alpha^{j+k-1}y.
+  - The matrix of beta could be described as constant along diagonals (Toeplitz), with first column the coordinates of beta(y).

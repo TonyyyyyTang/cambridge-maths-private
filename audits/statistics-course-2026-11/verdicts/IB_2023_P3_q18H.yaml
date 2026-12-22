@@ -1,0 +1,29 @@
+id: IB/2023/P3/q18H
+verdict: minor
+requested_step_missing: true
+transcription: ok (compared with P3.pdf p.10)
+details: |
+  All results and the argument are right: the likelihood ratio and its monotonicity, the logistic tail,
+  c = log((1-alpha)/alpha), the size over theta <= 0, and the passage from the simple to the composite
+  hypotheses. One requested item is missing.
+
+  Part (b)(i) allows lecture results "without proof provided you state them clearly". The solution uses
+  "By the Neyman–Pearson lemma the largest power against the simple alternative $a=1$ at null level
+  $\alpha$ is obtained by rejecting for $X>c$."
+  and in (ii) "The same critical threshold is most powerful against each fixed $a>0$ by the same lemma."
+  The lemma is named but never stated, although the whole optimality claim rests on it. The step from the
+  region {ratio > k} in the lemma to {X > c} is also left to the reader.
+suggested_fix: |
+  In (b), replace the sentence beginning "By the Neyman–Pearson lemma the largest power" by:
+
+  We use the Neyman–Pearson lemma. Let $f_0$ and $f_1$ be the densities of $X$ under a simple null and a simple alternative hypothesis. If the test which rejects the null hypothesis exactly when $f_1(x)/f_0(x)>k$, for some $k\ge0$, has size $\alpha$, then its power is at least that of every test of size at most $\alpha$.
+
+  For any real $c$ and any fixed $a>0$, let $k_a$ be the value of the ratio $f(x\mid a)/f(x\mid0)$ at $x=c$. Since the ratio is strictly increasing in $x$, it exceeds $k_a$ exactly when $x>c$. So the test which rejects for $X>c$ is a likelihood ratio test of $\theta=0$ against $\theta=a$, and by the lemma it is most powerful among tests of size at most its own size $\mathbb P_0(X>c)$. In particular this holds for $a=1$, which is the alternative in (i).
+rework_errors: none
+style: |
+  Parts (i) and (ii) are not labelled inside (b). "Level-alpha" and "size alpha" are both used; the
+  question speaks of size alpha, and (a) could say that the size of the UMP test equals alpha.
+  The tail P_theta(X>c) = 1/(1+e^{c-theta}) could be accompanied by the distribution function
+  e^{x-theta}/(1+e^{x-theta}). The remark on alpha = 0 and 1 is not needed.
+  Comparator check: ratio and derivative identities confirmed in SymPy; for alpha = 0.01, 0.1, 0.6 the
+  tail at theta = 0 equals alpha and the power increases over theta = -1, 0, 1, 3.

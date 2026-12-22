@@ -1,0 +1,12 @@
+id: IB/2006/P2/q18D
+verdict: agree
+requested_step_missing: false
+transcription: ok (compared with the rendered print, 2006 P2.pdf p.9)
+details: none
+suggested_fix: none
+rework_errors: none
+style: |
+  - No part labels (a), (b).
+  - In (a) the evaluation sum_j a_j l_i(x_j)^2 = a_i and the degree count 2n <= 2n+1 could be displayed.
+  - In (b) the two bounds |I(f-Q)| <= W eps and |I_n(f-Q)| <= eps sum a_i^{(n)} = W eps could be written separately.
+  - Checked numerically for w = 1+x, 1 to 5 nodes: a_i equals the integral of l_i^2 w, and the a_i are positive with sum W.

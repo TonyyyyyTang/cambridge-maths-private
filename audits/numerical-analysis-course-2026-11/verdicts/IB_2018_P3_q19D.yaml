@@ -1,0 +1,41 @@
+id: IB/2018/P3/q19D
+verdict: minor
+requested_step_missing: true
+transcription: ok (compared with the rendered print, 2018 P3.pdf p.10)
+details: |
+  All results are right, but two things the question explicitly asks to be shown are only stated.
+  1. "For $k\ge1$, integrate the proposed integral by parts in $\theta$, taking $f^{(k+1)}$ as the derivative. Its value is the analogous remainder of order $k-1$ minus $(x-a)^kf^{(k)}(a)/k!$." The question says "Use integration by parts to show that ...". The integration by parts is described and its outcome quoted, but it is not carried out: neither the boundary term, nor its vanishing at theta = x (which needs k >= 1), nor the remaining integral is written. The quoted outcome R_k = R_{k-1} - (x-a)^k f^{(k)}(a)/k! is correct.
+  2. "The midpoint rule integrates $1$ and $x$ exactly." The question asks to show that e[p]=0 for linear p. This sentence restates the claim without the one-line calculation.
+  The rest was checked. The passage to (dagger) and the remark about extending the functional to truncated powers are sound. K = theta^2/2 on [0,1/2] and (1-theta)^2/2 on [1/2,1] is correct, int_0^1 K = 1/24, and both sides equal 1/12 for f = x^2. The kernel formula was also confirmed for f = x^3, where both sides are 1/8.
+suggested_fix: |
+  Replace the first paragraph by:
+
+  For $0\le j\le k$ put
+  \[
+  R_j(x)=\frac1{j!}\int_a^x(x-\theta)^jf^{(j+1)}(\theta)\,d\theta .
+  \]
+  Let $1\le j\le k$. Since $f^{(j)}$ is continuously differentiable, integration by parts gives
+  \[
+  \begin{aligned}
+  R_j(x)&=\frac1{j!}\left[(x-\theta)^jf^{(j)}(\theta)\right]_{\theta=a}^{\theta=x}+\frac1{(j-1)!}\int_a^x(x-\theta)^{j-1}f^{(j)}(\theta)\,d\theta\\
+  &=-\frac{(x-a)^j}{j!}f^{(j)}(a)+R_{j-1}(x),
+  \end{aligned}
+  \]
+  where the boundary term at $\theta=x$ vanishes because $j\ge1$. Also $R_0(x)=\int_a^xf'(\theta)\,d\theta=f(x)-f(a)$. Adding these relations for $j=1,\ldots,k$ gives
+  \[
+  R_k(x)=f(x)-f(a)-\sum_{j=1}^k\frac{(x-a)^j}{j!}f^{(j)}(a),
+  \]
+  which is exactly the remainder $R(x)$ in Taylor's theorem. Hence $R=R_k$, as required.
+
+  Replace the sentence "The midpoint rule integrates $1$ and $x$ exactly." by:
+
+  Let $p(x)=mx+c$. Then
+  \[
+  e[p]=\int_0^1(mx+c)\,dx-\left(\frac m2+c\right)=\frac m2+c-\frac m2-c=0,
+  \]
+  so $e$ annihilates $\mathbb{P}_1$ and $(\dagger)$ applies with $k=1$.
+rework_errors: none
+style: |
+  - The kernel would be easier to check with int_0^1 (x-theta)_+ dx = (1-theta)^2/2 written out, and the case theta <= 1/2 simplified in one line.
+  - In the verification, int_0^1 K = 1/48 + 1/48 = 1/24 could be shown before doubling.
+  - The remark on extending the functional to truncated powers is correct and worth keeping.

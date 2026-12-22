@@ -1,0 +1,12 @@
+id: IB/2020/P1/q18C
+verdict: agree
+requested_step_missing: false
+transcription: ok (compared with the rendered print, 2020 P1.pdf p.10)
+details: none
+suggested_fix: none
+rework_errors: none
+style: |
+  - In (b) the final chain (integral of F = integral of R = sum w_k R(c_k) = sum w_k F(c_k)) could be displayed.
+  - In (c) say why there are four nodes: 2s-1 = 7 gives s = 4. The number of nodes is not printed; with five nodes other rules (e.g. Lobatto) also have precision exactly 7, so the Gaussian reading suggested by (b) is the intended one. The stored text does not claim uniqueness.
+  - In (c) the expansion (x^2-1)^4 = x^8-4x^6+6x^4-4x^2+1 and its fourth derivative could be shown, and the decimals +-0.861136, +-0.339981 given.
+  - Confirmed by computation: q_4, its four zeros, zero error for x^0,...,x^7, error about -0.01161 for x^8, and integral of q_4^2 = 2/9.

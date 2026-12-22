@@ -1,0 +1,12 @@
+id: IB/2022/P3/q11G
+verdict: agree
+requested_step_missing: false
+transcription: ok (compared with page 5 of the archived P3.pdf)
+details: none
+suggested_fix: none
+rework_errors: none
+style: |
+  The mean value inequality is stated in words only; a displayed formula |f(b)-f(a)| <= |b-a| sup |Df| would be clearer, and "endpoint difference" should say it is the difference of the values of f.
+  It is stated for continuously differentiable maps; differentiability is enough. The stated version is true and covers this f, whose partial derivatives are continuous (not remarked in the text).
+  The solution uses the maximum norm with contraction constant 2 sin(1/2) = 0.9589; the rework uses the Euclidean norm with sqrt(5/8). Both are valid (checked numerically).
+  k^n -> 0 is left implicit in "The sequence is Cauchy", and completeness of [-1,1] is asserted without "closed in R".

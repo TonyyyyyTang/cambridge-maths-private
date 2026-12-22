@@ -1,0 +1,30 @@
+id: IB/2022/P1/q8F
+verdict: minor
+requested_step_missing: false
+transcription: ok (compared with archived page 4)
+details: |
+  The construction and the block are right (checked by hand and numerically, with repeated and zero eigenvalues). The gap is in the proof that R is orthogonal, in (b)(ii).
+  1. Quote: "Add a real orthonormal basis of the real kernel, whose complexification is the complex kernel. The paired nonzero eigenspaces and kernel exhaust the complex dimension, so these real vectors form a basis of $\mathbb R^n$. Its column matrix is the required orthogonal $R$."
+     The solution never says that the kernel vectors are orthogonal to the vectors sqrt2 u, sqrt2 v. It concludes only that the vectors form a basis, which does not make R orthogonal.
+  2. Quote: "For $z=u+iv$ in the chosen basis its conjugate is orthogonal to it by (a)", and then "both $\langle z,w\rangle$ and $\langle z,\overline w\rangle$ vanish."
+     These use the orthogonality of eigenspaces of a normal operator for distinct eigenvalues. Part (a) as written proves only that an orthonormal eigenbasis exists and never states this fact. It follows in one line from (a)(i).
+  Both gaps close with the same one-line lemma. No result changes.
+suggested_fix: |
+  Replace the paragraph (b)(ii) by:
+
+  (ii) Eigenvectors of a normal $\alpha$ with distinct eigenvalues are orthogonal: if $\alpha x=\lambda x$ and $\alpha y=\mu y$, then $\alpha^*y=\overline\mu y$ by (a)(i), so
+  \[\overline\lambda\langle x,y\rangle=\langle\alpha x,y\rangle=\langle x,\alpha^*y\rangle=\overline\mu\langle x,y\rangle,\]
+  and $\langle x,y\rangle=0$ if $\lambda\ne\mu$. By (a)(ii), $\mathbb C^n$ is therefore the orthogonal direct sum of the eigenspaces of $A$, and by (i) every eigenvalue is of the form $it$ with $t\in\mathbb R$.
+
+  For each $t>0$ with $it$ an eigenvalue, choose an orthonormal basis of its eigenspace. Since $A$ is real, conjugation maps this basis to an orthonormal basis of the $-it$ eigenspace. Let $z=u+iv$ be a chosen vector, with $u,v$ real. Then $\langle z,\overline z\rangle=0$ and $\|z\|=1$ give $u\cdot u=v\cdot v=\frac12$ and $u\cdot v=0$. For two different chosen vectors $z=u+iv$ and $w=a+ib$, both $\langle z,w\rangle$ and $\langle z,\overline w\rangle$ vanish, that is
+  \[u\cdot a+v\cdot b=0,\quad u\cdot b-v\cdot a=0,\quad u\cdot a-v\cdot b=0,\quad u\cdot b+v\cdot a=0,\]
+  so $u\cdot a=v\cdot b=u\cdot b=v\cdot a=0$. Hence all the vectors $\sqrt2u,\sqrt2v$ together are orthonormal in $\mathbb R^n$.
+
+  Taking real and imaginary parts of $A(u+iv)=it(u+iv)$ gives $Au=-tv$ and $Av=tu$. So on the ordered pair $\sqrt2u,\sqrt2v$ the matrix of $A$ is $\begin{pmatrix}0&t\\-t&0\end{pmatrix}$.
+
+  Finally take a real orthonormal basis of the kernel of $A$ on $\mathbb R^n$. As $A$ is real, this is also a basis of its complex kernel. A real kernel vector $k$ satisfies $0=\langle k,z\rangle=k\cdot u+i\,k\cdot v$ for each chosen $z$, so it is orthogonal to every $u$ and $v$. The eigenspaces for $\pm it$ and the kernel have total dimension $n$, so we have $n$ orthonormal vectors in $\mathbb R^n$. Let $R$ have these as columns, with each pair $\sqrt2u,\sqrt2v$ adjacent. Then $R\in O(n)$, and $R^TAR$ is block-diagonal with the blocks $\begin{pmatrix}0&t\\-t&0\end{pmatrix}$ followed by a zero block.
+rework_errors: none
+style: |
+  (a)(i): correct in the stored convention, since |T*v|^2 = <T*v,T*v> = <v,TT*v>. It could say in words that the two eigenvalues are complex conjugates, and that T is normal because T* = alpha* - conj(lambda) I.
+  (b)(i): open with "No"; the answer is only implied by "a real eigenvalue must be zero".
+  (a)(ii): the empty basis for V = 0 is mentioned in (i) but belongs in (ii) as the base case of the induction.

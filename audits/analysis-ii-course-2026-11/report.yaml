@@ -1,0 +1,1165 @@
+scope: IB Analysis II, all ai-draft units on 2026-11-27 (292)
+date: '2026-12-22'
+auditor: 'Claude Opus 5.6 subagents (desktop session), cross-model to the Codex (GPT) solver: one fresh agent per
+  three or four questions for the blind rework, a different fresh agent for the comparison; reviewed by the coordinating
+  Claude Opus 5.6 session'
+seed: 20261203
+selector: random.Random(seed).sample per stratum (sheet, then tripos), each ceil(20%), population sorted by id;
+  population = ai-draft units with course or also_courses equal to the course
+population: 292
+sample_size: 59
+sample_fraction: 0.2021
+strata:
+  sheet:
+    population: 124
+    sampled: 25
+  tripos:
+    population: 168
+    sampled: 34
+standard: Correctness round agreed with the user on 2026-12-22. Notation, spelling, labels and length do not lower
+  a verdict. A step the question explicitly asks for that is only asserted, narrated or missing is at least minor
+  and sets requested_step_missing.
+independence: 'Blind agents saw only the packets, the archived pages and packet-listed figures; comparators started
+  after the rework was frozen. Exposure reported: none.'
+verdict_counts:
+  agree: 55
+  minor: 4
+  substantive: 0
+  transcription: 0
+  unsure: 0
+substantive_error_rate: 0/59
+minor_error_rate: 4/59
+transcription_error_rate: 0/59
+unsure_rate: 0/59
+requested_step_missing_rate: 3/59
+full_course_review_triggered: false
+check_scripts: 59/59 pass when re-run by the coordinating session
+repairs: pending
+results:
+- id: IB/analysis-ii/sheet-2/qx80
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with question 14 on page 2 of the archived 2006-07 sheet-2.pdf; the print also says
+    'every open subset', which the solution rightly reads as nonempty)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: 'Answer the last question with an explicit "No" before the argument.
+
+    The final step could be spelled out: choosing a point of the dense set in each of the disjoint balls gives an
+    injection from the binary sequences, so the dense set is uncountable.
+
+    Displays for the 2*epsilon/3 estimate would be easier to read.'
+  rework: rework/IB_analysis-ii_sheet-2_qx80.md
+  check: rework/IB_analysis-ii_sheet-2_qx80_check.py
+- id: IB/analysis-ii/sheet-2/q01
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (question 1 on page 1 of the archived 2025-26 sheet-2.pdf)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: '(c): the identity d_1(x_k,y)=d(x_k,x) holds for the k with x_k different from y, which the text correctly
+    restricts to by "eventually".
+
+    (d): homogeneity and the triangle inequality for the two suprema are taken as standard; only definiteness, the
+    point that matters, is argued. It could be said that C_n depends only on n.'
+  rework: rework/IB_analysis-ii_sheet-2_q01.md
+  check: rework/IB_analysis-ii_sheet-2_q01_check.py
+- id: IB/analysis-ii/sheet-1/q06
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: 'Optional extra in (b): D is contained in D_j for all large j, and D may have fewer than k points (e.g.
+    f_n = 1_A/n).'
+  rework: rework/IB_analysis-ii_sheet-1_q06.md
+  check: rework/IB_analysis-ii_sheet-1_q06_check.py
+- id: IB/analysis-ii/sheet-2/qx82
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with Question 5 on page 1 of the archived 2005-06 sheet-2.pdf)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: '"The printed function f" would read better as "the function f of the hint", with its definition restated.'
+  rework: rework/IB_analysis-ii_sheet-2_qx82.md
+  check: rework/IB_analysis-ii_sheet-2_qx82_check.py
+- id: IB/analysis-ii/sheet-2/q07
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with question 4 on page 1 of the archived 2006-07 sheet-2.pdf)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: 'In (v), (vi) and (viii) the constant function 1 is the obvious witness that the kernel is proper; it could
+    be named.
+
+    In (iii) the distance from (1/n) to its N-th truncation is 1/(N+1), and (1,1,1,...) shows the subspace is proper.
+
+    A summary table (open / closed) at the end would help the reader.
+
+    Checked: the triangle u_n has integral 1/n for n = 2, 3, 10; the general value is half of base 2/n times height
+    1.'
+  rework: rework/IB_analysis-ii_sheet-2_q07.md
+  check: rework/IB_analysis-ii_sheet-2_q07_check.py
+- id: IB/analysis-ii/sheet-2/qx07
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with question 6 on page 1 of the archived 2012-13 sheet-2.pdf; the missing space after
+    "(i)" is in the print)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: '- Parts (ii) and (iii) never give the two answers in words. Open with "uniformly continuous, not bounded"
+    and "uniformly continuous and bounded".
+
+    - Part (i) could show the rationalised difference (pi/2)/(x_n+y_n).
+
+    - Part (iii) could name the theorem used: a continuous function on the compact interval [0,R+1] is uniformly
+    continuous.
+
+    - Part (ii) uses the midpoints n^2+n+1/2, at distance n+1/2 from the nearest squares; the rework uses m^2+m,
+    at distance m. Both are right (midpoint distances checked for n<300).'
+  rework: rework/IB_analysis-ii_sheet-2_qx07.md
+  check: rework/IB_analysis-ii_sheet-2_qx07_check.py
+- id: IB/analysis-ii/sheet-2/qx02
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with Exercise 1 on page 1 of the archived 2024-25 sheet-2.pdf; the missing bracket
+    in d'(f(x),f(y)<epsilon is in the print)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: 'Say in (a) that B_epsilon(f(x)) is itself a neighbourhood of f(x).
+
+    In (b) the converse could say that the open inverse image contains a ball B_delta(x), which is the distance
+    condition.
+
+    In (c) the two directions could be written out in one sentence each.'
+  rework: rework/IB_analysis-ii_sheet-2_qx02.md
+  check: rework/IB_analysis-ii_sheet-2_qx02_check.py
+- id: IB/analysis-ii/sheet-2/qx86
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with question 11 on page 2 of the archived 2005-06 sheet-2.pdf)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: '- The answer to the last question could open with "Yes" and name the L^1 norm rather than "the integral
+    norm".
+
+    - The norm $\|f\|_1=\int_0^1|f(t)|dt$ is used without being defined.'
+  rework: rework/IB_analysis-ii_sheet-2_qx86.md
+  check: rework/IB_analysis-ii_sheet-2_qx86_check.py
+- id: IB/analysis-ii/sheet-1/q11
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with page 2 of the archived 2025-26 sheet-1.pdf; the three parts are printed inline
+    and set as a list)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: 'In (iii), "choose R>0" comes before epsilon is introduced; add "Given epsilon>0".
+
+    "Lies wholly in the tail" should name the tail [R,infinity).
+
+    In (ii) the midpoint t_n is a half-integer; f(t_n)=(2n+1)/2 was checked exactly for n=1,...,99.'
+  rework: rework/IB_analysis-ii_sheet-1_q11.md
+  check: rework/IB_analysis-ii_sheet-1_q11_check.py
+- id: IB/analysis-ii/sheet-2/qx37
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with 2018-19 sheet-2.pdf page 1, question 1)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: "- Part (a), forward direction: \"the inclusions hold for r=1/C, R=1/c\" is an immediate substitution\n\
+    \  (p(x)<1/C gives q(x)<=Cp(x)<1; q(x)<1 gives p(x)<=q(x)/c<1/c), so it is terse, not a gap.\n  Writing that\
+    \ line out would help.\n- p, q replace the question's norm notation; STYLE.md prefers the notation of the question.\n\
+    - Part (d): \"usual basis-extension principle\" could be named (Zorn's lemma / axiom of choice)."
+  rework: rework/IB_analysis-ii_sheet-2_qx37.md
+  check: rework/IB_analysis-ii_sheet-2_qx37_check.py
+- id: IB/analysis-ii/sheet-2/qx14
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with question 1 on page 1 of the archived 2023-24 sheet-2.pdf)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: '- The metric d_7(x,y)=7^{-v_7(x-y)} for x != y, d_7(x,x)=0, could be written out before it is used.'
+  rework: rework/IB_analysis-ii_sheet-2_qx14.md
+  check: rework/IB_analysis-ii_sheet-2_qx14_check.py
+- id: IB/analysis-ii/sheet-2/qx90
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with question 18 on page 3 of the archived 2005-06 sheet-2-variant-B.pdf)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: '- (iii) is one dense paragraph; displaying the block estimate would help. The constants are right: mass
+    outside the block is below epsilon/4, so the pairing exceeds epsilon - 2(epsilon/4) = epsilon/2.
+
+    - (iii) could name the result (Schur''s property of l^1).
+
+    - (iv) "as is necessary for absolute summability" could be "since the terms of a convergent series tend to 0".'
+  rework: rework/IB_analysis-ii_sheet-2_qx90.md
+  check: rework/IB_analysis-ii_sheet-2_qx90_check.py
+- id: IB/analysis-ii/sheet-2/qx76
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with page 2, question 15, of the archived 2007-08 sheet-2.pdf; the printed number
+    15 is omitted after the superscript +, which does not matter)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: 'The proof carries out the Baire category argument by hand and is self-contained.
+
+    "Its norm has a strictly positive minimum c_n" uses continuity of a -> ||T_n(a)||, which follows from continuity
+    of T_n and the reverse triangle inequality; not said, but standard.
+
+    The Cauchy estimate for the centres (distance at most 2^{1-n} from the n-th onwards) is left to the reader;
+    the stated radii give it at once.'
+  rework: rework/IB_analysis-ii_sheet-2_qx76.md
+  check: rework/IB_analysis-ii_sheet-2_qx76_check.py
+- id: IB/analysis-ii/sheet-1/q12
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with page 2 of the archived 2025-26 sheet-1.pdf)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: '"n and n+1/n approach one another" would read better as "are at distance 1/n, which tends to 0".
+
+    The index n is used both for the functions f_n and for the test points; k would be clearer for the points.
+
+    Lipschitz constant 2n and the gap 2+1/n^2 were checked in exact arithmetic.'
+  rework: rework/IB_analysis-ii_sheet-1_q12.md
+  check: rework/IB_analysis-ii_sheet-1_q12_check.py
+- id: IB/analysis-ii/sheet-2/qx49
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: 'The parts are not labelled (a) and (b) at their openings.
+
+    Part (b) of the print leaves implicit that the U_alpha cover C; the solution uses this ("no member of the cover")
+    and could state it.
+
+    "Distinct points are at least epsilon apart" would read better as ||v_i - v_j|| >= epsilon for i != j.
+
+    Points are written v_n, x_n rather than in the bold of the question.'
+  rework: rework/IB_analysis-ii_sheet-2_qx49.md
+  check: rework/IB_analysis-ii_sheet-2_qx49_check.py
+- id: IB/analysis-ii/sheet-2/qx36
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (question 12 on page 2 of the archived 2019-20 sheet-2.pdf)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: '"The previous exercise" could be stated in one line (if some T^m is a contraction of a non-empty complete
+    metric space, T has a unique fixed point); its proof is already given inline.
+
+    For the direction solution => fixed point, it could be said that a solution is continuous with values in the
+    closed ball, so f'' is continuous and the fundamental theorem applies.
+
+    The induction step is described in words; displaying the integral of |s-t_0|^m would read better.
+
+    The closing remark on the open ball is correct: phi=1 on [0,1] with R=1 forces f(t)=t, which leaves the open
+    ball at t=1.'
+  rework: rework/IB_analysis-ii_sheet-2_qx36.md
+  check: rework/IB_analysis-ii_sheet-2_qx36_check.py
+- id: IB/analysis-ii/sheet-2/qx22
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with question 11 on page 2 of the archived 2022-23 sheet-2.pdf)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: '- Very terse. It could say that f(x)=f(y) gives d(x,y)=0, and that f^{m-n}(p) lies in f(X) because m-n
+    >= 1.
+
+    - Naming the contradiction with sequential compactness explicitly would help the last two sentences.'
+  rework: rework/IB_analysis-ii_sheet-2_qx22.md
+  check: rework/IB_analysis-ii_sheet-2_qx22_check.py
+- id: IB/analysis-ii/sheet-2/qx24
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with question 4 on page 1 of the archived sheet-2.pdf)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: 'Part (ii) stops at d(x_n,x)<epsilon for n >= N; "so x_n -> x" could be added.
+
+    The two terms of the triangle inequality, d(x_n,x_{n_j}) and d(x_{n_j},x), are not displayed.
+
+    The existence of the index j in (ii) rests on n_j >= j from part (i), which is not recalled.'
+  rework: rework/IB_analysis-ii_sheet-2_qx24.md
+  check: rework/IB_analysis-ii_sheet-2_qx24_check.py
+- id: IB/analysis-ii/sheet-2/qx56
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: 'The surjection paragraph is dense; separating the curve onto the square from the extension to the plane
+    would help.
+
+    The digit relation h(3^j t) = d_j is used but not displayed. The pairwise distance one of binary sequences is
+    for distinct sequences.
+
+    Checked the digit recovery exactly in rational arithmetic on 200 random 24-digit strings.'
+  rework: rework/IB_analysis-ii_sheet-2_qx56.md
+  check: rework/IB_analysis-ii_sheet-2_qx56_check.py
+- id: IB/analysis-ii/sheet-2/qx62
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with page 1 of the archived 2012-13 sheet-2.pdf, printed question 9)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: '"The uniform absolute tail after N" is awkward; "for |x|<1 the sum of the absolute values of the terms
+    after the N-th is at most" would be clearer.
+
+    The Weierstrass M-test could be named. The direct tail bound given is complete without it.
+
+    The stored example differs from the rework''s (sum x^n/n^2); both are valid.'
+  rework: rework/IB_analysis-ii_sheet-2_qx62.md
+  check: rework/IB_analysis-ii_sheet-2_qx62_check.py
+- id: IB/analysis-ii/sheet-2/qx55
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with question 3 on page 1 of the archived 2003-04 sheet-2.pdf)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: '(ii) "E° is the union of open balls contained in E" uses that open balls are open, i.e. B(y, eps-||x-y||)
+    is contained in B(x,eps); a few words would make this visible.
+
+    (iv) U ⊂ ICU holds because U ⊂ CU and U = IU; the reason could be given in brackets.
+
+    (v) The closing sentence does not mention the pairs told apart by (3,4), such as CIE and CICE; the displayed
+    sets make these obvious.
+
+    Checked on a finite cell model of the line: the six listed sets are correct and the orbit of E under C and I
+    has exactly seven members.'
+  rework: rework/IB_analysis-ii_sheet-2_qx55.md
+  check: rework/IB_analysis-ii_sheet-2_qx55_check.py
+- id: IB/analysis-ii/sheet-2/q04
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with page 1, question 4, of the archived 2025-26 sheet-2.pdf)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: 'The inequivalence of gamma with alpha and beta, needed in (a), is proved only at the end of (b), under
+    "the remaining pairs in both parts". Complete, but a one-line summary of the final answer in each part would
+    help.
+
+    (b) does not repeat that alpha, beta, gamma stay norms on a subspace, nor that a linear combination of C^1 functions
+    is C^1; both are immediate.
+
+    Checked: b''(1/2) = -3/2, b and b'' vanish at -1 and 1, and gamma <= delta <= beta <= alpha <= 2 delta holds
+    numerically for f_m with m = 3, 5, 40.'
+  rework: rework/IB_analysis-ii_sheet-2_q04.md
+  check: rework/IB_analysis-ii_sheet-2_q04_check.py
+- id: IB/analysis-ii/sheet-2/qx63
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with page 1, question 10, of the archived 2012-13 sheet-2.pdf)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: 'Could name the Weierstrass M-test with M_m=|a_m| in place of the Cauchy-type tail bound; the argument
+    given is complete.
+
+    "Derivative series" and "derived series" are both used; "differentiated series" throughout would be clearer.'
+  rework: rework/IB_analysis-ii_sheet-2_qx63.md
+  check: rework/IB_analysis-ii_sheet-2_qx63_check.py
+- id: IB/analysis-ii/sheet-2/qx75
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (question 12 on page 2 of the archived 2007-08 sheet-2.pdf)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: '"Every interval contains the whole line segment between any two of its points" could be given its one-line
+    reason: each listed form is defined by inequalities t>a, t>=a, t<b, t<=b, and these pass to intermediate points.
+
+    The letters a, b are used both for points of I and for the endpoints in the printed definition.
+
+    The closing list of forms could be written out by cases (l, r finite or infinite).'
+  rework: rework/IB_analysis-ii_sheet-2_qx75.md
+  check: rework/IB_analysis-ii_sheet-2_qx75_check.py
+- id: IB/analysis-ii/sheet-2/qx84
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with question 7 on page 2 of the archived 2003-04 sheet-2.pdf)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: '- Parts (i) and (ii) rest on the standard theorem that f is continuous exactly when inverse images of
+    open sets are open. This is legitimate bookwork, but it is close to what is asked. A direct argument for (i),
+    applying the hypothesis to the complement of the ball B(f(a),epsilon), would make the answer self-contained.
+
+    - Writing the identity f^{-1}(F^c) = (f^{-1}(F))^c once would be clearer than describing it in words.
+
+    - Part (iii) uses a constant map where the rework uses x^2 on (-1,1); both are valid.'
+  rework: rework/IB_analysis-ii_sheet-2_qx84.md
+  check: rework/IB_analysis-ii_sheet-2_qx84_check.py
+- id: IB/2006/P2/q3F
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with page 2 of the archived P2.pdf)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: 'The integral bound |int(f_n-f)| <= (b-a) sup|f_n-f| is stated without the intermediate step int|f_n-f|;
+    standard, but worth one displayed line.
+
+    The parts are not labelled (i) and (ii).
+
+    Checked: f_n(1/n)=1 for n>1, and 1-e^{-t} <= t for t >= 0 gives the bound 1/n.'
+  rework: rework/IB_2006_P2_q3F.md
+  check: rework/IB_2006_P2_q3F_check.py
+- id: IB/2019/P4/q3E
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with page 2 of the archived P4.pdf)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: '- Part (i) could display the triangle inequality with its three terms of size epsilon/3.
+
+    - Part (iii) could end by saying explicitly that |x| is therefore not differentiable at 0.
+
+    - The counterexample and all three arguments are the same as in the rework; the bound |x| <= f_n(x) <= |x|+1/n
+    was also checked numerically.'
+  rework: rework/IB_2019_P4_q3E.md
+  check: rework/IB_2019_P4_q3E_check.py
+- id: IB/2009/P3/q13E
+  verdict: minor
+  requested_step_missing: true
+  transcription: ok (compared with page 6 of the archived P3.pdf)
+  details: |
+    The question says "State and prove the chain rule". The stored solution never states it. It starts straight on the proof,
+    "If $g$ is differentiable at $f(x)$ with derivative $B$, write $k=f(x+h)-f(x)=Ah+o(\|h\|)=O(\|h\|)$."
+    and ends with
+    "This proves the chain rule for composable finite-dimensional maps."
+    The hypothesis that f is differentiable at x is only carried over from the definition, and the conclusion (g o f is differentiable at x with derivative BA) is left to be read off the display. The requested statement is therefore missing.
+    The proof itself is valid: B applied to o(|h|) is o(|h|), k = O(|h|) turns o(|k|) into o(|h|), and the case k=0 is covered.
+    The second part is correct and complete. At the origin |g_1| <= |x^2-y^2| <= x^2+y^2 and |g_2| <= x^2+y^2 give derivative 0. On a diagonal with a != 0 the quotient is (2a+h)sin(1/(2ah+h^2)), and the two sequences give the limits 2a and -2a. Checked numerically for a=1.3 and a=-0.7: 2.600003, -2.600003 and -1.400006, 1.400006.
+  suggested_fix: |
+    Replace the first paragraph of solution.tex by:
+
+    A function $f:\mathbb R^n\to\mathbb R^m$ is differentiable at $x$ if there is a linear map $A:\mathbb R^n\to\mathbb R^m$ with $f(x+h)=f(x)+Ah+o(\|h\|)$ as $h\to0$. This $A$ is unique, and is the derivative $Df(x)$.
+
+    \textbf{Chain rule.} Let $f:\mathbb R^n\to\mathbb R^m$ be differentiable at $x$ and let $g:\mathbb R^m\to\mathbb R^p$ be differentiable at $f(x)$. Then $g\circ f$ is differentiable at $x$, and
+    \[
+    D(g\circ f)(x)=Dg(f(x))\,Df(x).
+    \]
+
+    \emph{Proof.} Write $A=Df(x)$ and $B=Dg(f(x))$. Then
+    \[
+    f(x+h)=f(x)+Ah+\|h\|\,\alpha(h),\qquad g(f(x)+k)=g(f(x))+Bk+\|k\|\,\beta(k),
+    \]
+    where $\alpha(h)\to0$ as $h\to0$, $\beta(k)\to0$ as $k\to0$, and we set $\beta(0)=0$. Put $k=f(x+h)-f(x)=Ah+\|h\|\,\alpha(h)$. Then
+    \[
+    g(f(x+h))-g(f(x))-BAh=\|h\|\,B\alpha(h)+\|k\|\,\beta(k).
+    \]
+    Since $\|k\|\le(\|A\|+\|\alpha(h)\|)\|h\|$, the norm of the right-hand side divided by $\|h\|$ is at most
+    \[
+    \|B\|\,\|\alpha(h)\|+(\|A\|+\|\alpha(h)\|)\,\|\beta(k)\|.
+    \]
+    As $h\to0$ we have $\alpha(h)\to0$ and $k\to0$, so $\beta(k)\to0$; this includes any $h$ with $k=0$, because $\beta(0)=0$. The bound therefore tends to $0$. As $BA$ is linear, it is the derivative of $g\circ f$ at $x$.
+  rework_errors: none
+  style: '- "Both functions are smooth where their sine denominator is nonzero" could name the chain rule just proved,
+    applied to u sin(1/u) and x^2-y^2 or x^2+y^2.
+
+    - The final sets would read better displayed, one for each function.
+
+    - "Choose successive positive values" could say "of 2ah+h^2" and note that the corresponding h tend to 0.'
+  rework: rework/IB_2009_P3_q13E.md
+  check: rework/IB_2009_P3_q13E_check.py
+- id: IB/2020/P1/q10E
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with page 4 of the archived P1.pdf)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: '- The proof of the local inverse uses "Choose a closed ball ... where $\|I-f''(x)\|\leq1/2$"; it could
+    say that this is possible by continuity of f'' at 0.
+
+    - The letter h is used for both the increment and the map x-f(x), and a is used for a radius.
+
+    - The last paragraph (no continuous global right inverse) goes beyond the question. It is correct: q(B) commutes
+    with B, so q(B(t)) is diagonal, and a continuous first entry s(t) would have to take the values -1 and 2 at
+    the same t=1. The word "Remark" would separate it from the required answer.'
+  rework: rework/IB_2020_P1_q10E.md
+  check: rework/IB_2020_P1_q10E_check.py
+- id: IB/2015/P3/q2G
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with page 2 of the archived 2015 P3.pdf)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: 'Case split checked: with delta<=1, if one point exceeds R+1 the other exceeds R.
+
+    Second part should start with "Let epsilon>0" and a full sentence such as "Yes, g is necessarily uniformly continuous".
+
+    Could say that the limit x lies in the interval because the interval is closed.'
+  rework: rework/IB_2015_P3_q2G.md
+  check: rework/IB_2015_P3_q2G_check.py
+- id: IB/2018/P4/q12F
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with 12F on page 6 of the archived 2018 P4.pdf)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: '"a != x_0 implies f(a) != a" could cite uniqueness of the fixed point.
+
+    "The two balls" are B(a, s/3) and B(f(a), s/3); name them.
+
+    Part (a) could be split into metric, completeness and same open sets.
+
+    The remark on the empty metric space is correct but could be one short sentence.'
+  rework: rework/IB_2018_P4_q12F.md
+  check: rework/IB_2018_P4_q12F_check.py
+- id: IB/2005/P1/q11B
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with page 5 of the archived 2005 P1.pdf)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: 'Very terse and a single paragraph for both parts; start a new paragraph at the series.
+
+    The symbol a is reused for a new point; "partial sums are continuous" could add that n^{-1-x}=e^{-(1+x)log n}.
+
+    Could say explicitly that [a/2,1] contains every point of (0,1] within a/2 of a, which is why continuity there
+    gives continuity at a.'
+  rework: rework/IB_2005_P1_q11B.md
+  check: rework/IB_2005_P1_q11B_check.py
+- id: IB/2013/P4/q3F
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with page 2 of the archived P4.pdf)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: 'The statement of the chain rule and its proof share one paragraph; separate them.
+
+    The last estimate could be displayed: for u nonzero, ||s(u)||/||h|| <= (||A||+1) ||s(u)||/||u||, and u -> 0
+    as h -> 0 by the bound on ||u||. Both facts are already in the text.
+
+    The question writes DF|_x; the solution writes DF_x.
+
+    "At every point of differentiability" is a correct reading, since F is differentiable everywhere in the question.'
+  rework: rework/IB_2013_P4_q3F.md
+  check: rework/IB_2013_P4_q3F_check.py
+- id: IB/2002/P1/q1E
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with P1.pdf page 2)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: '- Part (a) never says "No" explicitly; it goes straight to the counterexample. Open with "(a) No."
+
+    - Part (a) could name the limit (0 for x <= 0, 1 for x > 0) and say it is discontinuous at 0.
+
+    - The counterexample differs from the rework (clip to [0,1] instead of [-1,1]); both are valid.'
+  rework: rework/IB_2002_P1_q1E.md
+  check: rework/IB_2002_P1_q1E_check.py
+- id: IB/2025/P4/q10G
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: 'American spelling "neighborhoods"/"neighborhood"; the style guide asks for British spelling.
+
+    "The last term is quadratic in B" could add ||B^T B|| <= ||B||^2 = o(||B||).
+
+    "preserves O in both directions" could show (RA)^T(RA) = A^T A and R^{-1} = R^T in O; routine, so not a gap.
+
+    The closing remark on dimension one is unnecessary.'
+  rework: rework/IB_2025_P4_q10G.md
+  check: rework/IB_2025_P4_q10G_check.py
+- id: IB/2018/P3/q12F
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with page 6 of the archived P3.pdf)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: 'The compactness argument (nested nonempty closed subsets of a compact set) is complete; naming Heine-Borel
+    for "closed and bounded implies compact" would help.
+
+    In the deduction, "at that point" depends on n; writing x_n would make the use of the first part clearer.
+
+    "Nonnegative" follows because a decreasing sequence is at least its limit; a short clause could say so.
+
+    Checked: (n+1/n)^2 - n^2 = 2 + 1/n^2.'
+  rework: rework/IB_2018_P3_q12F.md
+  check: rework/IB_2018_P3_q12F_check.py
+- id: IB/2016/P3/q12G
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with page 5 of the archived P3.pdf)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: '(b) gives the counterexample sqrt(x) on [0,1] but never says the word "No" or "so f need not be Lipschitz";
+    the conclusion is immediate, and one clause would state it.
+
+    (c) "density gives a sequence" could name the balls B(x,1/n).
+
+    The radius delta/3 is safe but not needed: delta itself works, since d(y_n,y_n'') has limit d(x,x'') < delta.'
+  rework: rework/IB_2016_P3_q12G.md
+  check: rework/IB_2016_P3_q12G_check.py
+- id: IB/2025/P2/q2G
+  verdict: agree
+  requested_step_missing: false
+  transcription: 'ok (compared with P2.pdf page 2). Layout only: the clause "where h ..." is printed directly under
+
+    item iv), while question.tex sets it as a paragraph inside the same item.'
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: "- Labels are (i)-(iv); the paper prints i)-iv).\n- Part (iii) would be easier to scan if it ended with\
+    \ \"uniform if and only if |a| >= 1\".\n- Part (iv) should close with \"so f_n converges uniformly to 4h'\"\
+    ; the last sentence\n  (\"No bound on h' itself is needed\") is commentary."
+  rework: rework/IB_2025_P2_q2G.md
+  check: rework/IB_2025_P2_q2G_check.py
+- id: IB/2016/P1/q11G
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with page 6 of the archived 2016 P1.pdf)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: '(v): the constant 9/56 = (9/64)/(7/8) was recomputed and is correct for m<n, hence 9/56 < 1/3 < 1/2. It
+    could be said that the first inequality is read for m>=2, and that D_n <= D_m/8 and D_{n+1} <= D_m/64 are what
+    is used.
+
+    (c): the closedness argument could finish by saying that the selected subsequence is a convergent subsequence
+    of (x_n), contradicting the second sentence; Y non-empty and the shift well defined (distinct points) could
+    be mentioned.
+
+    Very compressed for a Section II answer; (iii) and (iv) are complete as they stand.'
+  rework: rework/IB_2016_P1_q11G.md
+  check: rework/IB_2016_P1_q11G_check.py
+- id: IB/2001/P1/q10A
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with page 5 of the archived P1.pdf)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: 'Continuity of x_n (the pieces agree at 0 and 1/n) is not mentioned; one clause would do.
+
+    H is not continuous, so the d_2 triangle inequality is being used for piecewise continuous functions. The Cauchy-Schwarz
+    argument in the first paragraph covers this unchanged, but the text could say so.
+
+    "The uniform limit is continuous" is cited as a standard theorem; acceptable here, though the rework proves
+    it.
+
+    Checked by computation: int_0^{1/n}(1-nt)^2 dt = 1/(3n).'
+  rework: rework/IB_2001_P1_q10A.md
+  check: rework/IB_2001_P1_q10A_check.py
+- id: IB/2022/P1/q10G
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with page 5 of the archived P1.pdf)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: '- (b) uses g_n = 1/n, g = 0, where the rework uses f_n = g_n = x + 1/n; both are valid. It could say explicitly
+    that fg = 0, so the error at x = n is 1.
+
+    - (c) could state that |y-x| <= 1 and y >= 1 give the bound.
+
+    - (e) The last sentence, "less than epsilon pointwise with the same threshold", is awkward; "for every x in
+    X, with the threshold independent of x" is clearer.'
+  rework: rework/IB_2022_P1_q10G.md
+  check: rework/IB_2022_P1_q10G_check.py
+- id: IB/2026/P2/q10F
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with page 7 of the archived P2.pdf; the printed hint does have sup over B_r(x) of
+    ||A^{-1}h|| <= r/2)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: 'The stored solution does not use the printed hint, and it is right not to. The hint''s hypothesis sup
+    ||A^{-1}h|| <= r/2 fails already for h=f, A=A_k, because ||A_k^{-1}f(y)|| >= (3/4)||y-x_k||. The solution needs
+    only the value at the centre, ||A_k^{-1}g(x_k)|| < r_k/4, and proves the contraction and sign statements itself.
+    A short remark saying why the hint is not quoted would help the reader.
+
+    The parts (i), (ii), (iii) are not labelled.
+
+    Two short reasons could be written out: DT = -A_k^{-1}(Dg-A_k), with norm at most 1/4+1/4; and T(x_k)-x_k =
+    -A_k^{-1}(g-f)(x_k), because f(x_k)=0.
+
+    "neighborhoods" should be "neighbourhoods".
+
+    Checked numerically with the stored choice of delta: 200 affine perturbations each of (x^2-y^2-1, 2xy) and (x^2-1,
+    y) on the disc of radius 2 keep N=2 and N=0, with each iteration staying within 3r_k/4 of x_k.'
+  rework: rework/IB_2026_P2_q10F.md
+  check: rework/IB_2026_P2_q10F_check.py
+- id: IB/2006/P1/q11F
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with page 4 of the archived 2006 P1.pdf)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: '"The majorant converges" could name the series: sum of c/n^{1+epsilon} with 1+epsilon > 1.
+
+    In the second part it could be said that c/n^{2+epsilon} <= c/n^{1+epsilon}, so the first part still gives S_N
+    -> f; this is used in passing to the limit.
+
+    "The integral converges by the uniform estimate" could display the bound |x| sup|S_N''-g|.'
+  rework: rework/IB_2006_P1_q11F.md
+  check: rework/IB_2006_P1_q11F_check.py
+- id: IB/2010/P3/q12G
+  verdict: minor
+  requested_step_missing: true
+  transcription: ok (compared with page 6 of the archived P3.pdf)
+  details: |
+    The question asks for a proof of the Chain Rule. After the expansion of k the stored proof ends:
+    "Substitution in the first expansion and boundedness of $L$ give the result, taking the remainder at $k=0$ to be zero."
+    This describes the concluding calculation instead of doing it. The composite expansion is never written, and the decisive estimate, that the remainder o(||k||) of f is o(||h||) because k -> 0 and ||k|| = O(||h||), is never stated. The statement also gives only the formula for D(fg)(b), without saying that fg is differentiable at b.
+    Every ingredient named is correct and the gap is routine, so this is a completeness point, not a mathematical error.
+    The last part (G, the mean value theorem in each of y_1,...,y_{n-1}, h(t)=F(0,...,0,t), the substitution y_n = sum x_i, and n=1) is correct and complete.
+  suggested_fix: |
+    Replace the first paragraph of solution.tex by:
+
+    Differentiability of $f$ at $a\in U$ means that there is a linear map $L:\mathbf R^m\to\mathbf R^n$ with $f(a+k)=f(a)+Lk+\|k\|\,\eta(k)$, where $\eta(k)\to0$ as $k\to0$. We write $L=Df(a)$ and set $\eta(0)=0$. The map $f$ is differentiable on $U$ if this holds at every point of $U$.
+
+    \textbf{Chain Rule.} The composite $fg$ is differentiable on $V$, and $D(fg)(b)=Df(g(b))\,Dg(b)$ for every $b\in V$.
+
+    To prove this, fix $b\in V$ and put $a=g(b)$, $L=Df(a)$, $M=Dg(b)$. For small $h$ let
+    \[
+    k(h)=g(b+h)-g(b)=Mh+\|h\|\,\xi(h),\qquad \xi(h)\to0\text{ as }h\to0.
+    \]
+    Since $a+k(h)=g(b+h)\in U$, we may substitute $k=k(h)$ in the expansion of $f$ at $a$:
+    \[
+    f(g(b+h))=f(a)+LMh+\|h\|\,L\xi(h)+\|k(h)\|\,\eta(k(h)).
+    \]
+    Linear maps between finite-dimensional spaces are bounded, so $\|L\xi(h)\|\le\|L\|\,\|\xi(h)\|\to0$. Also $\|k(h)\|\le(\|M\|+\|\xi(h)\|)\|h\|$. Hence $k(h)\to0$, so $\eta(k(h))\to0$; this includes any $h$ with $k(h)=0$, because $\eta(0)=0$. As $\|k(h)\|/\|h\|$ stays bounded, the last two terms are together $o(\|h\|)$. Therefore $fg$ is differentiable at $b$ with derivative $LM$.
+  rework_errors: none
+  style: 'No label separates the statement of the Chain Rule from its proof.
+
+    In the last part it would help to say that G is differentiable by the Chain Rule, which justifies both the formula
+    for D_iG and the use of the mean value theorem.'
+  rework: rework/IB_2010_P3_q12G.md
+  check: rework/IB_2010_P3_q12G_check.py
+- id: IB/2010/P2/q4H
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with page 2 of the archived P2.pdf)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: 'The uniqueness of v(r) is attributed to cancelling powers of 3, without the one-line divisibility argument;
+    this is standard arithmetic and the question itself speaks of "the integer".
+
+    The step from v(r+s) >= min(v(r),v(s)) to the ultrametric inequality uses r=x-y, s=y-z and the convention 3^{-infinity}=0;
+    neither is written out.
+
+    "The first sequence converges only in the 3-adic metric" is correct: in each other metric the distances from
+    0 are unbounded, so that sequence has no limit at all.
+
+    The last sentence does not say which sequence defeats which map: 3^{-n} for (Q,d)->(Q,d_3), and 3^n for the
+    inverse.
+
+    Labels (1) and (2) are missing.'
+  rework: rework/IB_2010_P2_q4H.md
+  check: rework/IB_2010_P2_q4H_check.py
+- id: IB/2023/P3/q11G
+  verdict: minor
+  requested_step_missing: false
+  transcription: ok (compared with page 6 of the archived P3.pdf)
+  details: |
+    The question asks for a statement of the inverse function theorem. The stored statement is:
+    "a continuously differentiable map between open subsets of equal-dimensional Euclidean spaces, with an invertible derivative at a point, has a continuously differentiable local inverse there."
+    The conclusion is left in the undefined phrase "local inverse". It should say that there are open sets V containing a and W containing f(a) such that f restricts to a bijection V -> W with continuously differentiable inverse. This matters for the next step, which uses exactly the omitted content: W open is what allows a product I x J inside the image, and V open is what makes U open.
+    The statement is present and correct in substance, but too imprecise for a theorem the question asks to be stated.
+    Everything else was checked and is correct: the definitions, linear maps, mean value inequality and proof, constancy on a connected set, H(0,0)=(0,0), DH(0,0)=I, and the graph equality in both directions.
+  suggested_fix: |
+    Replace the first sentence of the third paragraph of solution.tex by:
+
+    The inverse function theorem says the following. Let $W_0\subset\mathbb R^n$ be open, let $f:W_0\to\mathbb R^n$ be continuously differentiable, and let $a\in W_0$ be a point at which $Df|_a$ is invertible. Then there are open sets $V$ and $W$ with $a\in V\subset W_0$ and $f(a)\in W$ such that $f$ restricts to a bijection $V\to W$ whose inverse $W\to V$ is continuously differentiable.
+
+    Then replace the sentence beginning "Choose the inverse neighbourhood" by:
+
+    By the theorem there are open sets $V\ni(0,0)$ and $W\ni(0,0)$ such that $H:V\to W$ is a bijection with continuously differentiable inverse. As $W$ is open, it contains a product $I\times J$ of open intervals containing zero. Put $U=\{p\in V:H(p)\in I\times J\}$, which is open because $H$ is continuous, and contains $(0,0)$. Then $H:U\to I\times J$ is a bijection.
+  rework_errors: none
+  style: 'The three definitions, the statement of the mean value inequality and its proof run together; separate
+    paragraphs would help.
+
+    D f(a) is used where the question writes Df|_a.
+
+    "The endpoint difference" would be clearer as f(b)-f(a).
+
+    Checked by computation: F(0,0)=0, F_x(0,0)=0, F_y(0,0)=1.'
+  rework: rework/IB_2023_P3_q11G.md
+  check: rework/IB_2023_P3_q11G_check.py
+- id: IB/2009/P1/q11E
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with 11E on page 6 of the archived 2009 P1.pdf; the print itself says "denominator
+    2^{-n}")
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: 'State explicitly that u_n <= x <= v_n and v_n - u_n = 2^{-n} -> 0, so the second part applies to the dyadic
+    cells.
+
+    State that the secant slope over the n-th cell is the sum of the n-1 signs before comparing consecutive cells.
+
+    The two estimates would read better as displays, and the three parts could be signposted.
+
+    The comparator''s exact rational computation confirmed the step of size 1 and the bound N|h| + 2^{-N}.'
+  rework: rework/IB_2009_P1_q11E.md
+  check: rework/IB_2009_P1_q11E_check.py
+- id: IB/2009/P4/q13E
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with page 7 of the archived P4.pdf)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: '- The norm axioms are compressed into one sentence. Writing out the bound for |(f+g)(x)-(f+g)(y)|/d(x,y)
+    before taking suprema would read better.
+
+    - It could say that X having at least two points makes the first supremum one over a non-empty set.
+
+    - An explicit epsilon/3 choice (|x-q| < epsilon/3, then i,j large) would replace "arbitrarily close" and "sufficiently
+    large".'
+  rework: rework/IB_2009_P4_q13E.md
+  check: rework/IB_2009_P4_q13E_check.py
+- id: IB/2011/P3/q2E
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: 'The second part never says "No" in words; the answer is only conveyed by the counterexample. Open with
+    "No."
+
+    The first part could name N explicitly: d_X(x_m,x_n) < delta for all m,n >= N.'
+  rework: rework/IB_2011_P3_q2E.md
+  check: rework/IB_2011_P3_q2E_check.py
+- id: IB/2009/P2/q3E
+  verdict: minor
+  requested_step_missing: true
+  transcription: ok (compared with page 2 of the archived P2.pdf)
+  details: |
+    The question says "State and prove the contraction mapping theorem". The stored solution gives the hypotheses,
+    "Let $(X,d)$ be a nonempty complete metric space and $T:X\to X$ satisfy $d(Tu,Tv)\le qd(u,v)$ for some $0\le q<1$."
+    and goes straight into the proof ("For any $x_0$, take $x_{j+1}=Tx_j$."). The conclusion of the theorem, that T has exactly one fixed point in X, is never stated, either before or after the proof. The requested statement is therefore incomplete.
+    The proof itself is complete and correct: the bound d(x_m,x_n) <= q^n d(x_1,x_0)/(1-q) makes the iterates Cauchy, the limit is fixed by continuity, and q<1 gives uniqueness.
+    The application is also correct: (f o f)'(x) = e^{-x}exp(-e^{-x}) = te^{-t} with t=e^{-x}>0, supremum 1/e at t=1, contraction by the mean value theorem, f(x_*)=x_* by uniqueness for T, and every fixed point of f is fixed by T. Checked numerically: the fixed point is 0.5671432904 and sup T' = 0.3678794 = 1/e.
+  suggested_fix: |
+    Replace the first paragraph of solution.tex by:
+
+    \textbf{Contraction mapping theorem.} Let $(X,d)$ be a nonempty complete metric space, and let $T:X\to X$ satisfy $d(Tu,Tv)\le q\,d(u,v)$ for all $u,v\in X$, where $q$ is a constant with $0\le q<1$. Then $T$ has exactly one fixed point in $X$.
+
+    \emph{Proof.} Choose any $x_0\in X$ and put $x_{j+1}=Tx_j$. By induction $d(x_{j+1},x_j)\le q^jd(x_1,x_0)$, so for $m>n$
+    \[
+    d(x_m,x_n)\le\sum_{j=n}^{m-1}q^jd(x_1,x_0)\le\frac{q^n}{1-q}\,d(x_1,x_0).
+    \]
+    The right-hand side tends to $0$ as $n\to\infty$, so $(x_n)$ is a Cauchy sequence. Since $X$ is complete, $x_n\to x_*$ for some $x_*\in X$. The Lipschitz bound shows that $T$ is continuous, so letting $n\to\infty$ in $x_{n+1}=Tx_n$ gives $x_*=Tx_*$.
+
+    If $y_*$ is also a fixed point, then $d(x_*,y_*)=d(Tx_*,Ty_*)\le q\,d(x_*,y_*)$. As $q<1$, this forces $d(x_*,y_*)=0$, that is $y_*=x_*$.
+  rework_errors: none
+  style: '- The word "Cauchy" is not used; name it where completeness is applied.
+
+    - The last paragraph could finish by saying that x_* is the unique real solution of x=e^{-x}.
+
+    - The symbol x_* is used both for the abstract fixed point and for the one in the application.'
+  rework: rework/IB_2009_P2_q3E.md
+  check: rework/IB_2009_P2_q3E_check.py
+- id: IB/2014/P4/q12F
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: 'The converse paragraph never says "No" in words before the counterexample; an explicit answer would read
+    better.
+
+    The final "It is discontinuous at the origin" means D_1F. The counterexample is placed at (x_0,y_0) = (0,0),
+    which suffices.
+
+    That the horizontal quotient is D_1h(0,y_0), and that differentiability would force it to exist, is left to
+    the reader.'
+  rework: rework/IB_2014_P4_q12F.md
+  check: rework/IB_2014_P4_q12F_check.py
+- id: IB/2003/P1/q1F
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: 'The three implications are not set out under their own labels; (iii) implies (i) is run on inside the
+    paragraph for (ii) implies (iii).
+
+    A display of the cycle (i) => (ii) => (iii) => (i) would help. Continuity of the norm (reverse triangle inequality)
+    is used without comment, which is acceptable.'
+  rework: rework/IB_2003_P1_q1F.md
+  check: rework/IB_2003_P1_q1F_check.py
+- id: IB/2004/P3/q4F
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with page 2 of the archived P3.pdf)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: 'Everything is in one paragraph; the metric axioms and the closed diagonal would read better separately.
+
+    D(u,w) is never written in the triangle inequality, and w is not introduced as a point.
+
+    The bound d(z,z'')>r shows z is not equal to z''; "so (z,z'') is not in Delta" is left implicit.
+
+    The closing remark about different metrics on the same set is correct (checked: the pairs (1/n,1/n) are at product
+    distance 1/n from (0,1)) but is not asked for.'
+  rework: rework/IB_2004_P3_q4F.md
+  check: rework/IB_2004_P3_q4F_check.py
+- id: IB/2015/P2/q3G
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with page 2 of the archived P2.pdf)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: 'The factorisation of det Df is stated with its method but no intermediate line. It is correct (checked
+    symbolically). One line would help: the expansion is 2x(y^2-z^2)+2y(x^2-z^2)-2z(x^2-y^2).
+
+    "Continuously differentiable" is verified through the continuous partials at the start, but this is not recalled
+    where the inverse function theorem is applied.
+
+    In the converse the chain rule is used without being named, and I denotes both the identity map and the identity
+    matrix.'
+  rework: rework/IB_2015_P2_q3G.md
+  check: rework/IB_2015_P2_q3G_check.py
+- id: IB/2006/P4/q13F
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with page 6 of the archived P4.pdf)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: 'The theorem would read better with the inequality displayed: d(Tx,Ty) <= q d(x,y) for all x,y, with 0
+    <= q < 1.
+
+    Say explicitly that T maps [r,oo) into itself (it is the inequality T(x)-r >= 0 already proved) before the theorem
+    is applied.
+
+    State the final estimate as a sentence: "about one more step is enough". The condition |e|/(2x) < 1/10 is equivalent
+    to e < r/4.
+
+    "For e near zero the next error is e^2/[2(r+e)]" is an exact identity for every e > -r, not only near zero.
+
+    Checked: identity for T(x)-r and T''(x) with SymPy; contraction bound 1/2 and the one-digit threshold in exact
+    rational arithmetic on 5000 random cases.'
+  rework: rework/IB_2006_P4_q13F.md
+  check: rework/IB_2006_P4_q13F_check.py
+- id: IB/2004/P2/q3G
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: 'Correct but compressed: the integral proof and the example share one paragraph, so a paragraph break would
+    help.
+
+    Example differs from the rework (sin(nx)/n against x/(1+n^2x^2)); both are valid.'
+  rework: rework/IB_2004_P2_q3G.md
+  check: rework/IB_2004_P2_q3G_check.py
+- id: IB/2022/P3/q11G
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with page 5 of the archived P3.pdf)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: 'The mean value inequality is stated in words only; a displayed formula |f(b)-f(a)| <= |b-a| sup |Df| would
+    be clearer, and "endpoint difference" should say it is the difference of the values of f.
+
+    It is stated for continuously differentiable maps; differentiability is enough. The stated version is true and
+    covers this f, whose partial derivatives are continuous (not remarked in the text).
+
+    The solution uses the maximum norm with contraction constant 2 sin(1/2) = 0.9589; the rework uses the Euclidean
+    norm with sqrt(5/8). Both are valid (checked numerically).
+
+    k^n -> 0 is left implicit in "The sequence is Cauchy", and completeness of [-1,1] is asserted without "closed
+    in R".'
+  rework: rework/IB_2022_P3_q11G.md
+  check: rework/IB_2022_P3_q11G_check.py
+- id: IB/2003/P4/q1F
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with page 2 of the archived P4.pdf)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: '"On [a,b] the limit is continuous, hence integrable" uses the uniform limit theorem without naming it.
+    This is a standard lecture theorem whose hypotheses are exactly those given, so it is not counted against the
+    solution, but the sentence should read "As a uniform limit of continuous functions, f is continuous on [a,b],
+    hence integrable".
+
+    The integral estimate would read better as a display: |int f_n - int f| <= int |f_n - f| <= (b-a) sup|f_n -
+    f|.
+
+    "By differentiation": quoting f_n''(x) = e^{-x/n}(1-x/n)/n^2, positive for x<n and negative for x>n, shows at
+    once that x=n is the global maximum.
+
+    Say "Yes" and "No" explicitly to the two questions.
+
+    Checked with SymPy: the only critical point is x=n, f_n(n)=1/(en), and the integral over [0,oo) is 1.'
+  rework: rework/IB_2003_P4_q1F.md
+  check: rework/IB_2003_P4_q1F_check.py
+- id: IB/2011/P3/q12E
+  verdict: agree
+  requested_step_missing: false
+  transcription: ok (compared with P3.pdf page 6)
+  details: |
+    none
+  suggested_fix: |
+    none
+  rework_errors: none
+  style: "- Very compressed for a Section II answer. The first part would read better with the displayed\n  quotient\
+    \ D_xf(v) + o(|t| ||v||)/t; L is not introduced as D_xf, and its linearity is used silently.\n- The converse\
+    \ should end with the conclusion: by the first part a derivative would have to equal\n  this non-linear map,\
+    \ so g is not differentiable at 0.\n- The bound O(||H||^2) uses a submultiplicative norm (or equivalence of\
+    \ norms on M_k); worth a clause.\n- State D_Af(H) = HA^2 + AHA + A^2H as the conclusion, by uniqueness of the\
+    \ derivative.\n- American spelling \"neighborhood\"; STYLE.md asks for \"neighbourhood\".\n- The counterexample\
+    \ u^3/(u^2+w^2) differs from the rework's x^2y/(x^4+y^2); both are valid."
+  rework: rework/IB_2011_P3_q12E.md
+  check: rework/IB_2011_P3_q12E_check.py

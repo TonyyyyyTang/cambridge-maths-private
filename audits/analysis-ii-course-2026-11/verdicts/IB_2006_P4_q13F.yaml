@@ -1,0 +1,13 @@
+id: IB/2006/P4/q13F
+verdict: agree
+requested_step_missing: false
+transcription: ok (compared with page 6 of the archived P4.pdf)
+details: none
+suggested_fix: none
+rework_errors: none
+style: |
+  The theorem would read better with the inequality displayed: d(Tx,Ty) <= q d(x,y) for all x,y, with 0 <= q < 1.
+  Say explicitly that T maps [r,oo) into itself (it is the inequality T(x)-r >= 0 already proved) before the theorem is applied.
+  State the final estimate as a sentence: "about one more step is enough". The condition |e|/(2x) < 1/10 is equivalent to e < r/4.
+  "For e near zero the next error is e^2/[2(r+e)]" is an exact identity for every e > -r, not only near zero.
+  Checked: identity for T(x)-r and T'(x) with SymPy; contraction bound 1/2 and the one-digit threshold in exact rational arithmetic on 5000 random cases.

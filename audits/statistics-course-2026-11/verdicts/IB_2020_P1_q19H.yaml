@@ -1,0 +1,17 @@
+id: IB/2020/P1/q19H
+verdict: agree
+requested_step_missing: false
+transcription: ok (compared with P1.pdf p.11)
+details: none
+suggested_fix: none
+rework_errors: none
+style: |
+  (b) The non-sufficiency of the mean is correct but dense: "with different ranges of maxima" means
+  that the maximum is near s/n on one neighbourhood and near s - (n-1) epsilon on the other. The
+  blind rework's argument (comparing theta = 1 with theta = 2) is shorter. The factorisation
+  criterion is used by name without being written out.
+  (d) The survival probability could be derived in one line, P(V <= 1 - t/n) = (1 - t/n)^n, and
+  "for fixed t > 0 take n > t, then use the hint" added.
+  Comparator check: the MSE identity is exact in sympy. For n = 20, alpha = 0.1, theta = 1.7 the
+  simulated coverage is 0.9127 (exact 0.9134) and the mean length 0.21064 (formula 0.21065).
+  Conditional on the sum, the maximum has a non-degenerate law for n = 2 and n = 5.

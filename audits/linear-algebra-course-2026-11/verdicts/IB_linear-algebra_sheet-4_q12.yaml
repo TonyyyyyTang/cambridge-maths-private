@@ -1,0 +1,12 @@
+id: IB/linear-algebra/sheet-4/q12
+verdict: agree
+requested_step_missing: false
+transcription: ok (compared with archived page 2)
+details: none
+suggested_fix: none
+rework_errors: none
+style: |
+  Checked: the dependent case; unnormalised Gram-Schmidt as a unit lower triangular row operation, so det U = det A; det(UU^T) = (det A)^2 = prod ||u_i||^2; ||u_i|| <= ||r_i|| by Pythagoras; ||r_i||^2 <= nk^2.
+  The added equality claim is not asked for and is correct: orthogonal rows with all entries of magnitude k are non-zero, hence independent, and equality in each factor forces r_i orthogonal to the earlier span. Confirmed exhaustively for entries in {-1,0,1} with n <= 3.
+  The reasons for the two inequalities come after the display; giving them before it would read better.
+  A few words of proof for the equality claim would help, or it could be marked as a remark.

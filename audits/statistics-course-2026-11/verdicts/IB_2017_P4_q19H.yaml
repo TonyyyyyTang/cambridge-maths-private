@@ -1,0 +1,15 @@
+id: IB/2017/P4/q19H
+verdict: agree
+requested_step_missing: false
+transcription: ok (compared with P4.pdf p.10)
+details: none
+suggested_fix: none
+rework_errors: none
+style: |
+  Part (a) treats randomised tests and existence of the threshold, which is more general than the
+  lectured lemma; the statement and the construction are interleaved, so a separate statement
+  followed by "Proof" would be easier to read. In (b) the rule "reject H_0 iff X > 1-alpha" and the
+  threshold k = 2(1-alpha) could be stated explicitly.
+  Comparator check: the lemma's test (with ties and with f_0 = 0 regions) matched the linear-programming
+  optimum on up to 300 random discrete pairs; the test in (b) matched the optimum on a 1000-cell grid for
+  theta = 0.1, 0.6, 1 and alpha = 0.05, 0.3, 0.8; the power formula was confirmed in SymPy.

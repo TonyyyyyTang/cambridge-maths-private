@@ -1,0 +1,12 @@
+id: IB/2001/P1/q10A
+verdict: agree
+requested_step_missing: false
+transcription: ok (compared with page 5 of the archived P1.pdf)
+details: none
+suggested_fix: none
+rework_errors: none
+style: |
+  Continuity of x_n (the pieces agree at 0 and 1/n) is not mentioned; one clause would do.
+  H is not continuous, so the d_2 triangle inequality is being used for piecewise continuous functions. The Cauchy-Schwarz argument in the first paragraph covers this unchanged, but the text could say so.
+  "The uniform limit is continuous" is cited as a standard theorem; acceptable here, though the rework proves it.
+  Checked by computation: int_0^{1/n}(1-nt)^2 dt = 1/(3n).

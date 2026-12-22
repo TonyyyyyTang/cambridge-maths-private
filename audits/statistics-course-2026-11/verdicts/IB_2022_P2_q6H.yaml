@@ -1,0 +1,43 @@
+id: IB/2022/P2/q6H
+verdict: minor
+requested_step_missing: true
+transcription: ok (compared with P2.pdf p.3; the indicator is printed with the strict inequality)
+details: |
+  Part (a) asks to "show that the maximum likelihood estimator coincides with one of the samples". The stored
+  solution correctly proves that with the strict indicator the supremum is not attained, but then the requested
+  result is only narrated:
+    "The supremum is the largest right-hand limit at one of the order statistics, attained as a limit from above."
+    "If the indicator were $1_{\{x\le\theta\}}$, ... the right-hand value would be assigned to the sample point and
+    a maximum could be chosen there."
+  The likelihood is never evaluated at or near the order statistics, the estimator is never identified (which
+  sample it is), and it is not shown that under the version with x <= theta a maximiser exists and must be a
+  sample point; "could be chosen there" is weaker than what is true, since every maximiser is a sample point.
+  "attained as a limit from above" also sits badly with the preceding "There is no maximizer".
+  All statements made are true. Part (b) is correct and complete.
+suggested_fix: |
+  (a) Write $N(\theta)=\#\{i:X_i<\theta\}$. Each factor of the likelihood is $\frac12(1+1/\theta)$ if $X_i<\theta$ and $\frac12$ otherwise, so by independence
+  \[
+   L(\theta)=2^{-n}\left(1+\frac1\theta\right)^{N(\theta)},\qquad 0<\theta<1 .
+  \]
+  With probability one the samples are distinct and lie in $(0,1)$. Order them as $X_{(1)}<\cdots<X_{(n)}$ and put $X_{(n+1)}=1$.
+
+  If $\theta\le X_{(1)}$ then $N(\theta)=0$ and $L(\theta)=2^{-n}$. If $X_{(k)}<\theta\le X_{(k+1)}$ with $k\ge1$ (and $\theta<1$), then $N(\theta)=k$, so $L(\theta)=2^{-n}(1+1/\theta)^k$. This is strictly decreasing in $\theta$, so on this interval
+  \[
+   L(\theta)<L_k,\qquad L_k=\lim_{\theta\downarrow X_{(k)}}L(\theta)=2^{-n}\left(1+\frac1{X_{(k)}}\right)^k .
+  \]
+  Since $L_k>2^{-n}$ for every $k$, it follows that $\sup_\theta L(\theta)=\max_{1\le k\le n}L_k$, and the supremum is approached only as $\theta$ decreases to a sample $X_{(k)}$ for which $L_k$ is largest. The maximum likelihood estimator is therefore
+  \[
+   \hat\theta=X_{(\hat k)},\qquad \hat k\ \text{maximising}\ k\log\left(1+\frac1{X_{(k)}}\right)\ \text{over}\ 1\le k\le n,
+  \]
+  which is one of the samples.
+
+  One point needs care. With the strict inequality in $1_{\{x<\theta\}}$ we have $N(X_{(k)})=k-1$, so $L(X_{(k)})<L_k$ and the supremum is a limit from the right that is not attained. For each fixed $\theta$, replacing $1_{\{x<\theta\}}$ by $1_{\{x\le\theta\}}$ changes the density at the single point $x=\theta$ and so gives the same distribution. For this version $N(\theta)=\#\{i:X_i\le\theta\}$, the interval on which $N=k$ is $X_{(k)}\le\theta<X_{(k+1)}$, and $L(X_{(k)})=L_k$. The maximum is then attained, and only at sample points, namely those $X_{(k)}$ with $L_k$ largest. This is the sense in which the maximum likelihood estimator exists and coincides with one of the samples.
+rework_errors: none
+style: |
+  In (b), the positivity of v could be justified in a few words (discriminant 36 - 100 < 0), and the statement
+  sqrt(n)(theta-tilde - theta) -> N(0, v(theta)) displayed. The remark about intersecting with the parameter space
+  is fine but optional. The phrase "disproves the printed assertion" is stronger than needed for a matter of
+  which version of the density is used.
+  Comparator check: on 3000 random samples (n = 1,...,8) the strict likelihood stayed below max L_k and the version
+  with x <= theta was maximised at a sample with value max L_k. The variance formula was confirmed symbolically, and the
+  simulated coverage at n = 1000 was 0.952, 0.951, 0.948 for theta = 0.1, 0.5, 0.9.

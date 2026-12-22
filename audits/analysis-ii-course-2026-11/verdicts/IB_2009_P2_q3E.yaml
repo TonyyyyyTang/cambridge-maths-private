@@ -1,0 +1,27 @@
+id: IB/2009/P2/q3E
+verdict: minor
+requested_step_missing: true
+transcription: ok (compared with page 2 of the archived P2.pdf)
+details: |
+  The question says "State and prove the contraction mapping theorem". The stored solution gives the hypotheses,
+  "Let $(X,d)$ be a nonempty complete metric space and $T:X\to X$ satisfy $d(Tu,Tv)\le qd(u,v)$ for some $0\le q<1$."
+  and goes straight into the proof ("For any $x_0$, take $x_{j+1}=Tx_j$."). The conclusion of the theorem, that T has exactly one fixed point in X, is never stated, either before or after the proof. The requested statement is therefore incomplete.
+  The proof itself is complete and correct: the bound d(x_m,x_n) <= q^n d(x_1,x_0)/(1-q) makes the iterates Cauchy, the limit is fixed by continuity, and q<1 gives uniqueness.
+  The application is also correct: (f o f)'(x) = e^{-x}exp(-e^{-x}) = te^{-t} with t=e^{-x}>0, supremum 1/e at t=1, contraction by the mean value theorem, f(x_*)=x_* by uniqueness for T, and every fixed point of f is fixed by T. Checked numerically: the fixed point is 0.5671432904 and sup T' = 0.3678794 = 1/e.
+suggested_fix: |
+  Replace the first paragraph of solution.tex by:
+
+  \textbf{Contraction mapping theorem.} Let $(X,d)$ be a nonempty complete metric space, and let $T:X\to X$ satisfy $d(Tu,Tv)\le q\,d(u,v)$ for all $u,v\in X$, where $q$ is a constant with $0\le q<1$. Then $T$ has exactly one fixed point in $X$.
+
+  \emph{Proof.} Choose any $x_0\in X$ and put $x_{j+1}=Tx_j$. By induction $d(x_{j+1},x_j)\le q^jd(x_1,x_0)$, so for $m>n$
+  \[
+  d(x_m,x_n)\le\sum_{j=n}^{m-1}q^jd(x_1,x_0)\le\frac{q^n}{1-q}\,d(x_1,x_0).
+  \]
+  The right-hand side tends to $0$ as $n\to\infty$, so $(x_n)$ is a Cauchy sequence. Since $X$ is complete, $x_n\to x_*$ for some $x_*\in X$. The Lipschitz bound shows that $T$ is continuous, so letting $n\to\infty$ in $x_{n+1}=Tx_n$ gives $x_*=Tx_*$.
+
+  If $y_*$ is also a fixed point, then $d(x_*,y_*)=d(Tx_*,Ty_*)\le q\,d(x_*,y_*)$. As $q<1$, this forces $d(x_*,y_*)=0$, that is $y_*=x_*$.
+rework_errors: none
+style: |
+  - The word "Cauchy" is not used; name it where completeness is applied.
+  - The last paragraph could finish by saying that x_* is the unique real solution of x=e^{-x}.
+  - The symbol x_* is used both for the abstract fixed point and for the one in the application.

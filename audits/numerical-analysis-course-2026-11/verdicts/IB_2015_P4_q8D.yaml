@@ -1,0 +1,14 @@
+id: IB/2015/P4/q8D
+verdict: agree
+requested_step_missing: false
+transcription: ok (compared with the rendered print, 2015 P4-full.pdf p.4)
+details: none
+suggested_fix: none
+rework_errors: none
+style: |
+  - "Leading coefficient of degree j-i" should read "coefficient of x^{j-i}", since it may be zero.
+  - The step to P_{0,k}-P_{0,k-1} = f[x_0,...,x_k] prod(x-x_i) could say that the difference has degree at most k and that P_{0,k-1} contributes nothing to x^k. The sum starts from P_{0,0} = f(x_0).
+  - "Requires only a new divided difference" means one new Newton coefficient. Finding it from the stored table takes a new diagonal of n+1 differences, O(n) work. The one-off O(n^2) cost of the table could also be stated.
+  - It could be said explicitly that a new node changes every Lagrange basis polynomial.
+  - Defining the divided difference as the coefficient of x^k in p_k would remove the need for the recurrence. The barycentric remark is not needed.
+  - The recurrence for P_{i,j} was checked symbolically for index ranges of length 1, 2 and 3, and by hand at the end and interior nodes in general.

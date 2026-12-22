@@ -1,0 +1,35 @@
+id: IB/2008/P2/q1E
+verdict: minor
+requested_step_missing: true
+transcription: ok (compared with archived page 2)
+details: |
+  All statements are true and the route is right, but two of the three requested proofs are asserted or only described.
+
+  1. "When domain and codomain coincide, surjectivity is therefore equivalent to zero kernel, which is injectivity."
+  This single sentence is the whole answer to "prove that psi is surjective if, and only if, it is injective". The reasons are absent: that im psi = V exactly when dim im psi = dim V (a subspace of full dimension in a finite-dimensional space is the whole space), and that ker psi = 0 is equivalent to injectivity. The second is asserted as if it were the definition.
+
+  2. "Apply the result to the maps on $\mathbb R^n$ determined by $A,B$."
+  This is an instruction, not a proof. The question says "Prove that BA = I", but the solution does not say that AB = I gives psi phi = id, does not pass from phi psi = id back to matrices, and never states the conclusion BA = I.
+
+  The middle part (right inverse implies left inverse) is complete: psi is surjective, hence injective, and psi(phi psi v) = psi v can be cancelled.
+suggested_fix: |
+  A map $\psi:V\to W$ is linear if $\psi(av+bw)=a\psi(v)+b\psi(w)$ for all $v,w\in V$ and all $a,b\in\mathbb R$. The rank-nullity formula states that, for such a map,
+  \[
+  \dim V=\dim\ker\psi+\dim\operatorname{im}\psi.
+  \]
+
+  Let $\psi:V\to V$ be linear. We first show that $\psi$ is injective if and only if $\ker\psi=\{0\}$. If $\psi$ is injective and $\psi(v)=0=\psi(0)$, then $v=0$. Conversely, if $\ker\psi=\{0\}$ and $\psi(u)=\psi(v)$, then $\psi(u-v)=0$, so $u=v$.
+
+  Next, $\operatorname{im}\psi$ is a subspace of the finite-dimensional space $V$, so $\operatorname{im}\psi=V$ if and only if $\dim\operatorname{im}\psi=\dim V$, since a basis of a subspace of full dimension is a linearly independent set of $\dim V$ vectors and hence a basis of $V$. By rank-nullity, $\dim\operatorname{im}\psi=\dim V$ if and only if $\dim\ker\psi=0$. Hence $\psi$ is surjective if and only if it is injective.
+
+  Now suppose that $\psi\phi=\mathrm{id}_V$. Every $v\in V$ satisfies $v=\psi(\phi(v))$, so $\psi$ is surjective, and therefore injective. For every $v\in V$,
+  \[
+  \psi(\phi\psi(v))=(\psi\phi)(\psi(v))=\psi(v),
+  \]
+  so $\phi\psi(v)=v$ by injectivity. Hence $\phi\psi=\mathrm{id}_V$.
+
+  Finally, let $AB=I$, and define linear maps $\psi,\phi:\mathbb R^n\to\mathbb R^n$ by $\psi(x)=Ax$ and $\phi(x)=Bx$. Then $\psi\phi(x)=ABx=x$ for all $x$, so $\psi\phi=\mathrm{id}$. By the previous part $\phi\psi=\mathrm{id}$, that is, $BAx=x$ for all $x\in\mathbb R^n$. Taking $x$ to be the $j$th standard basis vector shows that the $j$th column of $BA$ is the $j$th column of $I$, for each $j$. Hence $BA=I$.
+rework_errors: none
+style: |
+  The solution writes I for the identity map where the question uses id_V.
+  All parts run together in one paragraph; separate paragraphs following the question would be clearer.

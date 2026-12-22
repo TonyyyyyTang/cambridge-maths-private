@@ -1,0 +1,35 @@
+id: IB/2006/P1/q1H
+verdict: minor
+requested_step_missing: true
+transcription: ok (compared with archived page 2)
+details: |
+  All results are right and the example is correct, but the first instruction, "Define what is meant by the minimal polynomial", is not carried out as a definition.
+
+  1. "Among the nonzero polynomials annihilating $A$, choose one of least degree and make it monic."
+  This describes a construction. The solution never says that the resulting polynomial is what is called the minimal polynomial of A. The name first appears two sentences later, already in use ("Division by the minimal polynomial shows ..."), and A is never introduced. The content of the definition can be inferred, but it is not stated.
+
+  2. "If $A$ is real, conjugating coefficients produces another monic minimal-degree annihilator, which must be identical."
+  True, but the only place where the hypothesis that A is real is used is left out: the conjugate polynomial annihilates A because the entrywise conjugate of m(A) equals mbar(conj(A)) = mbar(A). One line is needed, since this is the whole content of the requested deduction.
+
+  The uniqueness argument (the difference of two monic polynomials of equal least degree annihilates A and has smaller degree, so is zero) is valid, and existence is justified by linear dependence of the powers of A. The example has size 2 + 1 + (n-3) = n. SymPy confirms for n = 3,...,8 that (A-I)^2(A+I) = 0 while (A-I)(A+I) and (A-I)^2 are non-zero.
+suggested_fix: |
+  Let $A$ be a complex $n\times n$ matrix. The \emph{minimal polynomial} of $A$ is the monic polynomial $m$ of least degree such that $m(A)=0$. Such a polynomial exists: the space of complex $n\times n$ matrices has dimension $n^2$, so $I,A,\ldots,A^{n^2}$ are linearly dependent, which gives a nonzero polynomial annihilating $A$, and we may divide it by its leading coefficient.
+
+  It is unique. Suppose that $m_1$ and $m_2$ are both monic of least degree $d$ with $m_1(A)=m_2(A)=0$. Then $r=m_1-m_2$ satisfies $r(A)=0$, and the leading terms cancel, so $r$ is zero or has degree less than $d$. If $r\ne0$, dividing by its leading coefficient would give a monic polynomial of degree less than $d$ annihilating $A$, a contradiction. Hence $m_1=m_2$.
+
+  Now let $A$ be real, with minimal polynomial $m(t)=t^d+a_{d-1}t^{d-1}+\cdots+a_0$, and let $\overline m(t)=t^d+\overline{a_{d-1}}t^{d-1}+\cdots+\overline{a_0}$. Since $\overline A=A$, taking the complex conjugate of every entry of $m(A)=0$ gives
+  \[
+  0=\overline{m(A)}=\overline m(\overline A)=\overline m(A).
+  \]
+  Thus $\overline m$ is also monic of degree $d$ and annihilates $A$. By uniqueness $\overline m=m$, so every coefficient of $m$ is real.
+
+  For $n>2$, let $A$ be the block diagonal matrix with blocks
+  \[
+  J=\begin{pmatrix}1&1\\0&1\end{pmatrix},\qquad -1,\qquad I_{n-3},
+  \]
+  where the last block is absent if $n=3$. A polynomial annihilates $A$ if and only if it annihilates every block, so the minimal polynomial of $A$ is the least common multiple of those of the blocks. Since $(J-I)^2=0$ but $J-I\ne0$, the minimal polynomial of $J$ is $(t-1)^2$. The block $-1$ has minimal polynomial $t+1$, and $I_{n-3}$, if present, has minimal polynomial $t-1$. The least common multiple is $(t-1)^2(t+1)$.
+rework_errors: none
+style: |
+  The rework's example J_2(1) + (-I_{n-2}) differs from the stored one; both are correct.
+  The divisibility sentence in the first paragraph is not needed for uniqueness; it is used only for the least common multiple step. Displaying the example matrix would help.
+  The first paragraph runs definition, existence, uniqueness, divisibility and the real case together; short paragraphs would read better.
