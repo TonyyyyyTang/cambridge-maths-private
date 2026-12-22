@@ -1,0 +1,1335 @@
+scope: Whole-course cross-model audit of IB Fluid Dynamics (132 total ai-draft units — 0 example-sheet
+  units and 132 Tripos units)
+date: '2026-12-13'
+auditor: Gemini 4 via Antigravity (high-effort reasoning), cross-model to the Codex (GPT) solver
+seed: 20261207
+selector: random.Random(20261207).sample per stratum (sheet, tripos), each ceil(20%), population sorted
+  by id
+population: 132
+sample_size: 27
+sample_fraction: 0.2045
+strata:
+  sheet:
+    population: 0
+    sample_size: 0
+    sample_fraction: 0.0
+    verdict_counts:
+      agree: 0
+      minor: 0
+      substantive: 0
+      transcription: 0
+      unsure: 0
+    substantive_error_rate: 0/0
+    minor_rate: 0/0
+    transcription_error_rate: 0/0
+  tripos:
+    population: 132
+    sample_size: 27
+    sample_fraction: 0.2045
+    verdict_counts:
+      agree: 20
+      minor: 7
+      substantive: 0
+      transcription: 0
+      unsure: 0
+    substantive_error_rate: 0/27
+    minor_rate: 7/27
+    transcription_error_rate: 0/27
+independence: Strictly blind Phase A across all 27 sampled units. Before freezing all 27 rework markdown
+  files and all 27 standard-library-only Python 3 verification scripts (rework/<slug>.md and rework/<slug>_check.py),
+  neither the lead auditor nor any of the Phase A blind-auditor subagents (all running the same Gemini
+  4 model via Antigravity under identical blindness guardrails) opened any file inside courses/, tripos/,
+  or any other audit directory (no solution.tex, independent-solution.md, comparison.md, check.py, meta.yaml,
+  transcription-review.md, audit.md, variants/, history/, or figures/; none of the 27 Fluid Dynamics packets
+  listed any question figure). Only AGENTS.md, TASK.md, sample.yaml, the 27 blind packets in packets/,
+  the archived PDFs (and 54 200-DPI PNG renders generated into scratch outside the repository), and the
+  official course syllabus private/raw/schedules/schedules-2025-26.pdf were consulted during Phase A.
+  After a verification gate confirmed all 27 reworks existed, all 27 check scripts exited 0, and blindness
+  was clean across all 27 units, Phase B opened templates/STYLE.md, the 27 stored question.tex/solution.tex
+  files, and the 4 stored solution diagrams (tripos/IB/2017/P1/q17D/figures/inclined-layer.png, tripos/IB/2025/P3/q16D/figures/closing-wedge.png,
+  tripos/IB/2008/P1/q5B/figures/streamlines.png, and tripos/IB/2017/P1/q5D/figures/streamlines.png).
+verdict_counts:
+  agree: 20
+  minor: 7
+  substantive: 0
+  transcription: 0
+  unsure: 0
+substantive_error_rate: 0/27 (0.0%)
+minor_error_rate: 7/27 (25.9%)
+transcription_error_rate: 0/27 (0.0%)
+unsure_rate: 0/27 (0.0%)
+full_course_review_triggered: false
+results:
+- id: IB/2008/P1/q17B
+  stratum: tripos
+  verdict: minor
+  transcription: ok
+  rework_file: rework/IB_2008_P1_q17B.md
+  check_script: rework/IB_2008_P1_q17B_check.py
+  check_exitcode: 0
+  hashes:
+    question.tex: f8d930573cf2007c5e77fb39d12a7c18947b9083f41adbefd3e856d279779f37
+    solution.tex: 33902b799b30a8cd97e96a8a05bf4ee116111f8bc6927bbdecb47be07158e308
+    rework.md: a888cc7fa979e3674b1ca80673aff2435467dcfae9bdc9acdaf4d8b41cb1a337
+    rework_check.py: c41715e0f627656810ad8ad11dc4e532b1ebb08b6bb6c1d8f489909aa08a3918
+  details: 'Exact quoted step in solution.tex: ''Bernoulli gives $p_j/\rho_j=C_j(t)-\Phi_{j,t}-|\nabla\Phi_j|^2/2-gz$.
+    Subtract equilibrium (absorbing spatially constant perturbations in the potential gauges), expand
+    on $z=\zeta$, and match the resulting surface pressures. This gives $\rho_1[(\partial_t+U_1\partial_x)\varphi_1+g\zeta]=\rho_2[(\partial_t+U_2\partial_x)\varphi_2+g\zeta]$
+    at zero.''. All final mathematical and physical results agree with the independent rework: the exact
+    and linearised kinematic boundary conditions, the linearised dynamic boundary condition (with the
+    essential clarification that the printed linearised equations use the perturbation potentials $\varphi_j
+    = \Phi_j - U_j x$), the dispersion equation $\rho_1 D_1^2 + \rho_2 D_2^2 + qg(\rho_1 - \rho_2) = 0$,
+    the exact formula for $s$, and the mode-wise exponential instability criterion $k^2\rho_1\rho_2(U_1
+    - U_2)^2 > qg(\rho_1^2 - \rho_2^2)$ (along with the marginal repeated-root and imaginary-root regimes)
+    are all numerically and algebraically verified.
+
+
+    However, for a 20-mark Section II question in which parts (i), (ii), and (iii) all print the target
+    equations and explicitly ask candidates to "show by linearising in $\zeta$" and "Show that the relation
+    between $s$, $k$ and $\ell$ is ...", key derivation steps are omitted or imprecisely phrased in a
+    way a Cambridge IB supervisor would mark down:
+
+    1. In (ii), the actual linearisation is omitted: the solution never evaluates the equilibrium Bernoulli
+    constants $C_j = p_0/\rho_j + \tfrac{1}{2}U_j^2$, never expands $\tfrac{1}{2}|\nabla(U_j x + \varphi_j)|^2
+    = \tfrac{1}{2}U_j^2 + U_j\varphi_{j,x} + \tfrac{1}{2}|\nabla\varphi_j|^2$, and never displays the
+    Taylor shift from $z = \zeta$ to $z = 0$ (nor is the Taylor shift mentioned in (i)). Moreover, the
+    instruction "Subtract equilibrium" before matching surface pressures is slightly muddled: subtracting
+    the hydrostatic equilibrium pressures $p_{j,\text{eq}}(z) = p_0 - g\rho_j z$ would remove the unequal
+    $g\rho_j\zeta$ terms on $z = \zeta$ unless they are re-added before equating total pressures $p_1
+    = p_2$.
+
+    2. In (iii), completing the square skips the non-trivial algebraic identity $(\rho_1+\rho_2)(\rho_1
+    U_1^2 + \rho_2 U_2^2) - (\rho_1 U_1 + \rho_2 U_2)^2 = \rho_1\rho_2(U_1 - U_2)^2$ that produces the
+    printed radicand, does not note why the printed ansatz satisfies Laplace''s equation and decays as
+    $z \to \mp\infty$ ($q = \sqrt{k^2+\ell^2} > 0$), and omits explicitly noting that $-ik\bar U$ is purely
+    imaginary (so $\operatorname{Re}(s) > 0$ requires a strictly positive radicand) and that any non-zero
+    shear $U_1 \neq U_2$ gives short-wave instability (or $\rho_2 > \rho_1$ gives Rayleigh--Taylor instability
+    for all modes).
+
+    Borderline with `agree` because the verbal roadmap and all final equations are correct, but the missing
+    algebra on three explicit "show that" parts and the imprecise "Subtract equilibrium" wording warrant
+    `minor`.'
+  suggested_fix: |-
+    (i) Write the total velocity potentials in the lower ($i=1$, $z<\zeta$) and upper ($i=2$, $z>\zeta$) domains as $\Phi_i(x,y,z,t) = U_i x + \varphi_i(x,y,z,t)$, where $\varphi_i$ is the $O(\zeta_0)$ perturbation potential. Since the interface $F(x,y,z,t) \equiv z - \zeta(x,y,t) = 0$ is a material surface in each fluid, $DF/Dt = 0$ on $z = \zeta$ gives the exact kinematic boundary conditions
+    \[
+    \frac{\partial\Phi_i}{\partial z} = \frac{\partial\zeta}{\partial t} + \frac{\partial\Phi_i}{\partial x}\frac{\partial\zeta}{\partial x} + \frac{\partial\Phi_i}{\partial y}\frac{\partial\zeta}{\partial y} \qquad (z = \zeta,\ i = 1, 2).
+    \]
+    Substituting $\Phi_i = U_i x + \varphi_i$, the products $(\partial\varphi_i/\partial x)(\partial\zeta/\partial x)$ and $(\partial\varphi_i/\partial y)(\partial\zeta/\partial y)$ are $O(\zeta_0^2)$, and by Taylor's theorem $\left.\partial\varphi_i/\partial z\right|_{z=\zeta} = \left.\partial\varphi_i/\partial z\right|_{z=0} + O(\zeta_0^2)$. Retaining $O(\zeta_0)$ terms yields
+    \[
+    \frac{\partial\varphi_i}{\partial z} = \frac{\partial\zeta}{\partial t} + U_i\frac{\partial\zeta}{\partial x} \qquad (z = 0,\ i = 1, 2).
+    \]
+
+    (ii) In the absence of surface tension, the exact dynamic boundary condition is continuity of pressure across the interface,
+    \[
+    p_1 = p_2 \qquad \text{on } z = \zeta(x,y,t).
+    \]
+    In each inviscid, incompressible, irrotational domain, the unsteady Bernoulli theorem gives
+    \[
+    \frac{\partial\Phi_i}{\partial t} + \frac{1}{2}|\nabla\Phi_i|^2 + \frac{p_i}{\rho_i} + gz = C_i(t) \qquad (i = 1, 2).
+    \]
+    Evaluating in the undisturbed state $\mathbf{u}_i = U_i\hat{\mathbf{e}}_x$, $p_i = p_0 - g\rho_i z$ (or as $z \to \mp\infty$, where the perturbations decay) fixes $C_i(t) = p_0/\rho_i + \tfrac{1}{2}U_i^2$. Since $\Phi_i = U_i x + \varphi_i$ gives $\tfrac{1}{2}|\nabla\Phi_i|^2 - \tfrac{1}{2}U_i^2 = U_i\partial\varphi_i/\partial x + \tfrac{1}{2}|\nabla\varphi_i|^2$, we obtain
+    \[
+    p_i = p_0 - \rho_i\left(\frac{\partial\varphi_i}{\partial t} + U_i\frac{\partial\varphi_i}{\partial x} + \frac{1}{2}|\nabla\varphi_i|^2 + gz\right).
+    \]
+    Equating $p_1 = p_2$ on $z = \zeta$, cancelling $p_0$, neglecting the $O(\zeta_0^2)$ terms $\tfrac{1}{2}|\nabla\varphi_i|^2$, and Taylor-expanding the linear derivatives from $z = \zeta$ to $z = 0$ yields
+    \[
+    \rho_1\left(U_1\frac{\partial\varphi_1}{\partial x} + \frac{\partial\varphi_1}{\partial t} + g\zeta\right) = \rho_2\left(U_2\frac{\partial\varphi_2}{\partial x} + \frac{\partial\varphi_2}{\partial t} + g\zeta\right) \qquad (z = 0).
+    \]
+    (Thus the potentials $\phi_i$ appearing in the printed linearised boundary conditions are the perturbation potentials $\varphi_i$.)
+
+    (iii) For a non-zero horizontal wavevector $(k,\ell)$ with $q = \sqrt{k^2+\ell^2} > 0$, the perturbation parts $\varphi_1 = A_1 e^{qz} e^{i(kx+\ell y)+st}$ ($z<0$) and $\varphi_2 = A_2 e^{-qz} e^{i(kx+\ell y)+st}$ ($z>0$) satisfy $\nabla^2\varphi_i = (q^2 - k^2 - \ell^2)\varphi_i = 0$ and decay as $z \to \mp\infty$ respectively. Let $D_i = s + ikU_i$. Substituting into the linearised kinematic conditions at $z = 0$ gives
+    \[
+    qA_1 = D_1\zeta_0, \qquad -qA_2 = D_2\zeta_0.
+    \]
+    Substituting into the linearised dynamic condition at $z = 0$ and cancelling $\zeta_0 e^{i(kx+\ell y)+st} \neq 0$ gives
+    \[
+    \rho_1\left(\frac{D_1^2}{q} + g\right) = \rho_2\left(-\frac{D_2^2}{q} + g\right) \implies \rho_1(s + ikU_1)^2 + \rho_2(s + ikU_2)^2 + qg(\rho_1 - \rho_2) = 0.
+    \]
+    Expanding and dividing by $R = \rho_1 + \rho_2 > 0$,
+    \[
+    s^2 + 2ik\frac{\rho_1 U_1 + \rho_2 U_2}{R}s - k^2\frac{\rho_1 U_1^2 + \rho_2 U_2^2}{R} + \frac{qg(\rho_1 - \rho_2)}{R} = 0.
+    \]
+    Completing the square with $\bar U = (\rho_1 U_1 + \rho_2 U_2)/R$ and noting that
+    \[
+    \frac{\rho_1 U_1^2 + \rho_2 U_2^2}{R} - \bar U^2 = \frac{(\rho_1 + \rho_2)(\rho_1 U_1^2 + \rho_2 U_2^2) - (\rho_1 U_1 + \rho_2 U_2)^2}{R^2} = \frac{\rho_1\rho_2(U_1 - U_2)^2}{R^2}
+    \]
+    yields
+    \[
+    s = -ik\frac{\rho_1 U_1 + \rho_2 U_2}{\rho_1 + \rho_2} \pm \left[\frac{k^2\rho_1\rho_2(U_1 - U_2)^2}{(\rho_1 + \rho_2)^2} - \frac{qg(\rho_1 - \rho_2)}{\rho_1 + \rho_2}\right]^{1/2}.
+    \]
+    Since the first term is purely imaginary and the radicand is real, a mode grows exponentially ($\operatorname{Re}(s) > 0$) if and only if the radicand is strictly positive, i.e.
+    \[
+    k^2\rho_1\rho_2(U_1 - U_2)^2 > qg(\rho_1^2 - \rho_2^2).
+    \]
+    (At equality the repeated imaginary root is marginal and can permit algebraic secular growth $\propto t$; for negative radicand both roots are purely imaginary, giving neutrally stable waves. In particular, the flow is unstable to all modes if $\rho_2 > \rho_1$, and unstable to sufficiently short waves with $k \neq 0$ whenever $U_1 \neq U_2$.)
+- id: IB/2005/P2/q8E
+  stratum: tripos
+  verdict: agree
+  transcription: ok
+  rework_file: rework/IB_2005_P2_q8E.md
+  check_script: rework/IB_2005_P2_q8E_check.py
+  check_exitcode: 0
+  hashes:
+    question.tex: 24ef70c76c1d41b3eb929bfa52ccaadd0c67be47bd2ad46cf3c08eef82f68f06
+    solution.tex: 1e63ff07c3cb21bfaaa3efdbd8ac358fa7361f2ffb725e57ee5edf0eb2d0044d
+    rework.md: 77d7b2b1fbb29075722f7d1ddef4b5158546a7d7a32226c18af8546ff8673e23
+    rework_check.py: c24d9bbcebff380a0a363ace2a6233b26e5dc0ba779395d9d27ea032292312cf
+  details: All mathematical and physical results agree with the independent rework and are verified numerically.
+    The solution properly states the tacit inviscid, constant-density, conservative-body-force assumptions
+    for steady Euler flow, applies the standard identity $(\mathbf{u}\cdot\nabla)\mathbf{u} = \nabla(|\mathbf{u}|^2/2)
+    - \mathbf{u}\times\boldsymbol{\omega}$ to obtain $H = p/\rho + \chi + |\mathbf{u}|^2/2$ (with $\chi
+    = 0$ when force-free), deduces constancy of $H$ along streamlines from $\mathbf{u}\cdot\nabla H =
+    0$, specifies the standard 2D streamfunction convention $(u,v) = (\psi_y, -\psi_x)$, computes $\omega
+    = v_x - u_y = -\nabla^2\psi$ and $\mathbf{u}\times\boldsymbol{\omega} = (v\omega, -u\omega, 0) = -\omega\nabla\psi$,
+    and deduces $dH/d\psi = -\omega$ (equivalently $dH/d\psi + \omega = 0$) wherever $\nabla\psi \neq
+    \mathbf{0}$, extending by continuity. The counterexample $\mathbf{u} = (e^y, 1, 0)$ in paragraph 2
+    (showing that incompressibility alone does not force $\mathbf{u}\times\boldsymbol{\omega}$ to be a
+    gradient, since $\nabla\times(\mathbf{u}\times\boldsymbol{\omega}) = (0, 0, e^y) \neq \mathbf{0}$)
+    is also verified and completely correct.
+  suggested_fix: null
+- id: IB/2007/P3/q18D
+  stratum: tripos
+  verdict: minor
+  transcription: ok
+  rework_file: rework/IB_2007_P3_q18D.md
+  check_script: rework/IB_2007_P3_q18D_check.py
+  check_exitcode: 0
+  hashes:
+    question.tex: f359a92d0b76ba25d7b48abed405d5d4bb6ebb23cbf840852f6ec8892a8cad53
+    solution.tex: dc05557944a012e6463c147dbd680e6507aab0f6e5973cf893f30b293a2222c9
+    rework.md: 4c9438b99f006cb87352a1c9282c97c7a06048506f094e3024e83d96c6d9da88
+    rework_check.py: 21f3608ccada266283b22b8620661dcf2e86f51722b44bdc98a1fc8873e71048
+  details: 'Exact quoted step in solution.tex: ''In the laboratory frame choose $\phi\to0$ at infinity
+    and impose $\phi_r=U\cos\theta$ on $r=a$ by impermeability. Substituting $\phi=f(r)\cos\theta$ into
+    the supplied Laplacian gives $(r^2 f'')''-2f=0$, with solutions $Ar+Br^{-2}$. The far condition sets
+    $A=0$, and the sphere condition gives $B=-Ua^3/2$. Green''s first identity in the outer fluid gives
+    kinetic energy $K=\tfrac12\rho\int_{r=a}\phi(-\phi_r)dS$; the exterior-domain normal points into the
+    sphere and the far term tends to zero. Since $\int\cos^2\theta\,d\Omega=4\pi/3$, $K=\pi\rho a^3U^2/3$.
+    This equals $\tfrac12 m_aU^2$ for added mass $m_a=\tfrac12\rho V_s$, $V_s=4\pi a^3/3$. For vertical
+    motion in the unbounded fluid the total kinetic energy is $\tfrac12(\rho_bV_s+m_a)\dot z^2$ and the
+    effective potential is $(\rho_b-\rho)V_sgz$ by gravity and buoyancy. The equation of motion therefore
+    gives the initial upward acceleration $(\rho-\rho_b)V_sg/(\rho_bV_s+m_a)=2(\rho-\rho_b)g/(\rho+2\rho_b)$.''.
+    Every mathematical and physical result agrees with the independent rework and is verified numerically:
+    zero circulation from rest implies a single-valued harmonic potential $\phi$, the dipole potential
+    has $A = 0$ and $B = -Ua^3/2$, the fluid kinetic energy is $K = \pi\rho a^3 U^2 / 3$ (added mass $m_a
+    = \tfrac{1}{2}\rho V_s$), and the initial upward acceleration is $2(\rho - \rho_b)g / (\rho + 2\rho_b)$.
+
+
+    However, three specific physical/mathematical justification gaps in this 20-mark Section II solution
+    would be marked down by a Cambridge IB supervisor:
+
+    1. Far-field boundary condition: the question asks to write down the boundary conditions on $\phi$
+    for a fluid "at rest at infinity". The solution states only the gauge choice "choose $\phi \to 0$
+    at infinity" and omits the actual physical boundary condition $\nabla\phi \to \mathbf{0}$ as $r \to
+    \infty$ (from which $\phi \to \text{const}$ follows, allowing the gauge choice $\phi \to 0$).
+
+    2. Accelerating-sphere release from rest: the solution jumps straight from $T = \tfrac{1}{2}(\rho_b
+    V_s + m_a)\dot z^2$ and $V = (\rho_b - \rho)V_s g z$ to "The equation of motion therefore gives the
+    initial upward acceleration ...", omitting (a) why the steady-speed potential still applies instantaneously
+    during acceleration (by Part 1 the flow started from rest remains irrotational with $\nabla^2\phi
+    = 0$, and Laplace''s equation and the BCs contain no explicit time derivatives), (b) explicitly invoking
+    conservation of energy $d(T+V)/dt = 0$, and (c) handling the division-by-zero subtlety at release
+    ($\dot z(0) = 0$, requiring cancellation of $\dot z \neq 0$ for $t > 0$ when $\rho \neq \rho_b$ and
+    taking $t \to 0^+$, or verifying via unsteady Bernoulli at $t = 0$).
+
+    3. Kinetic energy surface integral: omits checking the decay rate of the far boundary term in Green''s
+    first identity ($\int_{r=R} \phi\phi_r\,dS = O(R^{-3}) \to 0$) and the explicit substitution of $\phi(a,\theta)
+    = -\tfrac{1}{2}Ua\cos\theta$, $\phi_r(a,\theta) = U\cos\theta$, and $dS = a^2\,d\Omega$ into $K =
+    \tfrac{1}{2}\rho\int_{r=a} \phi(-\phi_r)\,dS$.
+
+    Borderline with `agree` because all core ideas and numerical answers are right, but omitting $\nabla\phi
+    \to \mathbf{0}$ and the quasi-steady/energy-conservation derivation at $\dot z(0) = 0$ justifies `minor`.'
+  suggested_fix: |-
+    Since the fluid starts from rest ($\mathbf{u} = \mathbf{0}$ at $t = 0$), every closed curve $C$ in the fluid at time $t > 0$ can be tracked backwards along particle paths to a closed material curve $C_0$ at $t = 0$. Because circulation around every closed material curve is constant in time,
+    \[
+    \oint_C \mathbf{u}(\mathbf{x}, t)\cdot d\mathbf{x} = \oint_{C_0} \mathbf{u}(\mathbf{x}, 0)\cdot d\mathbf{x} = 0.
+    \]
+    Since this holds for every closed curve $C$ in the fluid, the line integral $\phi(\mathbf{x}, t) = \int_{\mathbf{x}_0}^{\mathbf{x}} \mathbf{u}(\mathbf{x}', t)\cdot d\mathbf{x}'$ is path-independent and defines a single-valued velocity potential with $\mathbf{u} = \nabla\phi$ (even without assuming simple connectivity). Incompressibility $\nabla\cdot\mathbf{u} = 0$ then gives Laplace's equation $\nabla^2\phi = 0$.
+
+    In spherical polar coordinates $(r,\theta)$ instantaneously centred on the sphere with $\theta = 0$ in the direction of motion, impermeability on the sphere and rest at infinity give the boundary conditions
+    \[
+    \left.\frac{\partial\phi}{\partial r}\right|_{r=a} = U\cos\theta, \qquad \nabla\phi \to \mathbf{0} \quad \text{as } r \to \infty
+    \]
+    (fixing the arbitrary additive constant by setting $\phi \to 0$ as $r \to \infty$). Substituting $\phi = f(r)\cos\theta$ into the axisymmetric Laplace equation gives
+    \[
+    \frac{1}{r^2}\frac{d}{dr}\!\left(r^2 f'(r)\right)\cos\theta - \frac{2f(r)}{r^2}\cos\theta = 0 \implies \frac{d}{dr}\!\left(r^2 f'(r)\right) - 2f(r) = 0.
+    \]
+    Trying $f(r) = r^\alpha$ yields $\alpha(\alpha + 1) - 2 = (\alpha - 1)(\alpha + 2) = 0$, so $f(r) = Ar + Br^{-2}$. Since $\nabla(Ar\cos\theta) = A\hat{\mathbf{e}}_z$, the far-field condition $\nabla\phi \to \mathbf{0}$ requires $A = 0$. Applying $\phi_r(a,\theta) = -2Ba^{-3}\cos\theta = U\cos\theta$ gives $B = -\tfrac{1}{2}Ua^3$, and therefore
+    \[
+    \phi = \frac{-Ua^3\cos\theta}{2r^2}.
+    \]
+
+    Since $\nabla^2\phi = 0$, we have $|\nabla\phi|^2 = \nabla\cdot(\phi\nabla\phi)$. Applying the divergence theorem (Green's first identity) to the region $a \le r \le R$, where the outward unit normal to the fluid is $+\hat{\mathbf{e}}_r$ on $r = R$ and $-\hat{\mathbf{e}}_r$ on $r = a$, gives
+    \[
+    \int_{a \le r \le R} |\nabla\phi|^2\,dV = \int_{r=R} \phi\frac{\partial\phi}{\partial r}\,dS - \int_{r=a} \phi\frac{\partial\phi}{\partial r}\,dS.
+    \]
+    As $R \to \infty$, $\phi = O(R^{-2})$, $\phi_r = O(R^{-3})$, and $dS = O(R^2)$, so the outer surface integral is $O(R^{-3}) \to 0$. On $r = a$, $\phi = -\tfrac{1}{2}Ua\cos\theta$, $\phi_r = U\cos\theta$, and $dS = 2\pi a^2\sin\theta\,d\theta$, hence the kinetic energy of the fluid is
+    \[
+    K = -\frac{1}{2}\rho\int_{r=a} \phi\frac{\partial\phi}{\partial r}\,dS = \frac{1}{2}\pi\rho a^3 U^2 \int_0^\pi \cos^2\theta\sin\theta\,d\theta = \frac{1}{3}\pi\rho a^3 U^2 = \frac{1}{2}m_a U^2,
+    \]
+    where $V_s = \tfrac{4}{3}\pi a^3$ is the sphere's volume and $m_a = \tfrac{1}{2}\rho V_s$ is the added mass.
+
+    Now let $z(t)$ be the upward displacement of the submerged sphere from its release position, with $z(0) = \dot z(0) = 0$. By symmetry the motion is purely vertical. Since the fluid starts from rest, the first part ensures that $\mathbf{u} = \nabla\phi$ with $\nabla^2\phi = 0$ at all $t \ge 0$; because Laplace's equation and the boundary conditions contain no time derivatives, the instantaneous potential is still given by the formula above with $U = \dot z(t)$, so the fluid kinetic energy is $\tfrac{1}{2}m_a\dot z^2$. The total kinetic energy of the sphere and fluid is $T = \tfrac{1}{2}(\rho_b V_s + m_a)\dot z^2$, and when the sphere rises by $z$ an equal volume $V_s$ of fluid effectively descends by $z$, giving net gravitational potential energy change $\Pi = (\rho_b - \rho)V_s g z$. Because the fluid is inviscid and the energy flux vanishes at infinity, total mechanical energy $T + \Pi$ is conserved:
+    \[
+    \frac{d}{dt}\left[\frac{1}{2}(\rho_b V_s + m_a)\dot z^2 + (\rho_b - \rho)V_s g z\right] = \left[(\rho_b V_s + m_a)\ddot z + (\rho_b - \rho)V_s g\right]\dot z = 0.
+    \]
+    If $\rho = \rho_b$, the sphere stays at rest with $\ddot z = 0$, matching the required formula. Otherwise $\dot z(t) \neq 0$ for $t > 0$, so cancelling $\dot z$ and taking $t \to 0^+$ yields the initial upward acceleration
+    \[
+    \ddot z = \frac{(\rho - \rho_b)V_s g}{\rho_b V_s + \tfrac{1}{2}\rho V_s} = \frac{2(\rho - \rho_b)g}{\rho + 2\rho_b}.
+    \]
+- id: IB/2007/P2/q8D
+  stratum: tripos
+  verdict: agree
+  transcription: ok
+  rework_file: rework/IB_2007_P2_q8D.md
+  check_script: rework/IB_2007_P2_q8D_check.py
+  check_exitcode: 0
+  hashes:
+    question.tex: bf1bd8d19a585e51f7c230eb9fb6b96a11e6ed64909202a2869036240fde98d6
+    solution.tex: 3ce02e9c1893d52d1cc19cc829258caa43208418e7c3d515e4499429807dabb6
+    rework.md: ad655dc66ace7a1e22b362b681f8f73f22f63ab014ff9bf20145e4b2a62568d4
+    rework_check.py: 39b2c65b709bc72e63fb4d534e929432c4cda9c94e9dd170c427f92e4d4fdaf2
+  details: 'Every mathematical and physical result agrees with the independent rework and is verified
+    numerically: exact KBC $\eta_t + \phi_x\eta_x = \phi_y$ and DBC $\phi_t + \tfrac{1}{2}|\nabla\phi|^2
+    + g\eta = F(t) - p_{\mathrm{atm}}/\rho$ on $y = \eta$, linearised conditions $D\eta = \varphi_y$ and
+    $D\varphi + g\eta = 0$ at $y = 0$ with $D = \partial_t + U\partial_x$, harmonicity and $k > 0$ deep-water
+    decay of the given potential, exact free-surface elevation $\eta = \operatorname{Re}\{i(\omega - kU)b
+    e^{i(kx-\omega t)}/g\}$, dispersion relation $(\omega - kU)^2 = gk$, and both phase speeds $\omega/k
+    = U \pm \sqrt{g/k}$ and group speeds $d\omega/dk = U \pm \tfrac{1}{2}\sqrt{g/k}$.
+
+
+    Borderline with `minor` because the question explicitly asks to "Derive the linearised form of the
+    above boundary conditions", and the quoted sentences omit writing out the base-flow Bernoulli constant
+    $F(t) = p_{\mathrm{atm}}/\rho + \tfrac{1}{2}U^2$, the expansion $\tfrac{1}{2}|\nabla(Ux+\varphi)|^2
+    = \tfrac{1}{2}U^2 + U\varphi_x + \tfrac{1}{2}|\nabla\varphi|^2$ (using $|kb| \ll U$), and explicitly
+    mentioning the Taylor expansion from $y = \eta$ to $y = 0$. Given that this is a short Section I question
+    where the target linearised conditions are not printed (and are cleanly stated without error) and
+    all other steps are accurate, `agree` (borderline) is appropriate.'
+  suggested_fix: null
+- id: IB/2017/P1/q17D
+  stratum: tripos
+  verdict: minor
+  transcription: ok
+  rework_file: rework/IB_2017_P1_q17D.md
+  check_script: rework/IB_2017_P1_q17D_check.py
+  check_exitcode: 0
+  hashes:
+    question.tex: 4944d7259490936e9428c3783f4e48848877fde4e233da41f44a6156f1c0ae71
+    solution.tex: b4b08a645e72e4f845f4faf7d2674d21d3b488152a4f1335d700aa86552f91be
+    rework.md: 69d2bc5a7f625f792e94f795751b80b603e225727d3b20bb3ac0457871aaadfb
+    rework_check.py: 5287749cdffd900690c1b6bf082a6571d9c47376932d0175e8180a5844a62526
+  details: 'Exact quoted step in solution.tex: ''\diagram{inclined-layer}{Gravity, wind traction and the
+    downslope velocity for a representative layer and the two specified wind stresses.} For steady parallel
+    flow $\mathbf u=u(y)\mathbf e_x$, continuity holds identically and the inertial acceleration vanishes.
+    Normal momentum gives $p_y=-\rho g\cos\alpha$. At the flat free surface the normal stress matches
+    the uniform atmospheric pressure $p_a$, giving $p=p_a+\rho g(h-y)\cos\alpha$ and $p_x=0$. Downslope
+    momentum is therefore $\mu u''''=-\rho g\sin\alpha$. No slip at the plane gives $u(0)=0$; tangential
+    stress balance gives $\mu u''(h)=-S$. With $D=\rho g\sin\alpha$, \[ u(y)=\frac{(Dh-S)y-Dy^2/2}{\mu},\qquad
+    Q=\int_0^h u(y)\,dy=\frac{Dh^3}{3\mu}-\frac{Sh^2}{2\mu}. \] Here $Q$ is flux per unit width. It vanishes
+    when $S=2Dh/3$. Then $u=(D/\mu)y(h/3-y/2)$ reverses at $2h/3$ and has a positive maximum at $h/3$.
+    The shear exerted on the wall is $\mu u''(0)=Dh-S$; it vanishes for $S=Dh$, when $u=-Dy^2/(2\mu)$
+    is upslope throughout the interior and has zero derivative at the wall.''. All mathematical expressions,
+    signs, flux formulas, critical wind stresses, and plotted curve shapes in `figures/inclined-layer.png`
+    are physically and mathematically correct and verified numerically: $p = p_a + \rho g(h-y)\cos\alpha$,
+    $u(y) = [(\rho g h\sin\alpha - S)y - \tfrac{1}{2}\rho g y^2\sin\alpha]/\mu$, $Q = \rho g h^3\sin\alpha/(3\mu)
+    - Sh^2/(2\mu)$, zero flux at $S = \tfrac{2}{3}\rho g h\sin\alpha$ with reversal at $y = 2h/3$ and
+    maximum at $y = h/3$ (and $u(h) = -3u(h/3)$, accurately reflected in the middle panel of the PNG),
+    and zero wall shear at $S = \rho g h\sin\alpha$ with purely upslope quadratic profile $u(y) = -\rho
+    g y^2\sin\alpha/(2\mu)$ meeting $y = 0$ tangentially (accurately reflected in the right panel of the
+    PNG).
+
+
+    However, multiple explicit prompt requirements are omitted or inadequately presented across both the
+    prose and the diagram `figures/inclined-layer.png`:
+
+    1. Diagram `figures/inclined-layer.png` (for parts (a), (c), (d)): omits the inclination angle $\alpha$
+    (no horizontal reference line), omits the layer thickness $h$ everywhere (neither on the inclined
+    layer nor on the $y$-axes of the three velocity profiles, nor are key heights $h/3, 2h/3, h$ labelled
+    on the zero-net-flux profile), omits atmospheric pressure $p_a$ at the free surface, draws the upslope
+    `wall traction` arrow beneath the rigid plane (making it ambiguous whether it represents the drag
+    on the fluid or the opposite shear on the wall), and uses the symbol `D` in the figure titles (`S
+    = 2 D h / 3`, `S = D h`) before `D = \rho g\sin\alpha` is defined in the text (the figure/plot script
+    should be updated alongside the text).
+
+    2. Part (b) explicitly requests: "Write down the equations and boundary conditions governing the flow,
+    with a brief description of each, paying careful attention to signs." The solution never writes down
+    the Navier--Stokes or continuity equations before reducing them, omits writing the normal-stress boundary
+    condition $p(x,h) = p_a$ and impermeability $v = 0$ as explicit equations, and gives no stress-tensor/outward-normal
+    sign derivation for $\mu u''(h) = -S$.
+
+    3. Subpart labels (a)--(d) are absent, and the final answers for (c) and (d) are left in terms of
+    the introduced shorthand $D$ (e.g. $S = 2Dh/3$, $S = Dh$) instead of substituting back $D = \rho g\sin\alpha$
+    to display the printed target in (c) and the explicit parameter answer $S = \rho g h\sin\alpha$ in
+    (d).'
+  suggested_fix: |-
+    (a) Choose Cartesian coordinates with $x$ pointing downslope along the rigid plane (inclined at angle $\alpha$ below the horizontal) and $y$ pointing upward normal to the plane into the fluid, so that the rigid plane lies at $y = 0$ and the free surface lies at $y = h$. Gravity exerts a body force per unit volume $\rho\mathbf{g} = (\rho g\sin\alpha,\, -\rho g\cos\alpha,\, 0)$. At the free surface $y = h$, the atmosphere exerts an inward normal pressure $-p_a\mathbf{e}_y$ and the wind exerts an upslope tangential shear stress $-S\mathbf{e}_x$ on the fluid; at the rigid plane $y = 0$, the wall exerts an upward normal reaction and a tangential drag traction on the fluid.
+
+    \diagram{inclined-layer}{Inclined fluid layer showing coordinates, body force, applied stresses, a representative weak-wind velocity profile, and the profiles for zero net flux and zero wall shear.}
+
+    (b) For a steady, incompressible, two-dimensional Newtonian fluid of constant density $\rho$ and viscosity $\mu$, the governing equations are mass conservation (incompressibility) and the Navier--Stokes momentum equation:
+    \[
+    \nabla\cdot\mathbf{u} = 0, \qquad \rho\left(\frac{\partial\mathbf{u}}{\partial t} + (\mathbf{u}\cdot\nabla)\mathbf{u}\right) = -\nabla p + \mu\nabla^2\mathbf{u} + \rho\mathbf{g}.
+    \]
+    For steady parallel flow $\mathbf{u} = (u(x,y), 0, 0)$, incompressibility gives $\partial u/\partial x = 0$, so $u = u(y)$, and the inertial acceleration $(\mathbf{u}\cdot\nabla)\mathbf{u} = u(\partial u/\partial x)\mathbf{e}_x$ vanishes identically. The momentum components therefore reduce to
+    \[
+    0 = -\frac{\partial p}{\partial x} + \mu\frac{d^2 u}{dy^2} + \rho g\sin\alpha, \qquad 0 = -\frac{\partial p}{\partial y} - \rho g\cos\alpha.
+    \]
+    The Newtonian stress tensor for $\mathbf{u} = (u(y), 0, 0)$ has components $\sigma_{xx} = \sigma_{yy} = -p$ and $\sigma_{xy} = \mu\,du/dy$. The boundary conditions are:
+    \begin{itemize}
+    \item No-slip and impermeability on the stationary rigid plane $y = 0$: $u(0) = 0$ (and $v = 0$).
+    \item Kinematic condition on the flat steady free surface $y = h$: $v = 0$ (satisfied identically).
+    \item Dynamic stress continuity on $y = h$ (outward unit normal from the fluid $\mathbf{n} = +\mathbf{e}_y$, neglecting surface tension): matching the traction $\boldsymbol{\sigma}\cdot\mathbf{n} = (\sigma_{xy}, \sigma_{yy})$ to the applied wind and atmospheric traction $(-S, -p_a)$ gives
+    \[
+    p(x,h) = p_a \qquad \text{(normal stress)}, \qquad \left.\mu\frac{du}{dy}\right|_{y=h} = -S \qquad \text{(upslope tangential wind stress)}.
+    \]
+    \end{itemize}
+    The negative sign in $\mu u'(h) = -S$ reflects that the upslope wind retards the downslope flow near the surface, making $u'(h) < 0$ for $S > 0$.
+
+    Integrating $\partial p/\partial y = -\rho g\cos\alpha$ and imposing $p(x,h) = p_a$ for all $x$ gives the hydrostatic pressure field
+    \[
+    p(x,y) = p_a + \rho g(h - y)\cos\alpha.
+    \]
+    Hence $\partial p/\partial x = 0$, and the downslope momentum equation becomes $\mu u''(y) = -\rho g\sin\alpha$. Integrating once gives $\mu u'(y) = -\rho g y\sin\alpha + A$; applying $\mu u'(h) = -S$ gives $A = \rho g h\sin\alpha - S$. Integrating again and imposing $u(0) = 0$ yields the velocity field $\mathbf{u} = (u(y), 0, 0)$ with
+    \[
+    u(y) = \frac{\rho g\sin\alpha}{2\mu}\,y(2h - y) - \frac{S}{\mu}\,y.
+    \]
+
+    (c) The downslope volume flux per unit width is
+    \[
+    Q = \int_0^h u(y)\,dy = \frac{\rho g\sin\alpha}{2\mu}\left[hy^2 - \frac{y^3}{3}\right]_0^h - \frac{S}{\mu}\left[\frac{y^2}{2}\right]_0^h = \frac{\rho g h^3\sin\alpha}{3\mu} - \frac{S h^2}{2\mu}.
+    \]
+    Thus there is no net flux ($Q = 0$) if and only if
+    \[
+    S = \frac{2}{3}\rho g h\sin\alpha.
+    \]
+    Substituting this value of $S$ gives the velocity profile
+    \[
+    u(y) = \frac{\rho g\sin\alpha}{2\mu}\,y\left(\frac{2}{3}h - y\right),
+    \]
+    which flows downslope ($u > 0$) on $0 < y < \tfrac{2}{3}h$ with a positive maximum $u(\tfrac{1}{3}h) = \rho g h^2\sin\alpha/(18\mu)$, reverses at $y = \tfrac{2}{3}h$, and flows upslope ($u < 0$) on $\tfrac{2}{3}h < y \le h$ reaching $u(h) = -\rho g h^2\sin\alpha/(6\mu) = -3u(\tfrac{1}{3}h)$, as shown in the middle panel of the figure.
+
+    (d) The downslope shear stress exerted by the fluid on the rigid plane at $y = 0$ is
+    \[
+    \tau_{\text{wall}} = \sigma_{xy}(0) = \left.\mu\frac{du}{dy}\right|_{y=0} = \rho g h\sin\alpha - S.
+    \]
+    This vanishes when
+    \[
+    S = \rho g h\sin\alpha,
+    \]
+    for which the velocity profile reduces to
+    \[
+    u(y) = -\frac{\rho g\sin\alpha}{2\mu}\,y^2.
+    \]
+    This profile is purely upslope ($u < 0$) throughout $0 < y \le h$, meets the $y$-axis tangentially at the wall ($u(0) = u'(0) = 0$), and attains $u(h) = -\rho g h^2\sin\alpha/(2\mu)$ at the free surface, as shown in the right panel of the figure.
+- id: IB/2026/P4/q16A
+  stratum: tripos
+  verdict: agree
+  transcription: ok
+  rework_file: rework/IB_2026_P4_q16A.md
+  check_script: rework/IB_2026_P4_q16A_check.py
+  check_exitcode: 0
+  hashes:
+    question.tex: b207ae97acc48c5d7a31b881aeee44158232002d1c90a9bede03a517d50afc13
+    solution.tex: 3275cfd8424e06855c5f77249610b6c72b1c2bdbdbf9a60f6c52fba4bcbbd719
+    rework.md: 6ddfcd459837c1803e8fc4cdeb9b3e79d45e1cbceebc961c948f54b3d66e1034
+    rework_check.py: 9176889370af29637ed224114e54fa52d9a6f6f01368c2864e80edf91bba3f60
+  details: 'All mathematical and physical results across parts (a), (b), (c)(i), (c)(ii), and (c)(iii)
+    agree completely with the independent rework and are verified numerically: hydrostatic pressure $p
+    = p_{\mathrm{atm}} + \rho g(h-z)$ and shallow-water equations, potential vorticity conservation $Dq/Dt
+    = 0$ (including avoiding division by $\zeta + f = 0$ via the quotient rule), exact local energy conservation
+    $\partial_t E + \nabla\cdot\mathbf{J} = 0$ with $\mathbf{J} = (K + 2U)\mathbf{u} = (\tfrac{1}{2}\rho
+    h|\mathbf{u}|^2 + \rho g h^2)\mathbf{u}$ via the verified identity $\partial_t U + \nabla\cdot(U\mathbf{u})
+    = -U\nabla\cdot\mathbf{u}$, exact physical interpretation of $E$, global conservation on $A$ via the
+    divergence theorem, and the volume-conservation / available-potential-energy argument $\tfrac{1}{2}\rho
+    g\int_A (h - \bar h)^2\,dA > 0$ (plus extension to an unbounded background).
+
+
+    Borderline with `minor` solely because part (b) ("Show that $q$ satisfies $Dq/Dt = 0$") asserts the
+    two curl identities $\hat{\mathbf{z}}\cdot\nabla\times(\mathbf{u}\cdot\nabla\mathbf{u}) = \mathbf{u}\cdot\nabla\zeta
+    + \zeta\nabla\cdot\mathbf{u}$ and $\hat{\mathbf{z}}\cdot\nabla\times(f\hat{\mathbf{z}}\times\mathbf{u})
+    = f\nabla\cdot\mathbf{u}$ without showing the short vector-identity or component derivation (and similarly
+    compresses the control-volume integral in (a) and product-rule steps in (c)(i)). Because every step
+    is mathematically valid and clearly structured under all subpart labels, `agree` (borderline) is recorded
+    for Lead Auditor review.'
+  suggested_fix: null
+- id: IB/2007/P4/q18D
+  stratum: tripos
+  verdict: agree
+  transcription: ok
+  rework_file: rework/IB_2007_P4_q18D.md
+  check_script: rework/IB_2007_P4_q18D_check.py
+  check_exitcode: 0
+  hashes:
+    question.tex: 80db6f124519315fc9bac2683fa9e9eddeb451bc5a4d7a5688fb281ccb8b1b84
+    solution.tex: 7330dbe04ad665a418f31bd9ff1dfc62c1af09a4ba38906b602bf181f0f89e94
+    rework.md: 8b1e3aa54ac52bfa8c233dfe2cd794770ed97e74caedc1653beb0664ef89a044
+    rework_check.py: 3d864f333c4f9cfc912677dc53d0f5860d31733800abaf6b359b8e4467282dce
+  details: 'All mathematical and physical results agree completely with the independent rework and are
+    verified numerically: the 3D vorticity equation $(\partial_t + \mathbf{u}\cdot\nabla)\boldsymbol{\omega}
+    = (\boldsymbol{\omega}\cdot\nabla)\mathbf{u}$, material conservation of vorticity and strength of
+    vertical vortex lines in 2D incompressible flow, the image-vortex construction ($-\Gamma$ at mirror
+    point) for a rigid plane wall together with a rigorous uniqueness argument (even harmonic extension
+    and vanishing gradient at infinity) and parallel advection speed $|\Gamma|/(4\pi b)$, and the three-image
+    quarter-plane construction yielding $\dot x = \frac{\Gamma}{4\pi}(1/y - y/r^2)$ and $\dot y = -\frac{\Gamma}{4\pi}(1/x
+    - x/r^2)$, from which $d\log(xy/r)/dt = 0$ immediately gives $r\sin 2\theta = 2xy/r = \text{constant}$
+    (also avoiding division by $\Gamma$ or $\dot x$).'
+  suggested_fix: null
+- id: IB/2002/P4/q16C
+  stratum: tripos
+  verdict: minor
+  transcription: ok
+  rework_file: rework/IB_2002_P4_q16C.md
+  check_script: rework/IB_2002_P4_q16C_check.py
+  check_exitcode: 0
+  hashes:
+    question.tex: e434f60caa481f4bac9ab1a22c76b8806369eb879f2048ce440182ed607173b8
+    solution.tex: 9287f1ebe527ae4caf248b55ee9753e346c4bd8a68e900135b8864811190d88b
+    rework.md: b4726ff6e65d5587d9923e75b8fa3760a721a41ef77e749558f80dc0fd7f5371
+    rework_check.py: f96727bfebc73afbc024b7f78f84a4f63d11c94683d5f91cab2d38f88e65b3a0
+  details: 'Exact quoted step in solution.tex: ''For smooth incompressible constant-density Euler flow
+    with absent or conservative body forces, curl Euler and use $\nabla\cdot u=\nabla\cdot\omega=0$ to
+    obtain $D\omega/Dt=(\omega\cdot\nabla)u$: this follows by expanding $\nabla\times(u\times\omega)$
+    after removing the kinetic gradient from the advection term.''. All final mathematical and physical
+    results agree with the independent rework (verified numerically in Python 3): under the explicitly
+    stated circulation convention $\Gamma=\kappa$, the point-vortex velocity field $\mathbf{u}(\mathbf{x})=\frac{\kappa}{2\pi}\frac{J(\mathbf{x}-\mathbf{x}_0)}{|\mathbf{x}-\mathbf{x}_0|^2}$
+    matches $\frac{\kappa}{2\pi}\frac{\hat{\mathbf{z}}\times(\mathbf{x}-\mathbf{x}_0)}{|\mathbf{x}-\mathbf{x}_0|^2}$,
+    the two-vortex equations of motion $\dot{\mathbf{x}}_1=-\frac{\kappa_2 J\mathbf{d}}{2\pi|\mathbf{d}|^2}$
+    and $\dot{\mathbf{x}}_2=\frac{\kappa_1 J\mathbf{d}}{2\pi|\mathbf{d}|^2}$ yield $\dot{\mathbf{q}}=\mathbf{0}$
+    and $\frac{d}{dt}|\mathbf{d}|=0$, and for $\kappa_1=\kappa_2=\kappa$ starting at $(\pm a,0)$ the orbit
+    $\mathbf{x}_1(t)=a(\cos(\Omega t),\sin(\Omega t))$, $\mathbf{x}_2(t)=-\mathbf{x}_1(t)$ with $\Omega=\kappa/(4\pi
+    a^2)$ is exact for all $a\neq 0$ and $\kappa\in\mathbb{R}$. However, for a 20-mark Section II question,
+    explicitly requested derivations are narrated rather than performed in ways a Cambridge IB supervisor
+    would mark down: (1) for "Use Euler''s equation to show that ... $D\boldsymbol\omega/Dt=0$", neither
+    Euler''s equation nor the vector identities $(\mathbf{u}\cdot\nabla)\mathbf{u}=\nabla(\tfrac12|\mathbf{u}|^2)-\mathbf{u}\times\boldsymbol\omega$
+    and $\nabla\times(\mathbf{u}\times\boldsymbol\omega)=\mathbf{u}(\nabla\cdot\boldsymbol\omega)-\boldsymbol\omega(\nabla\cdot\mathbf{u})+(\boldsymbol\omega\cdot\nabla)\mathbf{u}-(\mathbf{u}\cdot\nabla)\boldsymbol\omega$
+    are written down; (2) the link from $D\boldsymbol\omega/Dt=0$ (constant vortex strengths and material
+    advection) and zero self-induction to the two-vortex equations of motion is omitted; (3) the "Show
+    that" steps for $\dot{\mathbf{q}}=\mathbf{0}$ and $\frac{d}{dt}|\mathbf{d}|^2=2\mathbf{d}\cdot\dot{\mathbf{d}}=0$
+    omit writing $\dot{\mathbf{d}}=\frac{\kappa_1+\kappa_2}{2\pi|\mathbf{d}|^2}J\mathbf{d}$, and the equal-strength
+    orbit omits the $\kappa=0$ check when deducing $\mathbf{x}_2=-\mathbf{x}_1$ from $\mathbf{q}=\mathbf{0}$
+    as well as integrating the ODE; (4) $\Omega=\kappa/(4\pi a^2)$ is first called "the angular speed"
+    before being called "this signed $\Omega$" (speed is non-negative).'
+  suggested_fix: |-
+    For an inviscid, incompressible fluid of uniform density $\rho$ under a conservative body force $-\nabla\Phi$, the velocity field $\mathbf{u}$ satisfies $\nabla\cdot\mathbf{u}=0$ and Euler's equation
+    \[
+    \frac{\partial\mathbf{u}}{\partial t}+(\mathbf{u}\cdot\nabla)\mathbf{u}=-\frac{1}{\rho}\nabla p-\nabla\Phi.
+    \]
+    Using the vector identity $(\mathbf{u}\cdot\nabla)\mathbf{u}=\nabla(\tfrac{1}{2}|\mathbf{u}|^2)-\mathbf{u}\times\boldsymbol{\omega}$, where $\boldsymbol{\omega}=\nabla\times\mathbf{u}$ is the vorticity, we rewrite Euler's equation as
+    \[
+    \frac{\partial\mathbf{u}}{\partial t}-\mathbf{u}\times\boldsymbol{\omega}=-\nabla\!\left(\frac{p}{\rho}+\frac{1}{2}|\mathbf{u}|^2+\Phi\right).
+    \]
+    Taking the curl of both sides, the curl of the gradient vanishes identically, leaving
+    \[
+    \frac{\partial\boldsymbol{\omega}}{\partial t}-\nabla\times(\mathbf{u}\times\boldsymbol{\omega})=\mathbf{0}.
+    \]
+    Expanding the curl using the standard vector identity gives
+    \[
+    \nabla\times(\mathbf{u}\times\boldsymbol{\omega})=\mathbf{u}(\nabla\cdot\boldsymbol{\omega})-\boldsymbol{\omega}(\nabla\cdot\mathbf{u})+(\boldsymbol{\omega}\cdot\nabla)\mathbf{u}-(\mathbf{u}\cdot\nabla)\boldsymbol{\omega}.
+    \]
+    Since $\nabla\cdot\boldsymbol{\omega}=\nabla\cdot(\nabla\times\mathbf{u})=0$ identically and $\nabla\cdot\mathbf{u}=0$ by incompressibility, we obtain the vorticity equation
+    \[
+    \frac{D\boldsymbol{\omega}}{Dt}\equiv\frac{\partial\boldsymbol{\omega}}{\partial t}+(\mathbf{u}\cdot\nabla)\boldsymbol{\omega}=(\boldsymbol{\omega}\cdot\nabla)\mathbf{u}.
+    \]
+    In a planar flow in the $(x,y)$-plane, $\mathbf{u}=(u(x,y,t),v(x,y,t),0)$ is independent of $z$, so $\boldsymbol{\omega}=(0,0,\omega(x,y,t))$ is perpendicular to the plane and
+    \[
+    (\boldsymbol{\omega}\cdot\nabla)\mathbf{u}=\omega\frac{\partial\mathbf{u}}{\partial z}=\mathbf{0}.
+    \]
+    Hence $\frac{D\boldsymbol{\omega}}{Dt}=\mathbf{0}$.
+
+    Using the convention that the strength $\kappa$ of a point vortex is its anticlockwise circulation $\oint\mathbf{u}\cdot d\mathbf{x}=\kappa$, a point vortex at $\mathbf{x}_0=(x_0,y_0)$ in unbounded fluid induces the velocity field
+    \[
+    \mathbf{u}(\mathbf{x})=\frac{\kappa}{2\pi}\frac{\hat{\mathbf{z}}\times(\mathbf{x}-\mathbf{x}_0)}{|\mathbf{x}-\mathbf{x}_0|^2}=\frac{\kappa}{2\pi}\left(-\frac{y-y_0}{(x-x_0)^2+(y-y_0)^2},\,\frac{x-x_0}{(x-x_0)^2+(y-y_0)^2}\right)
+    \]
+    for $\mathbf{x}\neq\mathbf{x}_0$ (equivalently $\mathbf{u}=\frac{\kappa}{2\pi r}\hat{\mathbf{e}}_\theta$ in plane polar coordinates centred on $\mathbf{x}_0$).
+
+    Now consider two point vortices of strengths $\kappa_1,\kappa_2$ at distinct positions $\mathbf{x}_1(t),\mathbf{x}_2(t)$ in unbounded fluid. Since $\frac{D\boldsymbol{\omega}}{Dt}=\mathbf{0}$, vorticity is materially conserved: the strengths $\kappa_1,\kappa_2$ remain constant and each vortex moves with the local fluid velocity. By rotational symmetry, a point vortex induces no net translational velocity on itself, so each vortex is advected solely by the velocity field of the other. Writing $\mathbf{d}=\mathbf{x}_2-\mathbf{x}_1$ and $d=|\mathbf{d}|>0$, we have
+    \[
+    \frac{d\mathbf{x}_1}{dt}=\frac{\kappa_2}{2\pi d^2}\,\hat{\mathbf{z}}\times(\mathbf{x}_1-\mathbf{x}_2)=-\frac{\kappa_2}{2\pi d^2}\,\hat{\mathbf{z}}\times\mathbf{d},
+    \qquad
+    \frac{d\mathbf{x}_2}{dt}=\frac{\kappa_1}{2\pi d^2}\,\hat{\mathbf{z}}\times(\mathbf{x}_2-\mathbf{x}_1)=\frac{\kappa_1}{2\pi d^2}\,\hat{\mathbf{z}}\times\mathbf{d}.
+    \]
+    Differentiating $\mathbf{q}=\kappa_1\mathbf{x}_1+\kappa_2\mathbf{x}_2$ with respect to $t$ gives
+    \[
+    \frac{d\mathbf{q}}{dt}=\kappa_1\frac{d\mathbf{x}_1}{dt}+\kappa_2\frac{d\mathbf{x}_2}{dt}=\frac{-\kappa_1\kappa_2+\kappa_2\kappa_1}{2\pi d^2}\,\hat{\mathbf{z}}\times\mathbf{d}=\mathbf{0},
+    \]
+    so $\mathbf{q}$ remains constant. Subtracting the two equations of motion yields
+    \[
+    \frac{d\mathbf{d}}{dt}=\frac{d\mathbf{x}_2}{dt}-\frac{d\mathbf{x}_1}{dt}=\frac{\kappa_1+\kappa_2}{2\pi d^2}\,\hat{\mathbf{z}}\times\mathbf{d}.
+    \]
+    Since $\mathbf{d}\cdot(\hat{\mathbf{z}}\times\mathbf{d})=0$, we find
+    \[
+    \frac{d}{dt}\bigl(|\mathbf{x}_2-\mathbf{x}_1|^2\bigr)=2\mathbf{d}\cdot\frac{d\mathbf{d}}{dt}=\frac{\kappa_1+\kappa_2}{\pi d^2}\,\mathbf{d}\cdot(\hat{\mathbf{z}}\times\mathbf{d})=0,
+    \]
+    and therefore the separation $|\mathbf{x}_2-\mathbf{x}_1|$ remains constant.
+
+    Finally, suppose $\kappa_1=\kappa_2=\kappa$ with $\mathbf{x}_1(0)=(a,0)$ and $\mathbf{x}_2(0)=(-a,0)$ ($a\neq 0$). If $\kappa=0$, both vortices remain stationary at $(\pm a,0)$. Otherwise $\mathbf{q}(t)=\kappa(\mathbf{x}_1+\mathbf{x}_2)=\mathbf{q}(0)=\mathbf{0}$ gives $\mathbf{x}_2(t)=-\mathbf{x}_1(t)$ for all $t$, and the constant separation is $d=|\mathbf{x}_2(0)-\mathbf{x}_1(0)|=2|a|$, so $d^2=4a^2$. With $\mathbf{d}=-2\mathbf{x}_1$, the equation of motion for $\mathbf{x}_1$ becomes
+    \[
+    \frac{d\mathbf{x}_1}{dt}=\frac{\kappa}{2\pi(4a^2)}\,\hat{\mathbf{z}}\times(2\mathbf{x}_1)=\Omega\,\hat{\mathbf{z}}\times\mathbf{x}_1,
+    \qquad \Omega=\frac{\kappa}{4\pi a^2}.
+    \]
+    In components, $\dot{x}_1=-\Omega y_1$ and $\dot{y}_1=\Omega x_1$, so $\ddot{x}_1+\Omega^2 x_1=0$ with $x_1(0)=a$ and $\dot{x}_1(0)=0$. Solving this (and noting that the formula also holds for $\kappa=0$) gives
+    \[
+    \mathbf{x}_1(t)=\bigl(a\cos(\Omega t),\,a\sin(\Omega t)\bigr),
+    \qquad
+    \mathbf{x}_2(t)=\bigl(-a\cos(\Omega t),\,-a\sin(\Omega t)\bigr),
+    \qquad \Omega=\frac{\kappa}{4\pi a^2}.
+    \]
+- id: IB/2001/P3/q8G
+  stratum: tripos
+  verdict: minor
+  transcription: ok
+  rework_file: rework/IB_2001_P3_q8G.md
+  check_script: rework/IB_2001_P3_q8G_check.py
+  check_exitcode: 0
+  hashes:
+    question.tex: 48261af436fdf9b9167c478c4deec4ffbf0226a26e983aa6aba9de6340aed020
+    solution.tex: ab49bcc0efe81dedd3125ba26d52d7225b83bff0e228518e578b58ce65f84656
+    rework.md: be47be97013c56ed1aae1c6070b0b1e5ca43486c9de396f5d9d71990c1ced24b
+    rework_check.py: 8f02f4c31360f2e008f498d19bc2fdf843200674a187d697a0b49dccf160172d
+  details: 'Exact quoted step in solution.tex: ''The real vortex moves with the regular velocity furnished
+    by its image. The image has clockwise strength for $\kappa>0$; its velocity at separation $(0,2b)$
+    is $(\kappa/(4\pi b),0)$. Hence the height stays $b$ and $X=a+\kappa t/(4\pi b)$.''. All final mathematical
+    and physical results agree with the independent rework (verified numerically in Python 3): under the
+    explicitly stated anticlockwise circulation convention $\Gamma=\kappa$, the velocity potential $\phi=\frac{\kappa}{2\pi}[\arg(x-X+i(y-b))-\arg(x-X+i(y+b))]$
+    satisfies $\nabla^2\phi=0$, wall impermeability $v(x,0)=0$, and far-field decay, and the vortex trajectory
+    $(X(t),Y(t))=(a+\frac{\kappa t}{4\pi b},b)$ is exact (both sign and factor of $4\pi$). However, the
+    derivation has two presentation/justification flaws a Cambridge IB supervisor would mark down on a
+    "Derive the position..." question: (1) in paragraph 1, the symbol $X$ is introduced without definition
+    (while the question places the vortex at $(a,b)$ at $t=0$) and the vertical coordinate is already
+    fixed at $b$ before deriving that the height remains constant; (2) in paragraph 2, evaluating the
+    image velocity only at separation $(0,2b)$ implicitly assumes the height is already $b$ when concluding
+    "Hence the height stays $b$", instead of letting the instantaneous position be $(X(t),Y(t))$ with
+    image at $(X(t),-Y(t))$, differentiating $\phi_{\mathrm{img}}$ to obtain $(\dot{X},\dot{Y})=(\frac{\kappa}{4\pi
+    Y},0)$ (which also covers $\kappa<0$ algebraically), and then integrating from $(a,b)$. It also omits
+    noting $b>0$ and why the vortex retains constant strength $\kappa$ (2D vorticity conservation). Borderline
+    between agree and minor because this is a short Section I question whose answers and physical reasoning
+    are correct.'
+  suggested_fix: |-
+    Take the vortex strength $\kappa$ to be its anticlockwise circulation $\oint\mathbf{u}\cdot d\mathbf{x}=\kappa$, with $b>0$ so that the line vortex lies in the fluid $y>0$. In unbounded fluid, a line vortex of strength $\kappa$ at $(x_0,y_0)$ has velocity potential $\frac{\kappa}{2\pi}\theta_1$, where $\theta_1=\arg\bigl((x-x_0)+i(y-y_0)\bigr)$, giving velocity
+    \[
+    \mathbf{u}=\frac{\kappa}{2\pi\bigl((x-x_0)^2+(y-y_0)^2\bigr)}\bigl(-(y-y_0),\,x-x_0\bigr).
+    \]
+    At $t=0$, place the original vortex of strength $\kappa$ at $(a,b)$ and an image vortex of strength $\kappa'$ at $(a,-b)$ outside the fluid domain. Writing $\theta_1=\arg\bigl((x-a)+i(y-b)\bigr)$ and $\theta_2=\arg\bigl((x-a)+i(y+b)\bigr)$, the superposed velocity potential is
+    \[
+    \phi(x,y)=\frac{\kappa}{2\pi}\theta_1+\frac{\kappa'}{2\pi}\theta_2,
+    \]
+    up to an additive constant and choice of branch. This is harmonic in $y>0$ away from $(a,b)$ and has velocity decaying to zero as $x^2+y^2\to\infty$. Its vertical velocity is
+    \[
+    v=\frac{\partial\phi}{\partial y}=\frac{\kappa}{2\pi}\frac{x-a}{(x-a)^2+(y-b)^2}+\frac{\kappa'}{2\pi}\frac{x-a}{(x-a)^2+(y+b)^2}.
+    \]
+    Imposing the impermeability condition $v(x,0)=0$ on the rigid barrier $y=0$ gives
+    \[
+    \frac{\kappa+\kappa'}{2\pi}\frac{x-a}{(x-a)^2+b^2}=0 \quad\text{for all } x\in\mathbb{R},
+    \]
+    so $\kappa'=-\kappa$. Hence, at $t=0$ (up to an additive constant), the velocity potential in $y>0$ is
+    \[
+    \phi(x,y,0)=\frac{\kappa}{2\pi}(\theta_1-\theta_2)=\frac{\kappa}{2\pi}\Bigl[\arg\bigl((x-a)+i(y-b)\bigr)-\arg\bigl((x-a)+i(y+b)\bigr)\Bigr].
+    \]
+
+    For $t>0$, let the position of the original vortex be $\bigl(X(t),Y(t)\bigr)$ with $X(0)=a$, $Y(0)=b$. Since the fluid is inviscid, incompressible and two-dimensional, vorticity is materially conserved ($\frac{D\omega}{Dt}=0$); the vortex retains constant strength $\kappa$ and moves with the regular local velocity induced by the rest of the flow (having zero self-induction by symmetry). At each instant, impermeability on $y=0$ is maintained by an image vortex of strength $-\kappa$ at $\bigl(X(t),-Y(t)\bigr)$, whose induced velocity field is
+    \[
+    \mathbf{u}_{\mathrm{img}}(x,y,t)=\frac{\kappa}{2\pi\bigl((x-X)^2+(y+Y)^2\bigr)}\bigl(y+Y,\,-(x-X)\bigr).
+    \]
+    Evaluating $\mathbf{u}_{\mathrm{img}}$ at the vortex position $(x,y)=(X,Y)$ gives
+    \[
+    \frac{dX}{dt}=\frac{\kappa}{2\pi}\frac{2Y}{(2Y)^2}=\frac{\kappa}{4\pi Y}, \qquad \frac{dY}{dt}=0.
+    \]
+    Integrating with $X(0)=a$ and $Y(0)=b$ yields $Y(t)=b$ for all $t\ge 0$, and then $\frac{dX}{dt}=\frac{\kappa}{4\pi b}$ gives $X(t)=a+\frac{\kappa t}{4\pi b}$. Thus, at time $t>0$, the original vortex is at
+    \[
+    \bigl(X(t),\,Y(t)\bigr)=\left(a+\frac{\kappa t}{4\pi b},\,b\right),
+    \]
+    and the instantaneous velocity potential at time $t$ is obtained by replacing $a$ with $X(t)$ above (up to an additive function of $t$).
+- id: IB/2025/P3/q16D
+  stratum: tripos
+  verdict: agree
+  transcription: ok
+  rework_file: rework/IB_2025_P3_q16D.md
+  check_script: rework/IB_2025_P3_q16D_check.py
+  check_exitcode: 0
+  hashes:
+    question.tex: 5374574b9eb8989a25834d96fdaf94f153e7410c3f5670ccb359fa55887923a4
+    solution.tex: 1ecb1041d3bfb071594c57b15daad77f5f09902a2104f0ec9bf362cda6220c9d
+    rework.md: c82b7af3e82f908d510572d2077165d7340a4638e3776d236416877cbbb84fa3
+    rework_check.py: e0d241103fb843a42e366a6aadf3a58adbdfb66a396d941487fffd2d416a7afb
+  details: 'Complete agreement on every part (verified numerically in Python 3 and via visual inspection
+    of `figures/closing-wedge.png`): irrotationality from rest on the simply connected wedge yields $\mathbf{u}=\nabla\phi$
+    and $\nabla^2\phi=0$; kinematic boundary conditions are $u_\theta=r^{-1}\phi_\theta=\mp\Omega r$ at
+    $\theta=\pm\alpha$ (with slip allowed, even symmetry in $\theta$, and regularity at the hinge); the
+    ansatz $\phi=r^2 f(\theta)$ gives $f''''+4f=0$ and $f(\theta)=\frac{\Omega}{2\sin(2\alpha)}\cos(2\theta)$
+    (with the subtle edge cases $\cos(2\alpha)=0$ and $\sin(2\alpha)=0$ accurately noted); with $K=\Omega/\sin(2\alpha)$,
+    $(u_r,u_\theta)=(Kr\cos 2\theta,-Kr\sin 2\theta)$, $\psi=\tfrac12 Kr^2\sin(2\theta)$, and Cartesian
+    forms $\phi=\tfrac12 K(x^2-y^2)$, $\psi=Kxy$, $\mathbf{u}=(Kx,-Ky)$ match identically; the outward
+    volume flux across $r=R$ is $\Omega R^2$. Visual inspection of `closing-wedge.png` confirms quantitatively
+    accurate hyperbolae $xy=\mathrm{const}$ inside an acute closing wedge ($\alpha=30^\circ$), originating
+    on the moving plates and directed outwards along the bisector $y=0$.'
+  suggested_fix: null
+- id: IB/2015/P3/q18B
+  stratum: tripos
+  verdict: agree
+  transcription: ok
+  rework_file: rework/IB_2015_P3_q18B.md
+  check_script: rework/IB_2015_P3_q18B_check.py
+  check_exitcode: 0
+  hashes:
+    question.tex: 2fd139691517f57b356819320a8e11dedd40cdff067a2d7a213b78ae5734a6ae
+    solution.tex: c8c1e660494369ec11c0272568c3712bb9b90a688ab88420879df741bae5cb6c
+    rework.md: 7df0087a2e41247da8bd566c474f85b977233fbbe434571b4ae751f8f610f796
+    rework_check.py: b0864451789440da4a908b1953fbea444e3699c06f7dee0ee169c9acdc17788f
+  details: 'Complete mathematical and physical agreement across all three parts (verified numerically
+    in Python 3 for both $k>0$ and $k<0$, non-resonant and resonant regimes): (i) correctly states linearized
+    momentum $\rho\partial_t\mathbf{u}=-\nabla p''$, bulk $\Delta\phi=0$ in $z<0$, gauge $p''=-\rho\phi_t$,
+    deep-water decay as $z\to-\infty$, and linearized free-surface KBC $h_t=\phi_z$ and DBC $\phi_t+gh=-(p_0/\rho)\cos(kx-\omega
+    t)$ at $z=0$; (ii) solves accurately for arbitrary real $k$ with $K=|k|>0$, yielding $h=\frac{Kp_0}{\rho(\omega^2-gK)}\cos(kx-\omega
+    t)$ and $\phi=\frac{\omega p_0}{\rho(\omega^2-gK)}e^{Kz}\sin(kx-\omega t)$, plus correct remarks on
+    $\omega=0$ (hydrostatic balance) and $k=0$; (iii) derives $h_{tt}+gKh=-(Kp_0/\rho)\cos\theta$, identifies
+    resonance with a free deep-water gravity wave at $\omega^2=g|k|$, gives the exact resonant particular
+    solution $h_{\mathrm{res}}=\frac{Kp_0}{2\rho\omega}t\sin\theta$, notes secular growth and breakdown
+    of the linear regime, and clarifies $k>0$ vs $k<0$. Flagged `borderline: true` solely because the
+    explicitly requested dimensional verification in (ii) is compressed to a single sentence (stating
+    $[p_0/\rho]=L^2T^{-2}$ and the final dimensions of $h$ and $\phi$, without writing out $[\omega^2]=[gK]=T^{-2}$
+    or checking that $kx,\omega t,Kz$ are dimensionless) and subpart labels (i)-(iii) are omitted; a strict
+    supervisor might mark the terse dimensional check down.'
+  suggested_fix: null
+- id: IB/2015/P1/q5B
+  stratum: tripos
+  verdict: agree
+  transcription: ok
+  rework_file: rework/IB_2015_P1_q5B.md
+  check_script: rework/IB_2015_P1_q5B_check.py
+  check_exitcode: 0
+  hashes:
+    question.tex: ee804009d69170d844e0efd23f0c89be4fe9200872185f4970988b9fc36ed488
+    solution.tex: 05703e85c663abac2bff2cd14c467de0db5c9bca5726ce917e454520c2903c0b
+    rework.md: f03105e8dfe63f2cca09a3b70de66f908992569a3083983b6cb7392714109d84
+    rework_check.py: 4ab009c6b9b89c5b362c64029d46107261fd463608b91d4f87d440b64b6e40df
+  details: 'Complete mathematical and physical agreement (verified numerically in Python 3): properly
+    identifies that the printed positive potential $\phi=U(t)\frac{a^3}{2r^2}\cos\theta$ satisfies $\partial_r\phi|_{r=a}=-U\cos\theta$
+    and therefore corresponds to the sign convention $\mathbf{u}=-\nabla\phi$ (setting $\Phi=-\phi$ for
+    $\mathbf{u}=\nabla\Phi$); accurately computes the fixed-position laboratory time derivative $\partial_t\Phi|_{r=a}=-\tfrac12
+    a\dot{U}\cos\theta+\tfrac12 U^2(1-3\cos^2\theta)$ including the moving-origin contribution; correctly
+    notes that both the kinetic-energy term and the $U^2$ translation term are even in $\cos\theta$ and
+    integrate to zero; integrates $\mathbf{F}=-\int_{r=a}p\mathbf{n}\,dS$ with the right sign and factor
+    to obtain $\mathbf{F}=-\tfrac12\left(\frac{4\pi\rho a^3}{3}\right)\dot{U}\hat{\mathbf{x}}$; interprets
+    this accurately as the reaction force to accelerating an added mass equal to half the displaced fluid
+    mass ($\alpha=1/2<1$), and clearly explains why blindly taking $\mathbf{u}=+\nabla\phi$ fails the
+    kinematic BC.'
+  suggested_fix: null
+- id: IB/2021/P2/q5A
+  stratum: tripos
+  verdict: agree
+  transcription: ok
+  rework_file: rework/IB_2021_P2_q5A.md
+  check_script: rework/IB_2021_P2_q5A_check.py
+  check_exitcode: 0
+  hashes:
+    question.tex: e22021fd8afdbb181b1907153dcd20571779ece6e5ca1906aa4fe55474a25f0c
+    solution.tex: 21e9d8428c108133e856d5190e4a8d7656a314c1a8664272959929b0ff9d1d92
+    rework.md: bc24eb3a6b1b53d89fd032cbc8c51ac9a8cd932331960ad86cf3291f0f2452b9
+    rework_check.py: df9db7cae29ad99886b3977e01b600e1be1bf0313e6890c69d2e888421bf8cbf
+  details: 'Complete mathematical and physical agreement (verified numerically in Python 3): (a) applies
+    steady Bernoulli in the small-hole approximation to obtain Torricelli''s exit speed $v=\sqrt{2gh}$,
+    combines with volume conservation $\pi r(h)^2(-\dot{h})=a\sqrt{2gh}$ for constant descent rate $c=-\dot{h}>0$,
+    and obtains $A(z)=\frac{a}{c}\sqrt{2gz}$ and $r(z)=\frac{r_0}{\sqrt{c}}(2gz)^{1/4}\propto z^{1/4}$;
+    (b) substitutes $h(t)=h_I-ct$ to give $A(t)=A(0)\sqrt{1-ct/h_I}$ up to $t=h_I/c$. The final remark
+    accurately states the validity requirement $A(h)\gg a$ and the 1D quasi-steady correction retaining
+    free-surface speed $c$, giving $v^2=c^2+2gh$ and $A(z)=a\sqrt{1+2gz/c^2}$, recovering the leading
+    law for $2gh\gg c^2$.'
+  suggested_fix: null
+- id: IB/2008/P1/q5B
+  stratum: tripos
+  verdict: agree
+  transcription: ok
+  rework_file: rework/IB_2008_P1_q5B.md
+  check_script: rework/IB_2008_P1_q5B_check.py
+  check_exitcode: 0
+  hashes:
+    question.tex: f554df52e6edf4146188b01391994ee7128c798f9ea2c05b450050fc4140b460
+    solution.tex: 1a5e36dd4d46374cbf16f8f3e0c9f188c87fb7882331dd6e20c39cb233472256
+    rework.md: eb558182fc74eedea5e3e91b6ece813d6c973607b49651819de18a501df5ff63
+    rework_check.py: 06888b693329d73c16f5c2ee6f85ad4657f5603977aefff42a45abe85a57660c
+  details: 'Complete mathematical and physical agreement (verified numerically in Python 3 and via visual
+    inspection of `figures/streamlines.png`): verifies $\nabla\cdot\mathbf{u}=e^y\cosh x-e^y\cosh x=0$;
+    uses $u=\psi_y$, $v=-\psi_x$ to integrate $\psi=e^y\sinh x+h(x)$ with $h''=0$; identifies the streamlines
+    $e^y\sinh x=C$, namely $x=0$ for $C=0$ and $y=\log|C/\sinh x|$ on the side with the sign of $C$, approaching
+    the $y$-axis as $y\to+\infty$ and moving away from it as $y$ decreases, with downward velocity everywhere.
+    Visual inspection of `streamlines.png` confirms quantitatively exact curves (matching $C=0$ and symmetric
+    $C=\pm 0.5,\pm 2,\pm 6$ contours), reflection symmetry in $x=0$, vertical asymptote along $x=0^+,0^-$
+    as $y\to+\infty$, oblique asymptotes of slope $\mp 1$ as $x\to\pm\infty$, and downward-and-outward
+    flow arrows everywhere.'
+  suggested_fix: null
+- id: IB/2016/P3/q18C
+  stratum: tripos
+  verdict: minor
+  transcription: ok
+  rework_file: rework/IB_2016_P3_q18C.md
+  check_script: rework/IB_2016_P3_q18C_check.py
+  check_exitcode: 0
+  hashes:
+    question.tex: e55a3b79cb2d3f173bfb61476aad9b6fa1eda2258b4fed7b6e41f5c2a0ddaf84
+    solution.tex: d36927131c15d4fb929491e0eda7ff7f14a3fbc18d91bc1c3d7db46085fcbd90
+    rework.md: 8ed9a6a8644505b6305f63d67af0a71a045b323926b689a7f895999840ac2903
+    rework_check.py: 4a384e5cbd9003bbc8af39493ac99b9ffa31482c1b7ae86796216627693abd96
+  details: 'Exact quoted step in solution.tex: ''(a) Take $y$ upwards and set $\mathbf u_i=\nabla\varphi_i$.
+    Incompressibility gives $\nabla^2\varphi_i=0$ in each layer. No penetration gives $\varphi_{1y}=0$
+    at $h_1$ and $\varphi_{2y}=0$ at $-h_2$. On $y=\eta$ each kinematic condition is $\eta_t+\varphi_{ix}\eta_x=\varphi_{iy}$.
+    In the absence of surface tension the pressure is continuous. Bernoulli in each fluid gives $p_i/\rho_i+\varphi_{it}+|\nabla\varphi_i|^2/2+gy=C_i(t)$.
+    Time-dependent gauges of the potentials allow the background interface pressure to be subtracted consistently
+    from both pressures. (b) Linearise about a flat interface and rest. The Laplace equations and fixed
+    wall conditions are unchanged. At $y=0$ retain first-order terms: \[ \varphi_{1y}=\varphi_{2y}=\eta_t,\qquad
+    \rho_1(\varphi_{1t}+g\eta)=\rho_2(\varphi_{2t}+g\eta). \]''. All final mathematical and physical results
+    agree with the independent rework: Laplace equations, rigid-wall impermeability conditions, kinematic
+    boundary conditions, linearised interfacial conditions, and the dispersion relation $\omega^2 = gq(\rho_2-\rho_1)/[\rho_1\coth(qh_1)+\rho_2\coth(qh_2)]$
+    (with $q=|k|$, numerically verified equivalent to the rework''s form in $k$ and $\tanh$ for all $k
+    \ne 0$, along with its long-wave limit $g(\rho_2-\rho_1)q^2/(\rho_1/h_1+\rho_2/h_2)$ and the $k=0$
+    remark). However, part (a) explicitly asks to "state the equations and boundary conditions satisfied
+    by the flow potentials, $\varphi_1$ and $\varphi_2$", and `solution.tex` omits actually writing down
+    the nonlinear dynamic boundary condition for $\varphi_1$ and $\varphi_2$ on $y=\eta(x,t)$, namely
+    $\rho_1(\varphi_{1t}+\tfrac{1}{2}|\nabla\varphi_1|^2+g\eta)=\rho_2(\varphi_{2t}+\tfrac{1}{2}|\nabla\varphi_2|^2+g\eta)$;
+    it only writes Bernoulli''s equation in each fluid in terms of $p_i, y, C_i(t)$ followed by a vague
+    prose remark about gauges, then jumps straight to the linearised dynamic condition in (b). In addition,
+    it omits the explicit domains $\eta < y < h_1$ and $-h_2 < y < \eta$ in (a), states inaccurately in
+    (b) that "The Laplace equations ... are unchanged" without giving the linearised domains $0 < y <
+    h_1$ and $-h_2 < y < 0$, and omits justifying the transfer of interfacial conditions from $y=\eta$
+    to $y=0$ by Taylor expansion (which also requires $\eta_0 \ll h_1, h_2$ for shallow layers). Marked
+    `borderline: true` near the `agree`/`minor` boundary because pressure continuity plus Bernoulli in
+    each fluid implicitly encodes the nonlinear dynamic boundary condition, though a Cambridge IB supervisor
+    marking part (a) would expect the explicit potential equation on $y=\eta$ and the domains to be stated.'
+  suggested_fix: |-
+    (a) Take $y$ vertically upwards and assume both fluids are incompressible and inviscid, with negligible surface tension. Writing $\mathbf{u}_i = \nabla\varphi_i$ ($i=1,2$), incompressibility $\nabla\cdot\mathbf{u}_i = 0$ gives Laplace's equation in each fluid domain:
+    \[
+    \nabla^2\varphi_1 = 0 \quad (\eta(x,t) < y < h_1), \qquad
+    \nabla^2\varphi_2 = 0 \quad (-h_2 < y < \eta(x,t)).
+    \]
+    Impermeability at the rigid boundaries requires
+    \[
+    \varphi_{1y} = 0 \quad \text{at } y = h_1, \qquad
+    \varphi_{2y} = 0 \quad \text{at } y = -h_2.
+    \]
+    Since the interface $y = \eta(x,t)$ is a material surface for both fluids, the kinematic boundary conditions on $y = \eta(x,t)$ are
+    \[
+    \eta_t + \varphi_{1x}\eta_x = \varphi_{1y}, \qquad
+    \eta_t + \varphi_{2x}\eta_x = \varphi_{2y}.
+    \]
+    In each inviscid irrotational layer, the unsteady Bernoulli equation gives $p_i/\rho_i + \varphi_{it} + \tfrac{1}{2}|\nabla\varphi_i|^2 + gy = C_i(t)$. Defining $\tilde{\varphi}_i = \varphi_i - \int (C_i(t) - p_0/\rho_i)\,\mathrm{d}t$ (where $p_0$ is the unperturbed interface pressure) leaves $\mathbf{u}_i = \nabla\varphi_i$ unchanged and gives $p_i - p_0 = -\rho_i(\tilde{\varphi}_{it} + \tfrac{1}{2}|\nabla\tilde{\varphi}_i|^2 + gy)$; dropping the tildes, continuity of pressure $p_1 = p_2$ on $y = \eta(x,t)$ yields the dynamic boundary condition
+    \[
+    \rho_1\left(\varphi_{1t} + \tfrac{1}{2}|\nabla\varphi_1|^2 + g\eta\right)
+    = \rho_2\left(\varphi_{2t} + \tfrac{1}{2}|\nabla\varphi_2|^2 + g\eta\right)
+    \qquad \text{on } y = \eta(x,t).
+    \]
+
+    (b) Linearising about the quiescent flat state ($\eta = 0$, $\varphi_1 = \varphi_2 = 0$) for small-amplitude perturbations ($\eta_0 k \ll 1$, and $\eta_0 \ll h_1, h_2$), we discard terms quadratic in $\eta, \varphi_1, \varphi_2$ and Taylor-expand the interfacial conditions from $y = \eta(x,t)$ onto $y = 0$. The linearised system is
+    \[
+    \nabla^2\varphi_1 = 0 \quad (0 < y < h_1), \qquad
+    \nabla^2\varphi_2 = 0 \quad (-h_2 < y < 0),
+    \]
+    with rigid-wall boundary conditions
+    \[
+    \varphi_{1y} = 0 \quad \text{at } y = h_1, \qquad
+    \varphi_{2y} = 0 \quad \text{at } y = -h_2,
+    \]
+    and linearised kinematic and dynamic boundary conditions on $y = 0$:
+    \[
+    \varphi_{1y} = \varphi_{2y} = \eta_t, \qquad
+    \rho_1(\varphi_{1t} + g\eta) = \rho_2(\varphi_{2t} + g\eta).
+    \]
+
+    (c) For a non-zero wavenumber $k$, write $q = |k| > 0$ and seek normal modes of the form $\eta(x,t) = \eta_0 e^{i(kx - \omega t)}$ and $\varphi_j(x,y,t) = f_j(y) e^{i(kx - \omega t)}$ ($j = 1, 2$), where physical quantities are understood to be the real parts. Laplace's equation gives $f_j''(y) - q^2 f_j(y) = 0$. Imposing the rigid-wall conditions $f_1'(h_1) = 0$ and $f_2'(-h_2) = 0$ yields
+    \[
+    f_1(y) = A_1\cosh\bigl(q(y - h_1)\bigr), \qquad
+    f_2(y) = A_2\cosh\bigl(q(y + h_2)\bigr).
+    \]
+    The linearised kinematic boundary conditions $\varphi_{1y} = \varphi_{2y} = \eta_t$ on $y = 0$ give
+    \[
+    -qA_1\sinh(qh_1) = -i\omega\eta_0, \qquad
+    qA_2\sinh(qh_2) = -i\omega\eta_0,
+    \]
+    so $A_1 = i\omega\eta_0 / (q\sinh(qh_1))$ and $A_2 = -i\omega\eta_0 / (q\sinh(qh_2))$, giving interface values
+    \[
+    f_1(0) = \frac{i\omega\eta_0}{q}\coth(qh_1), \qquad
+    f_2(0) = -\frac{i\omega\eta_0}{q}\coth(qh_2).
+    \]
+    Substituting into the linearised dynamic boundary condition $\rho_1(-i\omega f_1(0) + g\eta_0) = \rho_2(-i\omega f_2(0) + g\eta_0)$ and cancelling $\eta_0 \neq 0$ gives
+    \[
+    \rho_1\left(\frac{\omega^2}{q}\coth(qh_1) + g\right)
+    = \rho_2\left(-\frac{\omega^2}{q}\coth(qh_2) + g\right),
+    \]
+    and hence the dispersion relation
+    \[
+    \omega^2 = \frac{gq(\rho_2 - \rho_1)}{\rho_1\coth(qh_1) + \rho_2\coth(qh_2)}, \qquad q = |k| > 0.
+    \]
+    Since $\rho_2 > \rho_1$, $\omega^2 > 0$, giving real frequencies of either sign (neutrally stable propagating interfacial waves). For $k = 0$, a spatially uniform displacement of the interface is impossible by impermeability and incompressibility, so $\omega = 0$ (static rest).
+- id: IB/2004/P1/q20C
+  stratum: tripos
+  verdict: agree
+  transcription: ok
+  rework_file: rework/IB_2004_P1_q20C.md
+  check_script: rework/IB_2004_P1_q20C_check.py
+  check_exitcode: 0
+  hashes:
+    question.tex: db6d60a9060e45235e673adb33ef68eccbe2f1907e0ebec1f43335938d31405d
+    solution.tex: 67b433344f85edc86783b5ca665157c509a49ac6550dbb89c981b3aea26ed2e7
+    rework.md: 9436dba0a8f116cff2bcb54065917f82ab4caaaeba4a5faacee5edec16bb03cc
+    rework_check.py: 975646834b6ac1db877a9f610eab21f3d362077827ee2e9b28eacc9bd7482695
+  details: 'Every equation, sign, domain, and physical result agrees completely with the independent rework:
+    Laplace''s equation $\phi_{xx}+\phi_{yy}=0$ in $-h < y < \eta$, bottom impermeability $\phi_y=0$ at
+    $y=-h$, full nonlinear kinematic condition $\eta_t+(U+\phi_x)\eta_x=\phi_y$ and dynamic condition
+    $\phi_t+U\phi_x+\tfrac{1}{2}(\phi_x^2+\phi_y^2)+g\eta=0$ at $y=\eta$, the linearised boundary conditions,
+    the separable potential $\phi=B\cosh(k(y+h))e^{i(\omega t-kx)}$, both exact amplitude equations $i(\omega-kU)a=Bk\sinh(kh)$
+    and $i(\omega-kU)B\cosh(kh)=-ga$, and the dispersion relation $(\omega-kU)^2=gk\tanh(kh)$ (all numerically
+    verified across positive and negative $k, U$). Marked `borderline: true` near `agree`/`minor` because
+    the "show that" linearisation step is compressed to a single sentence without stating the small-amplitude
+    assumptions ($|ka|\ll 1, |a|\ll h$), writing out the Taylor expansion around $y=0$, or noting the
+    linearised domain $-h < y < 0$, and loosely calls both $\phi_x\eta_x$ and $\tfrac{1}{2}(\phi_x^2+\phi_y^2)$
+    "the velocity products"; separation of variables $f''''-k^2 f=0$ is also skipped.'
+  suggested_fix: null
+- id: IB/2013/P4/q18A
+  stratum: tripos
+  verdict: agree
+  transcription: ok
+  rework_file: rework/IB_2013_P4_q18A.md
+  check_script: rework/IB_2013_P4_q18A_check.py
+  check_exitcode: 0
+  hashes:
+    question.tex: 752d2d00225cd2867fb1baf3dc597b9e6d5e7ed3c6a5b161cfad1b2e90965932
+    solution.tex: 148966c5b407893a9b8bead65beeee837b5d760dc253c24c33308e1306bfee90
+    rework.md: 85e588890bdf9c6f33b7abbb85edc978ecb1cc821a573fa9a7df4fe281761606
+    rework_check.py: 1cee5dd2354e4d2746c6a7e64f6a910c11c4d995e65bcb4e2555056deeb71628
+  details: Complete, accurate, and rigorous solution matching the independent rework in every detail.
+    Justifies $\nabla^2\phi=0$ carefully (including simple connectedness of the exterior of the sphere),
+    formulates impermeability $\phi_r(a,\theta)=U\cos\theta$ and rest at infinity, separates $\phi=f(r)g(\theta)$
+    to get $(r^2f')'=\lambda f$ and $(\sin\theta\,g')'=-\lambda\sin\theta\,g$, finds $\lambda=2$, $g=\cos\theta$,
+    $\phi=-Ua^3\cos\theta/(2r^2)$, and $\mathbf{u}=(Ua^3/r^3)(\cos\theta\,\mathbf{e}_r+\tfrac{1}{2}\sin\theta\,\mathbf{e}_\theta)$,
+    and even supplies a sound uniqueness proof via Green's identity. Both the solid-angle integral ($4\pi/3+2\pi/3=2\pi$)
+    and radial integral ($\int_a^\infty r^{-4}\,dr=1/(3a^3)$) for $K_f = kMU^2/4$ and the energy balance
+    $M(1-k)gh = \tfrac{1}{2}M(1+k/2)U^2$ yielding $U = \sqrt{4(1-k)gh/(2+k)} = 2\sqrt{(1-k)gh/(2+k)}$
+    are numerically verified and exact.
+  suggested_fix: null
+- id: IB/2023/P3/q7C
+  stratum: tripos
+  verdict: agree
+  transcription: ok
+  rework_file: rework/IB_2023_P3_q7C.md
+  check_script: rework/IB_2023_P3_q7C_check.py
+  check_exitcode: 0
+  hashes:
+    question.tex: 98882c55b6b693d6343ac9d2d8fa7b0e8530e3fcd1601ebaa644993d590affc1
+    solution.tex: 272609d4008675b994fb641969032f4564357f3abf3069f065d65053aa02ed86
+    rework.md: 246b297ac3b7d801b7275217759dcf115e74f68bd817195620f32a47dae5ca60
+    rework_check.py: 3fb5d8b85fbb5efe30c25ae05169d1355174c7f262894ae9422c6788c41e42a2
+  details: 'Concise, sound, and fully exact Section I solution matching the independent rework in all
+    results and signs: $\nabla^2\phi=0$ in $r>a$, far-field potential $Ur\cos\theta$, impermeability $\partial_r\phi=0$
+    at $r=a$, velocity potential $\phi=U(r+a^2/r)\cos\theta$, velocity components $u_r=U(1-a^2/r^2)\cos\theta$
+    and $u_\theta=-U(1+a^2/r^2)\sin\theta$, steady irrotational Bernoulli $p+\rho|\mathbf{u}|^2/2 = p_\infty+\rho
+    U^2/2$, and surface pressure $p(a,\theta)=p_\infty+\tfrac{1}{2}\rho U^2(1-4\sin^2\theta)$ (verified
+    numerically equivalent to $p_\infty+\tfrac{1}{2}\rho U^2(2\cos 2\theta - 1)$). Also includes a thorough
+    uniqueness discussion ruling out $\ln r$ (impermeability), multivalued $\theta$ (zero circulation),
+    and higher decaying Fourier harmonics.'
+  suggested_fix: null
+- id: IB/2023/P1/q16C
+  stratum: tripos
+  verdict: agree
+  transcription: ok
+  rework_file: rework/IB_2023_P1_q16C.md
+  check_script: rework/IB_2023_P1_q16C_check.py
+  check_exitcode: 0
+  hashes:
+    question.tex: 00031cdf711b446c8f502db366c69137e20d5f10f2902a529bb8da4d701eb093
+    solution.tex: d3b95cdb9bf5939e28bc54faa2df952486d6fbb3278d95bb4a51642b9a6a625c
+    rework.md: 1689338cf76b33971b94400963eec82961eca1342561f7617d98cc9bf2104cbd
+    rework_check.py: a2dc2c28639e2084b7ddfe3c952bae5f431ddbc369f5bb9591097c46d3c11964
+  details: 'All derivations, equations, and signs agree completely with the independent rework. Part (a)
+    correctly uses a $\delta x \times \delta y$ control volume per unit span to establish mass conservation,
+    advective momentum-flux cancellation, storage rate $\rho u_t\,\delta x\delta y$, pressure force $-p_x\,\delta
+    x\delta y$, horizontal viscous shear difference $\partial_y(\mu u_y)\,\delta y\delta x$, vanishing
+    normal viscous stress on end faces ($u_x=0$), and hence $\rho u_t = -p_x + \mu u_{yy}$ and $p_y=0$.
+    Part (b) correctly derives $u(y) = Uy/h + (G/2\mu)y(y-h)$, bottom shear $\mu u''(0) = \mu U/h - Gh/2$,
+    $G_0 = 2\mu U/h^2$, $u(y) = U(y/h)^2$, volume flux $Q = Uh/3$, and critically gets the exact sign
+    for the shear stress exerted BY the flow ON the top plate in both methods: $-\mu u''(h)\mathbf{e}_x
+    = -(2\mu U/h)\mathbf{e}_x$ directly from $u(y)$, and from the $\delta x \times h$ control-volume balance
+    (pressure force $-G_0 h\delta x$, zero bottom shear and net momentum flux, so top plate exerts $+G_0
+    h$ on the fluid, reversing by Newton''s third law to give $-G_0 h\mathbf{e}_x = -(2\mu U/h)\mathbf{e}_x$
+    on the plate). All expressions verified numerically for both $U>0$ and $U<0$. (Non-substantive transcription
+    note: in part (b) the printed exam PDF has non-bold italic $Ue_x$, normalised to $U\mathbf e_x$ in
+    question.tex; mathematically identical.)'
+  suggested_fix: null
+- id: IB/2016/P2/q7C
+  stratum: tripos
+  verdict: agree
+  transcription: ok
+  rework_file: rework/IB_2016_P2_q7C.md
+  check_script: rework/IB_2016_P2_q7C_check.py
+  check_exitcode: 0
+  hashes:
+    question.tex: e9e002539ec76e4932710fa963b08cd4f94a491844a75d28c92edbf38d50584e
+    solution.tex: f7b85fecf8e8d54a16d93d1e3401057fc797cb0cb34b4963a5914ecda0c1819a
+    rework.md: 67ac39d3f22ec6116aa00df239eb14458ff4f0551c0f34d33eeecadb119b0248
+    rework_check.py: b49cf2a2c0b05500227e3c57c76a7d81c9de2c04f54650c555b84de27a12688b
+  details: 'Concise, clear, and completely accurate Section I solution matching the independent rework
+    in every equation and sign. Correctly handles the pressure-gradient sign convention $\nabla p = -G\mathbf{e}_x$
+    ($\partial_x p = -G$), giving $0 = G + \mu u''''$ with no-slip conditions $u(0)=0, u(h)=U$; integrates
+    to $u(y) = Uy/h + Gy(h-y)/(2\mu)$; computes bottom shear stress on the lower plate $\mu u''(0) = \mu
+    U/h + Gh/2$, setting it to zero to find $U = -Gh^2/(2\mu)$; obtains $u(y) = -Gy^2/(2\mu)$ and signed
+    volume flow rate per unit width $Q = -Gh^3/(6\mu)$ (equivalently $Uh/3$, flowing towards negative
+    $x$ when $G>0$). All formulas verified numerically for both $G>0$ and $G<0$. (Non-substantive transcription
+    note: in the preamble the printed exam PDF has non-bold italic $Ue_x$, normalised to $U\mathbf{e}_x$
+    in question.tex; mathematically identical.)'
+  suggested_fix: null
+- id: IB/2006/P1/q17A
+  stratum: tripos
+  verdict: agree
+  transcription: ok
+  rework_file: rework/IB_2006_P1_q17A.md
+  check_script: rework/IB_2006_P1_q17A_check.py
+  check_exitcode: 0
+  hashes:
+    question.tex: d4c4d22df894de3c99b7fd0833c22759d93c07cd503588d9d99ec2dfc474bba2
+    solution.tex: 966a214e0149ba35c76af91bce257bc1d376e84c40be1b1826176b51ac73cd9b
+    rework.md: 395565b6231cf4df5d9cbe9c3730db82823b4bf00eb8ac2281a0df581190b98e
+    rework_check.py: 6cb85433086c8fa02ff4a8ef472b1f132ed54d42ac872a440e87c2ef01c504ea
+  details: 'Every mathematical and physical result matches the independent rework exactly and is numerically
+    verified: explicitly fixes the volume-flux source convention ($m$), writes the PDE $\nabla^2\phi=0$
+    away from the source, wall impermeability $\partial_z\phi=0$ at $z=0$, source singularity $\phi\sim
+    -m/(4\pi|\mathbf{x}-\mathbf{x}_s|)$, image-source potential $\phi = -(m/4\pi)(|\mathbf{x}-\mathbf{x}_s|^{-1}+|\mathbf{x}-\bar{\mathbf{x}}_s|^{-1})$,
+    valid evenness justification for $\partial_z\phi|_{z=0}=0$, wall tangential speed $ms/[2\pi(s^2+a^2)^{3/2}]$,
+    wall pressure $p = p_\infty - \rho m^2 s^2/[8\pi^2(s^2+a^2)^3]$, hydrodynamic force magnitude $\rho
+    m^2/(16\pi a^2)$, and attraction towards the source. Marked `borderline: true` near the `agree`/`minor`
+    boundary because for a Section II question the 5-line solution is heavily compressed: it states the
+    far-field condition informally as "decay at infinity" rather than $\nabla\phi\to\mathbf{0}$ as $|\mathbf{x}|\to\infty$
+    (and omits checking that $\bar{\mathbf{x}}_s$ lies outside $z\ge 0$), omits the differentiation giving
+    $u_s$, does not explicitly write out Bernoulli''s equation $p+\tfrac{1}{2}\rho|\mathbf{u}|^2=p_\infty$
+    or define $p_\infty$ before using it, and quotes the definite integral $\int_0^\infty s^3/(s^2+a^2)^3\,ds=1/(4a^2)$
+    without showing the substitution $u = s^2+a^2$.'
+  suggested_fix: null
+- id: IB/2001/P1/q6G
+  stratum: tripos
+  verdict: agree
+  transcription: ok
+  rework_file: rework/IB_2001_P1_q6G.md
+  check_script: rework/IB_2001_P1_q6G_check.py
+  check_exitcode: 0
+  hashes:
+    question.tex: 436e01b00a824da1e48c69e763b96eab18320f6f6161f102557a6890d960c04d
+    solution.tex: 532964f61365408ca931e3ba17ed48949cea17f4c5c693669102178c6c1f8c7a
+    rework.md: 31361ec6738e913346e979b43ca88c33fe36648ec0c5495bbb900d3f34e2400a
+    rework_check.py: 661ca9fc79409b179be889f7f51ba3f8d3befe3cdd92ab782c8122f2a484e6a2
+  details: 'All three physical results match the frozen rework exactly: hydrostatic pressure p = p_surface
+    + rho g z (with z positive downwards and uniform density), upward buoyancy force -rho V g (magnitude
+    rho g V) on a fully submerged body of volume V, and iceberg total volume V = rho_w V_I / (rho_w -
+    rho_I) with rho_I < rho_w (air buoyancy neglected). The vector divergence-theorem derivation of the
+    buoyancy force defines n outward from the body, explicitly notes extending the hydrostatic pressure
+    into the displaced volume, and has every sign correct.'
+  suggested_fix: null
+- id: IB/2017/P1/q5D
+  stratum: tripos
+  verdict: agree
+  transcription: ok
+  rework_file: rework/IB_2017_P1_q5D.md
+  check_script: rework/IB_2017_P1_q5D_check.py
+  check_exitcode: 0
+  hashes:
+    question.tex: b9998b10de057fd09c5e170788036d49e8acc07c6d62cfcc05a48f584f365510
+    solution.tex: 01f20702e5633d72f453dd389de2cb15ea74fe3dc84ba5943860470c37fd546f
+    rework.md: 181140d7d66cc10482fd9277ebfba1c6b516a872314ac90001b49fc10418b2d4
+    rework_check.py: ea027b15d3df2afcd13b19e3485a0d991367c27fc06fd5d3c4c0cb7abf7b8b35
+  details: All classifications, potentials, streamfunction, streamline geometry, flow directions, and
+    the embedded figure match the frozen rework identically. Flow (i) has div u = 4y != 0 and omega_z
+    = 0 (not incompressible, irrotational), velocity potential phi = x^2 y + y^3/3 + C, and no streamfunction.
+    Flow (ii) has div u = 0 and omega_z = 0 (incompressible and irrotational), phi = -2xy + C_1, psi =
+    x^2 - y^2 + C_2 (under u = psi_y, v = -psi_x), and hyperbolic streamlines with asymptotes y = +-x,
+    stagnation point at the origin, inflow along y = x, and outflow along y = -x. Visual inspection of
+    tripos/IB/2017/P1/q5D/figures/streamlines.png confirms that the axes, hyperbolae, brown diagonal asymptotes,
+    and every directional arrow in all four sectors and along both rays of y = x and y = -x accurately
+    represent u = (-2y, -2x).
+  suggested_fix: null
+- id: IB/2005/P1/q5E
+  stratum: tripos
+  verdict: agree
+  transcription: ok
+  rework_file: rework/IB_2005_P1_q5E.md
+  check_script: rework/IB_2005_P1_q5E_check.py
+  check_exitcode: 0
+  hashes:
+    question.tex: aaa5d5202adfaf84e3924c3513685ca380c98ce2360314a71df9f2591b962b3a
+    solution.tex: 4c8609c2a42baacbae2a65f009fe869cbdd391755cdc11810490e13d857e95df
+    rework.md: 9024a6ac88ca3dd28e93f264eb71373227a13b736f5f5a184e8b60c50f88271f
+    rework_check.py: 6073ab169194d1a0582480373edacff53df31eeed03361e5542b77a1c8613e33
+  details: 'Every mathematical statement, sign, and result matches the frozen rework exactly: incompressibility
+    u_x + v_y = 0 makes -v dx + u dy locally exact (globally on a simply connected domain) so d psi =
+    -v dx + u dy at fixed t gives u = psi_y, v = -psi_x; u . grad psi = 0 gives streamlines as level curves
+    of psi; psi(x,y,t) = y(x + sin t) + f(t); streamlines at t = pi/2 are y(x + 1) = C; particle path
+    is y(t) = e^(-t), x(t) = (x_0 + 1/2)e^t - (sin t + cos t)/2; and the unique initial value giving a
+    bounded path as t -> infinity is x_0 = -1/2. Marked borderline near agree/minor because the explicitly
+    asked "Show that the streamlines are given by psi = const" is compressed to a single clause ("Then
+    u . grad psi = 0, so the regular level curves are streamlines") without expanding u psi_x + v psi_y
+    = psi_y psi_x - psi_x psi_y = 0 or defining streamlines via dx/ds = u, dy/ds = v, and part (b) omits
+    writing the pathline ODEs explicitly and skips evaluating the integral of e^(-t) sin t. Since the
+    geometric argument via u . grad psi = 0 is valid and the integral is routine IA calculus, this sits
+    just on the agree side of the boundary.'
+  suggested_fix: null
+- id: IB/2010/P2/q7B
+  stratum: tripos
+  verdict: agree
+  transcription: ok
+  rework_file: rework/IB_2010_P2_q7B.md
+  check_script: rework/IB_2010_P2_q7B_check.py
+  check_exitcode: 0
+  hashes:
+    question.tex: e2e31e6df20dfb4a846669e94dbb4e16f081e6be202c0aee98252309991b99fd
+    solution.tex: a7cf4e471ab63834997daf461d38c481188cf2d6777a2891e482d42f87beb0b6
+    rework.md: a98cd4e06ef8d49dd51c47db07686ba77be2dade2a6c0eccc4220ae598ece236
+    rework_check.py: 4fe2126b77d396cdbd39cfc1cb46a9f6d76546d1f760d016b440109cdc404c3c
+  details: All equations, signs, symmetry arguments, and the final angular velocity match the frozen rework
+    identically. The line vortex velocity field kappa e_z x (r - r_0) / (2 pi |r - r_0|^2) has the correct
+    right-handed sign and circulation kappa; each other vortex at a(cos theta, sin theta) induces the
+    exact tangential velocity kappa / (4 pi a) at (a, 0); radial components cancel in pairs under theta
+    -> -theta (with zero radial contribution from a diametrically opposite vortex when N is even); rotational
+    symmetry gives identical tangential velocity (N - 1) kappa / (4 pi a) at every vertex, preserving
+    the circular arrangement in rigid rotation at constant angular velocity (N - 1) kappa / (4 pi a^2).
+  suggested_fix: null
+- id: IB/2011/P1/q5B
+  stratum: tripos
+  verdict: agree
+  transcription: ok
+  rework_file: rework/IB_2011_P1_q5B.md
+  check_script: rework/IB_2011_P1_q5B_check.py
+  check_exitcode: 0
+  hashes:
+    question.tex: bda7ea9ee676f82721af9c6956c98b80c8c9d719e13bec9c63d27757936d9590
+    solution.tex: 48fc728444b90f7f627b41d27c3042f845aceb7ca16df9361f98840c71f4d1f1
+    rework.md: f719afe00f50e024631fc4e526d344059e66a17f75d174c108094b05fca870b7
+    rework_check.py: 4c703aea2e6311dfe5990d301b2f6c4124208c09fe5832f0992430e4e0cd4085
+  details: All four parts (i)-(iv) match the frozen rework accurately. In (i), dimensional analysis in
+    the H -> infinity limit correctly identifies g and L as the only remaining dimensional parameters,
+    giving [g/L] = T^(-2) and omega^2 = gamma g / L for a positive dimensionless factor gamma. In (ii),
+    impermeability of the vertical walls at x = 0, pi L and y = 0, pi L imposes Neumann conditions satisfied
+    by cos(mx/L) and cos(ny/L), whereas non-constant sine modes fail at zero. In (iii), Laplace's equation
+    nabla^2 phi = 0 yields gamma^2 = m^2 + n^2 and decay as z -> -infinity selects gamma = +sqrt(m^2 +
+    n^2) with (m, n) != (0, 0). In (iv), cosine evenness and inequivalence of swapped unequal indices
+    are explained clearly, and all seven valid values gamma^2 in {1, 2, 4, 5, 8, 9, 10}, their ordered
+    non-negative pairs (m, n), and their respective multiplicities 2, 1, 2, 2, 1, 2, 2 are completely
+    verified.
+  suggested_fix: null
+- id: IB/2003/P4/q16C
+  stratum: tripos
+  verdict: minor
+  transcription: ok
+  rework_file: rework/IB_2003_P4_q16C.md
+  check_script: rework/IB_2003_P4_q16C_check.py
+  check_exitcode: 0
+  hashes:
+    question.tex: db6771bf379b8c9ca3db4ce73900ff4eb6feda6e70f818336001a5365ac6002f
+    solution.tex: d202879a774acab30367b2ed466fb5f629e1a7857b6dab2e0610fe8abcfaebe1
+    rework.md: be5b6ef16692d942c3ba7d46ffb42a41354c3192d0e41a078441402b3153d9ae
+    rework_check.py: d00975c1fc5e9d5dc9ccaf6a043ac79d26536135a8877562a89540ab29b5e818
+  details: 'Exact quoted step in solution.tex: ''The flux toward the opening across any vertical section,
+    taken with normal pointing to positive $x$, is $-m$, giving the top value $-m$. That wall joins the
+    left wall away from the opening so both have value $-m$. At infinity the uniform velocity is $(-m,0)$
+    since the channel has width one, giving $\psi\to-my$. Set $h=\psi+my$. Its top and bottom traces are
+    zero and it decays downstream. Separation gives decaying modes $e^{-n\pi x}\sin(n\pi y)$, $n\ge1$.
+    Its inlet trace for $0<y<1$ is $-m(1-y)$, whose sine coefficients are $-2m\int_0^1(1-y)\sin(n\pi y)dy=-2m/(n\pi)$.
+    Consequently \[ \psi=-my-\frac{2m}{\pi}\sum_{n=1}^{\infty}\frac{e^{-n\pi x}}n\sin(n\pi y). \] The
+    inlet trace follows from sine convergence in the open interval, with incompatible corner limits allowed
+    at the opening. The plus sign printed in the question would give $m-2my$ at the inlet, contradicting
+    the prescribed constant.''. All mathematical formulas, boundary values, signs, and the identification
+    of the 2003 Tripos exam paper''s printed "+" sign erratum match the frozen rework exactly: the true
+    unique bounded solution to the channel boundary-value problem has a minus sign before the series,
+    psi = -my - (2m/pi) sum_{n=1}^infty (1/n) sin(n pi y) e^(-n pi x), whereas the printed "+" sign gives
+    psi(0+, y) = m - 2my != -m on the rigid wall x = 0. However, the solution has three clear defects
+    that a Cambridge IB supervisor would mark down in this 20-mark Section II question: (1) It reverses
+    the physical flow terminology throughout the second half: fluid enters from x -> +infinity with velocity
+    (-m, 0) and is withdrawn at the sink/outlet at the origin, yet the solution calls x -> +infinity "downstream"
+    ("decays downstream") and repeatedly calls the impermeable left end-wall x = 0, 0 < y < 1 "the inlet"
+    (three times). (2) The sentence "The flux toward the opening across any vertical section, taken with
+    normal pointing to positive x, is -m" is self-contradictory in sign phrasing: the flux toward the
+    opening (in the -x direction) is +m, while the flux with normal pointing in the +x direction (away
+    from the opening) is -m. (3) For the explicitly requested "Solve the boundary-value problem above
+    using separation of variables", it omits the entire separation-of-variables derivation (never setting
+    h = X(x)Y(y), never ruling out lambda <= 0 from Y(0) = Y(1) = 0, and never discarding e^(+n pi x)
+    as x -> infinity), omits the integration by parts evaluating int_0^1 (1 - y) sin(n pi y) dy = 1/(n
+    pi) (the exact step that settles the sign against the printed exam erratum), and asserts without justification
+    that the printed "+" sign gives m - 2my at x = 0.'
+  suggested_fix: |-
+    A fluid flow with velocity field $\mathbf{u}$ is \emph{irrotational} if its vorticity vanishes identically, $\boldsymbol{\omega} = \nabla \times \mathbf{u} = \mathbf{0}$. It is \emph{incompressible} if the density $\rho$ of every material fluid element remains constant following the motion, $D\rho/Dt = \partial\rho/\partial t + \mathbf{u}\cdot\nabla\rho = 0$; by the continuity equation $D\rho/Dt + \rho\,\nabla\cdot\mathbf{u} = 0$, this is equivalent (for $\rho > 0$) to $\nabla\cdot\mathbf{u} = 0$.
+
+    Let $C$ be any piecewise-smooth curve from $\mathbf{x}_1$ to $\mathbf{x}_2$ parametrised by arc length $l$ as $\mathbf{x}(l) = (x(l), y(l))$, with unit tangent $\mathbf{t} = (dx/dl, dy/dl)$. Choosing the unit normal pointing to the right of $\mathbf{t}$, namely $\mathbf{n} = \mathbf{t} \times \mathbf{e}_z = (dy/dl, -dx/dl)$, we substitute $\mathbf{u} = (\partial\psi/\partial y, -\partial\psi/\partial x)$ to obtain
+    \[
+    \int_{\mathbf{x}_1}^{\mathbf{x}_2} \mathbf{u}\cdot\mathbf{n}\,dl
+    = \int_{\mathbf{x}_1}^{\mathbf{x}_2} \left(\frac{\partial\psi}{\partial y}\frac{dy}{dl} + \frac{\partial\psi}{\partial x}\frac{dx}{dl}\right) dl
+    = \int_{\mathbf{x}_1}^{\mathbf{x}_2} \frac{d\psi}{dl}\,dl
+    = \psi(\mathbf{x}_2) - \psi(\mathbf{x}_1).
+    \]
+    The integral gives the volume flux per unit depth crossing $C$ in the direction of $\mathbf{n}$ (and for uniform density $\rho$, multiplying by $\rho$ gives the mass flux). Because the value depends only on the endpoints, the flux is path-independent across any region in which $\psi$ is smooth and single-valued (free of sources and sinks). Equivalently, around any closed anticlockwise contour $\partial\Omega$ enclosing no sources or sinks (for which the right-hand normal $\mathbf{n}$ is the outward normal), $\oint_{\partial\Omega} \mathbf{u}\cdot\mathbf{n}\,dl = 0$: the net volume and mass flux leaving $\Omega$ vanishes, expressing mass conservation ($\nabla\cdot\mathbf{u} = 0$ by the two-dimensional divergence theorem).
+
+    In the semi-infinite channel $x > 0$, $0 < y < 1$, irrotationality requires the out-of-plane vorticity to vanish:
+    \[
+    0 = \omega_z = \frac{\partial v}{\partial x} - \frac{\partial u}{\partial y}
+    = -\frac{\partial^2\psi}{\partial x^2} - \frac{\partial^2\psi}{\partial y^2},
+    \]
+    so $\psi$ satisfies Laplace's equation,
+    \[
+    \frac{\partial^2\psi}{\partial x^2} + \frac{\partial^2\psi}{\partial y^2} = 0.
+    \]
+    On every rigid impermeable wall $\mathbf{u}\cdot\mathbf{n} = 0$, so by the flux identity $\psi$ is constant along each connected wall segment. Since $\psi$ is defined up to an additive constant, we choose $\psi = 0$ on the bottom wall $y = 0$, $x > 0$. Fluid is withdrawn through the small opening at the origin with volume flux $m$ per unit depth, so by mass conservation the leftward volume flux across any vertical section $x = X > 0$ is $m$. Traversing the section vertically upwards from $(X, 0)$ to $(X, 1)$ gives right-hand normal $\mathbf{n} = \mathbf{e}_x$ (pointing in the positive $x$-direction, away from the sink), so the flux in the $+\mathbf{e}_x$ direction is $-m$:
+    \[
+    \psi(X, 1) - \psi(X, 0) = \int_0^1 \mathbf{u}\cdot\mathbf{e}_x\,dy = -m.
+    \]
+    Since $\psi(X, 0) = 0$, we have $\psi = -m$ on the top wall $y = 1$, $x > 0$. Because the top wall meets the left end-wall $x = 0$, $0 < y < 1$ continuously at the closed corner $(0, 1)$ away from the opening at the origin, $\psi = -m$ on $x = 0$, $0 < y < 1$ as well. As $x \to \infty$, the flow tends to a uniform velocity $(U_\infty, V_\infty)$. Impermeability on $y = 0, 1$ forces $V_\infty = 0$, and the cross-sectional flux $\int_0^1 U_\infty\,dy = -m$ over unit width gives $U_\infty = -m$. Thus $\partial\psi/\partial y \to -m$ and $-\partial\psi/\partial x \to 0$ as $x \to \infty$; integrating in $y$ and matching $\psi = 0$ on $y = 0$ (and $\psi = -m$ on $y = 1$) yields $\psi \to -my$ as $x \to \infty$.
+
+    To solve the boundary-value problem by separation of variables, define $h(x,y) = \psi(x,y) + my$. Since $\nabla^2(my) = 0$, $h$ satisfies Laplace's equation in $x > 0$, $0 < y < 1$ with homogeneous conditions
+    \[
+    h(x,0) = 0 \quad (x > 0), \qquad
+    h(x,1) = 0 \quad (x > 0), \qquad
+    h(x,y) \to 0 \quad (x \to \infty),
+    \]
+    and end-wall condition
+    \[
+    h(0,y) = -m + my = -m(1 - y) \quad (0 < y < 1).
+    \]
+    Seeking separated solutions $h(x,y) = X(x)Y(y)$ gives
+    \[
+    \frac{X''(x)}{X(x)} = -\frac{Y''(y)}{Y(y)} = \lambda
+    \]
+    for a constant $\lambda$, with $Y(0) = Y(1) = 0$. If $\lambda = -\mu^2 < 0$ ($\mu > 0$), then $Y(y) = A\cosh(\mu y) + B\sinh(\mu y)$ and $Y(0) = Y(1) = 0$ force $A = B = 0$; if $\lambda = 0$, then $Y(y) = A + By$ similarly gives $A = B = 0$. Hence we require $\lambda = k^2 > 0$ ($k > 0$), so $Y(y) = A\cos(ky) + B\sin(ky)$; then $Y(0) = 0$ gives $A = 0$ and $Y(1) = B\sin k = 0$ yields $k = n\pi$ ($n = 1, 2, 3, \dots$) with $Y_n(y) = \sin(n\pi y)$. For each $n \ge 1$, $X_n'' - (n\pi)^2 X_n = 0$ gives $X_n(x) = C_n e^{-n\pi x} + D_n e^{n\pi x}$, and the upstream condition $h(x,y) \to 0$ as $x \to \infty$ forces $D_n = 0$. Superposing all modes gives
+    \[
+    h(x,y) = \sum_{n=1}^{\infty} C_n \sin(n\pi y)\,e^{-n\pi x}.
+    \]
+
+    Imposing $h(0,y) = -m(1 - y)$ for $0 < y < 1$ and using the orthogonality relation $\int_0^1 \sin(n\pi y)\sin(k\pi y)\,dy = \frac{1}{2}\delta_{nk}$, we obtain
+    \[
+    C_n = -2m \int_0^1 (1 - y)\sin(n\pi y)\,dy.
+    \]
+    Integrating by parts,
+    \[
+    \begin{aligned}
+    \int_0^1 (1 - y)\sin(n\pi y)\,dy
+    &= \left[-(1 - y)\frac{\cos(n\pi y)}{n\pi}\right]_0^1 - \int_0^1 \frac{\cos(n\pi y)}{n\pi}\,dy \\
+    &= \frac{1}{n\pi} - \left[\frac{\sin(n\pi y)}{(n\pi)^2}\right]_0^1
+    = \frac{1}{n\pi}.
+    \end{aligned}
+    \]
+    Therefore $C_n = -2m/(n\pi)$, and the unique bounded solution to the boundary-value problem is
+    \[
+    \psi(x,y) = -my - \frac{2m}{\pi}\sum_{n=1}^{\infty} \frac{1}{n}\sin(n\pi y)\,e^{-n\pi x}.
+    \]
+    Note that the $+$ sign before the series in the printed question is an erratum in the original examination paper. Using the Fourier sine series $\sum_{n=1}^{\infty} \frac{\sin(n\pi y)}{n} = \frac{\pi}{2}(1 - y)$ for $0 < y < 1$, the minus sign above gives $\psi(0^+, y) = -my - m(1 - y) = -m$ on $x = 0$, $0 < y < 1$ (with the jump at the origin reflecting the sink), whereas the printed $+$ sign gives $\psi(0^+, y) = -my + m(1 - y) = m(1 - 2y) \neq -m$ (for instance $0$ at $y = \frac{1}{2}$) and non-zero normal velocity $u = \partial\psi/\partial y = -2m \neq 0$ across the impermeable wall $x = 0$.
+style_observations:
+  methods_outside_ib_schedule:
+  - id: IB/2003/P4/q16C
+    severity: low
+    observation: Uses Part II/III PDE terminology ('top and bottom traces', 'inlet trace', 'sine-mode
+      uniqueness') rather than standard IB boundary-value language.
+  - id: IB/2025/P3/q16D
+    severity: low
+    observation: Cites Kelvin's circulation theorem (dropped from the 2025-26 IB Fluid Dynamics schedule)
+      first to justify irrotationality from rest, though it immediately provides the in-schedule alternative
+      '(or the two-dimensional vorticity equation)'.
+  - id: historical-ib-topics
+    severity: info
+    observation: Six sampled historical Tripos questions (IB/2001/P3/q8G, IB/2002/P4/q16C, IB/2007/P3/q18D,
+      IB/2007/P4/q18D, IB/2008/P1/q17B, IB/2010/P2/q7B) test classic 2001-2010 IB Fluid Dynamics topics
+      no longer listed explicitly in the 2025-26 schedule (Kelvin's circulation theorem, 2D point/line
+      vortex dynamics and images, Kelvin-Helmholtz shear instability). These are prompted directly by
+      the questions; none of the stored solutions introduce off-schedule Part II methods such as complex
+      potentials.
+  skipped_supervisor_steps:
+  - id: IB/2026/P4/q16A
+    observation: Part (b) asserts the two vertical curl identities z_hat . curl(u . grad u) = u . grad
+      zeta + zeta div u and z_hat . curl(f z_hat x u) = f div u without showing the 2-line proof; (a)
+      states the continuity control-volume balance only in prose; (c)(i) omits explicit product-rule intermediate
+      lines.
+  - id: IB/2007/P2/q8D
+    observation: Compresses 'Derive the linearised form of the above boundary conditions' without displaying
+      F(t) = p_atm/rho + U^2/2, the expansion of |grad(Ux + varphi)|^2 / 2, or the Taylor transfer from
+      y = eta to y = 0.
+  - id: IB/2015/P3/q18B
+    observation: Compresses the explicitly requested dimensional verification in (ii) to a single summary
+      sentence without writing out [omega^2] = [gK] = T^{-2} or checking that kx, omega t, Kz are dimensionless.
+  - id: IB/2004/P1/q20C
+    observation: Compresses the 'show that' linearisation step to a single sentence without writing out
+      the Taylor expansion around y = 0 or the linearised domain -h < y < 0, and loosely calls both phi_x
+      eta_x and (phi_x^2 + phi_y^2)/2 'the velocity products'; skips f'' - k^2 f = 0.
+  - id: IB/2006/P1/q17A
+    observation: 'Heavily compressed 6-line Section II answer: states far-field rest informally as ''decay
+      at infinity'', omits verifying bar{x}_s lies outside z >= 0, omits differentiating phi|_{z=0} to
+      obtain u_s, omits displaying Bernoulli p + rho|u|^2/2 = p_infty before using p_infty, and quotes
+      int_0^infty s^3/(s^2+a^2)^3 ds = 1/(4a^2) without showing u = s^2 + a^2.'
+  - id: IB/2005/P1/q5E
+    observation: Compresses 'Show that the streamlines are given by psi = const' to 'Then u . grad psi
+      = 0, so the regular level curves are streamlines' without expanding u psi_x + v psi_y = 0 or writing
+      dx/ds = u, dy/ds = v; part (b) omits writing the pathline ODEs explicitly and skips evaluating int_0^t
+      e^{-s} sin s ds.
+  - id: IB/2010/P2/q7B
+    observation: Omits displaying r - r_0 = a(1 - cos theta, -sin theta), |r - r_0|^2 = 2a^2(1 - cos theta),
+      and the radial component kappa sin theta / (4 pi a (1 - cos theta)) before stating cancellation.
+  - id: IB/2007/P4/q18D
+    observation: Omits writing out the wall-normal velocity cancellation in coordinates, substituting
+      separation 2b explicitly, naming Liouville's theorem in the even-reflection uniqueness step, and
+      expanding the three image terms individually before writing x_dot, y_dot.
+  - id: IB/2013/P4/q18A
+    observation: Does not briefly note why the instantaneous steady-speed potential and kinetic energy
+      kMU^2/4 remain valid while U(t) varies during free fall.
+  - id: IB/2001/P1/q6G
+    observation: Jumps from static Euler to dp/dz = rho g without first writing grad p = rho g to show
+      horizontal constancy of p, and applies Archimedes' principle to the floating iceberg without noting
+      cancellation of surface pressure across the waterline.
+  notation_and_style_drift:
+  - category: Missing or partial subpart labels (STYLE.md §2)
+    ids:
+    - IB/2008/P1/q17B
+    - IB/2017/P1/q17D
+    - IB/2015/P3/q18B
+    - IB/2023/P1/q16C
+    - IB/2005/P1/q5E
+    - IB/2011/P1/q5B
+    observation: Multi-part questions with explicit (a)-(d) or (i)-(iv) labels are answered in unlabelled
+      prose paragraphs (IB/2023/P1/q16C retains (a)/(b) but omits the nested (i)-(ii) and (i)-(iv) sub-labels;
+      IB/2017/P1/q5D places 'In (i)' mid-paragraph rather than opening under label headings).
+  - category: American spelling and unhyphenated prefixes (STYLE.md §1 specifies British English)
+    ids:
+    - IB/2001/P3/q8G
+    - IB/2025/P3/q16D
+    - IB/2015/P3/q18B
+    - IB/2011/P1/q5B
+    - IB/2003/P4/q16C
+    - IB/2008/P1/q17B
+    - IB/2007/P2/q8D
+    - IB/2026/P4/q16A
+    - IB/2016/P3/q18C
+    - IB/2023/P3/q7C
+    observation: 'American spellings appear in 5 units: ''counterclockwise'' (2001/P3/q8G), ''toward''
+      instead of ''towards'' (2025/P3/q16D, 2011/P1/q5B, 2003/P4/q16C), and ''linearized''/''Linearizing''
+      (2015/P3/q18B, echoing the printed prompt). Unhyphenated prefixes (''nonzero'', ''nontrivial'',
+      ''nonconstant'', ''nonnegative'') appear in 8 units (2008/P1/q17B, 2007/P2/q8D, 2026/P4/q16A, 2025/P3/q16D,
+      2015/P3/q18B, 2016/P3/q18C, 2023/P3/q7C, 2011/P1/q5B).'
+  - category: Symbol drift, clipped locators, and terminology imprecision (STYLE.md §1, §5)
+    ids:
+    - IB/2002/P4/q16C
+    - IB/2017/P1/q17D
+    - IB/2010/P2/q7B
+    - IB/2015/P3/q18B
+    - IB/2003/P4/q16C
+    - IB/2008/P1/q17B
+    - IB/2016/P3/q18C
+    - IB/2004/P1/q20C
+    - IB/2023/P3/q7C
+    - IB/2001/P1/q6G
+    - IB/2021/P2/q5A
+    - IB/2005/P2/q8E
+    observation: 2002/P4/q16C drops all vector bolding and reuses parameter a in J(a,b)=(-b,a); 2017/P1/q17D
+      uses undefined shorthand D in figure titles and leaves final answers in terms of D; 2002/P4/q16C
+      and 2010/P2/q7B call signed angular or tangential velocities 'speed'; 2015/P3/q18B and 2003/P4/q16C
+      use \Delta rather than \nabla^2 or explicit partials; 2008/P1/q17B, 2016/P3/q18C, 2004/P1/q20C,
+      and 2023/P3/q7C use clipped locators ('at zero', 'at h_1', 'at -h', 'at a'); 2001/P1/q6G overloads
+      V and 2021/P2/q5A overloads A(z)/A(t); 2005/P2/q8E appends an unsolicited kinematic counterexample
+      paragraph to a Section I answer.
+  - category: Exam-paper erratum and non-substantive question.tex typographic normalisations (transcription
+      ok)
+    ids:
+    - IB/2003/P4/q16C
+    - IB/2023/P1/q16C
+    - IB/2016/P2/q7C
+    observation: IB/2003/P4/q16C faithfully transcribes a genuine erratum in the printed 2003 Tripos exam
+      paper ('+' instead of '-' before the Fourier sine series, which would give psi(0+,y) = m(1-2y) !=
+      -m on the rigid wall x=0); both our blind rework and stored solution.tex independently identify
+      the correct '-' sign. In IB/2023/P1/q16C (part (b)) and IB/2016/P2/q7C (preamble), the printed PDF
+      has non-bold italic Ue_x, normalised to U\mathbf{e}_x in question.tex (mathematically identical).
