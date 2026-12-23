@@ -1,0 +1,11 @@
+id: IB/2017/P4/q10F
+kind: requested_step_missing
+request: |
+  If $X$ has a basis $e_1,\ldots,e_n$, define the dual basis, and prove that it is indeed a basis of $X^*$.
+problem: |
+  The solution writes: "For a basis $e_1,\ldots,e_n$, let $e^i$ send $\sum_j a_j e_j$ to $a_i$. These linear forms satisfy $e^i(e_j)=\delta_{ij}$."
+  The right functionals are constructed, but no sentence says that $e^1,\ldots,e^n$ is the dual basis. The term first appears two paragraphs later, undefined ("take its dual basis $F_1,\ldots,F_n$"). The definition asked for is not stated.
+suggested_fix: |
+  For a basis $e_1,\ldots,e_n$ of $X$, the dual basis is the list $e^1,\ldots,e^n$ in $X^*$, where $e^i:X\to\mathbb R$ is the linear map $e^i\bigl(\sum_j a_je_j\bigr)=a_i$. Equivalently, $e^i$ is the unique linear map with $e^i(e_j)=\delta_{ij}$ for all $j$.
+check_note: |
+  Each $e^i$ is well defined and linear because coordinates in a basis are unique and linear, and a linear map is determined by its values on a basis, so the two descriptions agree. The following sentences (independence and spanning) use only $e^i(e_j)=\delta_{ij}$ and are unchanged; so is the later use $F_i(\phi_j)=\delta_{ij}$. The fix renders with tex_subset.

@@ -1,0 +1,19 @@
+id: IB/2005/P3/q13B
+kind: justification_gap
+request: |
+  By means of the Chain Rule or otherwise, show that Df|_x(x)=cf(x) for all x in U.
+problem: |
+  "For fixed $x\in U$ differentiate $f(\lambda x)=\lambda^cf(x)$ at $\lambda=1$ along the ray. The chain rule yields $Df|_x(x)=cf(x)$."
+  This part of the question is a single calculation, and neither derivative is written: the chain rule result
+  d/dlambda f(lambda x)=Df|_{lambda x}(x) and the derivative c lambda^{c-1}f(x) of the right-hand side are both missing.
+  The second sentence only restates the result to be shown.
+suggested_fix: |
+  Fix $x\in U$. The map $\lambda\mapsto\lambda x$ from $(0,\infty)$ to $U$ has derivative $x$, so by the chain rule
+  \[
+  \frac{d}{d\lambda}f(\lambda x)=Df|_{\lambda x}(x)\qquad(\lambda>0).
+  \]
+  Since $f(\lambda x)=\lambda^cf(x)$, this derivative also equals $c\lambda^{c-1}f(x)$. Setting $\lambda=1$ gives $Df|_x(x)=cf(x)$.
+check_note: |
+  Derived by hand: f is differentiable at lambda x, which lies in U by hypothesis, and the inner map is linear with derivative x,
+  so the chain rule applies; evaluating both derivatives at lambda=1 gives the claim. The converse that follows in solution.tex
+  was checked and needs no change. The fix renders with tex_subset.

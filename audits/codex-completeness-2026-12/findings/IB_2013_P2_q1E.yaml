@@ -1,0 +1,15 @@
+id: IB/2013/P2/q1E
+kind: justification_gap
+request: |
+  If $A=I_n$ is the $n\times n$ identity matrix, show that any element of $U_A$ is diagonalizable.
+problem: |
+  "When $A=I$, $U^*U=I$ and invertibility gives $UU^*=I$ as well. Thus $U$ is a complex normal matrix, so the spectral theorem gives an orthonormal eigenbasis and diagonalizability."
+  The request is precisely the unitary case of the spectral theorem, so quoting the theorem for normal matrices assumes what is to be shown. Missing: an eigenvector exists over C, its orthogonal complement is invariant under U, and induction on dimension.
+suggested_fix: |
+  When $A=I$, $U^*U=I$, so $U$ preserves the standard inner product $\langle x,y\rangle=x^*y$ on $\mathbb C^n$. We show by induction on $\dim V$ that a linear map $U$ preserving the inner product on a finite-dimensional complex inner product space $V$ has an orthonormal basis of eigenvectors. This is trivial if $\dim V=0$. If $\dim V\ge1$, the characteristic polynomial has a root in $\mathbb C$, so there is a unit vector $v$ with $Uv=\lambda v$, and $|\lambda|=\|Uv\|=\|v\|=1$, so $\lambda\ne0$. If $\langle x,v\rangle=0$, then
+  \[
+  \lambda\langle Ux,v\rangle=\langle Ux,Uv\rangle=\langle x,v\rangle=0,
+  \]
+  so $\langle Ux,v\rangle=0$. Hence $U$ maps $v^\perp$ into itself and preserves the inner product there. Since $\dim v^\perp=\dim V-1$, by induction $v^\perp$ has an orthonormal basis of eigenvectors of $U$. Adding $v$ gives one for $V=\langle v\rangle\oplus v^\perp$. Thus every $U\in U_I$ is diagonalizable.
+check_note: |
+  Re-derived by hand: the inner product x^*y is linear in the second argument, so <Ux,Uv> = lambda <Ux,v>, as used; lambda is nonzero because U preserves norms. The restriction to the complement satisfies the same hypothesis, so the induction closes. Only the existence of a complex root of the characteristic polynomial and V = <v> + v^perp are quoted. Rendered with tex_subset.

@@ -1,0 +1,15 @@
+id: IB/2004/P2/q12E
+kind: justification_gap
+request: |
+  By means of an example, show that the subspaces $\langle\mathbf e_1,\ldots,\mathbf e_p\rangle$ and $\langle\mathbf e_{p+1},\ldots,\mathbf e_{p+q}\rangle$ need not be uniquely determined by $Q$.
+problem: |
+  Quoted passage: "For $Q(x,y)=x^2-y^2$, the usual basis and $((5/3,4/3),(4/3,5/3))$ both give this normal form, with different positive and negative lines."
+  The example is correct, but that the second basis gives the normal form is only asserted. The expansion of $Q$ in the new coordinates, which is what makes it an example, is missing.
+suggested_fix: |
+  For the example take $Q(x,y)=x^2-y^2$ on $\mathbb R^2$. The usual basis gives the normal form with $p=q=1$. The vectors $\mathbf f_1=(5/3,4/3)$ and $\mathbf f_2=(4/3,5/3)$ also form a basis, their determinant being $25/9-16/9=1$, and
+  \[
+  Q(s\mathbf f_1+t\mathbf f_2)=\frac{(5s+4t)^2-(4s+5t)^2}{9}=\frac{9s^2-9t^2}{9}=s^2-t^2.
+  \]
+  So this basis gives the same normal form, but $\langle\mathbf f_1\rangle\ne\langle(1,0)\rangle$ and $\langle\mathbf f_2\rangle\ne\langle(0,1)\rangle$. Neither subspace is determined by $Q$.
+check_note: |
+  Expanded by hand: (25-16)s^2 + (40-40)st + (16-25)t^2 = 9s^2 - 9t^2; also confirmed with sympy. The passage loads and renders with tex_subset.

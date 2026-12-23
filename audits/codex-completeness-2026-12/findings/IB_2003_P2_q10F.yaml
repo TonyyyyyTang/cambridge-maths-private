@@ -1,0 +1,11 @@
+id: IB/2003/P2/q10F
+kind: justification_gap
+request: |
+  Show that the function $N(A)=\sup\{\lVert A\mathbf x\rVert:\mathbf x\in\mathbb R^n,\lVert\mathbf x\rVert=1\}$ ... defines a norm on $V$.
+problem: |
+  Quoted passage: "Absolute homogeneity is immediate."
+  This only restates one of the norm axioms that the question asks to be shown. The line ||(cA)x||=|c| ||Ax||, followed by the supremum over unit x, is missing. The result is correct and the other axioms are proved; the gap is small.
+suggested_fix: |
+  For $\lambda\in\mathbb R$ and each unit $x$, $\|(\lambda A)x\|=|\lambda|\|Ax\|$; since $|\lambda|\ge0$, taking the supremum over unit $x$ gives $N(\lambda A)=|\lambda|N(A)$.
+check_note: |
+  Checked by hand: sup(cS)=c sup S for c>=0 and S a nonempty bounded set, including c=0. Finiteness of the supremum is already proved in the preceding sentences. Loads with yaml.safe_load and renders with tex_subset.

@@ -1,0 +1,15 @@
+id: IB/2006/P4/q10E
+kind: justification_gap
+request: |
+  How small can these subspaces be made, and how does $\alpha$ act on them? Justify your answer.
+problem: |
+  "For a nonreal eigenvalue, the real and imaginary parts of its eigenvector span a real invariant plane. They are independent since a complex multiple of a real eigenvector would give a real eigenvalue. There is no real eigenline in that plane, and its restriction has determinant one since the eigenvalue pair is conjugate of unit modulus."
+  Invariance of the plane is the step that bounds the block size by two, and it is only asserted: the real and imaginary parts of the eigenvector equation are not taken. The absence of a real eigenline, which makes the plane minimal, is stated without its reason.
+suggested_fix: |
+  For a nonreal eigenvalue $a+ib$, with $a,b$ real and $b\ne0$, let $x+iy$ be an eigenvector with $x,y\in V$. Taking real and imaginary parts of $\alpha(x+iy)=(a+ib)(x+iy)$ gives
+  \[
+  \alpha x=ax-by,\qquad \alpha y=bx+ay,
+  \]
+  so the span of $x$ and $y$ is invariant. The vectors $x,y$ are independent, since otherwise $x+iy$ would be a complex multiple of a real eigenvector and the eigenvalue would be real. On this plane $\alpha$ has characteristic polynomial $(t-a)^2+b^2$, whose roots $a\pm ib$ are not real. Hence the plane contains no invariant line and cannot be decomposed further. The determinant of the restriction is $a^2+b^2=1$.
+check_note: |
+  Expanded $(a+ib)(x+iy)=(ax-by)+i(bx+ay)$. The matrix of the restriction in the basis $x,y$ has columns $(a,-b)$ and $(b,a)$; sympy gives characteristic polynomial $(t-a)^2+b^2$ and determinant $a^2+b^2$, which is 1 by the unit modulus shown earlier in the solution. The following sentence on the rotation matrix still applies.

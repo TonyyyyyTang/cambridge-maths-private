@@ -1,0 +1,19 @@
+id: IB/2006/P4/q1H
+kind: justification_gap
+request: |
+  Prove that any two finite bases for $V$ have the same number of elements.
+problem: |
+  "Its columns are independent, since any relation translates into a relation among basis vectors. Gaussian elimination gives at most $n$ pivots and hence $m\le n$."
+  The decisive step is missing: nothing says why at most n pivots forces m <= n. One needs that if m > n some column has no pivot, so the homogeneous system has a nonzero solution, contradicting independence of the columns. The translation of a column relation into a relation among the second basis is also asserted without being written out.
+suggested_fix: |
+  Write the bases as $e_1,\ldots,e_n$ and $f_1,\ldots,f_m$, with $f_j=\sum_{i=1}^n a_{ij}e_i$. Suppose $m>n$. The homogeneous system
+  \[
+  \sum_{j=1}^m a_{ij}x_j=0\qquad(1\le i\le n)
+  \]
+  has $n$ equations in $m$ unknowns. Gaussian elimination gives at most $n$ pivots, so some unknown is free. Setting a free unknown equal to $1$, any others to $0$, and solving for the pivot unknowns gives a solution $(x_1,\ldots,x_m)\ne0$. Then
+  \[
+  \sum_{j=1}^m x_jf_j=\sum_{i=1}^n\Bigl(\sum_{j=1}^m a_{ij}x_j\Bigr)e_i=0,
+  \]
+  which contradicts the linear independence of $f_1,\ldots,f_m$. Hence $m\le n$.
+check_note: |
+  Rederived directly: the argument uses only that the e_i span and the f_j are independent, so it may be repeated with the bases interchanged, as the next sentence of the solution does. If n=0 then every f_j=0, so independence forces m=0, consistent with the argument (no equations, all unknowns free). The passage renders with tex_subset.

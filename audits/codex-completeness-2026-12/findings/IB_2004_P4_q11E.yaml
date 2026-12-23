@@ -1,0 +1,15 @@
+id: IB/2004/P4/q11E
+kind: justification_gap
+request: |
+  If $\alpha$ is a positive-definite Hermitian map, prove that there is a unique positive-definite Hermitian map $\beta$ such that $\beta^2=\alpha$.
+problem: |
+  Quoted passage: "Define $\beta$ on each eigenspace of $\alpha$ as multiplication by the positive square root of its eigenvalue. Orthogonal decomposition proves Hermiticity and positivity and its square is $\alpha$."
+  The three properties of $\beta$ are the whole of the existence proof, but they are only asserted. There is no computation of $\langle\beta v,w\rangle$ or $\langle\beta v,v\rangle$, and the orthonormal eigenbasis from (i) is not invoked.
+suggested_fix: |
+  By (i) there is an orthonormal basis $e_1,\ldots,e_n$ with $\alpha e_i=\lambda_ie_i$, where each $\lambda_i>0$. Define $\beta$ linearly by $\beta e_i=\sqrt{\lambda_i}\,e_i$; thus $\beta$ is multiplication by $\sqrt\lambda$ on the $\lambda$-eigenspace of $\alpha$. For $v=\sum_iv_ie_i$ and $w=\sum_iw_ie_i$, since each $\sqrt{\lambda_i}$ is real,
+  \[
+  \langle\beta v,w\rangle=\sum_i\sqrt{\lambda_i}\,v_i\overline{w_i}=\langle v,\beta w\rangle,\qquad \langle\beta v,v\rangle=\sum_i\sqrt{\lambda_i}\,|v_i|^2>0\quad(v\ne0).
+  \]
+  So $\beta$ is Hermitian and positive-definite. Also $\beta^2e_i=\lambda_ie_i=\alpha e_i$ for every $i$, so $\beta^2=\alpha$.
+check_note: |
+  Derived by hand by expanding in the orthonormal basis. The preceding sentence of the solution already gives positive eigenvalues, and the uniqueness argument that follows still applies because the map is multiplication by sqrt(lambda) on each eigenspace. The passage loads and renders with tex_subset.

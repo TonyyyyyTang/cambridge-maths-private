@@ -1,0 +1,19 @@
+id: IB/2008/P3/q13F
+kind: justification_gap
+request: |
+  Prove that if the partial derivatives of $f$ exist in some open disc around $(x_0,y_0)$ and are continuous at $(x_0,y_0)$, then $f$ is differentiable at $(x_0,y_0)$.
+problem: |
+  Quoted passage: "The two evaluation points tend to $p$. Continuity of the partials at $p$ gives error $o(\sqrt{h^2+k^2})$ from $hf_x(p)+kf_y(p)$, proving differentiability."
+  The mean value step is written out, but the estimate that finishes the proof is only asserted. The error is never written down, and the bound using $|h|,|k|\le\sqrt{h^2+k^2}$ is missing.
+suggested_fix: |
+  The two evaluation points tend to $p$ as $(h,k)\to(0,0)$, since $|\xi-x_0|\le|h|$ and $|\eta-y_0|\le|k|$. Hence
+  \[
+  f(x_0+h,y_0+k)-f(p)-hf_x(p)-kf_y(p)=h\alpha+k\beta,
+  \]
+  where $\alpha=f_x(\xi,y_0+k)-f_x(p)$ and $\beta=f_y(x_0,\eta)-f_y(p)$ (take $\alpha=0$ if $h=0$, and $\beta=0$ if $k=0$). Both tend to $0$ by continuity of the partials at $p$. Since $|h|,|k|\le\sqrt{h^2+k^2}$,
+  \[
+  \frac{|h\alpha+k\beta|}{\sqrt{h^2+k^2}}\le|\alpha|+|\beta|\to0,
+  \]
+  so $f$ is differentiable at $p$ with derivative $(h,k)\mapsto hf_x(p)+kf_y(p)$.
+check_note: |
+  Derived by hand: subtracting $hf_x(p)+kf_y(p)$ from the mean value expression already in the solution gives $h\alpha+k\beta$ exactly. The zero-increment conventions agree with the omitted terms. The bound is the triangle inequality. The passage parses with tex_subset.render.

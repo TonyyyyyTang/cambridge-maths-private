@@ -1,0 +1,15 @@
+id: IB/2023/P4/q8F
+kind: justification_gap
+request: |
+  Show that $\phi_\beta$ is a linear isomorphism, and that if $\beta$ is conjugate to $\beta'$ then $\phi_\beta$ is conjugate to $\phi_{\beta'}$.
+problem: |
+  Quoted passage: "If $\beta'=S^{-1}\beta S$, put $F(X)=S^{-1}XS$. Direct substitution gives $\phi_{\beta'}=F\phi_\beta F^{-1}$."
+  The substitution is the whole proof of the requested conjugacy, but it is not carried out. Nor is it said that $F$ is a linear automorphism of $\mathcal L(V,V)$, which the definition of conjugacy requires.
+suggested_fix: |
+  If $\beta'=S^{-1}\beta S$, put $F(X)=S^{-1}XS$. This is $\phi_S$, so by the above it is a linear automorphism of $\mathcal L(V,V)$, with $F^{-1}(X)=SXS^{-1}$. For every $X$,
+  \[
+  F\phi_\beta F^{-1}(X)=S^{-1}\beta^{-1}(SXS^{-1})\beta S=(S^{-1}\beta S)^{-1}X(S^{-1}\beta S)=\phi_{\beta'}(X).
+  \]
+  Hence $\phi_{\beta'}=F\phi_\beta F^{-1}$, so $\phi_\beta$ and $\phi_{\beta'}$ are conjugate.
+check_note: |
+  Expanded by hand: (S^{-1} beta S)^{-1} = S^{-1} beta^{-1} S, so both sides equal S^{-1} beta^{-1} S X S^{-1} beta S. With the solution's definition of conjugate, the conjugating automorphism is F^{-1}. The passage loads and renders with tex_subset.

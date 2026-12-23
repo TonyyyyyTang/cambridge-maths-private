@@ -1,0 +1,20 @@
+id: IB/2006/P1/q9H
+kind: requested_step_missing
+request: |
+  prove that
+  \[
+  r(\theta)+n(\theta)=\dim U.
+  \]
+problem: |
+  Quoted passage: "Extend a basis of the kernel to a basis of $U$. The images of the added vectors span the image and are linearly independent since a combination mapping to zero lies in the kernel. Counting gives rank plus nullity equal to $d=\dim U$."
+  Spanning is asserted without its reason (the kernel basis vectors map to zero). The independence argument stops at "lies in the kernel": it does not say that the combination is then also a combination of the kernel basis, so that independence of the whole basis of U forces every coefficient to be zero. These are the two decisive steps of the bookwork proof. The result is correct.
+suggested_fix: |
+  Let $e_1,\dots,e_n$ be a basis of $\ker\theta$, so $n=n(\theta)$, and extend it to a basis $e_1,\dots,e_d$ of $U$, where $d=\dim U$. We show that $\theta e_{n+1},\dots,\theta e_d$ is a basis of $\operatorname{im}\theta$.
+
+  They span: if $u=\sum_{i=1}^d a_ie_i$, then $\theta u=\sum_{i=n+1}^d a_i\theta e_i$, since $\theta e_i=0$ for $i\leqslant n$.
+
+  They are linearly independent: if $\sum_{i=n+1}^d a_i\theta e_i=0$, then $\sum_{i=n+1}^d a_ie_i\in\ker\theta$, so $\sum_{i=n+1}^d a_ie_i=\sum_{i=1}^n b_ie_i$ for some scalars $b_i$. As $e_1,\dots,e_d$ are linearly independent, every $a_i$ is zero.
+
+  Hence $r(\theta)=d-n(\theta)$, that is, $r(\theta)+n(\theta)=d=\dim U$.
+check_note: |
+  Proof rederived by hand, including the boundary cases n=0 (empty kernel basis, right-hand sum is zero) and n=d (no added vectors, rank zero). The symbol d = dim U is still defined, as the second paragraph of the solution uses it.

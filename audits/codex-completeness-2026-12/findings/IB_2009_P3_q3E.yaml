@@ -1,0 +1,22 @@
+id: IB/2009/P3/q3E
+kind: justification_gap
+request: |
+  What is meant by a \emph{norm} on $\mathbb R^n$? ... Prove that $\lVert\cdot\rVert_1$ and $\lVert\cdot\rVert_2$ are norms.
+problem: |
+  Quoted passage: "A norm $N$ is nonnegative, vanishes precisely at the origin, is absolutely homogeneous, and satisfies $N(x+y)\le N(x)+N(y)$. Positivity, separation of zero and absolute homogeneity follow immediately for each displayed expression."
+  The definition never says that a norm is a real-valued function on R^n, and it only names the homogeneity axiom without writing N(ax)=|a|N(x). In the proof, every axiom other than the triangle inequality is only asserted to "follow immediately", for both norms, although checking the axioms is what is asked. The results are correct and the triangle inequalities that follow are complete; the gap is small.
+suggested_fix: |
+  A norm on $\mathbb R^n$ is a function $N:\mathbb R^n\to\mathbb R$ such that, for all $x,y\in\mathbb R^n$ and $\lambda\in\mathbb R$,
+  \begin{enumerate}
+  \item[(i)] $N(x)\ge0$, with $N(x)=0$ if and only if $x=0$;
+  \item[(ii)] $N(\lambda x)=|\lambda|N(x)$;
+  \item[(iii)] $N(x+y)\le N(x)+N(y)$.
+  \end{enumerate}
+  Both expressions are nonnegative and vanish at $x=0$. Conversely, if $\|x\|_1=0$ or $\|x\|_2=0$, then a sum of the nonnegative terms $|x_i|$ or $|x_i|^2$ is zero, so every $x_i=0$ and $x=0$. This is (i). For (ii),
+  \[
+  \|\lambda x\|_1=\sum_i|\lambda||x_i|=|\lambda|\|x\|_1,\qquad
+  \|\lambda x\|_2=\Bigl(\lambda^2\sum_i|x_i|^2\Bigr)^{1/2}=|\lambda|\|x\|_2.
+  \]
+  It remains to prove (iii).
+check_note: |
+  Each axiom checked by hand from the two displayed definitions, using |ab|=|a||b| and sqrt(a^2)=|a|. The passage leads directly into the existing triangle inequality sentences, which are unchanged. Loads with yaml.safe_load and renders with tex_subset.

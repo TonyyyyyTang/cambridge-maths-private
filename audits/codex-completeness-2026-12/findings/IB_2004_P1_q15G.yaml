@@ -1,0 +1,14 @@
+id: IB/2004/P1/q15G
+kind: justification_gap
+request: |
+  Show that the usual Euclidean norm on $\mathbb R^n$, $||x||=(x_1^2+x_2^2+\ldots+x_n^2)^{1/2}$, satisfies these axioms.
+problem: |
+  Quoted passage: "For Euclidean length the first three follow from sums of squares."
+  This asserts three of the four axioms that the question asks to be shown. The reason a zero norm forces x=0 and the calculation giving ||tx||=|t| ||x|| are not written. The triangle inequality in the next sentence is proved and is kept.
+suggested_fix: |
+  For Euclidean length, $|x|\ge0$ because it is a nonnegative square root. If $|x|=0$ then $x_1^2+\cdots+x_n^2=0$; every term is nonnegative, so every $x_i=0$ and $x=0$. Conversely $|0|=0$. For $t\in\mathbb R$,
+  \[
+  |tx|=\Bigl(\sum_{i=1}^n t^2x_i^2\Bigr)^{1/2}=(t^2)^{1/2}\Bigl(\sum_{i=1}^n x_i^2\Bigr)^{1/2}=|t|\,|x|.
+  \]
+check_note: |
+  Checked by hand: each axiom is derived directly from the definition, using only that squares are nonnegative and (t^2)^{1/2}=|t|, including t<0 and t=0. The passage replaces only the quoted sentence; the Cauchy--Schwarz sentence that follows still gives the triangle inequality. Rendered with tex_subset.

@@ -1,0 +1,18 @@
+id: IB/2026/P2/q2F
+kind: justification_gap
+request: |
+  At which points $(x,y)\in\R^2$ is $f$ differentiable? At which points is it $C^1$? Justify your answers.
+problem: |
+  The solution says "For $t\ne0$, $u'(t)=2t\sin(1/t)-\cos(1/t)$, while $u'(0)=0$ by the difference quotient."
+  Differentiability at points on the axes rests entirely on $u'(0)=0$, but the quotient $u(t)/t=t\sin(1/t)$ and
+  the bound that sends it to $0$ are not written; only the method is named.
+suggested_fix: |
+  For $t\ne0$, $u'(t)=2t\sin(1/t)-\cos(1/t)$. At $0$,
+  \[
+  \left|\frac{u(t)-u(0)}{t}\right|=|t\sin(1/t)|\le|t|\to0\quad\text{as }t\to0,
+  \]
+  so $u'(0)=0$. Thus $u$ is differentiable on all of $\mathbb R$.
+check_note: |
+  Derived by hand: u(t)/t = t sin(1/t) and |sin| <= 1, so the quotient is at most |t| in modulus.
+  The rest of the solution (chain rule for u(x)+u(y), and u'(1/(2 pi n)) = -1 against u'(0) = 0) was reworked and is
+  correct, so only the quoted sentence is replaced. The fix renders with tex_subset.

@@ -1,0 +1,34 @@
+id: IB/2001/P3/q9B
+kind: justification_gap
+request: |
+  Explaining carefully the method you use, find a diagonal matrix $D$ with \textbf{rational} entries, and an invertible (complex) matrix $T$ such that $T^*DT=A$
+problem: |
+  The passage to replace runs from the start of solution.tex to "and $T$ has determinant one.":
+  "Complete a Hermitian square with pivot one. In $z^*Az$ the first square is $|z_1+iz_2+2iz_3|^2$; subtraction leaves the two-by-two Hermitian block with diagonal $2,1$ and upper right $-2-i$. Completing its square gives $2|z_2+(-1-i/2)z_3|^2-(3/2)|z_3|^2$. Thus [display of D and T] Equality of the quadratic forms gives $T^*DT=A$, and $T$ has determinant one."
+  D and T are correct, but the question asks for a careful explanation of the method and the link between the squares and the matrices is not written. The answer never says that the rows of T are the coefficients of the squared linear forms, so that z*Az = sum d_i |(Tz)_i|^2 = z*(T*DT)z, and does not say why equal Hermitian forms have equal matrices.
+suggested_fix: |
+  The method is to write the Hermitian form $z^*Az$ as a real combination of squared moduli of linear forms, $\sum_i d_i|w_i|^2$ with $w=Tz$. Then
+  \[
+  z^*Az=\sum_i d_i|(Tz)_i|^2=(Tz)^*D(Tz)=z^*(T^*DT)z,\qquad D=\operatorname{diag}(d_1,d_2,d_3),
+  \]
+  so the coefficients of the $i$th linear form are the $i$th row of $T$.
+
+  The terms of $z^*Az$ involving $z_1$ or $\bar z_1$ are
+  \[
+  |z_1|^2+\bar z_1(iz_2+2iz_3)+z_1\overline{(iz_2+2iz_3)}=|z_1+iz_2+2iz_3|^2-|iz_2+2iz_3|^2.
+  \]
+  Since $|iz_2+2iz_3|^2=|z_2|^2+2\bar z_2z_3+2z_2\bar z_3+4|z_3|^2$, we get
+  \[
+  z^*Az=|z_1+iz_2+2iz_3|^2+2|z_2|^2+(-2-i)\bar z_2z_3+(-2+i)z_2\bar z_3+|z_3|^2.
+  \]
+  Now complete the square in $z_2$ in the same way. As $2|-1-i/2|^2=5/2$,
+  \[
+  z^*Az=|z_1+iz_2+2iz_3|^2+2|z_2+(-1-i/2)z_3|^2-\tfrac32|z_3|^2.
+  \]
+  Reading off the coefficients,
+  \[
+  D=\operatorname{diag}(1,2,-3/2),\quad T=\begin{pmatrix}1&i&2i\\0&1&-1-i/2\\0&0&1\end{pmatrix}.
+  \]
+  Thus $z^*Az=z^*(T^*DT)z$ for all $z\in\mathbb C^3$. A Hermitian matrix is determined by its form: if $B$ is Hermitian and $z^*Bz=0$ for all $z$, then $z=e_j$ gives $B_{jj}=0$, and $z=e_j+ce_k$ with $j\ne k$ gives $2\operatorname{Re}(cB_{jk})=0$, so $c=1$ and $c=i$ give $B_{jk}=0$. Applying this to $B=A-T^*DT$ gives $T^*DT=A$. Also $\det T=1$, so $T$ is invertible.
+check_note: |
+  Rederived both completions of the square by hand, and checked T*DT = A and the expanded intermediate form exactly with sympy. The rest of the solution (the unitary part, characteristic polynomial t^3-9t^2+17t+3=(t-3)(t^2-6t-1)) was checked and is unchanged. The fix renders with tex_subset.render.

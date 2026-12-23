@@ -1,0 +1,15 @@
+id: IB/2026/P4/q10F
+kind: justification_gap
+request: |
+  (i) Show that, if $X$ is sequentially compact, then $f$ is uniformly continuous.
+problem: |
+  Quoted step: "A subsequence of the $x_n$ converges to some $x\in X$, and the corresponding $y_n$ converge to the same point by the triangle inequality. Continuity at $x$ gives a contradiction."
+  The contradiction is asserted but not shown. The finishing estimate is missing: f(x_n) and f(y_n) both tend to f(x) along the subsequence, so rho(f(x_n),f(y_n)) tends to 0, against rho(f(x_n),f(y_n)) >= epsilon.
+suggested_fix: |
+  By sequential compactness some subsequence satisfies $x_{n_k}\to x\in X$. Then $d(y_{n_k},x)\le d(y_{n_k},x_{n_k})+d(x_{n_k},x)<1/n_k+d(x_{n_k},x)\to0$, so $y_{n_k}\to x$ too. Continuity of $f$ at $x$ gives $f(x_{n_k})\to f(x)$ and $f(y_{n_k})\to f(x)$, hence
+  \[
+  \epsilon\le\rho(f(x_{n_k}),f(y_{n_k}))\le\rho(f(x_{n_k}),f(x))+\rho(f(x),f(y_{n_k}))\to0,
+  \]
+  a contradiction. So $f$ is uniformly continuous.
+check_note: |
+  Derived by hand: the passage follows directly from the preceding sentence of the solution, which supplies d(x_n,y_n) < 1/n and rho(f(x_n),f(y_n)) >= epsilon > 0. Both bounds use only the triangle inequality and sequential continuity at x. Rendered with tex_subset.render.

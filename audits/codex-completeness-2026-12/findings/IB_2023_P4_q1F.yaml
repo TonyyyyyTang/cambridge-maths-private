@@ -1,0 +1,11 @@
+id: IB/2023/P4/q1F
+kind: requested_step_missing
+request: |
+  What is a \emph{non-degenerate bilinear form} on $V$?
+problem: |
+  The solution writes only: "A bilinear form is non-degenerate when its radical on each side is zero: a vector pairing to zero with all vectors in the other argument must be zero."
+  This defines "non-degenerate" but never says what a bilinear form on $V$ is (a map $V\times V\to\mathbb R$ that is linear in each argument), which is half of the definition asked for. Bilinearity is then used in the next paragraph.
+suggested_fix: |
+  A bilinear form on $V$ is a map $B:V\times V\to\mathbb R$ that is linear in each argument when the other is fixed. It is non-degenerate if the only $v\in V$ with $B(v,w)=0$ for all $w\in V$ is $v=0$, and the only $w\in V$ with $B(v,w)=0$ for all $v\in V$ is $w=0$.
+check_note: |
+  Standard definition, compared with the question and with its use in the solution: the second condition is exactly injectivity of $R_{B_1}:w\mapsto B_1(\cdot,w)$, and linearity in each argument is what makes $R_B(w)$ a functional and $R_B$ linear. The sentence that follows ("In finite dimensions it suffices...") still reads correctly after the replacement. The fix renders with tex_subset.

@@ -1,0 +1,19 @@
+id: IB/2008/P2/q13F
+kind: justification_gap
+request: |
+  Prove that $\sum_{n=0}^\infty u_n(x)$ converges uniformly on $E$.
+problem: |
+  Quoted step: "For $p>q$ the absolute value of a tail through $p$ is bounded uniformly in $x$ by $\sum_{n>q}M_n\to0$. Thus the partial sums are uniformly Cauchy and converge uniformly by completeness of $\mathbb R$."
+  Completeness of R, applied at each fixed x, gives only a pointwise limit. The step that makes the convergence uniform (letting p tend to infinity in the tail bound to get |f(x)-S_q(x)| <= sum_{n>q} M_n for every x) is missing, and no theorem on uniformly Cauchy sequences is cited. This is the finishing estimate of the proof requested.
+suggested_fix: |
+  Let $S_q(x)=\sum_{n=0}^q u_n(x)$ and $T_q=\sum_{n>q}M_n$, so $T_q\to0$. For $p>q$ and every $x\in E$,
+  \[
+  |S_p(x)-S_q(x)|\le\sum_{n=q+1}^p|u_n(x)|\le\sum_{n=q+1}^pM_n\le T_q.
+  \]
+  So for each fixed $x$ the sequence $(S_p(x))$ is Cauchy, and by completeness of $\mathbb R$ it converges, to $f(x)$ say. Letting $p\to\infty$ with $q$ and $x$ fixed gives
+  \[
+  |f(x)-S_q(x)|\le T_q\qquad\text{for all }x\in E.
+  \]
+  Since $T_q\to0$ and $T_q$ does not depend on $x$, the convergence is uniform on $E$.
+check_note: |
+  Derived by hand: M_n >= |u_n(x)| >= 0, so the finite sum of M_n is at most T_q; weak inequalities survive the limit p to infinity; T_q is a tail of a convergent series and is independent of x. The later parts of the solution use only this result and are unaffected. Rendered with tex_subset.render.

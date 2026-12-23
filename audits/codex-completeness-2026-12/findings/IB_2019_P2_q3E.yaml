@@ -1,0 +1,18 @@
+id: IB/2019/P2/q3E
+kind: justification_gap
+request: |
+  (a) At what points is $f$ continuously differentiable? Calculate its derivative there. [...] You should justify your answers, stating accurately any results that you require.
+problem: |
+  Quoted passage: "For $x\ne0$ both components are continuously differentiable, and the Jacobian is
+  \[
+   Df(x,y)=\begin{pmatrix}1/(3x^{2/3})&2y\\0&5y^4\end{pmatrix}.
+  \]"
+  Continuous differentiability for $x\ne0$ is asserted without a reason. The result needed (partial derivatives that exist and are continuous on an open set make the map continuously differentiable there) is not stated, although the question asks for justification and for the results used.
+suggested_fix: |
+  We use the result that if all partial derivatives of a map exist and are continuous on an open set, then the map is continuously differentiable there, with derivative given by the Jacobian matrix. The set $\{x\ne0\}$ is open. On it $x^{1/3}$ is differentiable with derivative $1/(3x^{2/3})$, so the partial derivatives of $f$ exist and form the matrix
+  \[
+   Df(x,y)=\begin{pmatrix}1/(3x^{2/3})&2y\\0&5y^4\end{pmatrix}.
+  \]
+  All four entries are continuous for $x\ne0$, so $f$ is continuously differentiable at every point with $x\ne0$, with this derivative.
+check_note: |
+  Differentiated each component by hand: the partials of $x^{1/3}+y^2$ are $1/(3x^{2/3})$ and $2y$, and those of $y^5$ are $0$ and $5y^4$. All are continuous on the open set $x\ne0$. The existing argument for failure at $x=0$ is unchanged. The passage parses with tex_subset.render.

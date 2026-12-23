@@ -1,0 +1,24 @@
+id: IB/2003/P3/q19G
+kind: requested_step_missing
+request: |
+  (c) Show that given a subspace W of U there exists a unique orthogonal projection \tau such that im(\tau)=W.
+problem: |
+  Quoted passage: "Thus for a normal idempotent the preceding direct sum is orthogonal and $P$ acts by identity on its image and zero on its orthogonal complement, so is self-adjoint.
+
+  For any $W$, taking the $W$ component in the orthogonal decomposition $U=W\oplus W^\perp$ gives such a projection. Any orthogonal projection with image $W$ is forced to act this way, proving uniqueness."
+  The results are correct. In (c) existence is asserted: by the question's definition the map must be shown self-adjoint and idempotent with image W, and none of this is checked. Uniqueness restates the claim: the reason (by (a) the kernel is W^\perp and the map is the identity on W) is missing.
+  The self-adjointness computation is also missing at the end of (b), just before; the fix writes it once there and uses it again in (c).
+suggested_fix: |
+  Thus for a normal idempotent $\ker P=\ker P^*=(\operatorname{im}P)^\perp$. Since $x-Px$ and $y-Py$ lie in $\ker P$, they are orthogonal to $\operatorname{im}P$, so
+  \[
+  \langle Px,y\rangle=\langle Px,Py\rangle=\langle x,Py\rangle .
+  \]
+  Hence $P$ is self-adjoint, and so is an orthogonal projection.
+
+  For any $W$ we have $U=W\oplus W^\perp$. Let $\tau(w+w')=w$ for $w\in W$, $w'\in W^\perp$. This is linear with image $W$, and $\tau^2=\tau$ because $\tau$ is the identity on $W$. For all $x,y\in U$, $x-\tau x$ and $y-\tau y$ lie in $W^\perp$, so
+  \[
+  \langle\tau x,y\rangle=\langle\tau x,\tau y\rangle=\langle x,\tau y\rangle
+  \]
+  and $\tau$ is self-adjoint. Thus $\tau$ is an orthogonal projection with image $W$. For uniqueness, let $\sigma$ be any orthogonal projection with image $W$. Since $\sigma^2=\sigma$, it is the identity on $W$. By (a), $\ker\sigma$ is orthogonal to $W$ and $U=\ker\sigma\oplus W$, so $\ker\sigma\subseteq W^\perp$ and the two have equal dimension; hence $\ker\sigma=W^\perp$. So $\sigma(w+w')=w=\tau(w+w')$, that is, $\sigma=\tau$.
+check_note: |
+  Derived independently: <tau x, y - tau y> = 0 and <x - tau x, tau y> = 0 give self-adjointness; the uniqueness step uses only part (a) and dim W^\perp = dim U - dim W. The following sentence of the solution (ker tau_2 = W_2^\perp) remains valid.

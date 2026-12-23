@@ -1,0 +1,14 @@
+id: IB/2001/P1/q17B
+kind: justification_gap
+request: |
+  show that $V$ has a null subspace of dimension $n-\frac12(r+|\sigma|),$ but no null subspace of higher dimension.
+problem: |
+  "These independent vectors pair to zero with each other and themselves, attaining the bound $n-(r+|\sigma|)/2$."
+  The bound proved just before is $z+\min(p,q)$. The solution never shows that this equals the requested $n-(r+|\sigma|)/2$; the substitution $\min(p,q)=(r-|\sigma|)/2$, $z=n-r$ that gives the result is missing, for both the existence and the maximality claim.
+suggested_fix: |
+  These $z+\min(p,q)$ independent vectors pair to zero with each other and themselves, so they span a null subspace attaining the bound. Since $p+q=r$ and $|p-q|=|\sigma|$, we have $\min(p,q)=\frac12(p+q-|p-q|)=\frac12(r-|\sigma|)$, so the maximal dimension is
+  \[
+  z+\min(p,q)=n-r+\tfrac12(r-|\sigma|)=n-\tfrac12(r+|\sigma|).
+  \]
+check_note: |
+  Checked by hand: (p+q-|p-q|)/2 = min(p,q), and (n-r)+(r-|sigma|)/2 = n-(r+|sigma|)/2. For the form in the last part, n=r=5 and sigma=1 give dimension 2 = min(3,2)+0. The upper bound and the construction in the solution were re-derived and are correct. Rendered with tex_subset.

@@ -1,0 +1,19 @@
+id: IB/2012/P1/q11E
+kind: justification_gap
+request: |
+  Suppose $F$ is a differentiable bijection with $F^{-1}$ also differentiable. Show that the derivative of $F$ at any point in $\R^n$ is a linear isomorphism.
+problem: |
+  The solution says "Independently of continuity of the derivative, if a bijection and its inverse are differentiable,
+  applying the chain rule to their compositions in both orders shows that their derivatives at corresponding points are
+  mutual inverses." This names the method and restates the claim. It does not say that the compositions are the identity
+  map, whose derivative is $I$, and the chain-rule equations that are the whole proof are not written.
+suggested_fix: |
+  Now let $F$ be a differentiable bijection with $G=F^{-1}$ differentiable; no continuity of the derivatives is needed. Fix $x\in\mathbb R^n$ and put $y=F(x)$. Both $G\circ F$ and $F\circ G$ are the identity map of $\mathbb R^n$, whose derivative at every point is $I$. The chain rule at $x$ and at $y$ (where $G(y)=x$) gives
+  \[
+  DG(y)\,DF(x)=I,\qquad DF(x)\,DG(y)=I.
+  \]
+  So the linear map $DF(x)$ has the two-sided inverse $DG(y)$, and it is a linear isomorphism.
+check_note: |
+  Derived by hand: D(G o F)(x) = DG(F(x)) DF(x) and D(F o G)(y) = DF(G(y)) DG(y) with G(y) = x; both equal I.
+  The remainder of the solution (H(x,y) = (f(x,y),y), the sets U and W, and g'(b) = -f_y/f_x) was reworked and is
+  correct, so only the quoted sentence is replaced. The fix renders with tex_subset.

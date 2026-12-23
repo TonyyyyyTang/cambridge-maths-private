@@ -1,0 +1,17 @@
+id: IB/2025/P2/q8F
+kind: justification_gap
+request: |
+  Let $p(x)$ be a polynomial with complex coefficients. Show that
+  \[
+  p(J_2(\alpha))=\begin{pmatrix}p(\alpha)&p'(\alpha)\\0&p(\alpha)\end{pmatrix}.
+  \]
+problem: |
+  The solution writes: "Since $N_2^2=0$, polynomial expansion gives $p(J_2)=p(\alpha)I_2+p'(\alpha)N_2$, including for constant $p$. This has the entries claimed."
+  The formula after "gives" is the claim itself. The expansion that proves it, $(\alpha I_2+N_2)^k=\alpha^kI_2+k\alpha^{k-1}N_2$ summed against the coefficients of $p$, is not written, so the source of $p'(\alpha)$ is not shown.
+suggested_fix: |
+  Let $p(x)=\sum_{k=0}^d c_kx^k$. Since $I_2$ and $N_2$ commute and $N_2^2=0$, the binomial theorem gives $J_2(\alpha)^k=(\alpha I_2+N_2)^k=\alpha^kI_2+k\alpha^{k-1}N_2$ for $k\geq1$, and $J_2(\alpha)^0=I_2$. Hence
+  \[
+  p(J_2(\alpha))=\sum_{k=0}^d c_k\alpha^kI_2+\sum_{k=1}^d kc_k\alpha^{k-1}N_2=p(\alpha)I_2+p'(\alpha)N_2=\begin{pmatrix}p(\alpha)&p'(\alpha)\\0&p(\alpha)\end{pmatrix}.
+  \]
+check_note: |
+  Derived by hand: all binomial terms with $N_2^j$, $j\geq2$, vanish. For $k=1$ the formula reads $\alpha I_2+N_2$ (with $\alpha^0=1$, also when $\alpha=0$), and constant $p$ gives $c_0I_2$ with $p'=0$. Also checked symbolically with sympy for a general polynomial of degree 5. The fix renders with tex_subset.

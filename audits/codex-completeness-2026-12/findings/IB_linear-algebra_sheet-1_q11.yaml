@@ -1,0 +1,14 @@
+id: IB/linear-algebra/sheet-1/q11
+kind: justification_gap
+request: |
+  Show that $\alpha$ induces linear maps $\alpha|_Y:Y\to Z$ via $\alpha|_Y(y)=\alpha(y)$ and $\overline\alpha:V/Y\to W/Z$ via $\overline\alpha(v+Y)=\alpha(v)+Z$.
+problem: |
+  Quoted passage: "The formula for $\overline{\alpha}$ is linear because addition and scalar multiplication on cosets are induced by those operations on representatives."
+  Linearity of $\overline\alpha$ is part of what must be shown. The reason given never uses the linearity of $\alpha$, without which the claim is false, and the one-line computation is not written.
+suggested_fix: |
+  It is linear, since for $v,v'\in V$ and a scalar $c$ the linearity of $\alpha$ gives
+  \[
+  \overline{\alpha}\bigl(c(v+Y)+(v'+Y)\bigr)=\alpha(cv+v')+Z=c\,\alpha(v)+\alpha(v')+Z=c\,\overline{\alpha}(v+Y)+\overline{\alpha}(v'+Y).
+  \]
+check_note: |
+  Derived by hand from the definitions of the operations on V/Y and W/Z and the linearity of alpha; well-definedness is already proved in the preceding sentences. The passage loads and renders with tex_subset.

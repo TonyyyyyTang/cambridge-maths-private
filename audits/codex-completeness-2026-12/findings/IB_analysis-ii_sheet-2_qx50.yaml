@@ -1,0 +1,26 @@
+id: IB/analysis-ii/sheet-2/qx50
+kind: justification_gap
+request: |
+  (b) Show that two norms on V are Lipschitz equivalent if and only if there exist numbers r,R>0 such that B_r is contained in B'_1 and B'_1 is contained in B_R.
+  (c) Show that ||.||+|phi(.)| defines a norm on V.
+problem: |
+  (b) "From $cp\le q\le Cp$ take $r=1/C$, $R=1/c$."
+  The constants are named but neither inclusion is shown, so the forward direction of the "if and only if" is not proved.
+  (c) "$p(x)+|\varphi(x)|$ is homogeneous and subadditive by the properties of $p$ and linearity of $\varphi$; the positive definite summand gives definiteness."
+  Homogeneity and the triangle inequality are what is to be shown, and they are only asserted; the lines for |phi(ax)| and |phi(x+y)| are missing.
+suggested_fix: |
+  (Replacement for the quoted sentence in (b).) Suppose $cp\le q\le Cp$ with $c,C>0$, and take $r=1/C$, $R=1/c$. If $p(x)<r$ then $q(x)\le Cp(x)<1$, so $B_r\subseteq B'_1$. If $q(x)<1$ then $p(x)\le q(x)/c<R$, so $B'_1\subseteq B_R$.
+
+  (Replacement for the quoted sentence in (c).) Let $N(x)=p(x)+|\varphi(x)|$. For $x,y\in V$ and a scalar $a$, linearity of $\varphi$ gives
+  \[
+  N(ax)=|a|p(x)+|a\varphi(x)|=|a|N(x),
+  \]
+  \[
+  N(x+y)\le p(x)+p(y)+|\varphi(x)+\varphi(y)|\le N(x)+N(y).
+  \]
+  Also $N(x)\ge p(x)\ge0$, so $N(x)=0$ forces $p(x)=0$ and hence $x=0$. Thus $N$ is a norm.
+check_note: |
+  Derived by hand from the definitions: with p=||.|| and q=||.||', B_r is the p-ball and B'_1 the unit q-ball, so both inclusions
+  go the required way. The norm axioms use only those of p, linearity of phi and the triangle inequality in R.
+  The rest of (b) and (c) in solution.tex was checked and stays as it is. The bracketed labels only say where each passage goes
+  and are not to be copied. The fix renders with tex_subset.

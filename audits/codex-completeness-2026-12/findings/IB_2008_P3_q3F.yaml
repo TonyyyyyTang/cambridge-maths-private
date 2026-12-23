@@ -1,0 +1,21 @@
+id: IB/2008/P3/q3F
+kind: justification_gap
+request: |
+  If f is differentiable at (x_0,y_0), show that for any alpha the function g_alpha defined by g_alpha(t)=f(x_0+t cos alpha, y_0+t sin alpha) is differentiable at t=0, and find its derivative in terms of the partial derivatives of f at (x_0,y_0).
+problem: |
+  Quoted passage: "Its values on the axes are the partial derivatives, so on the unit vector $v=(\cos\alpha,\sin\alpha)$ one has $g_\alpha'(0)=Lv=f_x(p)\cos\alpha+f_y(p)\sin\alpha$, by substituting $h=tv$ and dividing by $t$."
+  The result is correct and the right substitution is named, but it is not carried out. The proof asked for is exactly the expansion g_alpha(t)=g_alpha(0)+tLv+o(|t|), which uses |tv|=|t| to control the remainder; neither this line nor the limit of the difference quotient is written.
+suggested_fix: |
+  Differentiability at $p=(x_0,y_0)$ means that there is a linear map $L:\mathbb R^2\to\mathbb R$ with $f(p+h)=f(p)+Lh+o(\|h\|)$ as $h\to0$.
+
+  Let $v=(\cos\alpha,\sin\alpha)$, so $\|tv\|=|t|$. Putting $h=tv$ gives
+  \[
+  g_\alpha(t)=f(p+tv)=g_\alpha(0)+tLv+o(|t|),\qquad\text{so}\qquad
+  \frac{g_\alpha(t)-g_\alpha(0)}{t}=Lv+\frac{o(|t|)}{t}\to Lv\quad(t\to0).
+  \]
+  Hence $g_\alpha$ is differentiable at $0$ with $g_\alpha'(0)=Lv$. Taking $\alpha=0$ and $\alpha=\pi/2$ shows that $L(1,0)=f_x(p)$ and $L(0,1)=f_y(p)$, so by linearity
+  \[
+  g_\alpha'(0)=f_x(p)\cos\alpha+f_y(p)\sin\alpha.
+  \]
+check_note: |
+  Replaces the whole first paragraph of solution.tex. Rederived by hand: L(tv)=tLv by linearity, |tv|=|t| since cos^2+sin^2=1, and o(|t|)/t tends to 0 from both sides; alpha=0 and pi/2 give the partial-derivative difference quotients. The second paragraph was also checked by hand (f(t,t)=t, error ratio 1/sqrt2) and is unchanged.

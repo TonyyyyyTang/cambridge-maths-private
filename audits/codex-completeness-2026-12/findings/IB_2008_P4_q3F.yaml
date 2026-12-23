@@ -1,0 +1,24 @@
+id: IB/2008/P4/q3F
+kind: requested_step_missing
+request: |
+  Show that the functions ||f||_1 and ||f||_infinity both define norms on X.
+problem: |
+  Quoted passage: "Absolute homogeneity, nonnegativity and both triangle inequalities follow pointwise and then by integration or taking suprema."
+  Verifying the axioms is the whole of this request, but homogeneity and the triangle inequality are only asserted: no inequality is written for either norm. Finiteness and definiteness are argued correctly in the neighbouring sentences and should stay.
+suggested_fix: |
+  Both are clearly nonnegative. Let $f,g\in X$ and $c\in\mathbb R$. For every $t\in[0,1]$,
+  \[
+  |cf(t)|=|c||f(t)|,\qquad |f(t)+g(t)|\leqslant|f(t)|+|g(t)|.
+  \]
+  Integrating over $[0,1]$ gives
+  \[
+  \|cf\|_1=|c|\int_0^1|f(t)|\,dt=|c|\|f\|_1,\qquad
+  \|f+g\|_1\leqslant\int_0^1|f(t)|\,dt+\int_0^1|g(t)|\,dt=\|f\|_1+\|g\|_1.
+  \]
+  Taking suprema over $t$ in the first relation gives $\|cf\|_\infty=|c|\|f\|_\infty$. Also, for every $t$,
+  \[
+  |f(t)+g(t)|\leqslant|f(t)|+|g(t)|\leqslant\|f\|_\infty+\|g\|_\infty,
+  \]
+  and taking the supremum over $t$ gives $\|f+g\|_\infty\leqslant\|f\|_\infty+\|g\|_\infty$.
+check_note: |
+  Rederived by hand from the real triangle inequality, monotonicity and linearity of the integral, and the definition of the supremum. With the retained sentences on finiteness and definiteness, every norm axiom is covered for both functions. The passage renders with tex_subset.

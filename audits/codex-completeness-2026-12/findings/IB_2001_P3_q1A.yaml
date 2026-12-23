@@ -1,0 +1,29 @@
+id: IB/2001/P3/q1A
+kind: justification_gap
+request: |
+  (a) Prove that two norms on a vector space (not necessarily finite-dimensional) give rise to equivalent metrics if and only if they are Lipschitz equivalent.
+  (b) Prove that if the vector space V has an inner product, then for all x,y in V, ||x+y||^2+||x-y||^2=2||x||^2+2||y||^2, in the induced norm.
+problem: |
+  Quoted passage in (a): "Two-sided positive constant bounds between the norms give the same open sets by ball inclusions."
+  This is the whole proof of one direction of the "if and only if". The bounds defining Lipschitz equivalence are not written, and neither the ball inclusion nor the step from it to equality of the open sets appears.
+  Quoted passage in (b): "Expand $\langle x+y,x+y\rangle$ and $\langle x-y,x-y\rangle$ by bilinearity. The mixed terms cancel on addition, leaving $2\|x\|^2+2\|y\|^2$."
+  The expansion is the entire proof requested, and it is described but not written.
+  The converse direction in (a) and the final deduction about the maximum norm are correct and complete.
+suggested_fix: |
+  (a) The norms are Lipschitz equivalent if there are constants $c,C>0$ with $c\|x\|_1\le\|x\|_2\le C\|x\|_1$ for all $x$; the metrics are equivalent if they have the same open sets. Write $B_i(x,r)$ for the open ball in $\|\cdot\|_i$.
+
+  Suppose the bounds hold. If $\|y-x\|_1<r/C$ then $\|y-x\|_2\le C\|y-x\|_1<r$, so $B_1(x,r/C)\subseteq B_2(x,r)$. If $U$ is open for $\|\cdot\|_2$ and $x\in U$, some $B_2(x,r)\subseteq U$, hence $B_1(x,r/C)\subseteq U$, and $U$ is open for $\|\cdot\|_1$. Likewise $\|y-x\|_2<cr$ gives $\|y-x\|_1\le\|y-x\|_2/c<r$, so $B_2(x,cr)\subseteq B_1(x,r)$ and every set open for $\|\cdot\|_1$ is open for $\|\cdot\|_2$. The metrics are equivalent.
+
+  Conversely, if the metric topologies agree, the second norm's open unit ball contains a first-norm ball of radius $r>0$ about zero. Apply this inclusion to $rx/(2\|x\|_1)$ for every nonzero $x$. Homogeneity gives $\|x\|_2\le(2/r)\|x\|_1$; zero satisfies the same inequality. Interchange the norms to obtain the other bound. Applying to differences proves Lipschitz equivalence without a dimension assumption.
+
+  (b) Since $\|v\|^2=\langle v,v\rangle$ and the inner product is bilinear and symmetric,
+  \[
+  \begin{aligned}
+  \|x+y\|^2&=\|x\|^2+2\langle x,y\rangle+\|y\|^2,\\
+  \|x-y\|^2&=\|x\|^2-2\langle x,y\rangle+\|y\|^2.
+  \end{aligned}
+  \]
+  Adding gives $\|x+y\|^2+\|x-y\|^2=2\|x\|^2+2\|y\|^2$.
+check_note: |
+  The fix replaces the solution from "(a) Two-sided" to the end of the second sentence of (b); the converse in (a) is kept word for word, and the text from "With the maximum norm take" onwards is unchanged.
+  Derived by hand: both ball inclusions follow from the stated bounds with the radii r/C and cr, for arbitrary centre and with no use of dimension. The two expansions use only bilinearity and symmetry, and their sum is the stated identity.

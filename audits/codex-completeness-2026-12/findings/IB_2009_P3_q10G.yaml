@@ -1,0 +1,15 @@
+id: IB/2009/P3/q10G
+kind: justification_gap
+request: |
+  For each of the following, provide a proof or counterexample. (1) If $A,B$ are complex $n\times n$ matrices and $AB=BA$, then $A$ and $B$ have a common eigenvector.
+problem: |
+  Solution: "(1) True. Over $\mathbb C$ choose a nonzero eigenspace of $A$. Commutation makes it $B$-invariant, and the restriction of $B$ there has an eigenvector. This is common to both."
+  The invariance of the eigenspace is the one step of the proof that uses $AB=BA$, and it is only asserted. The line $A(Bv)=B(Av)=\lambda Bv$ is missing.
+suggested_fix: |
+  (1) True. Over $\mathbb C$ the matrix $A$ has an eigenvalue $\lambda$. Let $E=\ker(A-\lambda I)\ne0$. If $v\in E$, then
+  \[
+  A(Bv)=B(Av)=\lambda Bv,
+  \]
+  so $Bv\in E$. Thus $B$ restricts to an endomorphism of the nonzero complex space $E$, and this restriction has an eigenvector $w\in E$. Then $w\ne0$ is an eigenvector of $B$, and $Aw=\lambda w$, so it is common to both.
+check_note: |
+  Derived by hand: AB=BA gives A(Bv)=(AB)v=(BA)v=B(lambda v)=lambda Bv. E is nonzero and finite-dimensional over C, so the restriction of B has an eigenvector. Parts (2)-(5) are unchanged.

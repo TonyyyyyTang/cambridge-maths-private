@@ -1,0 +1,11 @@
+id: IB/2003/P2/q15E
+kind: justification_gap
+request: |
+  Explain briefly how this result can also be proved using determinants.
+problem: |
+  Quoted step: "In any basis let $V,W$ have columns the two bases. The determinant $\det(V+\lambda W)$ has leading coefficient $\det W\ne0$ and degree $m$, so has at most $m$ distinct real roots."
+  The polynomial count is correct, but the answer never says that $\mathbf v_1+\lambda\mathbf w_1,\ldots,\mathbf v_m+\lambda\mathbf w_m$ are the columns of $V+\lambda W$ and are dependent exactly when this determinant vanishes. That is the link between determinants and the result, and the conclusion about dependent vectors is not drawn. Minor gap (about one mark).
+suggested_fix: |
+  (d) Fix a basis of the space and let $V,W$ be the $m\times m$ matrices whose columns are the coordinates of the $\mathbf v_i$ and of the $\mathbf w_i$. The columns of $V+\lambda W$ represent $\mathbf v_1+\lambda\mathbf w_1,\ldots,\mathbf v_m+\lambda\mathbf w_m$, so these vectors are linearly dependent if and only if $\det(V+\lambda W)=0$. Expanding the determinant gives a polynomial in $\lambda$ of degree at most $m$, whose coefficient of $\lambda^m$ is $\det W$. This is non-zero because the $\mathbf w_i$ form a basis. Hence the polynomial has degree exactly $m$ and at most $m$ real roots, so the vectors are dependent for at most $m$ values of $\lambda$.
+check_note: |
+  Derived by hand: a square matrix is singular iff its columns are dependent, and in the Leibniz expansion each entry is $v_{ij}+\lambda w_{ij}$, so taking the $\lambda$ term from every factor gives the $\lambda^m$ coefficient $\det W$. The coefficient was also confirmed symbolically with sympy for $m=3$. The fix passes tex_subset.render.

@@ -1,0 +1,18 @@
+id: IB/2012/P1/q9F
+kind: requested_step_missing
+request: |
+  Show that if two n x n matrices are similar, then the linear transformations they define have isomorphic kernels and images. ... If A and B are similar, show that K_A \cong K_B and L_A \cong L_B.
+problem: |
+  Quoted passage: "Since $BP^{-1}=P^{-1}A$, $P^{-1}$ maps $\ker A$ onto $\ker B$ and $\operatorname{im} A$ onto $\operatorname{im} B$, with inverse $P$ in each case. The map $D_A:X\mapsto AX-XA$ is linear by distributivity, so its kernel $K_A$ and image $L_A$ are subspaces. The isomorphism $C:X\mapsto P^{-1}XP$ satisfies $D_B C=C D_A$ by multiplication. Applying the same kernel and image argument gives the claimed isomorphisms."
+  The result is correct. The decisive identity D_B C = C D_A, which is the whole content of K_A \cong K_B and L_A \cong L_B, is asserted "by multiplication" with no expansion.
+  The first sentence contains the key relation, so it is only a minor gap, but the kernel/image argument is reused for D_A and is never written out for elements; the fix gives it in one line each way.
+suggested_fix: |
+  Then $P^{-1}A=BP^{-1}$ and $AP=PB$. If $Ax=0$ then $B(P^{-1}x)=P^{-1}Ax=0$, and if $By=0$ then $A(Py)=PBy=0$. So $P^{-1}$ maps $\ker A$ into $\ker B$ and $P$ maps $\ker B$ into $\ker A$. Also $P^{-1}(Ax)=B(P^{-1}x)$ and $P(By)=A(Py)$, so $P^{-1}$ maps $\operatorname{im}A$ into $\operatorname{im}B$ and $P$ maps $\operatorname{im}B$ into $\operatorname{im}A$. These linear maps are mutually inverse, so $\ker A\cong\ker B$ and $\operatorname{im}A\cong\operatorname{im}B$.
+
+  The map $D_A:X\mapsto AX-XA$ is linear by distributivity, so its kernel $K_A$ and image $L_A$ are subspaces. Let $C(X)=P^{-1}XP$, a linear map with inverse $X\mapsto PXP^{-1}$. Since $B=P^{-1}AP$,
+  \[
+  D_B(CX)=P^{-1}AP\,P^{-1}XP-P^{-1}XP\,P^{-1}AP=P^{-1}(AX-XA)P=C(D_AX).
+  \]
+  Thus $D_BC=CD_A$, that is, $D_B=CD_AC^{-1}$, so $D_A$ and $D_B$ are similar. The argument above, with $C$ in place of $P^{-1}$, shows that $C$ maps $K_A$ isomorphically onto $K_B$ and $L_A$ isomorphically onto $L_B$.
+check_note: |
+  Expanded by hand using P P^{-1} = I, and confirmed with sympy non-commutative symbols. The fix replaces the passage directly after the definition of similarity, so B = P^{-1}AP is in force.

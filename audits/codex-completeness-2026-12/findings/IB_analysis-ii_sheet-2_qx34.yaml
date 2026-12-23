@@ -1,0 +1,13 @@
+id: IB/analysis-ii/sheet-2/qx34
+kind: justification_gap
+request: |
+  Show also that A° ⊂ A and A° is open in M and that for any open subset U of M with U ⊂ A we have U ⊂ A°.
+problem: |
+  Quoted passage: "The interior is the union of all open balls contained in $A$: a neighbourhood contains an open ball about its point. It is therefore open and contained in $A$, and any open subset of $A$ supplies such a ball about each of its points."
+  The reason given proves only that A° lies in the union of the balls. Openness of A° needs the other inclusion: every point y of an open ball D_r(x) contained in A has A as a neighbourhood. That is the content of "A° is open", and it is neither stated nor derived. The claim itself is true.
+suggested_fix: |
+  If $x\in A^\circ$ then $D_r(x)\subset A$ for some $r>0$; in particular $x\in A$, so $A^\circ\subset A$. Moreover, if $y\in D_r(x)$ and $s=r-d(x,y)>0$, then $D_s(y)\subset D_r(x)\subset A$ by the triangle inequality, so $A$ is a neighbourhood of $y$, that is, $y\in A^\circ$. Thus $D_r(x)\subset A^\circ$, and $A^\circ$ is open.
+
+  If $U$ is open and $U\subset A$, then each $x\in U$ has a ball $D_r(x)\subset U\subset A$, so $x\in A^\circ$. Hence $U\subset A^\circ$.
+check_note: |
+  Replaces the whole second paragraph of solution.tex. Checked by hand: d(z,y)<s gives d(z,x)<s+d(x,y)=r. Each of the three claims about A° is proved directly from the definition of neighbourhood. The remaining paragraphs were read and are unchanged.

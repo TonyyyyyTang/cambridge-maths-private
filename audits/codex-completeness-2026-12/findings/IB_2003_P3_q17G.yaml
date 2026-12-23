@@ -1,0 +1,17 @@
+id: IB/2003/P3/q17G
+kind: justification_gap
+request: |
+  Prove from your definition of determinant that $\det(A^\sigma)=\epsilon(\sigma)\det(A)$, where $\epsilon(\sigma)$ is the sign of the permutation $\sigma$. Prove also that $\det(A)=\det(A^t)$.
+problem: |
+  "In the permuted-column matrix replace $\pi$ by $\sigma\circ\pi$ in the product; multiplicativity of sign gives the factor $\epsilon(\sigma)$. In the transposed sum reindex by $\pi^{-1}$, whose sign is unchanged, to see $\det A^t=\det A$."
+  Both proofs from the definition are only described. Neither sum is written: the entries $a_{i,\sigma(j)}$ of $A^\sigma$, the change of variable $\rho=\sigma\pi$ with $\epsilon(\pi)=\epsilon(\sigma)\epsilon(\rho)$, and the identity $\prod_i a_{\pi(i),i}=\prod_j a_{j,\pi^{-1}(j)}$ are all missing.
+suggested_fix: |
+  The $(i,j)$ entry of $A^\sigma$ is $a_{i,\sigma(j)}$, so
+  \[\det(A^\sigma)=\sum_\pi\epsilon(\pi)\prod_{i=1}^n a_{i,\sigma(\pi(i))}.\]
+  Put $\rho=\sigma\pi$, which runs over all permutations as $\pi$ does. Since $\epsilon$ is multiplicative with values $\pm1$, $\epsilon(\pi)=\epsilon(\sigma^{-1})\epsilon(\rho)=\epsilon(\sigma)\epsilon(\rho)$. Hence
+  \[\det(A^\sigma)=\epsilon(\sigma)\sum_\rho\epsilon(\rho)\prod_{i=1}^n a_{i,\rho(i)}=\epsilon(\sigma)\det A.\]
+  For the transpose, putting $j=\pi(i)$ in each product gives
+  \[\det(A^t)=\sum_\pi\epsilon(\pi)\prod_{i=1}^n a_{\pi(i),i}=\sum_\pi\epsilon(\pi)\prod_{j=1}^n a_{j,\pi^{-1}(j)}.\]
+  Since $\epsilon(\pi^{-1})=\epsilon(\pi)$ and $\pi^{-1}$ runs over all permutations as $\pi$ does, this equals $\det A$.
+check_note: |
+  Rederived from the stated definition det A = sum over pi of epsilon(pi) prod a_{i,pi(i)}: column j of A^sigma is A_{sigma(j)}, so its (i,j) entry is a_{i,sigma(j)} and the composition order sigma after pi is correct. Replaces the two quoted sentences only; the definition before them and the remark on row interchange after them stand. Render passes.

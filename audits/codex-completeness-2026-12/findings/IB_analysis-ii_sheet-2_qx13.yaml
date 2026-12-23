@@ -1,0 +1,15 @@
+id: IB/analysis-ii/sheet-2/qx13
+kind: justification_gap
+request: |
+  (c) Show the (<=) direction [if F is bounded and equicontinuous, then it is totally bounded]. Hint: use the compactness of X to construct a finite subfamily of F that is a candidate epsilon-net for F.
+problem: |
+  Quoted passage: "On each chosen neighbourhood, a function and its representative differ by less than $\epsilon$ by comparison at the centre. With finitely many centres the estimate is uniform with norm at most $\epsilon$; using a smaller starting tolerance gives a strict $\epsilon$-net."
+  The construction is correct, but the estimate proving that the chosen finite subfamily is an epsilon-net is only described. The three-term inequality, and where equicontinuity (twice) and the common box are used, are not written.
+suggested_fix: |
+  Let $U_i$ be the chosen neighbourhood of $x_i$. Given $f\in F$, let $g$ be the selected member of $F$ whose evaluation vector lies in the same box as that of $f$, so $|f(x_i)-g(x_i)|<\epsilon/3$ for every $i$. Any $y\in X$ lies in some $U_i$, and equicontinuity applied to both $f$ and $g$ gives
+  \[
+  |f(y)-g(y)|\leqslant|f(y)-f(x_i)|+|f(x_i)-g(x_i)|+|g(x_i)-g(y)|<\frac{\epsilon}{3}+\frac{\epsilon}{3}+\frac{\epsilon}{3}=\epsilon.
+  \]
+  Since $|f-g|$ is continuous on the compact space $X$, it attains its supremum, so $\|f-g\|_\infty<\epsilon$. Thus the finitely many selected functions form an $\epsilon$-net for $F$, and $F$ is totally bounded.
+check_note: |
+  Rederived by hand: the cover has tolerance epsilon/3 and the boxes have widths less than epsilon/3, as set up in the retained sentences, so each term is below epsilon/3. The selected g belongs to F, so the same neighbourhood serves f and g. The supremum is attained, so the bound is strict without changing the tolerance. The passage renders with tex_subset.

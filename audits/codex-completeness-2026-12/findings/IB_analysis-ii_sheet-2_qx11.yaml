@@ -1,0 +1,19 @@
+id: IB/analysis-ii/sheet-2/qx11
+kind: justification_gap
+request: |
+  (a) Is the solution necessarily unique? Give a proof or counterexample.
+problem: |
+  Quoted passage: "Even for $y_0=0$ uniqueness fails: $f(x,y)=2\sqrt{|y|}$ has the zero solution and the solution $y(x)=\max(x,0)^2$ locally. Both derivatives agree with the right side at zero."
+  The counterexample is correct, but the only verification offered is at the single point x=0, and there it is asserted. The substitution showing that max(x,0)^2 satisfies the equation for x>0, namely y'=2x=2sqrt(x^2), is not written. The gap is small.
+suggested_fix: |
+  (a) No. Take $y_0=0$ and $f(x,y)=2\sqrt{|y|}$, which is continuous on the rectangle. The zero function is a solution. So is $y(x)=\max(x,0)^2$ on $|x|\le\min(a,\sqrt b)$, where its values lie in $[0,b]$: clearly $y(0)=0$, and
+
+  \begin{itemize}
+  \item for $x>0$, $y'(x)=2x=2\sqrt{x^2}=f(x,y(x))$;
+  \item for $x<0$, $y'(x)=0=f(x,0)$;
+  \item at $x=0$, $|y(h)/h|\le|h|\to0$, so $y'(0)=0=f(0,0)$.
+  \end{itemize}
+
+  These two solutions differ for every $x>0$, so uniqueness fails.
+check_note: |
+  Checked by hand on x>0, x<0 and at x=0 (difference quotient h for h>0 and 0 for h<0). For |x|<=min(a,sqrt b) the values satisfy 0<=y<=b, so f is evaluated inside its domain.

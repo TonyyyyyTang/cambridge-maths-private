@@ -1,0 +1,11 @@
+id: IB/2020/P1/q1F
+kind: requested_step_missing
+request: |
+  Define the \emph{Jordan normal form} of a matrix.
+problem: |
+  "A Jordan matrix is a block diagonal matrix whose blocks have one eigenvalue on the diagonal, ones immediately above it and zeros elsewhere. The Jordan normal form theorem states that when the characteristic polynomial splits over the field, every square matrix is similar to such a matrix, uniquely up to permutation of blocks."
+  This defines a Jordan matrix and states a theorem, but no sentence says what the Jordan normal form of a given matrix is, namely the Jordan matrix similar to it.
+suggested_fix: |
+  A Jordan matrix is a block diagonal matrix whose blocks have one eigenvalue on the diagonal, ones immediately above it and zeros elsewhere. A Jordan normal form of a square matrix $M$ is a Jordan matrix similar to $M$. The Jordan normal form theorem states that if the characteristic polynomial of $M$ splits over the field (always the case over $\C$), then $M$ has a Jordan normal form, and it is unique up to permutation of the blocks.
+check_note: |
+  Compared with the standard course definition and theorem: existence needs the characteristic polynomial to split, and uniqueness is up to the order of the blocks. The rest of the solution (ranks of A-I and B-I) is unaffected. The passage renders with tex_subset.

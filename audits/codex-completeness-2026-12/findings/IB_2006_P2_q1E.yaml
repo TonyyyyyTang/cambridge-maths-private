@@ -1,0 +1,15 @@
+id: IB/2006/P2/q1E
+kind: requested_step_missing
+request: |
+  State Sylvester’s law of inertia.
+problem: |
+  Quoted passage: "Sylvester's law says that the counts of positive, negative and zero entries in a real diagonalization by congruence are invariant."
+  The hypotheses are missing: the sentence never says what is being diagonalised (a real quadratic form on a finite-dimensional real space, or a real symmetric matrix), nor that such a diagonalisation exists. The conclusion and the rest of the answer are correct.
+suggested_fix: |
+  Sylvester's law of inertia: let $q$ be a quadratic form on a real vector space of finite dimension $n$. Then there is a basis in which
+  \[
+  q=x_1^2+\cdots+x_p^2-x_{p+1}^2-\cdots-x_{p+r}^2 ,
+  \]
+  and the numbers $p$ and $r$ are the same for every such basis. Equivalently, every real symmetric matrix $A$ has an invertible real $P$ with $P^TAP$ diagonal, and the numbers of positive, negative and zero diagonal entries do not depend on the choice of $P$. The rank of $q$ is $p+r$ and its signature is $p-r$.
+check_note: |
+  Compared with the standard statement (existence of the diagonal form and uniqueness of p and r). The conventions agree with the rest of the answer: eigenvalues n-1 (once) and -1 (n-1 times) of J-I give, for n >= 2, p=1, r=n-1, rank n and signature 2-n; for n=1, p=r=0.

@@ -1,0 +1,21 @@
+id: IB/2002/P4/q10E
+kind: justification_gap
+request: |
+  Show that a function $f:V\to\R$ is differentiable at a point $a$ in $V$ with respect to $||\cdot||_1$ if and only if it is differentiable at $a$ with respect to $||\cdot||_2$, and that if this is so then the derivative $f'(a)$ of $f$ is independent of the norm used.
+problem: |
+  Quoted passage (the whole first paragraph of solution.tex, to be replaced):
+  "By equivalence, $c\|h\|_1\le\|h\|_2\le C\|h\|_1$ for positive constants. The two norms give the same small increments, and a remainder little-oh of either norm is little-oh of the other by these bounds. Thus exactly the same linear functional gives either expansion. The derivative is unique since testing the difference of two candidates on $h=tv$ and dividing by $t$ forces equality on every $v$."
+
+  Equivalence of norms is given, so the little-oh estimate is the whole content of part (a). The answer never says what differentiable at $a$ means, and "a remainder little-oh of either norm is little-oh of the other by these bounds" restates the claim without the estimate $|r(h)|/\|h\|_2\le c^{-1}|r(h)|/\|h\|_1$ or its converse. The result itself is correct.
+suggested_fix: |
+  By definition, $f$ is differentiable at $a$ with respect to a norm $\|\cdot\|$, with derivative $f'(a)=L$, if $L:V\to\R$ is linear and
+  \[f(a+h)=f(a)+L(h)+r(h),\qquad \frac{|r(h)|}{\|h\|}\to0\quad\text{as }\|h\|\to0,\ h\ne0.\]
+  (Every linear map on a finite-dimensional space is continuous.) By equivalence there are constants $c,C>0$ with $c\|h\|_1\le\|h\|_2\le C\|h\|_1$ for all $h\in V$. Hence $\|h\|_1\to0$ if and only if $\|h\|_2\to0$, and for $h\ne0$
+  \[\frac{|r(h)|}{\|h\|_2}\le\frac1c\,\frac{|r(h)|}{\|h\|_1},\qquad \frac{|r(h)|}{\|h\|_1}\le C\,\frac{|r(h)|}{\|h\|_2}.\]
+  If $f$ is differentiable at $a$ with respect to $\|\cdot\|_1$ with derivative $L$, put $r(h)=f(a+h)-f(a)-L(h)$. The first inequality gives $|r(h)|/\|h\|_2\to0$ as $\|h\|_2\to0$, so $f$ is differentiable at $a$ with respect to $\|\cdot\|_2$ with the same $L$. The second inequality gives the converse in the same way.
+
+  The derivative for a given norm is unique. If $L$ and $L'$ both satisfy the definition, with remainders $r$ and $r'$, then for fixed $v\ne0$ and $t>0$
+  \[|(L-L')(v)|=\frac{|(L-L')(tv)|}{t}=\frac{|r'(tv)-r(tv)|}{\|tv\|}\,\|v\|\to0\quad\text{as }t\to0,\]
+  so $L(v)=L'(v)$. Hence $f'(a)$ is the same linear map for both norms.
+check_note: |
+  Re-derived by hand. From c||h||_1 <= ||h||_2 we get 1/||h||_2 <= 1/(c||h||_1); from ||h||_2 <= C||h||_1 we get 1/||h||_1 <= C/||h||_2. These give the two displayed inequalities. For uniqueness, L+r = L'+r' gives (L-L')(h) = r'(h)-r(h), and ||tv|| = t||v|| for t>0. Part (b) of solution.tex is unaffected. The fix renders with tex_subset.render.

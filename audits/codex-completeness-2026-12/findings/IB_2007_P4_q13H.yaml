@@ -1,0 +1,21 @@
+id: IB/2007/P4/q13H
+kind: justification_gap
+request: |
+  State and prove the Contraction Mapping Theorem.
+problem: |
+  Quoted passage: "From any $x_0$, iterate $x_{n+1}=Tx_n$. For $m>n$, the triangle inequality and induction give $d(x_n,x_m)\le k^nd(x_0,x_1)/(1-k)$. Completeness gives a limit, which continuity of $T$ makes a fixed point. For any two fixed points their mutual distance is at most $k$ times itself, proving uniqueness."
+  The bound is correct, but the existence proof names its steps without writing them. The one-step bound d(x_n,x_{n+1}) <= k^n d(x_0,x_1) and the geometric sum are missing. It is never said that k^n -> 0 makes (x_n) Cauchy, which is what completeness needs. The step showing that the limit is fixed, Tx = lim Tx_n = lim x_{n+1} = x, is only asserted. This is the whole of the bookwork proof asked for, so these lines should be on the page.
+suggested_fix: |
+  From any $x_0$, iterate $x_{n+1}=Tx_n$. By induction $d(x_n,x_{n+1})\le k^nd(x_0,x_1)$, since $d(x_{n+1},x_{n+2})=d(Tx_n,Tx_{n+1})\le k\,d(x_n,x_{n+1})$. So for $m>n$, by the triangle inequality,
+  \[
+  d(x_n,x_m)\le\sum_{j=n}^{m-1}d(x_j,x_{j+1})\le\sum_{j=n}^{m-1}k^jd(x_0,x_1)\le\frac{k^n}{1-k}d(x_0,x_1).
+  \]
+  As $0\le k<1$, the right-hand side tends to $0$ as $n\to\infty$, so $(x_n)$ is Cauchy. By completeness $x_n\to x$ for some $x$ in the space. Then
+  \[
+  d(Tx,x)\le d(Tx,Tx_n)+d(x_{n+1},x)\le k\,d(x,x_n)+d(x_{n+1},x)\to0,
+  \]
+  so $d(Tx,x)=0$, that is, $Tx=x$.
+
+  If also $Ty=y$, then $d(x,y)=d(Tx,Ty)\le k\,d(x,y)$. Since $k<1$ this forces $d(x,y)=0$, so $x=y$ and the fixed point is unique.
+check_note: |
+  Derived by hand: the induction starts with equality at n=0; the finite geometric sum is at most k^n/(1-k) for 0 <= k < 1; the fixed-point estimate uses Tx_n = x_{n+1} and the contraction inequality only. The case k = 0 also holds (for n >= 1 the bound is 0). The statement before the quoted passage and the application after it are correct and unchanged. The fragment loads and renders with tex_subset.render.

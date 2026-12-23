@@ -1,0 +1,11 @@
+id: IB/2007/P3/q10G
+kind: justification_gap
+request: |
+  State and prove the best possible upper bound on the rank of the product $AB$.
+problem: |
+  "The composite $\mathbb C^n\to\mathbb C^p\to\mathbb C^m$ has rank at most $p$, because its image is contained in the image of $A$."
+  The reason given only yields rank AB <= rank A. The step where p enters, rank A <= p because the image of A is spanned by its p columns, is not written, and it is the whole content of the bound.
+suggested_fix: |
+  The best possible bound is $\operatorname{rank}(AB)\le p$. Regard $AB$ as the composite $\mathbb C^n\to\mathbb C^p\to\mathbb C^m$ of the maps given by $B$ and $A$. Its image is contained in the image of $A$, which is spanned by the $p$ columns of $A$ and so has dimension at most $p$. Hence $\operatorname{rank}(AB)\le\operatorname{rank}A\le p$.
+check_note: |
+  Derived directly: ABx = A(Bx) lies in im A, and im A is the column span of an m x p matrix, so has dimension at most p. The existing example (projection then inclusion, using m, n >= p) still shows that the bound is attained. Replaces the quoted sentence only; render passes.

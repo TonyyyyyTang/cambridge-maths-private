@@ -1,0 +1,11 @@
+id: IB/2014/P3/q12F
+kind: justification_gap
+request: |
+  Stating clearly any standard results that you require, show that the functions $g_n$ converge uniformly to $f'$ on each interval $[\alpha,\beta]\subset(a,b)$.
+problem: |
+  Quoted step: "For $1/n\le\eta$ and every $x\in[\alpha,\beta]$, the mean-value theorem gives $g_n(x)=f'(\xi)$ for some $x<\xi<x+1/n$."
+  The question explicitly asks for the standard results used to be stated clearly. The mean value theorem is only named and applied; neither its hypotheses nor its conclusion is stated. (The uniform continuity theorem is stated.)
+suggested_fix: |
+  We use the mean value theorem: if $h$ is continuous on $[c,d]$ and differentiable on $(c,d)$, where $c<d$, then there is $\xi\in(c,d)$ with $h(d)-h(c)=(d-c)h'(\xi)$. For $1/n\le\eta$ and every $x\in[\alpha,\beta]$ we have $[x,x+1/n]\subset(a,b)$, and $f$ is differentiable, hence continuous, there. So the theorem applies to $f$ on this interval and gives $g_n(x)=f'(\xi)$ for some $x<\xi<x+1/n$.
+check_note: |
+  Checked by hand: with d-c=1/n the theorem gives f(x+1/n)-f(x)=f'(xi)/n, that is g_n(x)=f'(xi); [x,x+1/n] lies in [alpha,beta+eta], a subset of (a,b). The remaining uniform-continuity argument is correct and unchanged. Renders with tex_subset.

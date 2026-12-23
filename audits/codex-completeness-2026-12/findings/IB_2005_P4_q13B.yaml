@@ -1,0 +1,19 @@
+id: IB/2005/P4/q13B
+kind: justification_gap
+request: |
+  Show that there is a unique $C^1$ function $x:[-b,b]\to[x_0-r,x_0+r]$ such that $x(0)=x_0$ and $\frac{dx}{dt}=F(t,x(t))$.
+problem: |
+  Quoted passage: "This maps $D$ to itself since $|Tu(t)-x_0|\le bC$, and $\|Tu-Tv\|_\infty\le bK\|u-v\|_\infty$."
+  The contraction estimate is the central step of the proof, but it is only asserted: the integral estimate is not written and the Lipschitz hypothesis on F is never invoked. It is also not said that Tu is continuous or that bC<=r, both needed for T to map D to itself. The result and the method are correct.
+suggested_fix: |
+  For $u\in D$ the integrand $s\mapsto F(s,u(s))$ is defined and continuous, so $Tu$ is continuous, and
+  \[
+  |Tu(t)-x_0|\le\left|\int_0^t|F(s,u(s))|\,ds\right|\le C|t|\le bC\le r.
+  \]
+  Hence $T$ maps $D$ to itself. For $u,v\in D$ and $|t|\le b$, the Lipschitz condition gives
+  \[
+  |Tu(t)-Tv(t)|\le\left|\int_0^t|F(s,u(s))-F(s,v(s))|\,ds\right|\le\left|\int_0^tK|u(s)-v(s)|\,ds\right|\le bK\|u-v\|_\infty,
+  \]
+  so $\|Tu-Tv\|_\infty\le bK\|u-v\|_\infty$.
+check_note: |
+  Derived by hand. The outer moduli cover t<0. u(s) lies in [x_0-r,x_0+r] and |s|<=b<a, so F(s,u(s)) is defined, bounded by C, and the Lipschitz condition applies. b<r/C gives bC<r when C>0, and bC=0 when C=0. The next sentence of the solution ("Since $bK<1$, ...") follows on unchanged.

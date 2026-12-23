@@ -1,0 +1,11 @@
+id: IB/2009/P1/q1G
+kind: justification_gap
+request: |
+  Show that there is a 2-dimensional subspace $W\subset V$ for which all the $W\cap A_i$ are one-dimensional.
+problem: |
+  "Then $W\cap A_1$ and $W\cap A_2$ are exactly the lines spanned by $a$ and $b$, respectively."
+  This asserts two of the three required conclusions without a reason. It must be shown that W∩A_1 is no larger than the line spanned by a, and likewise for A_2, using A_1∩A_2=0.
+suggested_fix: |
+  If $xa+yb\in A_1$ for scalars $x,y$, then $yb\in A_1\cap A_2=0$, so $y=0$ because $b\ne0$. Hence $W\cap A_1$ is exactly the line spanned by $a$. In the same way, if $xa+yb\in A_2$ then $xa\in A_1\cap A_2=0$, so $x=0$, and $W\cap A_2$ is exactly the line spanned by $b$.
+check_note: |
+  Rederived: a lies in A_1 and b in A_2, both nonzero, so subtracting xa (respectively yb) leaves an element of A_1∩A_2=0. The remaining argument for A_3 is correct: c is in W∩A_3 and a is not in A_3 since A_1∩A_3=0. The passage renders with tex_subset.

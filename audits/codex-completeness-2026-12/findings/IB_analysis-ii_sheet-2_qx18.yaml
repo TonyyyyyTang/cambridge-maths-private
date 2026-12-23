@@ -1,0 +1,13 @@
+id: IB/analysis-ii/sheet-2/qx18
+kind: justification_gap
+request: |
+  Deduce that the initial value problem $f'(x)=\phi(x,f(x))$ with $f(0)=y_0$ has a unique solution on the interval $[0,a]$.
+problem: |
+  Quoted step: "This is a contraction. Its unique fixed point in $C([0,a])$ is differentiable by the fundamental theorem, satisfies the required ODE and initial condition, and any solution is a fixed point by integration."
+  The existence and uniqueness of the fixed point is assumed. The contraction mapping theorem is never cited, and the completeness of $(X,d_\alpha)$, which the first half of the question proves for exactly this purpose, is never used. This is the decisive step of the deduction.
+suggested_fix: |
+  Since $K/\alpha<1$, $T$ is a contraction of $(X,d_\alpha)$. This space is non-empty and, as shown above, complete, so by the contraction mapping theorem $T$ has exactly one fixed point $f\in X$.
+
+  A function $f$ on $[0,a]$ solves the initial value problem if and only if it is a fixed point of $T$ in $X$. If $f\in X$ and $f=Tf$, then $f(0)=y_0$, and since $t\mapsto\phi(t,f(t))$ is continuous the fundamental theorem of calculus gives $f'(x)=\phi(x,f(x))$. Conversely, a solution $f$ is differentiable, hence continuous, so $f'(t)=\phi(t,f(t))$ is continuous, and integrating from $0$ to $x$ gives $f=Tf$.
+check_note: |
+  Rederived by hand: for alpha>K the displayed bound gives d_alpha(Tf,Tg)<=(K/alpha)d_alpha(f,g) with K/alpha<1; completeness of (X,d_alpha) is proved in the first paragraph of the solution, so all hypotheses of the contraction mapping theorem hold. Both directions of the fixed point/IVP equivalence checked. The passage replaces the text from "This is a contraction." to "by integration."; the final sentence "Thus the IVP has a unique solution." stays. Renders with tex_subset.

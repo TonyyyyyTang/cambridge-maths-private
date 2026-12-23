@@ -1,0 +1,15 @@
+id: IB/2014/P4/q10G
+kind: justification_gap
+request: |
+  Prove that the kernel of $\alpha^*$ is the annihilator of the image of $\alpha$
+problem: |
+  Solution: "Its kernel consists exactly of functionals vanishing on $\operatorname{im}\alpha$. By the annihilator formula and rank--nullity its rank is $\dim W-(\dim W-\operatorname{rank}\alpha)=\operatorname{rank}\alpha$."
+  The first sentence is the statement to be proved with the word annihilator unfolded. No argument is given: the chain $\alpha^*L=0$ iff $L(\alpha(v))=0$ for all $v\in V$ iff $L$ vanishes on $\operatorname{im}\alpha$ is missing. The second sentence is correct and is quoted only so that "its" can be replaced.
+suggested_fix: |
+  For $L\in W^*$,
+  \[
+  \alpha^*L=0\iff L(\alpha(v))=0\text{ for all }v\in V\iff L\text{ vanishes on }\operatorname{im}\alpha,
+  \]
+  so $\ker\alpha^*=(\operatorname{im}\alpha)^\circ$. By the annihilator formula and rank--nullity the rank of $\alpha^*$ is $\dim W-(\dim W-\operatorname{rank}\alpha)=\operatorname{rank}\alpha$.
+check_note: |
+  Derived by hand from alpha^* L = L o alpha: a functional on V is zero iff all its values are zero, and im alpha is the set of all alpha(v). The rank sentence is the original one with "its rank" made explicit.

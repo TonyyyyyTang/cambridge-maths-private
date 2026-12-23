@@ -1,0 +1,11 @@
+id: IB/2002/P2/q17F
+kind: requested_step_missing
+request: |
+  Show that if $W$ is a subspace of $V$, then $\alpha(W)\subseteq W$ if and only if $\alpha^*(W^\perp)\subseteq W^\perp$.
+problem: |
+  Quoted passage: "Testing this identity on $x\in W,y\in W^\perp$ gives the invariant-subspace equivalence since $(W^\perp)^\perp=W$."
+  Neither direction is written out. The vanishing of <alpha x,y> = <x,alpha^* y> under each hypothesis, and the conclusions alpha^* y in W^perp and alpha x in (W^perp)^perp = W, are left to the reader, although this equivalence is what is to be shown. The idea and the result are correct; the gap is small.
+suggested_fix: |
+  Let $x\in W$ and $y\in W^\perp$. If $\alpha(W)\subseteq W$, then $\alpha x\in W$, so $\langle x,\alpha^*y\rangle=\langle\alpha x,y\rangle=0$. This holds for every $x\in W$, so $\alpha^*y\in W^\perp$; hence $\alpha^*(W^\perp)\subseteq W^\perp$. Conversely, if $\alpha^*(W^\perp)\subseteq W^\perp$, then $\alpha^*y\in W^\perp$, so $\langle\alpha x,y\rangle=\langle x,\alpha^*y\rangle=0$. This holds for every $y\in W^\perp$, so $\alpha x\in(W^\perp)^\perp=W$ (as $V$ is finite-dimensional); hence $\alpha(W)\subseteq W$.
+check_note: |
+  Both directions rederived by hand from the defining identity <alpha x,y> = <x,alpha^* y>. Only the converse uses (W^perp)^perp = W, which holds in finite dimension; the solution's following sentence on closed W in Hilbert space still reads correctly after the replacement.

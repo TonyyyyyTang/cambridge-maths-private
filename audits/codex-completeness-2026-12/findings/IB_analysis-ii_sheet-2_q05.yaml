@@ -1,0 +1,11 @@
+id: IB/analysis-ii/sheet-2/q05
+kind: justification_gap
+request: |
+  Which of the following subsets of $\mathbb R^2$ are open? Which are closed? Which are path-connected? (And why?) (iii) $\{(x,y):y\ne0\}$
+problem: |
+  Quoted passage: "The complement of the horizontal axis is open."
+  The set in (iii) is by definition the complement of the horizontal axis, so this sentence only restates the claim; the requested reason for openness is missing. The conclusion is correct and the gap is small.
+suggested_fix: |
+  The set is open: if $y_0\ne0$, every point $(x,y)$ of the open ball of radius $|y_0|$ about $(x_0,y_0)$ has $|y-y_0|<|y_0|$, so $y\ne0$.
+check_note: |
+  Checked by hand: |y-y_0| is at most the Euclidean distance, which is less than |y_0|, and y=0 would give |y-y_0|=|y_0|. The following sentences of (iii) on closedness and path-connectedness follow on unchanged.

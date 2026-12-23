@@ -1,0 +1,11 @@
+id: IB/analysis-ii/sheet-2/qx31
+kind: justification_gap
+request: |
+  Show that if $d$ and $d'$ are uniformly equivalent, then $(M,d)$ and $(M,d')$ have the same Cauchy sequences
+problem: |
+  "Uniform continuity of the identity in one direction sends Cauchy sequences for the domain metric to Cauchy sequences for the target by the same $\epsilon$-$\delta$ estimate for every pair in the tail. Apply both directions for equality."
+  This is the whole proof of the requested statement, but the estimate it refers to is not written anywhere. The choice of $\delta$ from $\epsilon$, then of $N$ from $\delta$, and the conclusion $d'(x_m,x_n)<\epsilon$ for $m,n\ge N$ are all missing.
+suggested_fix: |
+  Uniform equivalence means that the identity maps $(M,d)\to(M,d')$ and $(M,d')\to(M,d)$ are both uniformly continuous. Let $(x_n)$ be Cauchy for $d$ and let $\epsilon>0$. By uniform continuity there is $\delta>0$ such that $d(x,y)<\delta$ implies $d'(x,y)<\epsilon$ for all $x,y\in M$. Since $(x_n)$ is $d$-Cauchy, there is $N$ with $d(x_m,x_n)<\delta$ for all $m,n\ge N$. Hence $d'(x_m,x_n)<\epsilon$ for all $m,n\ge N$, so $(x_n)$ is Cauchy for $d'$. Exchanging $d$ and $d'$, and using uniform continuity of the identity in the other direction, shows that every $d'$-Cauchy sequence is $d$-Cauchy.
+check_note: |
+  Derived directly from the definitions of uniform continuity and Cauchy sequence. The same delta serves every pair of points, which is what the choice of N needs. The passage replaces only the two quoted sentences; the completeness sentence and the cubic counterexample that follow are correct and stay.

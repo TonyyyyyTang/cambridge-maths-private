@@ -1,0 +1,11 @@
+id: IB/analysis-ii/sheet-2/qx28
+kind: justification_gap
+request: |
+  Finally, show that the inclusions $D_r(x)\subset B_r(x)^\circ$ and $\overline{D_r(x)}\subset B_r(x)$ hold in every metric space
+problem: |
+  The solution writes: "For $r>0$, $D_r(x)$ is open and contained in the closed ball $B_r(x)$, so lies in its interior, and its closure lies in the closed ball."
+  The clause "and its closure lies in the closed ball" only restates the second inclusion. The reason is missing: either that $B_r(x)$ is a closed set, or a limit argument giving $d(x,y)\le r$ for every $y\in\overline{D_r(x)}$.
+suggested_fix: |
+  For $r>0$, $D_r(x)$ is open and contained in the closed ball $B_r(x)$, so lies in its interior. If $y\in\overline{D_r(x)}$, the first part gives $y_n\in D_r(x)$ with $y_n\to y$. Then $d(x,y)\le d(x,y_n)+d(y_n,y)<r+d(y_n,y)$ for every $n$, and letting $n\to\infty$ gives $d(x,y)\le r$. Hence $\overline{D_r(x)}\subset B_r(x)$.
+check_note: |
+  Derived by hand: the sequence exists by the sequential description of the closure proved in the first part, and the triangle inequality with $d(y_n,y)\to0$ gives the bound in any metric space. The strictness example and the Euclidean equalities that follow were rechecked and are unchanged. The fix renders with tex_subset.

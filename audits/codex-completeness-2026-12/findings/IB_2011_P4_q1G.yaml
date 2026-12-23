@@ -1,0 +1,15 @@
+id: IB/2011/P4/q1G
+kind: justification_gap
+request: |
+  Define the subset $W_1+W_2$ of $V$, and show that $W_1+W_2$ and $W_1\cap W_2$ are subspaces of $V$.
+problem: |
+  Solution: "It contains zero and is closed under linear combinations by combining the components separately. The intersection contains zero and any linear combination of common members is again in both spaces."
+  Closure is what has to be shown. For the sum the regrouping $a(w_1+w_2)+b(w_1'+w_2')=(aw_1+bw_1')+(aw_2+bw_2')$ is described but not written. For the intersection closure is only asserted, without the reason that each $W_j$ is itself closed under linear combinations.
+suggested_fix: |
+  It contains $0=0+0$. If $w_j,w_j'\in W_j$ and $a,b\in F$, then
+  \[
+  a(w_1+w_2)+b(w_1'+w_2')=(aw_1+bw_1')+(aw_2+bw_2')\in W_1+W_2,
+  \]
+  since each $W_j$ is a subspace. So $W_1+W_2$ is a subspace. The intersection contains $0$, as both $W_j$ do. If $u,v\in W_1\cap W_2$ and $a,b\in F$, then $au+bv$ lies in $W_1$ and in $W_2$, since each is a subspace containing $u$ and $v$. So $au+bv\in W_1\cap W_2$, and $W_1\cap W_2$ is a subspace.
+check_note: |
+  Checked by hand against the subspace test (contains zero, closed under au+bv); the displayed identity uses only commutativity and distributivity in V. The rest of the solution is unchanged.

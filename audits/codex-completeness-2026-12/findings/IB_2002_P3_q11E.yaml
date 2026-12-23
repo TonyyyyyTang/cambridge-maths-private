@@ -1,0 +1,11 @@
+id: IB/2002/P3/q11E
+kind: justification_gap
+request: |
+  and deduce that $\sigma(s_k,s)\to0$ as $k\to\infty$.
+problem: |
+  Quoted passage: "Given a tolerance, first make that tail smaller than half the tolerance, then take $k$ large enough to make the finite sum smaller than the other half."
+  The order of choices (N first, then k) is right, but that the finite sum can be made small is only asserted. The reason, that each of its finitely many terms n(1-1/n)^{k+1} tends to 0 as k tends to infinity because 0<1-1/n<1, is not written, so the formula just found is never used. The result is correct; the gap is small.
+suggested_fix: |
+  Given $\epsilon>0$, first fix $N$ with $2^{-N}<\epsilon/2$. For each fixed $n$ with $2\le n\le N$ we have $0<1-1/n<1$, so $||s_k-s||_n=n(1-1/n)^{k+1}\to0$ as $k\to\infty$. The sum over $2\le n\le N$ has a fixed finite number of terms, so it also tends to $0$ and is less than $\epsilon/2$ for all sufficiently large $k$. For these $k$, $\sigma(s_k,s)<\epsilon$. Hence $\sigma(s_k,s)\to0$.
+check_note: |
+  Checked by hand: N is fixed before k, each term is a constant times a power of a fixed ratio in (0,1), and a finite sum of null sequences is null; adding the tail bound 2^{-N}<epsilon/2 gives the claim. Rendered with tex_subset.

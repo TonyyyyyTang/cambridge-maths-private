@@ -1,0 +1,13 @@
+id: IB/2009/P1/q9G
+kind: requested_step_missing
+request: |
+  State and prove a formula for its dimension.
+problem: |
+  "For a finite basis $e_1,\ldots,e_d$, its coordinate maps $e_i^*$ satisfy $e_i^*(e_j)=\delta_{ij}$; evaluation at $e_j$ proves independence, and $\ell=\sum_i\ell(e_i)e_i^*$ gives spanning. Thus $\dim V^*=d$."
+  The proof is correct, but the formula is never stated: neither the hypothesis that V is finite dimensional nor the conclusion dim V^* = dim V is written as a statement. Both have to be gathered from the proof.
+suggested_fix: |
+  \textbf{Formula.} If $V$ is finite dimensional, then $V^*$ is finite dimensional and $\dim V^*=\dim V$.
+
+  \textbf{Proof.} Let $e_1,\ldots,e_d$ be a basis of $V$, and let $e_i^*\in V^*$ be the coordinate maps, so $e_i^*(e_j)=\delta_{ij}$. If $\sum_ic_ie_i^*=0$, evaluating at $e_j$ gives $c_j=0$ for each $j$, so the $e_i^*$ are linearly independent. If $\ell\in V^*$, then $\ell$ and $\sum_i\ell(e_i)e_i^*$ agree at every $e_j$, so they are equal by linearity, and the $e_i^*$ span $V^*$. Hence $e_1^*,\ldots,e_d^*$ is a basis of $V^*$ and $\dim V^*=d=\dim V$.
+check_note: |
+  Rederived by hand: the dual basis argument proves both independence and spanning, and includes d=0 (empty basis, V^*=0). The definition before the passage and the infinite-dimensional remark and polynomial part after it are correct and unchanged. The fix loads with yaml.safe_load and renders with tex_subset.render.

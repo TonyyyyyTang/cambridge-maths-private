@@ -1,0 +1,11 @@
+id: IB/2011/P1/q9G
+kind: justification_gap
+request: |
+  Show that $f$ is surjective if and only if the image under $f^*$ of every linearly independent subset of $W^*$ is linearly independent in $V^*$.
+problem: |
+  "If $f$ is onto, $f^*\ell=0$ implies $\ell=0$."
+  This only asserts that $f^*$ is injective, which is the decisive step of the forward direction. The use of surjectivity (each $w\in W$ is $f(v)$, so $\ell(w)=\ell(f(v))=0$) is not written. Linearity of $f^*$, needed for "Apply the first part to $f^*$", is not mentioned either.
+suggested_fix: |
+  The map $f^*$ is linear, since $(a\ell+b\ell')\circ f=a(\ell\circ f)+b(\ell'\circ f)$. If $f$ is onto and $f^*\ell=0$, then each $w\in W$ is $f(v)$ for some $v\in V$, so $\ell(w)=\ell(f(v))=(f^*\ell)(v)=0$. Thus $\ell=0$, and $f^*$ is injective.
+check_note: |
+  Derived directly from f*(l) = l o f. The existing converse (a coordinate functional vanishing on a proper image) is correct, so f is onto iff f* is injective, and part (i) applied to the linear map f* completes (iii). Replaces the quoted sentence only; render passes.

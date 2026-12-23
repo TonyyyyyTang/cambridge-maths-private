@@ -1,0 +1,11 @@
+id: IB/2011/P1/q1G
+kind: requested_step_missing
+request: |
+  (i) State the rank-nullity theorem for a linear map between finite-dimensional vector spaces.
+problem: |
+  Quoted passage: "For $f:V\to W$, $\dim V=\dim\ker f+\dim\operatorname{im} f$."
+  Part (i) asks only for a statement, and the hypotheses are not written: f is not said to be linear, nor V and W to be finite-dimensional vector spaces. The conclusion is correct; the gap is small.
+suggested_fix: |
+  Let $V$ and $W$ be finite-dimensional vector spaces over a field $F$ and let $f:V\to W$ be linear. Then $\dim V=\dim\ker f+\dim\operatorname{im} f$.
+check_note: |
+  This is the standard statement of the theorem with its hypotheses; the rest of the solution uses it unchanged with W = V.

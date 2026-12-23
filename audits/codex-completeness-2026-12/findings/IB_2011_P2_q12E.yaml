@@ -1,0 +1,12 @@
+id: IB/2011/P2/q12E
+kind: justification_gap
+request: |
+  Show that $\|f\|_1=\int_{-1}^1|f(x)|\,dx$ defines a norm on the space $C[-1,1]$ of continuous real-valued functions on $[-1,1]$.
+problem: |
+  "Absolute homogeneity and the triangle inequality follow by integration."
+  Two of the norm axioms the question asks to be shown are only asserted. Neither the pointwise facts being integrated, $|\lambda f|=|\lambda||f|$ and $|f+g|\le|f|+|g|$, nor the resulting relations between the norms are written.
+suggested_fix: |
+  For $f,g\in C[-1,1]$ and $\lambda\in\R$, the integrals exist by continuity. Integrating $|\lambda f(x)|=|\lambda||f(x)|$ and $|f(x)+g(x)|\le|f(x)|+|g(x)|$ over $[-1,1]$ gives
+  \[\|\lambda f\|_1=|\lambda|\,\|f\|_1,\qquad \|f+g\|_1\le\int_{-1}^1\bigl(|f(x)|+|g(x)|\bigr)\,dx=\|f\|_1+\|g\|_1.\]
+check_note: |
+  Uses only linearity and monotonicity of the integral and the triangle inequality in R. The passage replaces only the quoted sentence; the existing argument for nonnegativity and definiteness that follows it is correct and stays.

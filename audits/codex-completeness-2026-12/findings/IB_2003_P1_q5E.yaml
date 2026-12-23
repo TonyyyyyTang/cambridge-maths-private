@@ -1,0 +1,15 @@
+id: IB/2003/P1/q5E
+kind: justification_gap
+request: |
+  Prove that $V$ is a subspace of $\mathbb R^5$.
+problem: |
+  Quoted passage: "The two constraints form a homogeneous linear system, so its kernel is a subspace."
+  The question asks for a proof of exactly this fact, and the sentence only quotes it in general form. No linear map with kernel V is written down, and neither the zero vector nor closure under addition and scalar multiplication is checked. The gap is small; the idea and the rest of the answer are correct.
+suggested_fix: |
+  The map $\phi:\mathbb R^5\to\mathbb R^2$,
+  \[
+  \phi(a)=\left(\sum_{i=1}^5a_i,\ \sum_{i=1}^5 i\,a_i\right),
+  \]
+  satisfies $\phi(\lambda a+\mu b)=\lambda\phi(a)+\mu\phi(b)$, because each component is a sum of fixed multiples of the coordinates. By definition $V=\{a:\phi(a)=0\}$. Now $\phi(0)=0$, so $0\in V$; and if $a,b\in V$ and $\lambda,\mu\in\mathbb R$ then $\phi(\lambda a+\mu b)=\lambda 0+\mu 0=0$, so $\lambda a+\mu b\in V$. Hence $V$ is a subspace of $\mathbb R^5$.
+check_note: |
+  The components of phi are the left sides of the two given equations, so V is its zero set. Linearity and the subspace test were checked by hand. The later basis vectors (1,-2,1,0,0), (2,-3,0,1,0), (3,-4,0,0,1) all satisfy phi=0, so the fix fits the rest of the answer.

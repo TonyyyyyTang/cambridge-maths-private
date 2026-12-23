@@ -1,0 +1,15 @@
+id: IB/2016/P3/q10F
+kind: justification_gap
+request: |
+  Show that $\alpha$ being normal is equivalent to each of the following statements: (i) $\alpha=\alpha_1+i\alpha_2$ where $\alpha_1,\alpha_2$ are self-adjoint operators and $\alpha_1\alpha_2=\alpha_2\alpha_1$;
+problem: |
+  "The self-adjoint real and imaginary parts $H=(\alpha+\alpha^*)/2$ and $K=(\alpha-\alpha^*)/(2i)$ are forced by $\alpha=H+iK$ and $\alpha^*=H-iK$."
+  Self-adjointness of $H$ and $K$ is part of statement (i), but it is only asserted by an adjective. The line showing $H^*=H$ and $K^*=K$ is missing.
+suggested_fix: |
+  Let $H=(\alpha+\alpha^*)/2$ and $K=(\alpha-\alpha^*)/(2i)$, so that $\alpha=H+iK$. Since $\alpha^{**}=\alpha$ and taking adjoints conjugates scalars,
+  \[
+  H^*=\frac{\alpha^*+\alpha}{2}=H,\qquad K^*=\frac{\alpha^*-\alpha}{-2i}=K.
+  \]
+  Conversely, if $\alpha=H+iK$ with $H,K$ self-adjoint, then $\alpha^*=H-iK$, so $H$ and $K$ must be these two operators.
+check_note: |
+  Adjoints recomputed by hand and with a general complex 2 by 2 matrix in sympy. The identity that follows in the solution was also checked: $(H-iK)(H+iK)-(H+iK)(H-iK)=2i(HK-KH)$. The rest of (i) stays.

@@ -1,0 +1,14 @@
+id: IB/2015/P3/q10E
+kind: justification_gap
+request: |
+  (iv) Are the $2\times2$ diagonalisable matrices over $\mathbb{C}$ simultaneously diagonalisable? Explain your answer.
+problem: |
+  "For example $\operatorname{diag}(1,0)$ and $\begin{pmatrix}0&1\\1&0\end{pmatrix}$ each have distinct eigenvalues, but their products in the two orders differ."
+  The counterexample is correct, but its non-commutation, which is the whole explanation, is only asserted: neither product is written. The eigenvalues are not given either.
+suggested_fix: |
+  For example $A=\operatorname{diag}(1,0)$ has eigenvalues $1,0$ and $B=\begin{pmatrix}0&1\\1&0\end{pmatrix}$ has eigenvalues $1,-1$. Each has distinct eigenvalues, so each is diagonalisable. But
+  \[
+  AB=\begin{pmatrix}0&1\\0&0\end{pmatrix}\ne\begin{pmatrix}0&0\\1&0\end{pmatrix}=BA.
+  \]
+check_note: |
+  Both products and both spectra were recomputed with sympy. The passage replaces the quoted sentence; the closing sentence of (iv), which applies part (i), stays.

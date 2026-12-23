@@ -1,0 +1,15 @@
+id: IB/2015/P3/q12G
+kind: justification_gap
+request: |
+  State and prove the \emph{chain rule} for the derivative of $g\circ f$, where $g:\mathbb{R}^m\to\mathbb{R}^p$ is a differentiable function.
+problem: |
+  Quoted passage: "Substituting $k$ proves the formula."
+  The concluding substitution is not carried out. The term $B\,o(\|h\|)$ that it produces is not mentioned, nor is the reason it is $o(\|h\|)$, so the expansion of $g(f(a+h))$ with linear part $BAh$ never appears.
+suggested_fix: |
+  Write $k=Ah+r(h)$ with $\|r(h)\|/\|h\|\to0$. Then $Bk=BAh+Br(h)$, and $\|Br(h)\|\le\|B\|\,\|r(h)\|=o(\|h\|)$. Hence
+  \[
+  g(f(a+h))=g(f(a))+Bk+o(\|h\|)=g(f(a))+BAh+o(\|h\|).
+  \]
+  Since $BA$ is linear, $g\circ f$ is differentiable at $a$ with derivative $BA=Dg(f(a))Df(a)$.
+check_note: |
+  Derived by hand: $g(f(a)+k)=g(f(a))+Bk+o(\|k\|)$ with $o(\|k\|)=o(\|h\|)$ is already in the solution. Inserting $k=Ah+r(h)$ and using linearity and boundedness of $B$ gives the stated expansion. The passage parses with tex_subset.render.
