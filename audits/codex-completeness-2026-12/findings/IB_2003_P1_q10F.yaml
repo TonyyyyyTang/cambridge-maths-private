@@ -1,0 +1,15 @@
+id: IB/2003/P1/q10F
+kind: justification_gap
+request: |
+  If $d$ is a pseudometric on $X$, show that the binary relation $R$ on $X$ defined by $x\,R\,y\Leftrightarrow d(x,y)=0$ is an equivalence relation
+problem: |
+  The solution writes only: "For a pseudometric, zero distance is reflexive and symmetric. The triangle inequality gives transitivity."
+  The first sentence restates the claim without the axioms used, $d(x,x)=0$ and $d(x,y)=d(y,x)$. For transitivity the decisive line $0\le d(x,z)\le d(x,y)+d(y,z)=0$, which also needs nonnegativity, is not written.
+suggested_fix: |
+  Let $d$ be a pseudometric. Since $d(x,x)=0$, we have $x\,R\,x$, so $R$ is reflexive. Since $d(y,x)=d(x,y)$, $x\,R\,y$ implies $y\,R\,x$, so $R$ is symmetric. If $x\,R\,y$ and $y\,R\,z$, then
+  \[
+  0\le d(x,z)\le d(x,y)+d(y,z)=0,
+  \]
+  so $x\,R\,z$ and $R$ is transitive. Hence $R$ is an equivalence relation.
+check_note: |
+  Checked by hand that each property follows from the stated pseudometric axiom (zero self-distance, symmetry, nonnegativity with the triangle inequality), and that separation of points is not used. The passage replaces the two quoted sentences; the following argument on representatives is unchanged. The fix was rendered with tex_subset.render.

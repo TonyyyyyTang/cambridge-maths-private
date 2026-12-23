@@ -1,0 +1,15 @@
+id: IB/2016/P1/q9F
+kind: justification_gap
+request: |
+  (a) Show that Tr is a linear functional.
+problem: |
+  Quoted passage (the whole of part (a)): "(a) Entrywise addition and scalar multiplication show that summing diagonal entries gives $\operatorname{Tr}(aA+bB)=a\operatorname{Tr}(A)+b\operatorname{Tr}(B)$."
+  The sentence states the result to be shown and names the reason in words. The one decisive line, writing the diagonal entries of aA+bB and splitting the sum, is missing. Parts (b) to (d) are correct and stay as they are.
+suggested_fix: |
+  (a) Let $A=(a_{ij})$, $B=(b_{ij})\in M_{n,n}$ and $a,b\in F$. The $(i,i)$ entry of $aA+bB$ is $aa_{ii}+bb_{ii}$, so
+  \[
+  \operatorname{Tr}(aA+bB)=\sum_{i=1}^n(aa_{ii}+bb_{ii})=a\sum_{i=1}^na_{ii}+b\sum_{i=1}^nb_{ii}=a\operatorname{Tr}(A)+b\operatorname{Tr}(B).
+  \]
+  Since $\operatorname{Tr}$ takes values in $F$, it is a linear functional.
+check_note: |
+  Checked by hand from the definition of Tr in the question and of entrywise matrix operations; the passage only expands the claim already stated, so parts (b) to (d) are unaffected.

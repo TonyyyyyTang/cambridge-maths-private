@@ -1,0 +1,17 @@
+id: IB/2008/P4/q10E
+kind: justification_gap
+request: |
+  Show that if $A$ is Hermitian then all its eigenvalues are real and that there is an orthonormal basis for $\mathbb C^n$ consisting of eigenvectors of $A$.
+problem: |
+  Quoted passage: "For an eigenpair, $v^*Av=\lambda v^*v$ is real so $\lambda$ is real. A complex eigenvalue exists by the fundamental theorem of algebra. Its normalised eigenvector has invariant orthogonal complement since $v^*Ax=(Av)^*x=0$ there. Induction on dimension constructs an orthonormal eigenbasis."
+
+  1. That $v^*Av$ is real is only asserted. This is the whole content of the first request and the only place where $A=A^*$ is used; the line $\overline{v^*Av}=(v^*Av)^*=v^*A^*v=v^*Av$ is missing, as is $v^*v>0$.
+  2. The induction is applied to $A$ restricted to $v^\perp$ without saying that this restriction is again Hermitian, which is the hypothesis the induction needs.
+suggested_fix: |
+  Let $Av=\lambda v$ with $v\ne0$. Since $A=A^*$,
+  \[\overline{v^*Av}=(v^*Av)^*=v^*A^*v=v^*Av,\]
+  so $v^*Av=\lambda v^*v$ is real. As $v^*v>0$, $\lambda$ is real.
+
+  We construct an orthonormal eigenbasis by induction on $n$; the case $n=1$ is clear. Let $n>1$. By the fundamental theorem of algebra the characteristic polynomial of $A$ has a root $\lambda$, which is real by the above. Let $v$ be a unit eigenvector for $\lambda$ and let $W=\{x:v^*x=0\}$, of dimension $n-1$. If $x\in W$ then $v^*Ax=(Av)^*x=\lambda v^*x=0$, so $AW\subseteq W$. Let the columns of the $n\times(n-1)$ matrix $U$ be an orthonormal basis of $W$. The matrix of $A|_W$ in this basis is $A'=U^*AU$, and $(A')^*=U^*A^*U=A'$, so $A'$ is Hermitian. By induction $\mathbb C^{n-1}$ has an orthonormal basis $y_2,\ldots,y_n$ of eigenvectors of $A'$. Since $U^*U=I$, the vectors $Uy_2,\ldots,Uy_n$ are an orthonormal basis of $W$, and they are eigenvectors of $A$. Together with $v$ they form an orthonormal basis of $\mathbb C^n$ consisting of eigenvectors of $A$.
+check_note: |
+  Rederived by hand. Since $AW\subseteq W$ and $UU^*$ is the orthogonal projection onto $W$, $AU=UU^*AU=UA'$, so $A'y=\mu y$ gives $A(Uy)=\mu Uy$; and $(Uy_i)^*(Uy_j)=y_i^*y_j$. The next sentence of the solution ("In these coordinates ...") follows on unchanged. The rest of the solution was read and is correct. The file loads with yaml.safe_load and the fix passes tex_subset.render.

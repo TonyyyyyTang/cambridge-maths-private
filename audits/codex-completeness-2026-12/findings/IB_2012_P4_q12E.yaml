@@ -1,0 +1,11 @@
+id: IB/2012/P4/q12E
+kind: justification_gap
+request: |
+  State and prove the Bolzano-Weierstrass theorem in $\R^n$. [You may assume the Bolzano-Weierstrass theorem in $\R$.]
+problem: |
+  "To prove this, extract by the one-dimensional theorem a subsequence whose first coordinates converge. From it extract one whose second coordinates converge, and continue through the $n$ coordinates."
+  The one-dimensional theorem needs a bounded real sequence, but the proof never says that the coordinate sequences are bounded. The boundedness hypothesis is therefore never used, although reducing to the one-dimensional theorem is the whole point of the proof.
+suggested_fix: |
+  To prove this, let $\|x_k\|\le M$ for all $k$. Each coordinate satisfies $|x_{k,i}|\le\|x_k\|\le M$, so every coordinate sequence, and every subsequence of it, is a bounded real sequence. By the one-dimensional theorem extract a subsequence whose first coordinates converge. From it extract one whose second coordinates converge, and continue through the $n$ coordinates.
+check_note: |
+  $|x_{k,i}|^2\le\sum_j|x_{k,j}|^2=\|x_k\|^2$, so the one-dimensional theorem applies at each of the $n$ extractions. The sentences that follow in solution.tex are unchanged and complete the proof; the second part was reworked and is correct. The passage renders with tex_subset.render.

@@ -1,0 +1,14 @@
+id: IB/2025/P3/q9F
+kind: justification_gap
+request: |
+  (b) By considering theta, or otherwise, show that the minimal polynomial of phi is m_phi(x)=x^n-sum_{k=0}^{n-1}c_{k+1}x^k, where the coefficients c_j are determined by phi(a_n)=sum_{j=1}^n c_j a_j.
+problem: |
+  Quoted passage: "The polynomial $h(x)=x^n-\sum_{k=0}^{n-1}c_{k+1}x^k$ kills $a_1$ by the last-column relation."
+  This is the step in which the given coefficients c_j enter, and it is only asserted. The computation of h(phi)a_1 from phi^n a_1=phi(a_n) is not written, and no matrix or "last column" has been introduced in part (b). The lower bound on the degree and the extension from a_1 to all basis vectors are correct and stay as they are.
+suggested_fix: |
+  Let $h(x)=x^n-\sum_{k=0}^{n-1}c_{k+1}x^k$. Since $\varphi^ka_1=a_{k+1}$ for $0\le k\le n-1$, we have $\varphi^na_1=\varphi(a_n)$, and so
+  \[
+  h(\varphi)a_1=\varphi(a_n)-\sum_{k=0}^{n-1}c_{k+1}a_{k+1}=\varphi(a_n)-\sum_{j=1}^nc_ja_j=0.
+  \]
+check_note: |
+  Checked by hand from a_k=phi^{k-1}a_1 (stated at the start of part (b)) and the given expression for phi(a_n); for n=1 it reads phi(a_1)-c_1 a_1=0. The following sentence, that h(phi) commutes with every phi^j and so kills all basis vectors, follows on unchanged.

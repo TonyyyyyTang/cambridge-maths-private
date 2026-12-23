@@ -1,0 +1,13 @@
+id: IB/2011/P4/q12E
+kind: requested_step_missing
+request: |
+  Define a contraction mapping and state the contraction mapping theorem.
+problem: |
+  Quoted step: "A contraction has $d(Tx,Ty)\le c\,d(x,y)$ for every pair and a fixed $0\le c<1$. The contraction mapping theorem gives a unique fixed point on a nonempty complete metric space and convergence of the iterates to it from every initial point."
+  The theorem is not written as a statement: it never says that the fixed point is that of a contraction $T:X\to X$, so the main hypothesis is missing. The definition does not say what $T$ is either; that it maps a metric space to itself is nowhere stated.
+suggested_fix: |
+  Let $(X,d)$ be a metric space. A map $T:X\to X$ is a contraction mapping if there is a constant $c$ with $0\le c<1$ such that $d(Tx,Ty)\le c\,d(x,y)$ for all $x,y\in X$.
+
+  Contraction mapping theorem: if $(X,d)$ is a non-empty complete metric space and $T:X\to X$ is a contraction mapping, then $T$ has a unique fixed point $y\in X$, and $T^n(x)\to y$ as $n\to\infty$ for every $x\in X$.
+check_note: |
+  Compared with the standard statement: non-empty, complete, self-map and contraction are all present, with existence, uniqueness and convergence of iterates in the conclusion. The later argument applies exactly this to S = phi^r on the given space and uses the convergence clause for S^m(phi^j x). The passage renders with tex_subset.

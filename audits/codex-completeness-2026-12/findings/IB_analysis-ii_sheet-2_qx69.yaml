@@ -1,0 +1,18 @@
+id: IB/analysis-ii/sheet-2/qx69
+kind: justification_gap
+request: |
+  Prove that $\|x\|':=\|x\|+\|\alpha(x)\|$ is a norm on $V$.
+problem: |
+  "Linearity also gives absolute homogeneity, and applying the two triangle inequalities to $x+y$ and $\alpha x+\alpha y$ proves subadditivity."
+  Checking the norm axioms is the whole of this part. Homogeneity is only asserted, with no line showing p(lambda x) = |lambda| p(x), and the triangle inequality is described but never written out.
+suggested_fix: |
+  For a scalar $\lambda$ and $x,y\in V$, linearity of $\alpha$ and the norm axioms in $V$ and $W$ give
+  \[
+  p(\lambda x)=\|\lambda x\|+\|\lambda\alpha(x)\|=|\lambda|\,\|x\|+|\lambda|\,\|\alpha(x)\|=|\lambda|\,p(x)
+  \]
+  and
+  \[
+  p(x+y)=\|x+y\|+\|\alpha(x)+\alpha(y)\|\le\|x\|+\|y\|+\|\alpha(x)\|+\|\alpha(y)\|=p(x)+p(y).
+  \]
+check_note: |
+  Each equality uses alpha(lambda x) = lambda alpha(x) or alpha(x+y) = alpha(x)+alpha(y), followed by homogeneity or the triangle inequality of the given norms. With the existing sentences on nonnegativity and definiteness, all the norm axioms are proved. The finite-dimensional part was reread and is correct and unaffected. Fix rendered with tex_subset.

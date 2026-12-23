@@ -1,0 +1,38 @@
+id: IB/2010/P1/q11G
+kind: justification_gap
+request: |
+  State and prove the contraction mapping theorem. Demonstrate its use by showing that the differential equation $f'(x)=f(x^2)$, with boundary condition $f(0)=1$, has a unique solution on $[0,1)$, with one-sided derivative $f'(0)=1$ at zero.
+problem: |
+  (1) "Summing the geometric tail proves that $(u_j)$ is Cauchy. Its limit is fixed by continuity of $T$, ..."
+  This is the bookwork asked for, but the tail bound d(u_m,u_n) <= k^n/(1-k) d(u_1,u_0) is not written, completeness is not used to obtain the limit, and the passage from u_{j+1}=Tu_j to u=Tu is not written.
+  (2) "$Tu(x)=1+\int_0^x u(s^2)\,ds$ is a continuous self-map with Lipschitz constant at most $b$."
+  The contraction property is asserted without the estimate |Tu(x)-Tv(x)| <= int_0^x |u(s^2)-v(s^2)| ds <= b||u-v||, although verifying this hypothesis is the point of the application.
+  The results are correct; only these steps are missing. The fix below replaces the whole solution so that the two passages fit their context.
+suggested_fix: |
+  \textbf{Theorem.} Let $(X,d)$ be a nonempty complete metric space and let $T:X\to X$ satisfy $d(Tu,Tv)\le k\,d(u,v)$ for all $u,v\in X$, where $0\le k<1$ is a constant. Then $T$ has a unique fixed point.
+
+  \textbf{Proof.} Choose $u_0\in X$ and put $u_{j+1}=Tu_j$. By induction $d(u_{j+1},u_j)\le k^j d(u_1,u_0)$. Hence, for $m>n$,
+  \[
+  d(u_m,u_n)\le\sum_{j=n}^{m-1}d(u_{j+1},u_j)\le\sum_{j=n}^{m-1}k^j d(u_1,u_0)\le\frac{k^n}{1-k}\,d(u_1,u_0).
+  \]
+  The right-hand side tends to $0$ as $n\to\infty$, so $(u_j)$ is Cauchy. Since $X$ is complete, $u_j\to u$ for some $u\in X$. Then
+  \[
+  d(Tu,u)\le d(Tu,Tu_j)+d(u_{j+1},u)\le k\,d(u,u_j)+d(u_{j+1},u)\to0,
+  \]
+  so $Tu=u$. If also $Tv=v$, then $d(u,v)=d(Tu,Tv)\le k\,d(u,v)$. As $k<1$, this forces $d(u,v)=0$, so $u=v$.
+
+  \textbf{Application.} Fix $0<b<1$. The space $C[0,b]$ with the sup norm is complete and nonempty. If $0\le s\le b$ then $0\le s^2\le s\le b$, so for $u\in C[0,b]$ we may define
+  \[
+  Tu(x)=1+\int_0^x u(s^2)\,ds\qquad(0\le x\le b).
+  \]
+  The integrand is continuous, so $Tu\in C[0,b]$. For $u,v\in C[0,b]$ and $0\le x\le b$,
+  \[
+  |Tu(x)-Tv(x)|\le\int_0^x|u(s^2)-v(s^2)|\,ds\le x\|u-v\|_\infty\le b\|u-v\|_\infty.
+  \]
+  Thus $\|Tu-Tv\|_\infty\le b\|u-v\|_\infty$ with $b<1$, and $T$ has a unique fixed point $f_b\in C[0,b]$.
+
+  A function $f$ on $[0,b]$ solves the problem there (with one-sided derivatives at the end points) if and only if $f=Tf$ with $f\in C[0,b]$. Indeed, if $f=Tf$ is continuous, then $f(0)=1$ and the fundamental theorem of calculus gives $f'(x)=f(x^2)$, including the one-sided derivative $f'(0)=f(0)=1$. Conversely, a solution $f$ is differentiable, hence continuous, so $f'(x)=f(x^2)$ is continuous, and integrating from $0$ with $f(0)=1$ gives $f=Tf$. So $f_b$ is the unique solution on $[0,b]$.
+
+  If $0<b<c<1$, the restriction of $f_c$ to $[0,b]$ solves the problem on $[0,b]$, so it equals $f_b$. Therefore $f(x)=f_b(x)$, for any $b$ with $x\le b<1$, is well defined on $[0,1)$. Near any point of $[0,1)$ it agrees with some $f_b$ having $b$ larger than that point, so $f'(x)=f(x^2)$ on $[0,1)$, with $f(0)=1$ and one-sided derivative $f'(0)=1$. Any solution on $[0,1)$ restricts to a solution on each $[0,b]$, so equals $f_b$ there. Hence the solution is unique.
+check_note: |
+  Derived by hand: the geometric tail bound, the triangle-inequality limit argument, the contraction estimate (using s^2 <= s <= b on [0,b]), the equivalence of the differential and integral equations, and the gluing over b<1. The argument agrees with the stored solution's outline and changes no result. The passage renders with tex_subset.render.

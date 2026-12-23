@@ -1,0 +1,11 @@
+id: IB/2025/P4/q1F
+kind: requested_step_missing
+request: |
+  If $\mathcal B$ is a finite basis of $V$, define what is meant by the \emph{dual basis} $\mathcal B^*$ of $V^*$ and prove that $\mathcal B^*$ is indeed a basis.
+problem: |
+  Quoted step: "If $\mathcal B=(v_1,\ldots,v_n)$, the coordinate functions $v_i^*(\sum_j a_jv_j)=a_i$ are well defined and linear. They satisfy $v_i^*(v_j)=\delta_{ij}$, which uniquely specifies each on the basis."
+  The functions are constructed, but no sentence says that the dual basis is the list of them: neither the words "dual basis" nor the symbol $\mathcal B^*$ occurs in the solution. The requested definition is therefore not written. The proof of independence and spanning that follows is correct and stays.
+suggested_fix: |
+  If $\mathcal B=(v_1,\ldots,v_n)$, the \emph{dual basis} is $\mathcal B^*=(v_1^*,\ldots,v_n^*)$, where $v_i^*\in V^*$ is the linear map determined by $v_i^*(v_j)=\delta_{ij}$ for all $j$. Explicitly, $v_i^*(\sum_j a_jv_j)=a_i$; this is well defined because each vector has unique coordinates with respect to $\mathcal B$, and it is linear because coordinates add and scale. We show that $\mathcal B^*$ is a basis of $V^*$.
+check_note: |
+  Read against the sentences that follow it in solution.tex. Applying $\sum_i c_iv_i^*=0$ to $v_j$ gives $c_j=0$, and $\sum_i F(v_i)v_i^*$ agrees with $F$ at every $v_j$, so the retained argument proves independence and spanning for the list just defined, without using any dimension result. The passage was rendered with tex_subset.

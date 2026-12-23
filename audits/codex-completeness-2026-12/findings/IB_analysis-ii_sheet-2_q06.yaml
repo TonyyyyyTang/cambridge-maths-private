@@ -1,0 +1,11 @@
+id: IB/analysis-ii/sheet-2/q06
+kind: justification_gap
+request: |
+  (b) Let $\mathcal{R}([0,1])$ denote the (real) vector space of all real-valued bounded Riemann integrable functions on $[0,1]$. Is $\|\cdot\|_\infty$ a norm on $\mathcal{R}([0,1])$?
+problem: |
+  "The uniform norm is a norm on bounded functions and hence on this vector space."
+  This only asserts the answer to the question asked. No norm axiom is verified: not finiteness of the supremum, definiteness, homogeneity or the triangle inequality. Definiteness matters here, since it is exactly what fails for the integral norm in (c).
+suggested_fix: |
+  Yes, the uniform norm is a norm on $\mathcal{R}([0,1])$. For $f,g\in\mathcal{R}([0,1])$ and $\lambda\in\mathbb{R}$, the supremum $\|f\|_\infty$ is finite because $f$ is bounded, and it is nonnegative. If $\|f\|_\infty=0$, then $|f(x)|\le0$ for every $x$, so $f=0$ as a function. Since $|\lambda f(x)|=|\lambda||f(x)|$ for every $x$, taking suprema gives $\|\lambda f\|_\infty=|\lambda|\|f\|_\infty$. Finally $|f(x)+g(x)|\le|f(x)|+|g(x)|\le\|f\|_\infty+\|g\|_\infty$ for every $x$, so $\|f+g\|_\infty\le\|f\|_\infty+\|g\|_\infty$.
+check_note: |
+  Each axiom was derived directly from the definition of the supremum. The passage replaces only the quoted first sentence of (b); the completeness proof that follows was reworked and is correct. The passage renders with tex_subset.render.

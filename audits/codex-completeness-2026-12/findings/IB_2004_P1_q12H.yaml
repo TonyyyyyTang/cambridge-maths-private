@@ -1,0 +1,15 @@
+id: IB/2004/P1/q12H
+kind: justification_gap
+request: |
+  Prove that both the sum U+W and the intersection U cap W are subspaces of V.
+problem: |
+  Quoted passage: "A linear combination of sums $u+w$ is again a sum of a vector in $U$ and a vector in $W$, and $0=0+0$."
+  This asserts that U+W is closed under linear combinations, which is what has to be proved. The regrouping of the combination into a vector of U plus a vector of W, and the use of the closure of U and of W, are not written. The intersection argument, the dimension formula and the bases are correct and stay as they are.
+suggested_fix: |
+  For the sum, $0=0+0\in U+W$. If $u,u'\in U$, $w,w'\in W$ and $a,b$ are scalars, then
+  \[
+  a(u+w)+b(u'+w')=(au+bu')+(aw+bw')\in U+W,
+  \]
+  since $au+bu'\in U$ and $aw+bw'\in W$, because $U$ and $W$ are subspaces.
+check_note: |
+  Checked by hand from the vector space axioms. The next sentence of the solution, "Thus both sets are subspaces.", follows on unchanged. The numerical part was also checked in sympy: Av=Bv=0, Au=0, Bw=0, Aw is nonzero, and v,u,w have rank 3.

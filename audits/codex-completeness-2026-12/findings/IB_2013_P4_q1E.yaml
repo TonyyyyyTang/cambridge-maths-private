@@ -1,0 +1,17 @@
+id: IB/2013/P4/q1E
+kind: justification_gap
+request: |
+  State Sylvester’s law of inertia and explain the definition of the quantities which appear in it.
+problem: |
+  The solution writes only: "Sylvester's law gives diagonal coefficients $+1,-1,0$ under congruence, with their respective counts $p,n,z$ independent of the basis."
+  This alludes to the theorem without stating it. It does not say what the law applies to (every quadratic form on a finite-dimensional real vector space), nor that a basis exists in which the form is a sum of p squares minus a sum of n squares, nor precisely that any two such bases give the same p and n.
+suggested_fix: |
+  \textbf{Sylvester's law of inertia.} Let $q$ be a quadratic form on a real vector space $V$ of finite dimension $m$. Then there are a basis $e_1,\ldots,e_m$ of $V$ and integers $p,n\geq0$ with $p+n\leq m$ such that
+  \[
+   q\left(\sum_{i=1}^m x_ie_i\right)=x_1^2+\cdots+x_p^2-x_{p+1}^2-\cdots-x_{p+n}^2.
+  \]
+  Moreover $p$ and $n$ depend only on $q$: every basis in which $q$ has this form gives the same $p$ and $n$. Equivalently, every real symmetric matrix is congruent to exactly one matrix $\operatorname{diag}(I_p,-I_n,0_z)$. Here $p$, $n$ and $z=m-p-n$ are the numbers of diagonal coefficients $+1$, $-1$ and $0$.
+check_note: |
+  Checked against the standard statement (existence of the diagonal form plus uniqueness of p and n). The uniqueness claim agrees with the next sentence of the solution, which is kept: p and n are the maximal dimensions of positive- and negative-definite subspaces, and z is the dimension of the radical. The letters p, n, z match the rest of the solution.
+  The remaining calculation was expanded by hand and is correct: -2(x-y/2-3z)^2 - y^2/2 + 19z^2 = -2x^2 - y^2 + z^2 + 2xy + 12xz - 6yz, so the signature is 1-2 = -1.
+  The file loads with yaml.safe_load and the fix passes tex_subset.render.

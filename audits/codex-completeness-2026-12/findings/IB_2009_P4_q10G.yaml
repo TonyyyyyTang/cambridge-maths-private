@@ -1,0 +1,14 @@
+id: IB/2009/P4/q10G
+kind: justification_gap
+request: |
+  State and prove Sylvester's law of inertia, and deduce that the rank and signature determine the congruence class of a real symmetric bilinear form.
+problem: |
+  "The maximum dimension of a subspace on which the form is positive definite is $p$: the first $p$ coordinates achieve it, and any larger subspace meets the span of the other coordinates nontrivially by dimension counting. Similarly $q$ is the maximal negative dimension. Both are intrinsic, and $r=n-p-q$. Rank $p+q$ and signature $p-q$ determine $p,q$."
+  (1) The uniqueness proof stops before its contradiction: it never says that the form is $\le0$ on the span of the other coordinates.
+  (2) The deduction stops at "determine $p,q$". It does not say that two forms with the same $p,q$ are congruent to the same diagonal form and hence to each other.
+suggested_fix: |
+  For uniqueness, suppose $\psi$ has this diagonal form with respect to a basis $e_1,\ldots,e_n$. It is positive definite on the span of $e_1,\ldots,e_p$, which has dimension $p$. Let $N$ be the span of $e_{p+1},\ldots,e_n$, so that $\dim N=n-p$ and $\psi(x,x)\le0$ for every $x\in N$. If $\psi$ is positive definite on a subspace $U$, then $U\cap N=0$, so $\dim U+(n-p)\le n$ and $\dim U\le p$. Hence $p$ is the largest dimension of a subspace on which $\psi$ is positive definite, which does not depend on the basis. Applying this to $-\psi$ shows that $q$ is the largest dimension of a subspace on which $\psi$ is negative definite. Finally $r=n-p-q$, so $(p,q,r)$ is unique.
+
+  The rank is $\rho=p+q$ and the signature is $\sigma=p-q$, so they determine $p=(\rho+\sigma)/2$, $q=(\rho-\sigma)/2$ and $r=n-\rho$. If two forms on $V$ have the same rank and signature, they are therefore congruent to the same diagonal form. Congruence is an equivalence relation, so they are congruent to each other. Conversely, congruent forms have the same diagonal form, hence the same rank and signature. Thus rank and signature determine the congruence class.
+check_note: |
+  Rederived by hand: $U\cap N=0$ because a nonzero common vector would have $\psi(x,x)$ both positive and at most $0$; then $\dim U+\dim N\le n$. The cases $p=0$ and $p=n$ are covered. The formulae for $p,q$ solve the two linear equations. Rendered with tex_subset.

@@ -1,0 +1,13 @@
+id: IB/2012/P4/q10F
+kind: requested_step_missing
+request: |
+  Define the signature of a quadratic form. Explain how to determine the signature of the quadratic form associated to $B$ from the basis you constructed above.
+problem: |
+  "Rescale the vectors to have square $+1$ or $-1$. Let the counts be $p,q$ respectively. The signature is $\sigma=p-q$. These counts are intrinsic: the positive coordinate span attains dimension $p$, while projection onto that span is injective on any positive-definite subspace, as a nonzero vector in its kernel has negative square. The negative count follows in the same way."
+  The signature is given only for the rescaled basis of this nondegenerate $B$. There is no definition for a general quadratic form (which may have zero coefficients), and the associated form $B(v,v)$ is never named. The rescaling also needs $B(v_i,v_i)\ne0$, which is not justified.
+suggested_fix: |
+  For a quadratic form $Q$ on $V$, let $p$ and $q$ be the largest dimensions of subspaces on which $Q$ is positive definite and negative definite respectively. The signature of $Q$ is $p-q$. If $Q(\sum_i x_iv_i)=\sum_i d_ix_i^2$ in some basis, then $p$ and $q$ are the numbers of positive and negative $d_i$. Indeed, let $P$ be the span of the $v_i$ with $d_i>0$, on which $Q$ is positive definite. If $Q$ is positive definite on a subspace $U$, the projection of $U$ to $P$ along the other $v_i$ is injective, because $Q\le0$ on the span of those other $v_i$. So $\dim U\le\dim P$, and $p=\dim P$. Applying this to $-Q$ gives the statement for $q$.
+
+  The quadratic form associated to $B$ is $Q(v)=B(v,v)$. In the orthogonal basis constructed above, $Q(\sum_i x_iv_i)=\sum_i B(v_i,v_i)x_i^2$. No $B(v_i,v_i)$ is zero, since otherwise $v_i$ would be perpendicular to every basis vector, contradicting nondegeneracy. Hence $p$ and $q$ are the numbers of $i$ with $B(v_i,v_i)>0$ and $B(v_i,v_i)<0$, the signature is $\sigma=p-q$, and $p+q=n$. Dividing each $v_i$ by $|B(v_i,v_i)|^{1/2}$, we may assume that $B(v_i,v_i)=\pm1$.
+check_note: |
+  Rederived by hand: a nonzero vector of $U$ in the kernel of the projection would have $Q>0$ and $Q\le0$. The definition needs no choice of basis, so it is well defined, and it agrees with the diagonal count, including zero coefficients. The last paragraph of the solution uses $p+q=n$ and squares $\pm1$, both now stated. Rendered with tex_subset.

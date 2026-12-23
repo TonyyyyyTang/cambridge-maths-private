@@ -1,0 +1,11 @@
+id: IB/2015/P4/q1E
+kind: requested_step_missing
+request: |
+  Given a basis $\{x_1,\ldots,x_n\}$ of $V$ define its \emph{dual} and show it is a basis of $V^*$.
+problem: |
+  "For each $i$, define $\zeta_i(\sum_j a_jx_j)=a_i$. Thus $\zeta_i(x_j)=\delta_{ij}$, which uniquely prescribes $\zeta_i$ by linearity."
+  The functionals are constructed, but no sentence says that the dual of $\{x_1,\ldots,x_n\}$ is the set $\{\zeta_1,\ldots,\zeta_n\}$. The requested definition is therefore missing.
+suggested_fix: |
+  The dual of the basis $\{x_1,\ldots,x_n\}$ is the set $\{\zeta_1,\ldots,\zeta_n\}\subset V^*$, where $\zeta_i$ is the linear map with $\zeta_i(x_j)=\delta_{ij}$ for all $j$. Since a linear map is determined by its values on a basis, this specifies $\zeta_i$ uniquely; explicitly, $\zeta_i(\sum_j a_jx_j)=a_i$.
+check_note: |
+  Read against the rest of the paragraph: the spanning and independence arguments use only $\zeta_i(x_j)=\delta_{ij}$, which the definition states. Rendered with tex_subset.

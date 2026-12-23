@@ -1,0 +1,18 @@
+id: IB/2002/P4/q15F
+kind: justification_gap
+request: |
+  Show that, for any real number $x$, the function $e_x$ mapping $p$ to $p(x)$ is an element of $V_n^*$.
+problem: |
+  The whole answer to this part is "Point evaluation is linear in the polynomial."
+  That sentence only restates the claim. The line showing that e_x respects sums and
+  scalar multiples, e_x(ap+bq)=(ap+bq)(x)=ap(x)+bq(x), is not written.
+suggested_fix: |
+  Fix $x\in\R$. The function $e_x$ maps $V_n$ to $\R$, and for $p,q\in V_n$ and $a,b\in\R$,
+  \[
+  e_x(ap+bq)=(ap+bq)(x)=a\,p(x)+b\,q(x)=a\,e_x(p)+b\,e_x(q),
+  \]
+  because polynomials are added and scaled pointwise. So $e_x$ is a linear functional on $V_n$, that is, $e_x\in V_n^*$.
+check_note: |
+  Checked by hand from the definition of V_n^* as the linear maps V_n -> R. The passage
+  replaces only the quoted sentence; the following text on the L_j is unchanged. The fix
+  renders with tex_subset.

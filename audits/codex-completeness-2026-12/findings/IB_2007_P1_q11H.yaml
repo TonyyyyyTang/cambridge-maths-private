@@ -1,0 +1,21 @@
+id: IB/2007/P1/q11H
+kind: justification_gap
+request: |
+  State the Chain Rule for differentiable maps $f:\mathbb R^a\to\mathbb R^b$ and $g:\mathbb R^b\to\mathbb R^c$. Prove the Chain Rule.
+problem: |
+  Quoted passage (to be replaced): "If $g$ is differentiable at $f(p)$ with derivative $B$, then $g\circ f$ is differentiable at $p$ with derivative $BA$. Indeed $k=Ah+r(h)=O(\|h\|)$ because linear maps on finite-dimensional spaces are bounded. Write $g(f(p)+k)=g(f(p))+Bk+s(k)$ with $\|s(k)\|=o(\|k\|)$ and $s(0)=0$. Since $k\to0$, $Br(h)+s(k)=o(\|h\|)$, proving the rule."
+  The statement omits the hypothesis that $f$ is differentiable at $p$ with derivative $A$. In the proof, k is never identified as f(p+h)-f(p), the expansion g(f(p+h)) = g(f(p)) + BAh + [Br(h)+s(k)] is never written, and the finishing estimate Br(h)+s(k)=o(||h||) is asserted without the bound ||Br(h)|| <= ||B|| ||r(h)|| or the step from o(||k||) to o(||h||), including the case k=0. The argument itself is correct.
+suggested_fix: |
+  \textbf{Chain Rule.} If $f$ is differentiable at $p$ with derivative $A$, and $g$ is differentiable at $f(p)$ with derivative $B$, then $g\circ f$ is differentiable at $p$ with derivative $BA$, that is, $D(g\circ f)|_p=Dg|_{f(p)}\circ Df|_p$.
+
+  \textbf{Proof.} Let $k=f(p+h)-f(p)=Ah+r(h)$, where $\|r(h)\|/\|h\|\to0$ as $h\to0$. Write $g(f(p)+k)=g(f(p))+Bk+\|k\|\,\sigma(k)$, where $\sigma(0)=0$ and $\sigma(k)\to0$ as $k\to0$. Then
+  \[
+  g(f(p+h))=g(f(p))+B(Ah+r(h))+\|k\|\,\sigma(k)=g(f(p))+BAh+R(h),\qquad R(h)=Br(h)+\|k\|\,\sigma(k).
+  \]
+  Linear maps between finite-dimensional spaces are bounded, so $\|k\|\le\|A\|\,\|h\|+\|r(h)\|$. In particular $k\to0$ as $h\to0$, and so $\sigma(k)\to0$. For $h\ne0$,
+  \[
+  \frac{\|R(h)\|}{\|h\|}\le\|B\|\,\frac{\|r(h)\|}{\|h\|}+\left(\|A\|+\frac{\|r(h)\|}{\|h\|}\right)\|\sigma(k)\|\to0
+  \]
+  as $h\to0$. Since $BA$ is linear, $g\circ f$ is differentiable at $p$ with derivative $BA$.
+check_note: |
+  Checked by hand: the expansion substitutes k = Ah + r(h) and uses linearity of B; the estimate uses the triangle inequality and operator norms. Setting sigma(0)=0 covers h with k=0, so there is no division by ||k||. The passage keeps A, B and r as in the stored definition, and the later use of the rule for the norm is unaffected. Rendered with tex_subset.

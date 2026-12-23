@@ -1,0 +1,25 @@
+id: IB/2023/P1/q10G
+kind: justification_gap
+request: |
+  Show further that the function $x^*$ is continuous.
+problem: |
+  Quoted step: "The triangle inequality and contraction property give
+  \[
+  (1-k)d(x^*(\lambda),x_0)\le d(T(\lambda,x_0),T(\lambda_0,x_0)).
+  \]"
+  This inequality is the whole content of the continuity proof, but it is only asserted. The substitution of the fixed-point equations $x^*(\lambda)=T(\lambda,x^*(\lambda))$ and $x_0=T(\lambda_0,x_0)$, the intermediate point $T(\lambda,x_0)$ and the resulting bound by $kd(x^*(\lambda),x_0)$ are not written. The inequality itself is correct.
+suggested_fix: |
+  Since $x^*(\lambda)=T(\lambda,x^*(\lambda))$ and $x_0=T(\lambda_0,x_0)$, the triangle inequality and the contraction property give
+  \[
+  \begin{aligned}
+  d(x^*(\lambda),x_0)&=d(T(\lambda,x^*(\lambda)),T(\lambda_0,x_0))\\
+  &\le d(T(\lambda,x^*(\lambda)),T(\lambda,x_0))+d(T(\lambda,x_0),T(\lambda_0,x_0))\\
+  &\le k\,d(x^*(\lambda),x_0)+d(T(\lambda,x_0),T(\lambda_0,x_0)),
+  \end{aligned}
+  \]
+  and hence
+  \[
+  (1-k)d(x^*(\lambda),x_0)\le d(T(\lambda,x_0),T(\lambda_0,x_0)).
+  \]
+check_note: |
+  Derived by hand: the first line uses the two fixed-point equations, the second the triangle inequality through T(lambda,x_0), the third the uniform contraction bound at the fixed parameter lambda. Subtracting the finite term k d(x*(lambda),x_0) gives the stored inequality, so the following limit step is unchanged. The passage renders with tex_subset.

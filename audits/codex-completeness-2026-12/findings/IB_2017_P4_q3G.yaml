@@ -1,0 +1,11 @@
+id: IB/2017/P4/q3G
+kind: justification_gap
+request: |
+  State the chain rule for the composition of two differentiable functions $f:\mathbb{R}^m\to\mathbb{R}^n$ and $g:\mathbb{R}^n\to\mathbb{R}^p$.
+problem: |
+  "At each $a\in\mathbb R^m$ the derivative of the composite is the linear map $D(g\circ f)(a)=Dg(f(a))\circ Df(a)$."
+  Only the formula is written. The theorem's hypotheses (f differentiable at a, g differentiable at f(a)) and its first conclusion, that g o f is differentiable at a, are not stated; the reader has to infer them.
+suggested_fix: |
+  \textbf{Chain rule.} Let $f:\mathbb R^m\to\mathbb R^n$ be differentiable at $a\in\mathbb R^m$ and let $g:\mathbb R^n\to\mathbb R^p$ be differentiable at $f(a)$. Then $g\circ f:\mathbb R^m\to\mathbb R^p$ is differentiable at $a$, and its derivative is the linear map $D(g\circ f)(a)=Dg(f(a))\circ Df(a)$. In particular, if $f$ and $g$ are differentiable everywhere, then so is $g\circ f$, and this formula holds at every $a\in\mathbb R^m$.
+check_note: |
+  Compared with the standard statement: pointwise hypotheses, differentiability of the composite, and the formula, with domains and order of composition consistent (R^m to R^n to R^p). The following sentence on Jacobian matrices and the rest of the solution, which applies the rule to t -> (t, c-t) and f, stay valid unchanged. Fix rendered with tex_subset.

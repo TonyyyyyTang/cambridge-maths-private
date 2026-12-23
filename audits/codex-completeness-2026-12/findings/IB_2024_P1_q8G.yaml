@@ -1,0 +1,16 @@
+id: IB/2024/P1/q8G
+kind: justification_gap
+request: |
+  Provide an expression, with proof, for $\dim U^\circ$ in terms of $\dim U$ in the case when $V$ is finite-dimensional.
+problem: |
+  The proof is only "The dual expansion shows that $U^\circ$ has basis $\epsilon_{k+1},\ldots,\epsilon_d$."
+  The question asks for a proof, and neither inclusion is written: that f in U^o has
+  f(v_i)=0 for i<=k, so its expansion uses only the later epsilon_i, and that each
+  epsilon_i with i>k does vanish on U.
+suggested_fix: |
+  If $f\in U^\circ$, then $f(v_i)=0$ for $i\le k$, so the expansion above becomes $f=\sum_{i=k+1}^d f(v_i)\epsilon_i$. Conversely, if $i>k$ then $\epsilon_i(v_j)=0$ for every $j\le k$, so $\epsilon_i$ vanishes on the span $U$ of $v_1,\ldots,v_k$ and $\epsilon_i\in U^\circ$. Thus $\epsilon_{k+1},\ldots,\epsilon_d$ span $U^\circ$, and they are independent as part of the dual basis, so they form a basis of $U^\circ$.
+check_note: |
+  Checked both inclusions by hand from f=sum_i f(v_i)epsilon_i and
+  epsilon_i(v_j)=delta_ij, both proved in the preceding paragraph of the solution. The
+  cases k=0 and k=d are covered. The next sentence, dim U^o=d-k (= dim V - dim U), then
+  follows unchanged. The fix renders with tex_subset.

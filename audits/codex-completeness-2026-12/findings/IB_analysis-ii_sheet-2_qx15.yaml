@@ -1,0 +1,15 @@
+id: IB/analysis-ii/sheet-2/qx15
+kind: justification_gap
+request: |
+  Show directly from the definition of continuity that $g\circ f$ is continuous at $a$.
+problem: |
+  Quoted passage (to be replaced): "Substitution gives the desired inequality for $g\circ f$ at $a$."
+  The choices of eta and delta are correct, but the concluding step is only described. The substitution u = f(w), the resulting chain of implications and the inequality e(g(f(w)),g(f(a))) < epsilon are not written, and in a question that asks only for this argument they are the decisive line.
+suggested_fix: |
+  Hence, if $w\in W$ and $c(w,a)<\delta$, then $d(f(w),f(a))<\eta$, and taking $u=f(w)$ in the first implication gives
+  \[
+  e\bigl((g\circ f)(w),(g\circ f)(a)\bigr)=e\bigl(g(f(w)),g(f(a))\bigr)<\epsilon.
+  \]
+  Since $\epsilon>0$ was arbitrary, $g\circ f$ is continuous at $a$.
+check_note: |
+  Checked by hand against the stored choices of eta and delta: u = f(w) lies in X and satisfies d(u,f(a)) < eta, so the first implication applies. Rendered with tex_subset.
