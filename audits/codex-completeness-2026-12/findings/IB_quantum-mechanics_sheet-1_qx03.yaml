@@ -1,0 +1,23 @@
+id: IB/quantum-mechanics/sheet-1/qx03
+kind: justification_gap
+request: |
+  Show that the stationary state wavefunctions of a particle in a potential $V(x)$ with $V(-x)=V(x)$ either have definite parity or can be chosen to have definite parity.
+problem: |
+  "Parity $P\psi(x)=\psi(-x)$ obeys $P^2=I$ and commutes with the Hamiltonian for an even potential on a reflection-invariant domain. For an energy eigenfunction, its reflected function is another at the same energy. The combinations $(\psi\pm P\psi)/2$ are even and odd eigenfunctions whenever nonzero and sum to $\psi$. Thus a degenerate energy space admits a parity basis; a nondegenerate eigenfunction already has definite parity."
+  The one place where $V(-x)=V(x)$ is used, namely that $\psi(-x)$ solves the same Schrodinger equation, is asserted and not shown: the substitution $x\to-x$ is missing. The nondegenerate case is also only stated, without $P\psi=c\psi$ and $c^2=1$.
+suggested_fix: |
+  Let $\psi$ be a stationary state of energy $E$, so
+  \[
+  -\frac{\hbar^2}{2m}\psi''(x)+V(x)\psi(x)=E\psi(x)\quad\text{for all }x.
+  \]
+  Put $\phi(x)=P\psi(x)=\psi(-x)$. Then $\phi''(x)=\psi''(-x)$. Writing the equation at $-x$ and using $V(-x)=V(x)$ gives
+  \[
+  -\frac{\hbar^2}{2m}\phi''(x)+V(x)\phi(x)=E\phi(x),
+  \]
+  so $P\psi$ is also an eigenfunction with energy $E$.
+
+  If $E$ is nondegenerate, then $P\psi=c\psi$ for some constant $c$. Since $P^2=I$, $c^2=1$, so $\psi(-x)=\pm\psi(x)$ and $\psi$ has definite parity.
+
+  If $E$ is degenerate, then by linearity $\psi_\pm=(\psi\pm P\psi)/2$ also solve the equation with energy $E$. They satisfy $P\psi_\pm=\pm\psi_\pm$ and $\psi=\psi_++\psi_-$. Hence the even and odd parts of the eigenfunctions span the energy space, and a basis of states of definite parity can be chosen from the nonzero ones.
+check_note: |
+  Derived directly: two derivatives of psi(-x) give (-1)^2 psi''(-x), and the equation at -x with V even is the equation for phi at x. P^2=I gives c^2=1; psi_+ and psi_- are even and odd and sum to psi, so they span. The square-well part that follows is unaffected. Rendered with tex_subset.

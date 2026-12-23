@@ -1,0 +1,32 @@
+id: IB/2006/P2/q17G
+kind: justification_gap
+request: |
+  Derive from Maxwell’s equations the Biot-Savart law
+problem: |
+  "Taking curl in the observation variable and using $\nabla(1/|\mathbf r-\mathbf r'|)=-(\mathbf r-\mathbf r')/|\mathbf r-\mathbf r'|^3$ yields the stated Biot-Savart law."
+
+  The law is printed in the question, and the step that produces its cross product is not carried out: $\nabla\times(\mathbf j(\mathbf r')/|\mathbf r-\mathbf r'|)=\nabla(1/|\mathbf r-\mathbf r'|)\times\mathbf j(\mathbf r')$, with $\mathbf j(\mathbf r')$ independent of $\mathbf r$, and the reversal of the product that removes the minus sign. The identity for $\nabla\times(\nabla\times\mathbf A)$ behind "this gives $\nabla^2\mathbf A=-\mu_0\mathbf j$" is also not written.
+
+  The fix replaces the text from "With $\mathbf B=\nabla\times\mathbf A$" to "yields the stated Biot-Savart law."; the rest is correct and stays.
+suggested_fix: |
+  Since $\nabla\cdot\mathbf B=0$ we may write $\mathbf B=\nabla\times\mathbf A$, and we may take $\nabla\cdot\mathbf A=0$. Then
+  \[
+   \mu_0\mathbf j=\nabla\times(\nabla\times\mathbf A)=\nabla(\nabla\cdot\mathbf A)-\nabla^2\mathbf A=-\nabla^2\mathbf A.
+  \]
+  Each Cartesian component satisfies Poisson's equation, whose solution decaying at infinity is
+  \[
+   \mathbf A(\mathbf r)=\frac{\mu_0}{4\pi}\int_V\frac{\mathbf j(\mathbf r')}{|\mathbf r-\mathbf r'|}\,dV'.
+  \]
+  Now take the curl with respect to $\mathbf r$. As $\mathbf j(\mathbf r')$ does not depend on $\mathbf r$,
+  \[
+   \nabla\times\left(\frac{\mathbf j(\mathbf r')}{|\mathbf r-\mathbf r'|}\right)
+   =\nabla\left(\frac1{|\mathbf r-\mathbf r'|}\right)\times\mathbf j(\mathbf r')
+   =-\frac{(\mathbf r-\mathbf r')\times\mathbf j(\mathbf r')}{|\mathbf r-\mathbf r'|^3}
+   =\frac{\mathbf j(\mathbf r')\times(\mathbf r-\mathbf r')}{|\mathbf r-\mathbf r'|^3}.
+  \]
+  Hence
+  \[
+   \mathbf B(\mathbf r)=\nabla\times\mathbf A=\frac{\mu_0}{4\pi}\int_V\frac{\mathbf j(\mathbf r')\times(\mathbf r-\mathbf r')}{|\mathbf r-\mathbf r'|^3}\,dV'.
+  \]
+check_note: |
+  The curl identity, including its sign, was checked symbolically with sympy for a constant vector j and general r - r'. The passage passes tex_subset.render.

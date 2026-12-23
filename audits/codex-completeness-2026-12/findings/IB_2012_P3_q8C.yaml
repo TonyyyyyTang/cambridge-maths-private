@@ -1,0 +1,15 @@
+id: IB/2012/P3/q8C
+kind: justification_gap
+request: |
+  "Show that the expectation value of $x$ at time $t$ is given by $\langle x\rangle=\frac56\langle x\rangle_{11}+\frac16\langle x\rangle_{22}+\frac{\sqrt5}{3}\operatorname{Re}\left[\langle x\rangle_{12}\,e^{i(k_2-k_1)-i(E_2-E_1)t/\hbar}\right]$"
+problem: |
+  "The latter terms are conjugates since $x$ is Hermitian. Hence the result is" is followed directly by the printed formula. The product $c_1^*c_2$ is never evaluated and the sum of conjugates is never written as twice a real part, so the coefficient $\sqrt5/3$ and the phase, which are the content of this "show that", are copied from the question.
+suggested_fix: |
+  The latter terms are conjugates since $x$ is Hermitian, so they sum to $2\operatorname{Re}[c_1^*c_2\langle x\rangle_{12}]$. Here $|c_1|^2=\tfrac56$, $|c_2|^2=\tfrac16$ and
+  \[
+   c_1^*c_2=\sqrt{\tfrac56}\sqrt{\tfrac16}\,e^{-ik_1+iE_1t/\hbar}e^{ik_2-iE_2t/\hbar}
+   =\tfrac{\sqrt5}{6}\,e^{i(k_2-k_1)-i(E_2-E_1)t/\hbar}.
+  \]
+  Hence the result is
+check_note: |
+  Rederived by hand: $\sqrt{5/36}=\sqrt5/6$, and doubling gives $\sqrt5/3$. Also checked numerically with random real $k_i$, $E_i$, $t$ and complex $\langle x\rangle_{12}$. The displayed result after the quoted passage is unchanged.

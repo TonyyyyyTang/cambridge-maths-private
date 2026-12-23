@@ -1,0 +1,30 @@
+id: IB/methods/sheet-2/qx12
+kind: justification_gap
+request: |
+  (a) Show (ii) $q_n(1)=1$ for all $n$; (iii) $q_n$ satisfies Legendre’s equation.
+  Hint: For (a)(iii) show $u_n=(x^2-1)^n$ satisfies $(x^2-1)u'_n-2nxu_n=0$ and differentiate further.
+problem: |
+  Quoted passage, to be replaced as a whole (from "At $x=1$" to "Legendre's equation for $q_n$."):
+  "At $x=1$ all $n$ derivatives must hit $(x-1)^n$ in $(x-1)^n(x+1)^n$ to give a surviving term. Thus $q_n(1)=1$.
+
+  Differentiate $(x^2-1)u'-2nxu=0$ a further $n+1$ times. Leibniz's rule yields
+  \[
+  (x^2-1)u^{(n+2)}+2x u^{(n+1)}-n(n+1)u^{(n)}=0.
+  \]
+  This is Legendre's equation for $q_n$."
+  (ii) The value of the surviving term, n! 2^n, is never written, so its cancellation with 1/(2^n n!) is not shown.
+  (iii) The first-order identity, which the hint asks to be shown, is used without verification, and the Leibniz terms that combine to the final equation are omitted. The results are correct.
+suggested_fix: |
+  At $x=1$ all $n$ derivatives must hit $(x-1)^n$ in $(x-1)^n(x+1)^n$ to give a surviving term. That term is $n!(x+1)^n$, so $u^{(n)}(1)=n!\,2^n$ and $q_n(1)=n!\,2^n/(2^nn!)=1$.
+
+  Since $u'=2nx(x^2-1)^{n-1}$, we have $(x^2-1)u'-2nxu=0$. Differentiate this a further $n+1$ times. The derivatives of $x^2-1$ beyond the second and of $x$ beyond the first vanish, so Leibniz's rule gives
+  \[
+  (x^2-1)u^{(n+2)}+2(n+1)xu^{(n+1)}+n(n+1)u^{(n)}-2nxu^{(n+1)}-2n(n+1)u^{(n)}=0,
+  \]
+  that is,
+  \[
+  (x^2-1)u^{(n+2)}+2x u^{(n+1)}-n(n+1)u^{(n)}=0.
+  \]
+  Since $q_n=u^{(n)}/(2^nn!)$, dividing by $-2^nn!$ gives $(1-x^2)q_n''-2xq_n'+n(n+1)q_n=0$, which is Legendre's equation.
+check_note: |
+  Leibniz coefficients: binom(n+1,1)*2x = 2(n+1)x and binom(n+1,2)*2 = n(n+1); the second product gives -2n x u^(n+1) - 2n(n+1) u^(n). Checked with sympy for n=1..6: the first-order identity, the expanded Leibniz line, the value u^(n)(1)=n! 2^n and Legendre's equation for q_n. The fix renders with tex_subset.

@@ -1,0 +1,36 @@
+id: IB/2002/P2/q16B
+kind: justification_gap
+request: |
+  (b) Prove that if $a$ is a pole of order $k+1$, then $\operatorname{res}(f,a)=\lim_{z\to a}\frac{h^{(k)}(z)}{k!}$, where $h(z)=(z-a)^{k+1}f(z)$.
+  (c) Using the residue theorem and the formula above show that $\int_{-\infty}^\infty\frac{dx}{(1+x^2)^{k+1}}=\pi\frac{(2k)!}{(k!)^2}4^{-k}$, $k\ge1$.
+problem: |
+  Part (b), quoted step: "At a pole of order $k+1$, $h=(z-a)^{k+1}f$ extends holomorphically and its $k$th Taylor coefficient is $c_{-1}$, giving the derivative formula by continuity."
+  This asserts the claim to be proved. Missing: a pole of order k+1 means c_n=0 for n<-(k+1); the resulting expansion of h, which shows that the coefficient of (z-a)^k is c_{-1}; and h^{(k)}(a)=k! c_{-1}.
+  Part (c), quoted step: "The only enclosed pole of $(1+z^2)^{-k-1}$ is $i$ with $h=(z+i)^{-k-1}$. Differentiation gives residue $(-1)^k(2k)!/[(k!)^2(2i)^{2k+1}]$. Multiplication by $2\pi i$ yields $\pi 4^{-k}(2k)!/(k!)^2$."
+  The answer is printed in the question, but the kth derivative of h, which produces the factor (2k)!/(k!)^2, is not written. The stated values are correct.
+suggested_fix: |
+  The residue $\operatorname{res}(f,a)$ is the coefficient $c_{-1}$ in the Laurent expansion. If $a$ is a pole of order $k+1$, then $c_n=0$ for $n<-(k+1)$, so for $z\ne a$ near $a$
+  \[
+  h(z)=(z-a)^{k+1}f(z)=\sum_{n=-(k+1)}^\infty c_n(z-a)^{n+k+1}=\sum_{m=0}^\infty c_{m-k-1}(z-a)^m.
+  \]
+  This is a convergent power series, so setting $h(a)=c_{-k-1}$ makes $h$ holomorphic at $a$, and it may be differentiated term by term:
+  \[
+  h^{(k)}(z)=\sum_{m=k}^\infty \frac{m!}{(m-k)!}\,c_{m-k-1}(z-a)^{m-k}.
+  \]
+  The right-hand side is continuous at $a$, where only the term $m=k$ survives. Hence $\lim_{z\to a}h^{(k)}(z)=k!\,c_{-1}$, which is the formula.
+
+  Close the real segment by an upper semicircle of radius $R>1$. The arc contributes at most $\pi R/(R^2-1)^{k+1}$, tending to zero. The only enclosed pole of $(1+z^2)^{-k-1}=(z-i)^{-k-1}(z+i)^{-k-1}$ is $i$, of order $k+1$, with $h(z)=(z+i)^{-k-1}$. Differentiating $k$ times,
+  \[
+  h^{(k)}(z)=(-1)^k(k+1)(k+2)\cdots(2k)\,(z+i)^{-2k-1}=(-1)^k\frac{(2k)!}{k!}(z+i)^{-2k-1}.
+  \]
+  By (b) the residue at $i$ is
+  \[
+  \frac{h^{(k)}(i)}{k!}=\frac{(-1)^k(2k)!}{(k!)^2(2i)^{2k+1}}=\frac{(2k)!}{(k!)^2\,2i\,4^k},
+  \]
+  since $(2i)^{2k+1}=2i(-4)^k$. The residue theorem and $R\to\infty$ give
+  \[
+  \int_{-\infty}^\infty\frac{dx}{(1+x^2)^{k+1}}=2\pi i\cdot\frac{(2k)!}{(k!)^2\,2i\,4^k}=\pi\frac{(2k)!}{(k!)^2}4^{-k}.
+  \]
+  The real integral converges absolutely by its decay.
+check_note: |
+  Derived by hand; the kth derivative and the final integral were checked with sympy for k=1,...,4. The passage replaces the whole of solution.tex (both quoted steps); all correct results are kept. Rendered with tex_subset.

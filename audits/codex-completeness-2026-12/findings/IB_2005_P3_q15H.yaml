@@ -1,0 +1,36 @@
+id: IB/2005/P3/q15H
+kind: justification_gap
+request: |
+  Obtain the power series solution about $t=0$ [...] Show that the polynomial must be even or odd according to the value of $n$. Show that $\int_{-1}^1 P_n(t)P_m(t)\,dt=k_n\delta_{nm}$, for some $k_n>0$.
+problem: |
+  The fix replaces the first three paragraphs, from "Insert $y=\sum_{j\ge0}c_jt^j$." to "the squared norm $k_n$ is positive." The second of them (endpoint regularity) is kept unchanged. Three steps are missing; all results are correct.
+  1. "Insert $y=\sum_{j\ge0}c_jt^j$. The two free coefficients are $c_0,c_1$ and [recurrence]": no substitution or comparison of coefficients is shown, and the series solution asked for is not written out.
+  2. "the opposite parity must have zero initial coefficient to be polynomial": this is the claim to be shown. The reason is missing: with $\lambda=n(n+1)$ the factor $j(j+1)-\lambda$ vanishes only at $j=n$, so the opposite chain never terminates.
+  3. "Multiply by $P_m$, subtract the exchanged equation and integrate. [...] Distinct degrees give orthogonality": the resulting identity $[n(n+1)-m(m+1)]\int P_nP_m\,dt=0$, which is the decisive line, is not written.
+suggested_fix: |
+  Insert $y=\sum_{j\ge0}c_jt^j$. The equation becomes
+  \[
+  \sum_{j\ge0}\bigl[(j+2)(j+1)c_{j+2}-j(j-1)c_j-2jc_j+\lambda c_j\bigr]t^j=0,
+  \]
+  and the coefficient of $t^j$ gives
+  \[
+  c_{j+2}=\frac{j(j+1)-\lambda}{(j+1)(j+2)}c_j .
+  \]
+  Hence, with $c_0,c_1$ free,
+  \[
+  y=c_0\left[1-\frac{\lambda}{2!}t^2-\frac{\lambda(6-\lambda)}{4!}t^4-\cdots\right]
+  +c_1\left[t+\frac{2-\lambda}{3!}t^3+\frac{(2-\lambda)(12-\lambda)}{5!}t^5+\cdots\right].
+  \]
+  Both series converge for $|t|<1$ by the ratio test, unless they terminate. If $y$ is a polynomial of degree $n$, then $c_n\ne0$ and $c_{n+2}=0$, so $\lambda=n(n+1)$. Conversely, for this $\lambda$ the chain with the parity of $n$ terminates at $t^n$. For $j\ge0$ the factor $j(j+1)-n(n+1)=(j-n)(j+n+1)$ vanishes only at $j=n$, so the chain of opposite parity never terminates unless its first coefficient is zero. That coefficient must therefore be zero for a polynomial solution. So $P_n$ contains only powers of the parity of $n$: it is even for even $n$ and odd for odd $n$.
+  
+  To verify endpoint regularity, consider a nonzero parity chain that never terminates. For sufficiently large $j$ in that parity, the recurrence gives $(j+2)c_{j+2}/(jc_j)=1-\lambda/[j(j+1)]$. The tail product has a nonzero finite limit because the sum of the absolute deviations from one converges. Thus $jc_j$ tends to a nonzero constant. The parity subseries diverges logarithmically as $t$ increases to one. A solution bounded at both endpoints would have bounded even and odd parts, obtained from $y(t)$ and $y(-t)$, so no such chain occurs in a regular solution.
+  
+  The differential equation is $((1-t^2)P_n')'=-n(n+1)P_n$. Multiply by $P_m$, subtract the same equation with $n$ and $m$ exchanged, and integrate:
+  \[
+  [m(m+1)-n(n+1)]\int_{-1}^1P_nP_m\,dt
+  =\int_{-1}^1\frac{d}{dt}\bigl[(1-t^2)(P_n'P_m-P_nP_m')\bigr]dt
+  =\bigl[(1-t^2)(P_n'P_m-P_nP_m')\bigr]_{-1}^1=0,
+  \]
+  since $1-t^2=0$ at $t=\pm1$ and the polynomials and their derivatives are finite there. If $n\ne m$ with $n,m\ge0$, then $n(n+1)\ne m(m+1)$, so the integral is zero. For $n=m$, $k_n=\int_{-1}^1P_n^2\,dt>0$ because $P_n$ is a nonzero polynomial.
+check_note: |
+  Sympy: the displayed terms up to t^5 agree with the recurrence and satisfy the ODE through order t^3 with lambda symbolic; the derivative identity behind the orthogonality line holds for Legendre polynomials with 0<=n,m<=4. Parity and termination argument re-derived by hand. Rendered with tex_subset.

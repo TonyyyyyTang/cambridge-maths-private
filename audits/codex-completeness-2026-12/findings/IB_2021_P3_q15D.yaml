@@ -1,0 +1,25 @@
+id: IB/2021/P3/q15D
+kind: justification_gap
+request: |
+  Calculate the electric field E and magnetic field B in frame S.
+problem: |
+  "Since $\mathbf B'=0$, parallel electric field is unchanged and transverse electric field is multiplied by $\gamma$. The magnetic field is $\mathbf v\times\mathbf E/c^2$ where $\mathbf v=v\mathbf e_x$."
+  This only states the answer in words. The given Lambda is never used: neither the field tensor, nor its transformation, nor the general field transformation formulae appear, so there is no working for the calculation asked for. The final fields are correct.
+suggested_fix: |
+  (b) Use the field tensor
+  \[
+   F^{\mu\nu}=\begin{pmatrix}0&-E_x/c&-E_y/c&-E_z/c\\E_x/c&0&-B_z&B_y\\E_y/c&B_z&0&-B_x\\E_z/c&-B_y&B_x&0\end{pmatrix},
+  \]
+  which transforms as $F'^{\mu\nu}=\Lambda^\mu{}_\rho\Lambda^\nu{}_\sigma F^{\rho\sigma}$. Hence $F^{\mu\nu}=M^\mu{}_\rho M^\nu{}_\sigma F'^{\rho\sigma}$, where $M=\Lambda^{-1}$ is $\Lambda$ with $v\to-v$: $M^0{}_0=M^1{}_1=\gamma$, $M^0{}_1=M^1{}_0=\gamma v/c$, $M^2{}_2=M^3{}_3=1$, and the other entries vanish. Since $\mathbf B'=\mathbf 0$, the only nonzero components of $F'$ are $F'^{0i}=-F'^{i0}=-E'_i/c$. For $j=2,3$,
+  \[
+  \begin{aligned}
+   F^{01}&=\gamma^2F'^{01}+\frac{\gamma^2v^2}{c^2}F'^{10}=\gamma^2\left(1-\frac{v^2}{c^2}\right)F'^{01}=F'^{01},\\
+   F^{0j}&=\gamma F'^{0j}+\frac{\gamma v}{c}F'^{1j}=\gamma F'^{0j},\\
+   F^{1j}&=\frac{\gamma v}{c}F'^{0j}+\gamma F'^{1j}=\frac{\gamma v}{c}F'^{0j},\\
+   F^{23}&=F'^{23}=0 .
+  \end{aligned}
+  \]
+  The first two lines give $E_x=E'_x$, $E_y=\gamma E'_y$, $E_z=\gamma E'_z$. The others give $-B_z=F^{12}=-\gamma vE'_y/c^2$, $B_y=F^{13}=-\gamma vE'_z/c^2$ and $B_x=-F^{23}=0$. Thus
+check_note: |
+  Replaces the text from "(b) Transform back from the frame" up to and including "Thus" before the displayed E and B, which stay unchanged.
+  Components computed by hand from F = M F' M^T and checked symbolically with sympy: they give E=(E'_x, gamma E'_y, gamma E'_z), B=(0, -gamma v E'_z/c^2, gamma v E'_y/c^2), as stored. The fix renders with tex_subset.

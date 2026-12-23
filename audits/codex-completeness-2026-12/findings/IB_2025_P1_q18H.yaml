@@ -1,0 +1,38 @@
+id: IB/2025/P1/q18H
+kind: justification_gap
+request: |
+  (a) Find the maximum likelihood estimator $\widehat\beta$ for $\beta$ and $\widehat{\sigma^2}$ for $\sigma^2$. Using standard properties of normal random variables, show that $\widehat\beta$ and $\widehat{\sigma^2}$ are independent.
+problem: |
+  "Squared-error minimization and then scalar maximization give"
+  Both maximisations are only named: no normal equation, completed square or derivative appears for either parameter.
+  "The first determines $\sqrt S(\widehat\beta-\beta)$; the other $n-1$ alone determine $Q$. Hence the two estimators are independent"
+  The decisive fact, that $Q$ is the sum of squares of the other $n-1$ rotated noise components, is asserted and not shown. It also carries the $\chi^2_{n-1}$ claim used in (b).
+  The fix replaces the text from the start of the solution up to and including "Hence the two estimators are independent and $Q/\sigma^2\sim\chi^2_{n-1}$."
+suggested_fix: |
+  Write $x=(X_i)$, $y=(Y_i)$, $\varepsilon=(\varepsilon_i)$, $S=x^Tx$ and assume $S>0$, $n\ge2$ and $\sigma^2>0$. Up to an additive constant the log likelihood is
+  \[
+  \ell(\beta,\sigma^2)=-\frac n2\log\sigma^2-\frac1{2\sigma^2}\|y-x\beta\|^2 .
+  \]
+  Put $\widehat\beta=x^Ty/S$ and $Q=\|y-x\widehat\beta\|^2$. Since $x^T(y-x\widehat\beta)=0$,
+  \[
+  \|y-x\beta\|^2=Q+S(\beta-\widehat\beta)^2,
+  \]
+  so for every $\sigma^2$ the likelihood is maximised over $\beta$ exactly at $\widehat\beta$. Next,
+  \[
+  \frac{\partial}{\partial\sigma^2}\ell(\widehat\beta,\sigma^2)=-\frac n{2\sigma^2}+\frac Q{2\sigma^4}=\frac{Q-n\sigma^2}{2\sigma^4},
+  \]
+  which is positive for $\sigma^2<Q/n$ and negative for $\sigma^2>Q/n$. Hence
+  \[
+  \widehat\beta=\frac{x^Ty}{S}=\frac{\sum_iX_iY_i}{\sum_iX_i^2},\qquad
+  \widehat{\sigma^2}=\frac Qn=\frac1n\sum_{i=1}^n(Y_i-X_i\widehat\beta)^2 .
+  \]
+  (If $Q=0$, which has probability zero, the likelihood is unbounded as $\sigma^2\to0$, and the estimate is taken to be the limiting value $0$. If $S=0$, $\beta$ is not identifiable.)
+
+  For the independence, let $u_1=x/\sqrt S,u_2,\ldots,u_n$ be an orthonormal basis of $\mathbb R^n$ and let $Z_i=u_i^T\varepsilon$. An orthogonal transformation of a $N(0,\sigma^2I)$ vector is again $N(0,\sigma^2I)$, so $Z_1,\ldots,Z_n$ are independent $N(0,\sigma^2)$. Since $y=x\beta+\varepsilon$,
+  \[
+  \sqrt S(\widehat\beta-\beta)=\frac{x^T\varepsilon}{\sqrt S}=Z_1,\qquad
+  y-x\widehat\beta=\varepsilon-x(\widehat\beta-\beta)=\varepsilon-Z_1u_1=\sum_{i=2}^nZ_iu_i,
+  \]
+  and therefore $Q=\sum_{i=2}^nZ_i^2$. Thus $\widehat\beta$ is a function of $Z_1$ alone and $\widehat{\sigma^2}=Q/n$ is a function of $Z_2,\ldots,Z_n$ alone, so they are independent. Moreover $\sqrt S(\widehat\beta-\beta)/\sigma\sim N(0,1)$ and $Q/\sigma^2\sim\chi^2_{n-1}$.
+check_note: |
+  Derived by hand: the cross term 2(beta_hat - beta) x^T(y - x beta_hat) vanishes, the derivative in sigma^2 changes sign once at Q/n, and x(beta_hat - beta) = u_1 Z_1. The final estimators and the chi-squared law agree with the existing solution, and the next sentence (the t_{n-1} statistic) follows on without change. Rendered with tex_subset.

@@ -1,0 +1,24 @@
+id: IB/2024/P4/q15A
+kind: justification_gap
+request: |
+  Show that $B=\xi\tan(\phi+\alpha t)$ solves the equation for $B$, where $\xi$ and $\alpha$ are constants that you should find and $\phi$ is a constant of integration.
+problem: |
+  "Choose $\xi=1/(2\hbar)$ and $\alpha=-i$. Then $B'=\xi\alpha(1+\tan^2(\phi+\alpha t))$ has precisely the two required coefficients."
+  The values are correct, but the required coefficients are not written down, so neither the finding of $\xi,\alpha$ nor the verification is shown.
+suggested_fix: |
+  Substituting $B=\xi\tan(\phi+\alpha t)$, the two sides of the equation for $B$ are
+  \[
+  B'=\xi\alpha\bigl(1+\tan^2(\phi+\alpha t)\bigr),\qquad
+  -\frac{i}{2\hbar}-2i\hbar B^2=-\frac{i}{2\hbar}-2i\hbar\xi^2\tan^2(\phi+\alpha t).
+  \]
+  They agree for all $t$ if
+  \[
+  \xi\alpha=-\frac{i}{2\hbar}\quad\text{and}\quad \xi\alpha=-2i\hbar\xi^2 .
+  \]
+  Hence $\xi^2=1/(4\hbar^2)$. Take $\xi=1/(2\hbar)$; then $\alpha=-i$, and
+  \[
+  B=\frac1{2\hbar}\tan(\phi-it)
+  \]
+  solves the equation for every constant $\phi$.
+check_note: |
+  Solved the matching conditions by hand and confirmed with sympy that B = tan(phi - i t)/(2 hbar) satisfies B' = -i/(2 hbar) - 2 i hbar B^2 identically. The following sentences of (ii) and part (iii) use the same constants. Rendered with tex_subset.

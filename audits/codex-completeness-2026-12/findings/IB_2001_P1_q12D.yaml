@@ -1,0 +1,15 @@
+id: IB/2001/P1/q12D
+kind: requested_step_missing
+request: |
+  State, without proof, the Neyman–Pearson lemma.
+problem: |
+  "The Neyman--Pearson lemma gives a most powerful test at size $\alpha$ by rejecting where $f_1/f_0>k$, accepting where it is smaller, and randomizing at equality if necessary to achieve the size."
+  This is not a full statement. It does not say that both hypotheses are simple, $f_0$ and $f_1$ are not defined as the densities under $H_0$ and $H_1$, $k$ is not introduced, and the class of tests among which the test is most powerful (size at most $\alpha$) is not given.
+suggested_fix: |
+  \textbf{Neyman--Pearson lemma.} Let $H_0$ and $H_1$ be simple hypotheses under which $X$ has density (or mass function) $f_0$ and $f_1$ respectively, and let $0<\alpha<1$. Then there are constants $k\ge0$ and $\gamma\in[0,1]$ such that the test
+  \[
+  \varphi(x)=\begin{cases}1,&f_1(x)>kf_0(x),\\ \gamma,&f_1(x)=kf_0(x),\\ 0,&f_1(x)<kf_0(x)\end{cases}
+  \]
+  has size $E_0\varphi(X)=\alpha$. Any test of this form with size $\alpha$ is most powerful among all tests of size at most $\alpha$: if $E_0\psi(X)\le\alpha$, then $E_1\psi(X)\le E_1\varphi(X)$.
+check_note: |
+  Checked the statement by the standard proof: (phi-psi)(f_1-k f_0) >= 0 pointwise, so E_1 phi - E_1 psi >= k(alpha - E_0 psi) >= 0. Existence: take k with P_0(f_1/f_0>k) <= alpha <= P_0(f_1/f_0>=k), a (1-alpha)-quantile of the ratio under H_0, and choose gamma to make up the size. The application below it uses f_1/f_0 and phi in the same sense, and ties have probability zero there. Rendered with tex_subset.

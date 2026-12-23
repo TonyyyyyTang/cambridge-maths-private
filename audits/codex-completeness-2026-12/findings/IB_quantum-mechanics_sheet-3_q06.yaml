@@ -1,0 +1,28 @@
+id: IB/quantum-mechanics/sheet-3/q06
+kind: justification_gap
+request: |
+  Show that $\hat{\mathbf p}^{2}\psi=(\hat p_r)^2\psi$, where $\hat p_r$ is a first-order differential operator involving $r$. Is $\hat p_r$ hermitian?
+problem: |
+  Quoted passage (end of paragraph 1 and start of paragraph 2):
+  "Taking $p_r=-i\hbar(\partial_r+1/r)$ gives $p_r^2\psi=-\hbar^2(r\psi)''/r=\mathbf p^2\psi$ as a differential expression.
+
+  In the radial inner product with weight $r^2$, integration by parts produces the boundary term $-i\hbar[r^2 f^*g]_0^\infty$. It vanishes for regular radial functions of suitable decay, so $p_r$ is symmetric on the corresponding domain."
+  The square of $p_r$ is asserted: neither $(\partial_r+1/r)\psi=(r\psi)'/r$ nor the expansion of the square is written. For hermiticity only the boundary term is given; the integral is not written, so it is never shown that the remaining term equals $\langle p_rf,g\rangle$, which is where the $1/r$ term and the weight $r^2$ matter.
+suggested_fix: |
+  Take $p_r=-i\hbar(\partial_r+1/r)$. Since $(\partial_r+1/r)\psi=(r\psi)'/r$, applying it twice gives
+  \[
+  p_r^2\psi=-\hbar^2\,\frac1r\frac{d}{dr}\left(r\cdot\frac{(r\psi)'}{r}\right)=-\hbar^2\frac{(r\psi)''}{r}=-\hbar^2\nabla^2\psi=\mathbf p^2\psi
+  \]
+  as a differential expression.
+
+  The inner product of radial functions is $\langle f,g\rangle=4\pi\int_0^\infty f^*g\,r^2\,dr$. Integrating by parts,
+  \[
+  \begin{aligned}
+  \langle f,p_rg\rangle&=-4\pi i\hbar\int_0^\infty (rf^*)(rg)'\,dr\\
+  &=-4\pi i\hbar\left[r^2f^*g\right]_0^\infty+4\pi i\hbar\int_0^\infty (rf^*)'\,rg\,dr\\
+  &=-4\pi i\hbar\left[r^2f^*g\right]_0^\infty+4\pi\int_0^\infty\left(-i\hbar\frac{(rf)'}{r}\right)^*g\,r^2\,dr .
+  \end{aligned}
+  \]
+  The last integral is $\langle p_rf,g\rangle$. The boundary term vanishes for functions regular at $r=0$ with suitable decay at infinity. So yes, $p_r$ is hermitian, in the sense that $\langle f,p_rg\rangle=\langle p_rf,g\rangle$ for such functions.
+check_note: |
+  Expanded by hand: $(\partial_r+1/r)^2\psi=\psi''+(2/r)\psi'$, agreeing with the radial Laplacian. The integrand identity $f(rg)'r+(rf)'rg=(r^2fg)'$ was checked with sympy, and $(-i\hbar h)^*=i\hbar h^*$ gives the sign. The next sentence of the solution ("It is not a self-adjoint radial momentum on the half-line.") still follows with "It" meaning $p_r$. The fix passes tex_subset.render.

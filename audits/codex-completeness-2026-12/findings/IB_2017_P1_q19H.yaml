@@ -1,0 +1,11 @@
+id: IB/2017/P1/q19H
+kind: justification_gap
+request: |
+  Find a minimal sufficient statistic for $\theta$. [You may use results from the course provided you state them clearly.]
+problem: |
+  Quoted passage: "The factorization criterion gives sufficiency of $s$."
+  The question allows course results only if they are stated clearly. The likelihood-ratio criterion is stated, but the factorization criterion is only named, and the factors are not identified. The conclusion is correct.
+suggested_fix: |
+  The factorization criterion says that $T(X)$ is sufficient for $\theta$ if and only if $p_\theta(x)=g(T(x),\theta)h(x)$ for some functions $g$ and $h$, where $h$ does not depend on $\theta$. Here we may take $g(s,\theta)=\theta^{-n}(1-\theta^{-1})^{s-n}$ and $h(x)=1$ on positive integer vectors and $h(x)=0$ otherwise. So $s$ is sufficient.
+check_note: |
+  Product of the n geometric masses is theta^{-n}(1-1/theta)^{sum(x_i-1)} = g(s(x),theta) on the support and 0 off it, so g*h equals the joint mass function everywhere.

@@ -1,0 +1,15 @@
+id: IB/2013/P4/q8C
+kind: justification_gap
+request: |
+  Prove that $p_n$ can be written in the Newton form $p_n(x)=f(x_0)+\sum_{k=1}^n f[x_0,\ldots,x_k]\prod_{i=0}^{k-1}(x-x_i)$.
+problem: |
+  Quoted step: "holds since the right side has the required degree bound and the correct values at both boundary nodes and each shared interior node."
+  With the recursive definition, the proof depends on this formula for $p_{i,j}$ to identify $f[x_0,\ldots,x_k]$ as a leading coefficient. The formula is true, but its verification is only asserted: none of the values at $x_i$, $x_j$ or an interior node is computed.
+suggested_fix: |
+  holds for $i<j$. Indeed, the right side has degree at most $j-i$. At $x_i$ its first term vanishes and it equals $p_{i,j-1}(x_i)=f(x_i)$; at $x_j$ its second term vanishes and it equals $p_{i+1,j}(x_j)=f(x_j)$. At $x_m$ with $i<m<j$ both polynomials take the value $f(x_m)$, so it equals
+  \[
+  \frac{(x_m-x_i)-(x_m-x_j)}{x_j-x_i}\,f(x_m)=f(x_m).
+  \]
+  By uniqueness the right side is $p_{i,j}$.
+check_note: |
+  Substituted by hand: at $x_i$ the value is $-(x_i-x_j)f(x_i)/(x_j-x_i)=f(x_i)$, at $x_j$ it is $(x_j-x_i)f(x_j)/(x_j-x_i)=f(x_j)$, and at interior nodes the weights sum to 1. Confirmed symbolically with sympy for four general nodes. The passage follows the displayed formula directly and leads into the existing sentence "Comparing the coefficient of $x^{j-i}$...". The fix renders with tex_subset.

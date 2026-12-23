@@ -1,0 +1,26 @@
+id: IB/2024/P1/q18H
+kind: justification_gap
+request: |
+  (c) Calculate the power of each test as a function of $\theta$.
+problem: |
+  Part (c) reads "The power of Test 1 is $\min(1,\max(0,\theta+0.05))$. Put $u=C-2\theta$. The power of Test 2 equals" followed by the four-case formula and "These expressions also cover the null parameter values." Both formulas are correct, but no calculation is given: neither probability $P(U_1>0.95-\theta)$ nor $P(U_1+U_2>u)$ is written, and the cases $1-u^2/2$ and $(2-u)^2/2$ are not derived from the density in (a).
+suggested_fix: |
+  For Test 1 the power is
+  \[
+  P_\theta(X_1>0.95)=P(U_1>0.95-\theta)=1-(0.95-\theta)=\theta+0.05
+  \qquad\text{when }0\le0.95-\theta\le1,
+  \]
+  that is, for $-0.05\le\theta\le0.95$. It is $0$ for $\theta<-0.05$ and $1$ for $\theta>0.95$, so the power is $\min(1,\max(0,\theta+0.05))$.
+
+  For Test 2 put $u=C-2\theta=2-1/\sqrt{10}-2\theta$. The power is $P_\theta(X_1+X_2>C)=P(U_1+U_2>u)$, the area to the right of $u$ under the triangular density with vertices $(0,0),(1,1),(2,0)$ from (a). For $1<u<2$ this region is a right-angled triangle of base and height $2-u$. For $0<u\le1$ its complement is a right-angled triangle of base and height $u$. Hence the power of Test 2 equals
+  \[
+   \begin{cases}
+   1,&u\le0,\\
+   1-u^2/2,&0<u\le1,\\
+   (2-u)^2/2,&1<u<2,\\
+   0,&u\ge2 .
+   \end{cases}
+  \]
+  In terms of $\theta$ these cases are $\theta\ge C/2$, $(C-1)/2\le\theta<C/2$, $(C-2)/2<\theta<(C-1)/2$ and $\theta\le(C-2)/2$. These expressions also cover the null parameter values.
+check_note: |
+  Tail areas recomputed by integrating the density of (a): the integral of 2-s from u to 2 is (2-u)^2/2, and one minus the integral of s from 0 to u is 1-u^2/2. At theta=0 both powers equal 0.05. Both formulas agreed with a simulation at several theta. The fix renders with tex_subset.

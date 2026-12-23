@@ -1,0 +1,30 @@
+id: IB/quantum-mechanics/sheet-1/qx02
+kind: justification_gap
+request: |
+  Verify that this wavefunction is normalized.
+problem: |
+  Quoted passage (the opening of solution.tex):
+  "Taking the modulus square gives the Gaussian density
+  \[
+   \rho(x,t)=\frac{\exp[-x^2/(1+t^2)]}{\sqrt{\pi(1+t^2)}}.
+  \]
+  The Gaussian integral is one at every real $t$."
+  The last sentence only restates the claim to be verified. The integral of
+  exp[-x^2/(1+t^2)] is never evaluated, so the cancellation with the prefactor
+  is not shown. The modulus square is also stated without the real part of
+  1/(1+it). The density itself is correct.
+suggested_fix: |
+  Since $|1+it|=\sqrt{1+t^2}$ and $\operatorname{Re}\frac{1}{1+it}=\frac{1}{1+t^2}$, the probability density is
+  \[
+   \rho(x,t)=|\psi|^2=\frac{\exp[-x^2/(1+t^2)]}{\sqrt{\pi(1+t^2)}}.
+  \]
+  Using $\int_{-\infty}^{\infty}e^{-x^2/a}\,dx=\sqrt{\pi a}$ with $a=1+t^2>0$,
+  \[
+   \int_{-\infty}^{\infty}\rho(x,t)\,dx=\frac{\sqrt{\pi(1+t^2)}}{\sqrt{\pi(1+t^2)}}=1
+  \]
+  for every real $t$, so $\psi$ is normalised.
+check_note: |
+  By hand: 1/(1+it) = (1-it)/(1+t^2), so |exp(-x^2/(2(1+it)))|^2 = exp(-x^2/(1+t^2)),
+  and |pi^(-1/4)(1+it)^(-1/2)|^2 = 1/sqrt(pi(1+t^2)). Substituting x = sqrt(a) u in the
+  standard Gaussian integral gives sqrt(pi a). Numerical quadrature of |psi|^2 at
+  t = 0, 1.3 and -4 gave 1. The rest of the solution is unchanged.

@@ -1,0 +1,15 @@
+id: IB/2002/P3/q2A
+kind: justification_gap
+request: |
+  Obtain the general solution in the form $y(x,t)=f(x+ct)+g(x-ct)$, where $c$ is the wave velocity.
+problem: |
+  "In coordinates $s=x+ct,u=x-ct$ this says $y_{su}=0$, hence $y=f(s)+g(u)$."
+  The question asks for the general solution to be obtained. The chain-rule calculation that turns $y_{tt}=c^2y_{xx}$ into $y_{su}=0$ is the decisive step and is only asserted, and the two integrations are not indicated. The result is correct.
+suggested_fix: |
+  Put $s=x+ct$, $u=x-ct$. By the chain rule $\partial_x=\partial_s+\partial_u$ and $\partial_t=c(\partial_s-\partial_u)$, so
+  \[
+   0=y_{tt}-c^2y_{xx}=c^2(y_{ss}-2y_{su}+y_{uu})-c^2(y_{ss}+2y_{su}+y_{uu})=-4c^2y_{su}.
+  \]
+  Thus $y_{su}=0$. Integrating in $u$, $y_s$ is a function of $s$ alone, say $f'(s)$. Integrating in $s$ then gives $y=f(s)+g(u)$ with $g$ arbitrary, that is, $y(x,t)=f(x+ct)+g(x-ct)$. Conversely, every such $y$ with $f,g$ twice differentiable satisfies the equation.
+check_note: |
+  Expanded both second derivatives by hand: the pure terms cancel and the mixed terms give -2c^2 - 2c^2 = -4c^2. Confirmed symbolically on test functions of s and u. The energy argument that follows uses only y = f(s)+g(u), so it is unaffected. The fix passes tex_subset.render.

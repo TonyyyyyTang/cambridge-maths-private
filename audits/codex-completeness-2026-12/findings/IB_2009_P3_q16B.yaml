@@ -1,0 +1,32 @@
+id: IB/2009/P3/q16B
+kind: requested_step_missing
+request: |
+  Establish the commutation relation $[L,H]=0$. Why does this ensure that eigenstates of $H$ can also be chosen to be eigenstates of $L$?
+  show that $\phi_0,$ $\phi_x=x\phi_0$ and $\phi_y=y\phi_0$ are all eigenstates of $H$, and find their respective eigenvalues.
+problem: |
+  "Applying the product rule to the paired squares shows that both $x^2+y^2$ and $p_x^2+p_y^2$ commute with $L$. Each finite-dimensional energy eigenspace of the oscillator is invariant under $L$ and its Hermitian restriction can be diagonalized there."
+  [...]
+  "The Gaussian satisfies $\partial_x\phi_0=-(x/\hbar)\phi_0$ and likewise in $y$, so $H\phi_0=\hbar\phi_0$ and $L\phi_0=-i\hbar(x\partial_y-y\partial_x)\phi_0=0$. Since $[H,x]=-i\hbar p_x$ and $[H,y]=-i\hbar p_y$, applying these to the Gaussian yields $H\phi_x=2\hbar\phi_x$ and $H\phi_y=2\hbar\phi_y$."
+  (1) The cancellation that gives $[L,H]=0$ is asserted, not shown. (2) The invariance of the energy eigenspaces is stated without using $[L,H]=0$; the line $H(L\psi)=LH\psi=E\,L\psi$, which answers the "why", is missing. (3) For $\phi_0$ only the first derivative is given, so the cancellation of the potential is not shown. For $\phi_x,\phi_y$ the value of $p_x\phi_0$ is not computed, so the eigenvalue $2\hbar$ is only asserted.
+  The suggested fix has two paragraphs: the first replaces the first quoted passage, the second replaces the second.
+suggested_fix: |
+  By the product rule,
+  \[
+  \begin{aligned}
+  [L,x^2+y^2]&=i\hbar(xy+yx)-i\hbar(yx+xy)=0,\\
+  [L,p_x^2+p_y^2]&=i\hbar(p_xp_y+p_yp_x)-i\hbar(p_yp_x+p_xp_y)=0,
+  \end{aligned}
+  \]
+  so $[L,H]=0$. If $H\psi=E\psi$, then $H(L\psi)=L(H\psi)=E(L\psi)$, so $L$ maps each energy eigenspace into itself. These eigenspaces are finite-dimensional for the oscillator, and $L$ restricted to one is Hermitian, so it can be diagonalised there. This gives a basis of the eigenspace consisting of eigenstates of both $H$ and $L$.
+
+  The Gaussian satisfies $\partial_x\phi_0=-(x/\hbar)\phi_0$, so $\partial_x^2\phi_0=(x^2/\hbar^2-1/\hbar)\phi_0$ and $p_x^2\phi_0=(\hbar-x^2)\phi_0$; likewise in $y$. Hence
+  \[
+  H\phi_0=\tfrac12(2\hbar-x^2-y^2)\phi_0+\tfrac12(x^2+y^2)\phi_0=\hbar\phi_0,
+  \]
+  and $L\phi_0=-i\hbar(x\partial_y-y\partial_x)\phi_0=i(xy-yx)\phi_0=0$. Also $[H,x]=\tfrac12[p_x^2,x]=-i\hbar p_x$ and $p_x\phi_0=-i\hbar\partial_x\phi_0=ix\phi_0$, so
+  \[
+  H\phi_x=xH\phi_0-i\hbar p_x\phi_0=\hbar x\phi_0+\hbar x\phi_0=2\hbar\phi_x,
+  \]
+  and in the same way, with $y$ in place of $x$, $H\phi_y=2\hbar\phi_y$.
+check_note: |
+  Derived by hand. Checked symbolically (sympy): [L,H]f=0 for general f, p_x^2 phi_0=(hbar-x^2)phi_0, p_x phi_0=i x phi_0, and H has eigenvalues hbar, 2hbar, 2hbar on phi_0, phi_x, phi_y. The commutators of L with x, y, p_x, p_y listed just before are correct and are the ones used. Rendered with tex_subset.

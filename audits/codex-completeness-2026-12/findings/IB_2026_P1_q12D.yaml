@@ -1,0 +1,36 @@
+id: IB/2026/P1/q12D
+kind: justification_gap
+request: |
+  Demonstrate that the eigenvalues are given by $\lambda=n^2\pi^2+1$ for $n=1,2,3,\ldots$ and determine the associated eigenfunctions $y_n(x)$. Put $\mathcal Ly=\lambda y$ in Sturm-Liouville form and obtain the orthogonality relation of these eigenfunctions.
+problem: |
+  Quoted passage (to be replaced in full):
+
+  The sine solutions satisfying both endpoints give
+  \[
+  \lambda_n=1+(n\pi)^2,\qquad y_n(x)=e^{-x}\sin(n\pi x),\qquad n\ge1.
+  \]
+  The Sturm--Liouville form and orthogonality with this normalization are
+  \[
+  -(e^{2x}y')'=\lambda e^{2x}y,\qquad
+  \int_0^1 e^{2x} y_n(x)y_m(x)\,\mathrm{d}x=\tfrac12\delta_{nm}.
+  \]
+
+  The eigenvalues are printed in the question, so the marks are for the derivation. After proving lambda > 1 the solution never writes the equation for v, its general solution, or the two endpoint conditions that force sin(mu) = 0; it only restates the result. The orthogonality relation is likewise asserted with no reason, although the question asks for it to be obtained. All the stated results are correct.
+suggested_fix: |
+  Write $\lambda=1+\mu^2$ with $\mu>0$. Then $v''+\mu^2v=0$, so $v=A\cos\mu x+B\sin\mu x$. The condition $v(0)=0$ gives $A=0$, and then $v(1)=B\sin\mu=0$ with $B\ne0$ gives $\sin\mu=0$, that is $\mu=n\pi$ with $n\ge1$. Conversely each such $\mu$ gives a nonzero solution. Hence the eigenvalues and eigenfunctions are
+  \[
+  \lambda_n=1+n^2\pi^2,\qquad y_n(x)=e^{-x}\sin(n\pi x),\qquad n=1,2,3,\ldots
+  \]
+  Multiplying $-y''-2y'=\lambda y$ by the integrating factor $e^{2x}$ gives the Sturm--Liouville form
+  \[
+  -(e^{2x}y')'=\lambda e^{2x}y,
+  \]
+  with weight $e^{2x}$. Since $e^{2x}y_ny_m=\sin(n\pi x)\sin(m\pi x)$, the orthogonality relation is
+  \[
+  \int_0^1 e^{2x}y_ny_m\,\mathrm{d}x
+  =\frac12\int_0^1\bigl[\cos((n-m)\pi x)-\cos((n+m)\pi x)\bigr]\,\mathrm{d}x
+  =\tfrac12\delta_{nm},
+  \]
+  because $\int_0^1\cos(k\pi x)\,\mathrm{d}x=0$ for every nonzero integer $k$.
+check_note: |
+  Rederived by hand. With y = e^{-x}v, y' = e^{-x}(v'-v) and y'' = e^{-x}(v''-2v'+v), so -y''-2y' = e^{-x}(-v''+v), and the eigenvalue equation is v''+(lambda-1)v = 0. The preceding sentence of the solution, which is kept, already proves lambda real and > 1, so mu > 0 is legitimate. (e^{2x}y')' = e^{2x}(y''+2y') confirms the Sturm-Liouville form. The cosine integral is sin(k pi)/(k pi) = 0 for k nonzero, and n+m is never 0. The later projection step uses the same normalisation 1/2 and is unchanged. The fix loads with yaml.safe_load and renders with tex_subset.render.

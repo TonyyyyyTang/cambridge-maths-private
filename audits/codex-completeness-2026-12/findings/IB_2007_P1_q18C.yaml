@@ -1,0 +1,18 @@
+id: IB/2007/P1/q18C
+kind: justification_gap
+request: |
+  Find the maximum-likelihood estimate, $\hat\phi$, of $\phi$.
+problem: |
+  Quoted passage: "Write $S=\sum_i X_i$. The likelihood is proportional to $\theta^S(1-\theta)^{n-S}$. For $0<S<n$ its log has a unique maximum at $S/n$, giving $\hat\phi=S(n-S)/n^2$."
+  The maximisation is the whole of part (i) and it is only asserted: no derivative of the log-likelihood and no sign check. The passage from the estimate of $\theta$ to that of $\phi$ is also unexplained, although $\theta\mapsto\theta(1-\theta)$ is not one-to-one. The answer is correct.
+suggested_fix: |
+  Write $S=\sum_i X_i$. The log-likelihood is $\ell(\theta)=S\log\theta+(n-S)\log(1-\theta)$, so
+  \[
+  \ell'(\theta)=\frac S\theta-\frac{n-S}{1-\theta}=\frac{S-n\theta}{\theta(1-\theta)}.
+  \]
+  For $0<S<n$ this is positive for $\theta<S/n$ and negative for $\theta>S/n$, so the unique maximum is at $\hat\theta=S/n$. The likelihood of a value of $\phi$ is the largest likelihood among the $\theta$ with $\theta(1-\theta)=\phi$, so it is maximised at the value of $\phi$ given by $\hat\theta$ (invariance of maximum-likelihood estimates). Hence
+  \[
+  \hat\phi=\hat\theta(1-\hat\theta)=\frac{S(n-S)}{n^2}.
+  \]
+check_note: |
+  Derivative combined by hand: S(1-theta)-(n-S)theta = S-n*theta; sign change at S/n, which lies in (0,1) for 0<S<n. The following sentence of the solution on S=0,n is kept.

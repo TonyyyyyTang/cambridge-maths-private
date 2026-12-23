@@ -1,0 +1,11 @@
+id: IB/methods/sheet-4/qx33
+kind: justification_gap
+request: |
+  "Show that a solution of this equation which is independent of polar angle is $u_1=1/r=1/(R^2+z^2)^{1/2}$"
+problem: |
+  "The radial Laplacian in three dimensions is $r^{-2}(r^2u_r)_r$. Thus $1/r$ is harmonic for $r>0$, axisymmetric and decays."
+  The operator is quoted, but u=1/r is never substituted into it. That one-line substitution is all that this "show that" asks for, so the sentence only restates the claim. A small gap; nothing is wrong.
+suggested_fix: |
+  For a function of $r$ alone the Laplacian in three dimensions is $\nabla^2u=r^{-2}(r^2u_r)_r$. For $u_1=1/r$ we have $r^2\,\partial_ru_1=r^2(-r^{-2})=-1$, which is constant, so $\nabla^2u_1=0$ for $r\ne0$. Also $u_1=(R^2+z^2)^{-1/2}$ does not involve the polar angle, and $u_1\to0$ as $r\to\infty$.
+check_note: |
+  Differentiated by hand, and sympy confirms that (R^2+z^2)^(-1/2) is annihilated by the printed cylindrical Laplacian. The fix renders with tex_subset.render.

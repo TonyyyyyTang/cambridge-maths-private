@@ -1,0 +1,16 @@
+id: IB/2005/P4/q8F
+kind: requested_step_missing
+request: |
+  Define Gaussian quadrature.
+problem: |
+  An $n$-node Gaussian rule for a positive weight matches the weighted integral of every polynomial of degree at most $2n-1$.
+
+  This gives the exactness property but never says what the rule is. The approximation of the weighted integral by a finite sum of weights times function values, with nodes and weights both chosen to obtain this exactness, is not written anywhere.
+suggested_fix: |
+  Let $w$ be a positive weight on $(a,b)$. Gaussian quadrature with $n$ nodes is the approximation
+  \[
+  \int_a^b w(x)f(x)\,dx\approx\sum_{i=1}^n a_i f(x_i),
+  \]
+  where the distinct nodes $x_i\in(a,b)$ and the weights $a_i$, all independent of $f$, are chosen so that the formula is exact whenever $f$ is a polynomial of degree at most $2n-1$.
+check_note: |
+  Standard course definition; it leads directly into the next stored sentence about the nodes. The stored rule fits it with n=2: nodes +-1/sqrt5 and weights 2/3 give 4/3, 0, 4/15, 0 on 1, x, x^2, x^3, equal to the exact integrals with weight 1-x^2.

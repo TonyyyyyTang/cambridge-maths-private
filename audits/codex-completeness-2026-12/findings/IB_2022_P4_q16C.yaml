@@ -1,0 +1,24 @@
+id: IB/2022/P4/q16C
+kind: justification_gap
+request: |
+  Hence derive the dispersion relation $\omega^2=gkF(\rho_1/\rho_2)$, where $g$ is the gravitational acceleration and $F$ is a function to be determined.
+problem: |
+  "Substitution into pressure matching for a nonzero mode yields
+  \[
+   \omega^2=gk\frac{\rho_2-\rho_1}{\rho_2+\rho_1},\qquad
+   F(s)=\frac{1-s}{1+s}.
+  \]"
+  The substituted equation is not written, so the step that derives the dispersion relation is missing. The result is correct.
+suggested_fix: |
+  At $z=0$ we have $\phi_{1,t}=-i\omega A=\omega^2Z/k$ and $\phi_{2,t}=-i\omega B=-\omega^2Z/k$, so pressure matching with $Z\ne0$ gives
+  \[
+   \rho_1\left(\frac{\omega^2}{k}+g\right)=\rho_2\left(-\frac{\omega^2}{k}+g\right),
+   \qquad\text{i.e.}\qquad (\rho_1+\rho_2)\,\omega^2=(\rho_2-\rho_1)gk.
+  \]
+  Dividing by $\rho_2$,
+  \[
+   \omega^2=gk\,\frac{\rho_2-\rho_1}{\rho_2+\rho_1}=gkF\left(\frac{\rho_1}{\rho_2}\right),\qquad
+   F(s)=\frac{1-s}{1+s}.
+  \]
+check_note: |
+  Re-derived by hand and in sympy with A = i omega Z/k, B = -i omega Z/k as in the unchanged text. F(0)=1 recovers deep-water waves, omega^2 = gk.

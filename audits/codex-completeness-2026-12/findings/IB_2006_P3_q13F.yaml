@@ -1,0 +1,13 @@
+id: IB/2006/P3/q13F
+kind: justification_gap
+request: |
+  Show that $F$ is locally invertible at all points of $C_2$, and deduce that $p(y)$ is a smooth function of $y$.
+problem: |
+  Quoted passage: "The second component of the local inverse of $F$ is the second input coordinate, and its first component restricted to $(0,y)$ is locally $p(y)$ by uniqueness and the nonzero derivative at $x=1$ as well. Hence $p$ is smooth everywhere."
+  Uniqueness holds only on $C_2$, so it must first be shown that the point given by the local inverse lies on $C_2$ and not on $C_1$. This is the decisive step of the deduction and it is not written; the nonzero derivative does not supply it. The result is correct.
+suggested_fix: |
+  Hence $DF$ is invertible at every point of $C_2$, and $F$ is locally invertible there by the inverse function theorem.
+
+  Fix $y_0\in\mathbf R$ and put $x_0=p(y_0)\ge1$, so $F(x_0,y_0)=(0,y_0)$. There are open neighbourhoods $U$ of $(x_0,y_0)$ and $V$ of $(0,y_0)$ such that $F:U\to V$ is a bijection with smooth inverse $G$. Shrinking them, we may assume that $x>0$ on $U$. The second component of $F(x,y)$ is $y$, so $G(u,v)=(g(u,v),v)$ with $g$ smooth. For $y$ close to $y_0$ we have $(0,y)\in V$, and $(g(0,y),y)\in U$ satisfies $F(g(0,y),y)=(0,y)$. So $(g(0,y),y)$ lies on $C$ and has $g(0,y)>0$. Points of $C_1$ have $x\le0$, so it lies on $C_2$, and by uniqueness $g(0,y)=p(y)$. Thus $p(y)=g(0,y)$ is smooth near $y_0$. As $y_0$ was arbitrary, $p$ is smooth on $\mathbf R$.
+check_note: |
+  Checked by hand, including $y_0=0$, where $x_0=1$: there $g(0,y)$ is near $1$, so it is positive and the point is not on $C_1$. The fix follows the sentence "There $3x^2-1\ge2$.", which is kept. This answer was missed when the second-pass batches were made; the session that ran the pass read it directly, with no separate confirming agent.

@@ -1,0 +1,18 @@
+id: IB/quantum-mechanics/sheet-2/qx04
+kind: justification_gap
+request: |
+  Show that the probability amplitude for the state to be found in the $+1$ eigenstate after a time interval $T/n$, given that it started in this eigenstate, is $A_n=1-\frac{i}{n\hbar}T\langle E\rangle_++\mathcal O\big(\frac{1}{n^2}\big)$.
+problem: |
+  "For one interval $t=T/n$, Taylor expansion at fixed energies and $T$ gives \[ A_n=1-\frac{iT\bar E}{n\hbar}+\mathcal O(n^{-2}). \]"
+  The expansion is named but not written, and its outcome is the printed result. Neither $A(T/n)$ nor the expansions of its two factors appear; in particular it is not said that the cosine has no term of order $1/n$.
+suggested_fix: |
+  For one interval put $t=T/n$ in $A(t)$. Since $\Delta E\,T/(2n\hbar)=\pi/(2n)$, as $n\to\infty$ with $T$ and the energies fixed,
+  \[
+  \begin{aligned}
+  A_n&=e^{-i\bar ET/(n\hbar)}\cos\frac{\pi}{2n}\\
+  &=\left(1-\frac{iT\bar E}{n\hbar}+\mathcal O(n^{-2})\right)\left(1-\frac{\pi^2}{8n^2}+\mathcal O(n^{-4})\right)\\
+  &=1-\frac{iT\langle E\rangle_+}{n\hbar}+\mathcal O(n^{-2}).
+  \end{aligned}
+  \]
+check_note: |
+  With T = pi hbar/Delta E, Delta E (T/n)/(2 hbar) = pi/(2n). e^{-ix} = 1 - ix + O(x^2) with x = Ebar T/(n hbar), and cos y = 1 - y^2/2 + O(y^4) with y = pi/(2n) gives 1 - pi^2/(8n^2). The product has -ix as its only 1/n term. This agrees with |A_n|^2 = cos^2(pi/(2n)) used in the next paragraph. Rendered with tex_subset.

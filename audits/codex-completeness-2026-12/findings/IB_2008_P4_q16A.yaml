@@ -1,0 +1,18 @@
+id: IB/2008/P4/q16A
+kind: requested_step_missing
+request: |
+  If $\tilde F$ is the Fourier transform of $F$, prove that
+  \[
+  g(\tau)=\frac1{2\pi}\sum_{n=-\infty}^\infty\tilde F(n)e^{in\tau}.
+  \]
+problem: |
+  Quoted passage: "This proves the Fourier-series identity in the sense of coefficients. The asserted pointwise equality needs a convergence condition."
+  The coefficients are computed correctly and the counterexample that follows is valid, but the answer never states a condition that suffices and never concludes the displayed equality under it. The requested formula is therefore not reached. It is then used for F = e^{-|x|} on the strength of a condition mentioned only there.
+suggested_fix: |
+  So the Fourier series of the $2\pi$-periodic function $g$ is $\frac1{2\pi}\sum_n\tilde F(n)e^{in\tau}$. Suppose, as the question tacitly assumes, that $F$ is continuous and $g$ is piecewise smooth. Then $g$ is continuous, being a uniform limit of continuous functions, and the Fourier series of a continuous, piecewise smooth periodic function converges to it at every point. Hence
+  \[
+  g(\tau)=\frac1{2\pi}\sum_{n=-\infty}^\infty\tilde F(n)e^{in\tau}
+  \]
+  for every $\tau$. Some condition of this kind is needed for equality at every point.
+check_note: |
+  Coefficient c_m = F-tilde(m)/(2 pi) rederived by the shift x = 2n pi + tau. Uniform convergence on [0,2pi] plus periodicity gives continuity of g on the whole line; the pointwise convergence theorem is the standard one of the Methods course. The fix leads into the existing counterexample (F(0)=1, F=0 elsewhere), which is not continuous, so the two are consistent. e^{-|x|} satisfies the condition: g(tau) = cosh(pi-tau)/sinh(pi) on [0,2pi], and the sum pi coth pi is unchanged.

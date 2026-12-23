@@ -1,0 +1,11 @@
+id: IB/quantum-mechanics/sheet-1/qx04
+kind: justification_gap
+request: |
+  Show that a wavefunction $\psi_0(x)$ is an energy eigenstate with $\mathcal E=-1$ iff $\frac{\mathrm d\psi_0}{\mathrm dx}+\tanh x\,\psi_0=0$.
+problem: |
+  "Equality is equivalent to $A\psi=0$, which integrates to $\psi=C\operatorname{sech}x$. Conversely this function attains the lower bound, and"
+  The equality statement is made only for a $\psi$ already assumed to be an eigenfunction, so it proves only the forward direction. For the converse one must show that a solution of $A\psi_0=0$ is an eigenstate; "attains the lower bound" asserts this without the step $A^\dagger A\psi_0=A^\dagger0=0$.
+suggested_fix: |
+  If $\psi_0$ is an eigenstate with $\mathcal E=-1$, then $\|A\psi_0\|^2=0$, so $A\psi_0=0$, that is, $\psi_0'+\tanh x\,\psi_0=0$. Conversely, if $A\psi_0=0$, then $A^\dagger A\psi_0=A^\dagger 0=0=(-1+1)\psi_0$, so $\psi_0$ satisfies the Schrödinger equation with $\mathcal E=-1$. The first-order equation integrates to $\psi_0=C\operatorname{sech}x$, which is normalizable:
+check_note: |
+  Forward: the preceding sentence gives E+1 = ||A psi||^2 for a normalized eigenfunction, and A psi is continuous, so zero norm gives A psi = 0. Converse: apply A^dagger. Direct check: (sech x)' = -tanh x sech x, and (sech x)'' = sech x - 2 sech^3 x, so -psi'' - 2 sech^2 x psi = -psi, i.e. E = -1. The passage runs straight on into the retained text "$\int\operatorname{sech}^2x\,dx=2$ on the whole line, giving ...". Rendered with tex_subset.

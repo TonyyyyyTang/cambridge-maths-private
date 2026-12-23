@@ -1,0 +1,40 @@
+id: IB/2010/P4/q18B
+kind: justification_gap
+request: |
+  derive the velocity components $u_r$, $u_\theta$. ... Show that the flow field outside the cylinder is the sum of the original source flow, together with that due to a source of the same strength at $(a^2/d,0)$ and another at the origin, of a strength to be determined.
+problem: |
+  Quoted passage (from "At $s=d$" to the end of the second paragraph):
+  "At $s=d$ its radial and angular velocities are $m(r-d\cos\theta)/(2\pi D_d)$ and $md\sin\theta/(2\pi D_d)$. A positive $m$ gives total outward flux $m$.
+
+  Add a source $m$ at $s=a^2/d$ and a sink of strength $-m$ at zero. Since $D_{a^2/d}=(a^2/d^2)D_d$ when $r=a$, the sum of the first two radial velocities there equals $m/(2\pi a)$, cancelled by the sink. The images have zero net flux and there are no additional exterior singularities. This gives the usual single-valued zero-circulation potential with the prescribed far field. On the cylinder the two angular velocities add to $u_\theta=md\sin\theta/(\pi D_d)$."
+  The question says "derive" the components, but they are only stated: u_r = phi_r, u_theta = phi_theta/r and the differentiation are missing. The decisive step of the "show that", u_r = 0 on r = a, is only asserted: the radial velocity of the image source on r = a and the addition giving m/(2 pi a) are not written. The addition giving u_theta on r = a, which the force calculation uses, is also only asserted.
+suggested_fix: |
+  At $s=d$, since $\partial_rD_d=2(r-d\cos\theta)$ and $\partial_\theta D_d=2rd\sin\theta$,
+  \[
+  u_r=\frac{\partial\phi}{\partial r}=\frac{m(r-d\cos\theta)}{2\pi D_d},\qquad
+  u_\theta=\frac1r\frac{\partial\phi}{\partial\theta}=\frac{md\sin\theta}{2\pi D_d}.
+  \]
+  A positive $m$ gives total outward flux $m$.
+
+  Add a source $m$ at $s=a^2/d$ and a source of strength $-m$ (a sink) at the origin, whose velocity is $u_r=-m/(2\pi r)$, $u_\theta=0$. Each potential is harmonic for $r>a$ except for the original source at $(d,0)$, because $a^2/d<a$. It remains to check that $u_r=0$ on $r=a$. There
+  \[
+  D_{a^2/d}=a^2+\frac{a^4}{d^2}-\frac{2a^3}{d}\cos\theta=\frac{a^2}{d^2}D_d,
+  \]
+  so the source at $a^2/d$ has radial velocity
+  \[
+  \frac{m}{2\pi}\,\frac{a-(a^2/d)\cos\theta}{(a^2/d^2)D_d}=\frac{m}{2\pi}\,\frac{d^2/a-d\cos\theta}{D_d}.
+  \]
+  Adding the original source,
+  \[
+  \frac{m}{2\pi}\,\frac{(a-d\cos\theta)+(d^2/a-d\cos\theta)}{D_d}
+  =\frac{m}{2\pi a}\,\frac{a^2+d^2-2ad\cos\theta}{D_d}=\frac{m}{2\pi a},
+  \]
+  which the sink $-m$ at the origin cancels exactly. Thus $u_r=0$ on the cylinder, and the strength at the origin is $-m$. The images have zero net flux and zero circulation, so the far field is that of the original source, and this is the required exterior flow.
+
+  On $r=a$ the source at $a^2/d$ has angular velocity
+  \[
+  \frac{m(a^2/d)\sin\theta}{2\pi(a^2/d^2)D_d}=\frac{md\sin\theta}{2\pi D_d},
+  \]
+  equal to that of the original source, so the total is $u_\theta=md\sin\theta/(\pi D_d)$.
+check_note: |
+  Checked symbolically with sympy: phi = m log(D_s)/(4 pi) gives the stated components; on r = a the three radial velocities sum to 0 and the angular velocities sum to m d sin(theta)/(pi D_d). The rest of the stored solution (pressure, force, sign) follows unchanged from this u_theta.

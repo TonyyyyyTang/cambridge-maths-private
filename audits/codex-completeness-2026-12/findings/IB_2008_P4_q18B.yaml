@@ -1,0 +1,19 @@
+id: IB/2008/P4/q18B
+kind: justification_gap
+request: |
+  Starting from Euler's equation for an incompressible fluid show that for potential flow with $\mathbf u=\nabla\phi$, $\partial\phi/\partial t+\frac12u^2+\chi=f(t)$.
+problem: |
+  "With $\mathbf u=\nabla\phi$ the inertial terms are the gradients of $\phi_t$ and $|\nabla\phi|^2/2$ respectively. Spatial integration on a connected region gives $\phi_t+u^2/2+p/\rho+V=f(t)$."
+  That $(\mathbf u\cdot\nabla)\mathbf u=\nabla(\frac12u^2)$ for potential flow is the decisive step of part (i), and it is only asserted. No identity or calculation using $\nabla\times\mathbf u=0$ is given.
+suggested_fix: |
+  With $\mathbf u=\nabla\phi$ we have $\mathbf u_t=\nabla\phi_t$. Also $\nabla\times\mathbf u=\mathbf 0$, so $\partial_ju_i=\partial_iu_j$ and
+  \[
+  [(\mathbf u\cdot\nabla)\mathbf u]_i=u_j\partial_ju_i=u_j\partial_iu_j=\partial_i\left(\tfrac12u_ju_j\right),
+  \]
+  that is, $(\mathbf u\cdot\nabla)\mathbf u=\nabla(\tfrac12u^2)$. Euler's equation therefore becomes
+  \[
+  \nabla\left(\phi_t+\tfrac12u^2+\frac p\rho+V\right)=\mathbf 0.
+  \]
+  The bracket is independent of position in the connected fluid region, so $\phi_t+\tfrac12u^2+\chi=f(t)$ with $\chi=p/\rho+V$.
+check_note: |
+  The identity u_j d_j u_i = d_i(u_j u_j/2) follows from d_j d_i phi = d_i d_j phi; confirmed in sympy for a general phi(x,y,z). The passage ends in the relation used by the unchanged part (ii).

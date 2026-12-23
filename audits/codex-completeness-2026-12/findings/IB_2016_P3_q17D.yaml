@@ -1,0 +1,11 @@
+id: IB/2016/P3/q17D
+kind: requested_step_missing
+request: |
+  (a) State Faraday's law of induction for a moving circuit in a time-dependent magnetic field and define all the terms that appear.
+problem: |
+  Quoted passage: "Here $S(t)$ spans the circuit, $\mathbf n$ fixes the positive circuit orientation by the right-hand rule, and the integral on the right is the magnetic flux. The battery supplies a separate chemical emf."
+  The question asks for all the terms to be defined, but $\mathbf E$ and $\mathbf B$ are never said to be the electric and magnetic fields, and $d\boldsymbol\ell$ is not explained. The law itself is correct.
+suggested_fix: |
+  Here $\mathbf E(\mathbf x,t)$ and $\mathbf B(\mathbf x,t)$ are the electric and magnetic fields, both measured in the laboratory frame, and $\mathbf u$ is the velocity in that frame of the line element $d\boldsymbol\ell$ of $C(t)$. The left side is the emf: the work done per unit charge by the electromagnetic force in going once round the circuit. $S(t)$ is any smooth surface with boundary $C(t)$, $dS$ is its area element, and its unit normal $\mathbf n$ is related to the direction of $d\boldsymbol\ell$ by the right-hand rule. The integral on the right is the magnetic flux through the circuit. The battery supplies a separate chemical emf.
+check_note: |
+  Checked every symbol in the displayed law against the replacement: C, S, E, B, u, dl, n, dS, t all have a stated meaning. The law and sign convention are unchanged and agree with part (b)(i), where the flux B_0 L s gives the induced emf -B_0 L ds/dt. The fix renders with tex_subset.

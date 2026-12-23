@@ -1,0 +1,18 @@
+id: IB/2023/P3/q3B
+kind: justification_gap
+request: |
+  (a) Show that $f'=\frac{\partial u}{\partial x}+i\frac{\partial v}{\partial x}$, and state the Cauchy–Riemann equations.
+problem: |
+  Quoted passage: "Along a real increment the complex difference quotient gives $f'=u_x+i v_x$. Along a purely imaginary increment it gives $f'=v_y-i u_y$."
+  The first sentence is the entire answer to "Show that $f'=u_x+iv_x$". The difference quotient is not written, nor its split into real and imaginary parts, nor the limit, so the claim is restated rather than shown.
+suggested_fix: |
+  (a) Since $f$ is analytic, $f'(z)=\lim_{h\to0}\frac{f(z+h)-f(z)}{h}$ exists and has the same value however $h\to0$ in $\mathbb C$. Taking $h$ real,
+  \[
+  f'(z)=\lim_{h\to0}\left[\frac{u(x+h,y)-u(x,y)}{h}+i\,\frac{v(x+h,y)-v(x,y)}{h}\right]=u_x+iv_x,
+  \]
+  where the real and imaginary parts converge separately because the complex limit exists. Replacing $h$ by $ih$ with $h$ real,
+  \[
+  f'(z)=\lim_{h\to0}\frac1i\left[\frac{u(x,y+h)-u(x,y)}{h}+i\,\frac{v(x,y+h)-v(x,y)}{h}\right]=v_y-iu_y.
+  \]
+check_note: |
+  Re-derived by hand: 1/i=-i gives (1/i)(u_y+iv_y)=v_y-iu_y. The next sentence of the solution (equality yields the Cauchy-Riemann equations) follows on unchanged, and part (b) was re-derived and is correct. The fix renders with tex_subset.render.

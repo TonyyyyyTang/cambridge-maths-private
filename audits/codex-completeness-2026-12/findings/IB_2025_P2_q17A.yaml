@@ -1,0 +1,55 @@
+id: IB/2025/P2/q17A
+kind: justification_gap
+request: |
+  (a) Do the above Runge-Kutta methods have the same order? If so, determine the order. (b) ... define the linear stability domain. What does it mean for such a numerical method to be A-stable? (c) Are any of the Runge-Kutta methods A-stable? If so, determine the linear stability domain for the method(s).
+problem: |
+  (a) "The update agrees with $y+h f+h^2 f'f/2$ and hence each method has order at least two": it is not said that this is the expansion of the exact solution (y''=f'f), and the answer "yes, both have order 2" is never stated.
+  (b) "The absolute-stability region for bounded iterates is the set of $z$ with well-defined stages and $|R_a(z)|\le1$; for decay of the test mode use $|R_a(z)|<1$. A-stability requires stability throughout the left half-plane.": this covers only these two methods, offers two different sets without choosing one, and gives A-stability as a requirement instead of a definition.
+  (c) "comparison of squared moduli gives $|R|\le1$ exactly on $\operatorname{Re}z\le0$": the comparison is not written, and the domain is not stated as one definite set.
+  The fix replaces the whole solution, since the gaps occur throughout; every correct result is kept.
+suggested_fix: |
+  (a) Write both methods as $k_1=f(y_n)$, $k_2=f(y_n+h(1-a)k_1+ha k_2)$ with $a=1/2$ for $(\dagger)$ and $a=3/4$ for $(\ddagger)$. Take $f$ smooth; for small $h$ the implicit function theorem gives a stage $k_2$ depending smoothly on $h$, with $k_2=f(y_n)$ at $h=0$. Since the two stage coefficients sum to one,
+  \[
+   k_2=f+h f'f+O(h^2),\qquad y_{n+1}=y_n+hf+\frac{h^2}{2}f'f+O(h^3),
+  \]
+  where $f,f'$ are evaluated at $y_n$. The exact solution has $y'=f(y)$ and $y''=f'(y)y'=f'(y)f(y)$, so if $y(t_n)=y_n$ then
+  \[
+   y(t_n+h)=y_n+hf+\frac{h^2}{2}f'f+O(h^3).
+  \]
+  The local error is therefore $O(h^3)$, and both methods have order at least two.
+
+  For $y'=\lambda y$, put $z=h\lambda$. Solving the stage equation gives $y_{n+1}=R_a(z)y_n$ with
+  \[
+   R_a(z)=1+z+\frac{z^2}{2(1-az)}
+   =\frac{1+(1-a)z+(1/2-a)z^2}{1-az}.
+  \]
+  The exact factor is $e^z$, and
+  \[
+   e^z-R_a(z)=\left(\frac16-\frac a2\right)z^3+O(z^4).
+  \]
+  The coefficient is $-1/12$ for $a=1/2$ and $-5/24$ for $a=3/4$, so neither method has order three. Hence yes, the methods have the same order, and that order is $2$.
+
+  (b) Apply the method with constant step $h>0$ to the test equation $y'=\lambda y$, $y(0)=1$, where $\lambda\in\mathbb C$. The linear stability domain is
+  \[
+   \mathcal D=\{z=h\lambda\in\mathbb C: y_n\text{ is defined for all }n\text{ and }y_n\to0\text{ as }n\to\infty\}.
+  \]
+  The method is A-stable if $\{z\in\mathbb C:\operatorname{Re}z<0\}\subseteq\mathcal D$.
+
+  (c) By (a), $y_n=R_a(z)^n$, so $\mathcal D=\{z:az\ne1,\ |R_a(z)|<1\}$.
+
+  For $(\dagger)$, $a=1/2$ and $R(z)=(1+z/2)/(1-z/2)$. Since
+  \[
+   \left|1+\frac z2\right|^2-\left|1-\frac z2\right|^2=2\operatorname{Re}z,
+  \]
+  we have $|R(z)|<1$ if and only if $\operatorname{Re}z<0$. Thus $(\dagger)$ is A-stable, and its linear stability domain is exactly
+  \[
+   \mathcal D=\{z\in\mathbb C:\operatorname{Re}z<0\}.
+  \]
+
+  For $(\ddagger)$, $a=3/4$ and, for real $t>0$,
+  \[
+   R(-t)=\frac{1-t/4-t^2/4}{1+3t/4}\to-\infty\qquad(t\to\infty).
+  \]
+  So $-t\notin\mathcal D$ for large $t$, and $(\ddagger)$ is not A-stable. Only $(\dagger)$ is A-stable.
+check_note: |
+  Rederived by hand; R_a, the z^3 coefficients -1/12 and -5/24, and R(-t) for a=3/4 checked with sympy. The domain uses the course convention (y_n -> 0). The fix passes the restricted LaTeX renderer.

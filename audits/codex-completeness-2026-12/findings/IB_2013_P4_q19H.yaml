@@ -1,0 +1,16 @@
+id: IB/2013/P4/q19H
+kind: justification_gap
+request: |
+  Derive the statistic of the generalized likelihood ratio test of $H_0$ against the alternative that this is not a good fit.
+problem: |
+  "The unrestricted maximiser is $\hat p_i=n_i/n$ for $n>0$. This follows by concavity or Lagrange multipliers on the positive-count cells, with any mass placed on zero-count cells reducing the likelihood."
+  The question says derive, but the maximisation is only attributed to a method. No Lagrangian, stationarity equation or inequality is written.
+suggested_fix: |
+  The unrestricted maximiser is $\hat p_i=n_i/n$. Indeed, for any probabilities $p_i$ (with $p_i>0$ whenever $n_i>0$, as otherwise the likelihood is zero), $\log x\le x-1$ gives
+  \[
+  \sum_{i:n_i>0}n_i\log\frac{p_i}{\hat p_i}\le\sum_{i:n_i>0}n_i\left(\frac{p_i}{\hat p_i}-1\right)
+  =n\sum_{i:n_i>0}p_i-n\le0,
+  \]
+  so $\prod_ip_i^{n_i}\le\prod_i\hat p_i^{n_i}$, with equality only when $p_i=\hat p_i$ for all $i$.
+check_note: |
+  n_i/hat p_i = n for n_i>0 and the n_i sum to n, which gives the middle equality. Equality in log x <= x-1 forces p_i = hat p_i on every positive-count cell; these sum to 1, so the other p_i vanish. The next sentence of the solution, with Lambda = prod (n/(6 n_i))^{n_i}, follows unchanged. Rendered with tex_subset.

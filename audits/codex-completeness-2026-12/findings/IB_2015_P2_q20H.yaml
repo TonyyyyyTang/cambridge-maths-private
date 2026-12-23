@@ -1,0 +1,26 @@
+id: IB/2015/P2/q20H
+kind: justification_gap
+request: |
+  (iii) Show that the Markov chain satisfies the necessary conditions for the convergence theorem for Markov chains and find the limiting probability that the mathematician’s $n$th journey is by bicycle.
+  [Results from the course may be used without proof provided that they are clearly stated.]
+problem: |
+  Quoted passage (to be replaced):
+  Finite irreducibility ensures positive recurrence. When $r$ is positive even, $r/2$ has a self-loop of probability $q$; when $r$ is odd, $(r+1)/2$ has one of probability $p$. Thus the whole class has period one, and the finite-chain convergence theorem gives convergence to $\lambda$ for every initial law. Independence of the weather gives limiting cycling probability
+  \[
+  p(1-\lambda_0)=\frac{pr}{r+1-p}.
+  \]
+
+  The convergence theorem is named but never stated: its hypotheses (irreducible, aperiodic, with an invariant distribution, equivalently positive recurrent) are not listed as its conditions, and the conclusion P(X_n=j) -> lambda_j is not written. The question asks for exactly these conditions to be shown and requires quoted results to be clearly stated. The verifications themselves (irreducibility, self-loop, positive recurrence) and the final answer are correct.
+suggested_fix: |
+  We use the convergence theorem: if a Markov chain is irreducible and aperiodic and has an invariant distribution $\lambda$ (equivalently, it is irreducible, aperiodic and positive recurrent), then for every initial distribution
+  \[
+  \mathbb P(X_n=j)\to\lambda_j\quad\text{as }n\to\infty,\text{ for every state }j.
+  \]
+  Its conditions hold when $r\ge1$. Irreducibility was just shown, and $\lambda$ was found in (ii); positive recurrence also follows because the chain is irreducible on a finite state space. For aperiodicity, when $r$ is even, $P_{r/2,r/2}=q>0$; when $r$ is odd, $P_{(r+1)/2,(r+1)/2}=p>0$. So some state has period one, and since the period is the same for all states of an irreducible chain, the chain is aperiodic.
+
+  In particular $\mathbb P(X_n=0)\to\lambda_0$. The $n$th journey is by bicycle exactly when $X_n>0$ and the weather is fine, and this weather is independent of $X_n$. Hence
+  \[
+  \mathbb P(n\text{th journey by bicycle})=p\,\mathbb P(X_n>0)\to p(1-\lambda_0)=\frac{pr}{r+1-p}.
+  \]
+check_note: |
+  Rederived by hand. For i>0, P_{i,r-i}=q and P_{i,r-i+1}=p, so i=r/2 (r even) and i=(r+1)/2 (r odd) are positive states with self-loops q and p. lambda_0=q/(r+q) with q=1-p gives p(1-lambda_0)=pr/(r+q)=pr/(r+1-p), unchanged from the stored answer. The irreducibility paragraph before the quoted passage and the r=0 remark after it are kept. The file loads with yaml.safe_load and the fix renders with tex_subset.

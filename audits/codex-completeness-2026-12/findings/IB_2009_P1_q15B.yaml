@@ -1,0 +1,37 @@
+id: IB/2009/P1/q15B
+kind: justification_gap
+request: |
+  Show also that \frac{\hbar^2}{2m}\lim_{\epsilon\to0}[\psi'(\epsilon)-\psi'(-\epsilon)]=\kappa\psi(0). [...] Verify that \psi^{even}(x) satisfies P\psi^{even}(x)=\psi^{even}(x). [...] For \kappa>0 show that the energy eigenvalues E^{even}_n satisfy \eta_n>0.
+problem: |
+  Passage 1: "Integration of $-\hbar^2\psi''/(2m)+\kappa\delta(x)\psi=E\psi$ across zero gives $\hbar^2[\psi'(0+)-\psi'(0-)]/(2m)=\kappa\psi(0)$. The cosine and sine pieces in the display exchange under reflection, so evenness holds including at the singled-out origin."
+  The integral over $(-\epsilon,\epsilon)$ is not written and nothing says that the energy term tends to $0$, which is the point of the limit asked for. The evenness sentence restates the claim: $\psi^{even}(-x)$ is never substituted.
+  Passage 2: "On each $(t_n,(n+1)\pi)$ the increasing tangent crosses the decreasing $-q/\beta$ exactly once, and there are no other positive roots. Thus $q_n>t_n$ and the specified $\eta_n$ is positive."
+  No reason is given why a crossing exists or why there are no roots elsewhere. The labelling of the $n$th root, and so $q_n>t_n$, rests on both. All results are correct.
+suggested_fix: |
+  (Replaces passage 1.) Integrate $-\hbar^2\psi''/(2m)+\kappa\delta(x)\psi=E\psi$ over $(-\epsilon,\epsilon)$ with $0<\epsilon<a$:
+  \[
+  -\frac{\hbar^2}{2m}\bigl[\psi'(\epsilon)-\psi'(-\epsilon)\bigr]+\kappa\psi(0)=E\int_{-\epsilon}^{\epsilon}\psi\,dx.
+  \]
+  Since $\psi$ is continuous, hence bounded near $0$, the right side tends to $0$ as $\epsilon\to0$, which gives
+  \[
+  \frac{\hbar^2}{2m}\lim_{\epsilon\to0}\bigl[\psi'(\epsilon)-\psi'(-\epsilon)\bigr]=\kappa\psi(0).
+  \]
+
+  For evenness, if $0<x<a$ then $-a<-x<0$, so
+  \[
+  P\psi^{even}(x)=\psi^{even}(-x)=A\cos(-\lambda x)+B\sin(-\lambda x)=A\cos\lambda x-B\sin\lambda x=\psi^{even}(x).
+  \]
+  If $-a<x<0$ then $0<-x<a$, so $\psi^{even}(-x)=A\cos(-\lambda x)-B\sin(-\lambda x)=A\cos\lambda x+B\sin\lambda x=\psi^{even}(x)$. For $|x|\ge a$ both sides are $0$, and $x=0$ is fixed by the reflection.
+
+  (Replaces passage 2.) The equation is $\tan q=-q/\beta$ with $q>0$. For $n=0,1,2,\ldots$:
+
+  On $[n\pi,t_n)$ we have $\tan q\ge0>-q/\beta$ for $q>0$, so there is no root. At $q=t_n$ we have $\cos q=0$, and the wall condition would need $B=0$; but $B=-m\kappa A/(\hbar^2\lambda)\ne0$ for a nonzero state.
+
+  On $(t_n,(n+1)\pi)$ the function $\tan q+q/\beta$ is continuous and strictly increasing, from $-\infty$ at $t_n$ to $(n+1)\pi/\beta>0$ at $(n+1)\pi$, so it has exactly one zero.
+
+  Hence the positive roots in increasing order are $q_0<q_1<\cdots$ with $t_n<q_n<(n+1)\pi$. Since $E^{even}_n=\hbar^2q_n^2/(2ma^2)$ and $(2n+1)\hbar\pi/(2a)=\hbar t_n/a$,
+  \[
+  \eta_n=\frac{\hbar^2}{2ma^2}\bigl(q_n^2-t_n^2\bigr)>0.
+  \]
+check_note: |
+  Derived by hand. The intervals [n pi,t_n), {t_n}, (t_n,(n+1) pi) cover all q>0 (q=0 is excluded because E>0). The jump sign agrees with the stored B=-m kappa A/(hbar^2 lambda): (hbar^2/2m)(-2 B lambda)=kappa A. The fix keeps the stored notation q, beta, t_n and the later formula for eta_n. The two passages are replaced separately; the text between them, including the remark on the value at the origin, is unchanged. Rendered with tex_subset.

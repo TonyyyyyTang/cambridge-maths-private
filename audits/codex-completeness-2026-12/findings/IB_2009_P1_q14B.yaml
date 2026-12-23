@@ -1,0 +1,30 @@
+id: IB/2009/P1/q14B
+kind: justification_gap
+request: |
+  Explain why the expansion
+  \[f(x)=a_0y_0(x)+a_1y_1(x)+a_2y_2(x)+a_3y_1(x)y_2(x)\]
+  holds for appropriate choices of $a_p,$ $p=0,1,2,3$. Hence show that
+  \[\int_0^\infty e^{-x}f(x)\,dx=w_1f(\alpha_1)+w_2f(\alpha_2).\]
+problem: |
+  Quoted passage (the whole last paragraph): "For $n=2$ this basis is $1,y_1,y_2,y_1y_2$. Orthogonality and $\int_0^\infty e^{-x}dx=1$ give $\int_0^\infty fe^{-x}dx=a_0$. At the two roots of $y_2$ the values are $f(\alpha_i)=a_0+a_1y_1(\alpha_i)$. The recurrence gives $y_1=1-x$ and $y_2=1-2x+x^2/2$, so the two roots $2\pm\sqrt2$ and the two values of $y_1$ are distinct. Eliminating $a_1$ gives the stated weights."
+  (1) The family was only shown to be linearly independent. That it spans the polynomials of degree at most 3 (four independent elements of a four-dimensional space) is the explanation asked for, and it is replaced by the word "basis".
+  (2) The formula to be shown is given in the question, and the step that yields it, the elimination of a_1, is only announced; a_0 is never written in terms of f(alpha_1) and f(alpha_2).
+suggested_fix: |
+  For $n=2$ the family is $y_0=1,\ y_1,\ y_2,\ y_1y_2$. These are four linearly independent elements of the space of polynomials of degree at most $3$, which has dimension $4$, so they form a basis of it. Hence every cubic $f$ has the stated expansion.
+
+  Since $y_0=1$, orthogonality gives $\int_0^\infty e^{-x}y_1\,dx=\int_0^\infty e^{-x}y_2\,dx=\int_0^\infty e^{-x}y_1y_2\,dx=0$, and $\int_0^\infty e^{-x}dx=1$. Therefore $\int_0^\infty e^{-x}f\,dx=a_0$.
+
+  The recurrence gives $y_1=1-x$ and $y_2=1-2x+x^2/2$, so $\alpha_{1,2}=2\pm\sqrt2$ are distinct and $y_1(\alpha_1)\ne y_1(\alpha_2)$. As $y_2(\alpha_i)=0$,
+  \[
+  f(\alpha_1)=a_0+a_1y_1(\alpha_1),\qquad f(\alpha_2)=a_0+a_1y_1(\alpha_2).
+  \]
+  Multiply the first equation by $y_1(\alpha_2)$, the second by $y_1(\alpha_1)$, and subtract:
+  \[
+  y_1(\alpha_2)f(\alpha_1)-y_1(\alpha_1)f(\alpha_2)=a_0\bigl[y_1(\alpha_2)-y_1(\alpha_1)\bigr].
+  \]
+  Hence
+  \[
+  \int_0^\infty e^{-x}f(x)\,dx=a_0=\frac{y_1(\alpha_2)f(\alpha_1)-y_1(\alpha_1)f(\alpha_2)}{y_1(\alpha_2)-y_1(\alpha_1)}=w_1f(\alpha_1)+w_2f(\alpha_2).
+  \]
+check_note: |
+  y_1 and y_2 recomputed from (k+1)^2 c_{k+1} = (k-n) c_k. sympy confirms the three orthogonality integrals and that w_1 f(alpha_1) + w_2 f(alpha_2) equals the integral of e^{-x} f for a general cubic f.

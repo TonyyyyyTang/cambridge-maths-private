@@ -1,0 +1,19 @@
+id: IB/2013/P2/q16B
+kind: justification_gap
+request: |
+  Hence, obtain the steady-state solution for the following problem with the specified boundary conditions
+problem: |
+  Quoted step: "The integral contribution is $(x-x^3)/(6D)$, as follows by integrating the two branches or solving the twice-integrated zero-endpoint equation."
+  The value is correct, but neither calculation is written: the split integral of G(x,xi) xi, which is the whole content of the "hence" part, is only described.
+suggested_fix: |
+  The integral contribution is
+  \[
+  \begin{aligned}
+  \int_0^1G(x,\xi)\xi\,d\xi
+  &=\frac{1-x}{D}\int_0^x\xi^2\,d\xi+\frac{x}{D}\int_x^1\xi(1-\xi)\,d\xi\\
+  &=\frac1D\left[\frac{(1-x)x^3}{3}+x\left(\frac16-\frac{x^2}{2}+\frac{x^3}{3}\right)\right]
+  =\frac{x-x^3}{6D}.
+  \end{aligned}
+  \]
+check_note: |
+  Checked with sympy: the split integral equals (x-x^3)/(6D), and u=(1+7x/6-x^3/6)/D satisfies -Du''=x, u(0)=1/D, u(1)=2/D. The fix renders with tex_subset.

@@ -1,0 +1,15 @@
+id: IB/2002/P1/q12H
+kind: justification_gap
+request: |
+  Derive carefully a (generalized) likelihood ratio test of independence of classification.
+problem: |
+  Quoted passage (to be replaced): "Maximizing subject to row sums of one gives $\hat p_{ij}=O_{ij}/n_i$. Under the common probability null the same maximization pooled over rows gives $\hat p_j=O_{+j}/200$."
+  The constrained maximisation is the main step of the careful derivation asked for, and only its result is stated: no Lagrange multiplier, inequality or other argument is written. The results are correct.
+suggested_fix: |
+  To maximise $\sum_ja_j\log p_j$ subject to $\sum_jp_j=1$, where $a_j\ge0$ and $a=\sum_ja_j>0$, use $\log x\le x-1$:
+  \[
+  \sum_ja_j\log\frac{p_j}{a_j/a}\le\sum_{j:a_j>0}a_j\left(\frac{ap_j}{a_j}-1\right)\le a-a=0,
+  \]
+  with equality when $p_j=a_j/a$. So the maximiser is $\hat p_j=a_j/a$. Applied to each row separately, this gives $\hat p_{ij}=O_{ij}/n_i$. Under the null hypothesis $p_{ij}=p_j$ the log likelihood is $\sum_jO_{+j}\log p_j$, where $O_{+j}=\sum_iO_{ij}$, and the same result gives $\hat p_j=O_{+j}/200$.
+check_note: |
+  Inequality: terms with a_j = 0 contribute 0 on the left, and the sum of a p_j over a_j > 0 is at most a. Recomputed numerically from the printed table (17,22,11; 43,78,29): E = (15,25,10), (45,75,30) and G^2 = 0.97008, matching the unchanged remainder of the answer.

@@ -1,0 +1,17 @@
+id: IB/2010/P3/q19C
+kind: justification_gap
+request: |
+  Define a Householder (reflection) transformation $H$ and show that it is an orthogonal matrix.
+problem: |
+  Quoted step: "A Householder reflector is $I-2vv^T/(v^Tv)$ for nonzero $v$. The matrix $vv^T/(v^Tv)$ is a symmetric projection, hence the reflector is symmetric with square $I$."
+  The statements are true, but this is the whole of the requested proof and its working is absent: that $vv^T/(v^Tv)$ squares to itself is asserted, the expansion of $H^2$ is not written, and the conclusion $H^TH=I$ (that $H$ is orthogonal) is never stated.
+suggested_fix: |
+  A Householder reflector is $H=I-2P$ with $P=vv^T/(v^Tv)$, for nonzero $v\in\mathbf R^m$. Clearly $P^T=P$, so $H^T=H$. Also
+  \[
+  P^2=\frac{v(v^Tv)v^T}{(v^Tv)^2}=P,
+  \qquad\text{so}\qquad
+  H^TH=H^2=I-4P+4P^2=I.
+  \]
+  Thus $H$ is orthogonal.
+check_note: |
+  Expanded by hand: $(vv^T)(vv^T)=(v^Tv)vv^T$ gives $P^2=P$, and $(I-2P)^2=I-4P+4P^2=I$. Confirmed in exact arithmetic for the solution's vector $v=(-1,1,-2)^T$. The rest of the solution (values $x^*=(5,-2,1)^T$ and residual $\sqrt2$) was recomputed and is unchanged. The fix renders with tex_subset.

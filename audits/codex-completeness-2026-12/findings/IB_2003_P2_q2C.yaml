@@ -1,0 +1,34 @@
+id: IB/2003/P2/q2C
+kind: requested_step_missing
+request: |
+  Calculate $T(\mathbf y)$ in the form $T_{ij}=\lambda\delta_{ij}+\mu y_i y_j$, where $\lambda$ and $\mu$ are to be determined.
+  By considering the action of $T$ on $\mathbf y$ and on vectors perpendicular to $\mathbf y$, determine the eigenvalues and associated eigenvectors of $T$.
+problem: |
+  Quoted passage (from "Expanding" to the end of solution.tex):
+  "Expanding the indicated product now gives
+  \[
+   T_{ij}(y)=\frac{4\pi}{3}\delta_{ij}+4\pi y_i y_j .
+  \]
+  For $y\ne0$ the line through $y$ has eigenvalue $4\pi(1/3+|y|^2)$ and the perpendicular plane eigenvalue $4\pi/3$. At zero the tensor is scalar and every nonzero vector is an eigenvector of that latter eigenvalue."
+  The question asks for the eigenvalues by considering the action of T on y and on vectors perpendicular to y, but neither action is computed: T_{ij}y_j and T_{ij}v_j with y.v=0 never appear, only the resulting eigenvalues. The expansion that gives lambda and mu is also only announced; its four terms, and the area 4 pi as the coefficient of y_i y_j, are not written. All stated results are correct.
+suggested_fix: |
+  Expanding the product,
+  \[
+  \begin{aligned}
+   T_{ij}(y)&=y_iy_j\int_S dS-y_i\int_S x_j\,dS-y_j\int_S x_i\,dS+\int_S x_ix_j\,dS\\
+   &=4\pi y_iy_j-0-0+\frac{4\pi}{3}\delta_{ij},
+  \end{aligned}
+  \]
+  since $S$ has area $4\pi$. Thus $\lambda=4\pi/3$ and $\mu=4\pi$.
+
+  Acting on $y$,
+  \[
+   T_{ij}y_j=\lambda y_i+\mu y_i(y_jy_j)=\left(\frac{4\pi}{3}+4\pi|y|^2\right)y_i,
+  \]
+  and if $v\cdot y=0$ then
+  \[
+   T_{ij}v_j=\lambda v_i+\mu y_i(y_jv_j)=\frac{4\pi}{3}v_i .
+  \]
+  Hence, for $y\ne0$, $y$ is an eigenvector with eigenvalue $4\pi(1/3+|y|^2)$, and every nonzero vector perpendicular to $y$ is an eigenvector with eigenvalue $4\pi/3$. The line through $y$ and the plane perpendicular to it span $\mathbb R^3$, so these are all the eigenvalues, the second having multiplicity two. If $y=0$ then $T_{ij}=\frac{4\pi}{3}\delta_{ij}$, and every nonzero vector is an eigenvector with eigenvalue $4\pi/3$.
+check_note: |
+  Derived by hand: the area of S is 4 pi, the first moments vanish by x -> -x, and the second moment is (4 pi/3) delta_ij by its trace. Contracting with y_j and v_j gives the stated eigenvalues; their sum 4 pi + 4 pi|y|^2 equals the trace, the integral of |y-x|^2 over S. The results agree with the stored answer. The passage renders with tex_subset.

@@ -1,0 +1,31 @@
+id: IB/2003/P1/q3H
+kind: requested_step_missing
+request: |
+  Derive the least squares estimators $\hat\alpha$ and $\hat\beta$ for the coefficients of the simple linear regression model
+problem: |
+  Quoted passage: "Minimize $\sum[y_i-\alpha-\beta(x_i-\bar x)]^2$. Orthogonality $\sum(x_i-\bar x)=0$ makes the first normal equation $\hat\alpha=\bar y$. The second yields $\hat\beta=S_{xy}/S_{xx}$ where $S_{xx}=\sum(x_i-\bar x)^2$ and $S_{xy}=\sum(x_i-\bar x)y_i$. The squared loss increases from this solution by $n(\alpha-\hat\alpha)^2+S_{xx}(\beta-\hat\beta)^2$, so it is unique if the designs are not all equal."
+  The derivation is what is asked, but neither the derivatives nor the normal equations are written, and the formula showing that the solution is a minimum is asserted without the expansion. The estimators are correct.
+suggested_fix: |
+  Write $d_i=x_i-\bar x$, so $\sum d_i=0$, and let $S_{xx}=\sum d_i^2$, $S_{xy}=\sum d_iy_i$, where the $x_i$ are not all equal, so $S_{xx}>0$. Minimize
+  \[
+  R(\alpha,\beta)=\sum(y_i-\alpha-\beta d_i)^2.
+  \]
+  Setting the partial derivatives to zero and using $\sum d_i=0$,
+  \[
+  \begin{aligned}
+  \frac{\partial R}{\partial\alpha}&=-2\sum(y_i-\alpha-\beta d_i)=-2\left(\sum y_i-n\alpha\right)=0,\\
+  \frac{\partial R}{\partial\beta}&=-2\sum d_i(y_i-\alpha-\beta d_i)=-2\left(S_{xy}-\beta S_{xx}\right)=0,
+  \end{aligned}
+  \]
+  so
+  \[
+  \hat\alpha=\bar y,\qquad \hat\beta=\frac{S_{xy}}{S_{xx}}.
+  \]
+  This is the minimum: let $r_i=y_i-\hat\alpha-\hat\beta d_i$. The two equations say $\sum r_i=\sum d_ir_i=0$, so the cross terms vanish in
+  \[
+  R(\alpha,\beta)=\sum\left(r_i+(\hat\alpha-\alpha)+(\hat\beta-\beta)d_i\right)^2
+  =\sum r_i^2+n(\alpha-\hat\alpha)^2+S_{xx}(\beta-\hat\beta)^2,
+  \]
+  which is least only at $(\hat\alpha,\hat\beta)$.
+check_note: |
+  Derivatives and expansion worked by hand; the three cross terms are multiples of sum r_i, sum d_i r_i and sum d_i, all zero. The final identity was also confirmed numerically on random data. The numerical second paragraph of the stored solution is unaffected.

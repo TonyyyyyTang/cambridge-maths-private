@@ -1,0 +1,23 @@
+id: IB/2011/P4/q18D
+kind: justification_gap
+request: |
+  Write down the boundary conditions for large $r$ and on $r=a$, and hence derive the velocity potential in the form $\phi=U(r+a^2/r)\cos\theta+\kappa\theta/(2\pi)$
+problem: |
+  Quoted passage: "The growing part is therefore $Ur\cos\theta$. The zero-normal condition eliminates the logarithmic term and all decaying harmonics except $Ua^2\cos\theta/r$, which cancels the incoming radial velocity at $a$. Integrating $r u_\theta$ around a circle shows $2\pi b=\kappa$. Up to an additive constant the potential is"
+  The form of the potential is given in the question, so the marks are for the derivation. The passage only names the outcome: the condition $u_r(a,\theta)=0$ is never written out for the series, and no coefficients are compared to show $c=0$, $a_{-1}=Ua^2$ and that the other decaying coefficients vanish.
+suggested_fix: |
+  As $r\to\infty$ the terms with $n\ge2$ in $u_r,u_\theta$ grow, those with $n\le-1$ and the $c/r$, $b/r$ terms decay, and the $n=1$ terms are independent of $r$. Hence $a_n=b_n=0$ for $n\ge2$, $a_1=U$ and $b_1=0$. Writing $n=-m$ for the remaining terms, the condition on $r=a$ is
+  \[
+  0=u_r(a,\theta)=U\cos\theta+\frac ca-\sum_{m=1}^\infty\frac{m}{a^{m+1}}(a_{-m}\cos m\theta-b_{-m}\sin m\theta)
+  \]
+  for all $\theta$. Comparing Fourier coefficients:
+  \[
+  \begin{aligned}
+  \text{constant term:}&\quad c=0,\\
+  \cos\theta:&\quad U-a_{-1}/a^2=0,\ \text{so } a_{-1}=Ua^2,\\
+  \text{all others:}&\quad a_{-m}=0\ (m\ge2),\quad b_{-m}=0\ (m\ge1).
+  \end{aligned}
+  \]
+  Thus $u_\theta=-U(1+a^2/r^2)\sin\theta+b/r$, and the circulation is $\kappa=\int_0^{2\pi}u_\theta\,r\,d\theta=2\pi b$, so $b=\kappa/(2\pi)$. The constant $a_0$ does not affect $\mathbf u$ and may be taken to be zero, so the potential is
+check_note: |
+  Rederived by hand from the series in the solution: the n=-m term of u_r is -m(a_{-m} cos m theta - b_{-m} sin m theta) r^{-m-1}. The resulting potential gives u_r = U(1-a^2/r^2) cos theta, which is zero on r=a and tends to U cos theta, and u_theta = -U(1+a^2/r^2) sin theta + kappa/(2 pi r), with circulation kappa. The fix ends where the quoted passage ends, just before the displayed potential.

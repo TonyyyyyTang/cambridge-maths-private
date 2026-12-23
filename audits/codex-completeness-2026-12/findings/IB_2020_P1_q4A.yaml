@@ -1,0 +1,26 @@
+id: IB/2020/P1/q4A
+kind: justification_gap
+request: |
+  If $P$ is also a hermitian operator, show by considering the state $(Q+i\lambda P)\psi$, where $\lambda$ is a real number, that
+  \[
+  \langle Q^2\rangle_\psi\langle P^2\rangle_\psi\geq\frac14\left|\langle i[Q,P]\rangle_\psi\right|^2.
+  \]
+problem: |
+  "The real number $c=\langle i[Q,P]\rangle$ occurs in
+  \[
+  0\leq\|(Q+i\lambda P)\psi\|^2=\langle Q^2\rangle+\lambda c+\lambda^2\langle P^2\rangle .
+  \]"
+  The expansion of the norm is the main step and only its result is written. The cross terms, the use of the hermiticity of $Q$ and $P$ to turn them into the commutator, and the reason that $c$ is real are all missing.
+suggested_fix: |
+  Put $c=\langle i[Q,P]\rangle$. The inner product is conjugate-linear in its first argument, and $\lambda$ is real, so
+  \[
+  \begin{aligned}
+  0\leq\|(Q+i\lambda P)\psi\|^2
+  &=\langle Q\psi,Q\psi\rangle+i\lambda\langle Q\psi,P\psi\rangle-i\lambda\langle P\psi,Q\psi\rangle+\lambda^2\langle P\psi,P\psi\rangle\\
+  &=\langle\psi,Q^2\psi\rangle+i\lambda\langle\psi,(QP-PQ)\psi\rangle+\lambda^2\langle\psi,P^2\psi\rangle\\
+  &=\langle Q^2\rangle+\lambda c+\lambda^2\langle P^2\rangle ,
+  \end{aligned}
+  \]
+  where the second line uses the hermiticity of $Q$ and $P$. Here $c$ is real, because $\langle P\psi,Q\psi\rangle$ is the complex conjugate of $\langle Q\psi,P\psi\rangle$, so $c=i(\langle Q\psi,P\psi\rangle-\langle P\psi,Q\psi\rangle)=-2\operatorname{Im}\langle Q\psi,P\psi\rangle$.
+check_note: |
+  Expanded by hand: the cross terms are i*lambda<Q psi,P psi> and conj(i*lambda)<P psi,Q psi> = -i*lambda<P psi,Q psi>; hermiticity gives <psi,QP psi> and <psi,PQ psi>. With z=<Q psi,P psi>, i(z - conj z) = -2 Im z, which is real. The minimisation over lambda that follows uses the same quadratic and c. Rendered with tex_subset.

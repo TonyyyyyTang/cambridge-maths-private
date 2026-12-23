@@ -1,0 +1,18 @@
+id: IB/2017/P1/q16C
+kind: justification_gap
+request: |
+  Deduce that both $\mathbf{E}$ and $\mathbf{B}$ satisfy a wave equation, and relate the wave speed $c$ to the physical constants $\epsilon_0$ and $\mu_0$.
+problem: |
+  Quoted step: "Taking the curl of either curl equation and using $\nabla\times(\nabla\times\mathbf U)=\nabla(\nabla\cdot\mathbf U)-\nabla^2\mathbf U$ gives $\partial_t^2\mathbf U=c^2\nabla^2\mathbf U$ for each field, where $c=1/\sqrt{\mu_0\epsilon_0}$."
+  This describes a method and states the answer. The deduction itself is missing: the use of zero divergence to remove the gradient term, and the substitution of the other curl equation on the right-hand side, which is where $\mu_0\epsilon_0$ and hence $c$ come from. Neither is written or mentioned for either field.
+suggested_fix: |
+  Use $\nabla\times(\nabla\times\mathbf U)=\nabla(\nabla\cdot\mathbf U)-\nabla^2\mathbf U$. Since both divergences vanish, taking the curl of each curl equation and substituting the other gives
+  \[
+  \begin{aligned}
+  -\nabla^2\mathbf E&=\nabla\times(\nabla\times\mathbf E)=-\partial_t(\nabla\times\mathbf B)=-\mu_0\epsilon_0\,\partial_t^2\mathbf E,\\
+  -\nabla^2\mathbf B&=\nabla\times(\nabla\times\mathbf B)=\mu_0\epsilon_0\,\partial_t(\nabla\times\mathbf E)=-\mu_0\epsilon_0\,\partial_t^2\mathbf B.
+  \end{aligned}
+  \]
+  Hence $\partial_t^2\mathbf U=c^2\nabla^2\mathbf U$ for $\mathbf U=\mathbf E,\mathbf B$, where $c=1/\sqrt{\mu_0\epsilon_0}$.
+check_note: |
+  Rederived by hand from the four vacuum equations stated in the solution; signs agree in both lines, and the result agrees with the dispersion relation $\omega^2=c^2|\mathbf k|^2$ obtained from the algebraic relations later in the solution. File loads with yaml.safe_load and the fix renders with tex_subset.render.

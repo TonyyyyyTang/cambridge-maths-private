@@ -1,0 +1,34 @@
+id: IB/2011/P1/q18B
+kind: justification_gap
+request: |
+  Thus show that \left|f'(\xi)-f'(0)-\xi(\alpha f(0)+\beta f'(0)+\gamma f(1))\right|\leqslant\frac{1}{6}(2\xi-3\xi^2+4\xi^3-\xi^4)\bigl|\bigl|f'''\bigr|\bigr|_\infty
+problem: |
+  Quoted passage (from solution.tex):
+  By the triangle inequality, their sum in absolute value is at most $\|f'''\|_\infty$ times
+  \[
+  \int_0^\xi\bigl((\xi-\theta)(2\theta-\theta^2)+\theta(1-\theta)^2\bigr)\,d\theta+
+  \int_\xi^1\xi(1-\theta)^2\,d\theta
+  =\frac{2\xi-3\xi^2+4\xi^3-\xi^4}{6}.
+  \]
+  The integrals are set equal to the polynomial printed in the question with no antiderivative or intermediate value. As the answer is given, the evaluation is the working this part asks for. The result itself is correct.
+suggested_fix: |
+  Since $H_1\geqslant0$ and $H_2\leqslant0$, the triangle inequality bounds the sum in absolute value by $\|f'''\|_\infty$ times $I_1+I_2+I_3$, where
+  \[
+  \begin{aligned}
+  I_1&=\int_0^\xi(\xi-\theta)(2\theta-\theta^2)\,d\theta
+  =\Bigl[\xi\theta^2-\frac{(\xi+2)\theta^3}{3}+\frac{\theta^4}{4}\Bigr]_0^\xi
+  =\frac{\xi^3}{3}-\frac{\xi^4}{12},\\
+  I_2&=\int_0^\xi\theta(1-\theta)^2\,d\theta
+  =\frac{\xi^2}{2}-\frac{2\xi^3}{3}+\frac{\xi^4}{4},\\
+  I_3&=\int_\xi^1\xi(1-\theta)^2\,d\theta
+  =\frac{\xi(1-\xi)^3}{3}
+  =\frac{\xi}{3}-\xi^2+\xi^3-\frac{\xi^4}{3}.
+  \end{aligned}
+  \]
+  Adding,
+  \[
+  I_1+I_2+I_3=\frac{\xi}{3}-\frac{\xi^2}{2}+\frac{2\xi^3}{3}-\frac{\xi^4}{6}
+  =\frac{2\xi-3\xi^2+4\xi^3-\xi^4}{6}.
+  \]
+check_note: |
+  Each integral was evaluated by hand, and the three values, the antiderivative in I_1 and the sum were confirmed symbolically with sympy. The fix renders with tex_subset.render.

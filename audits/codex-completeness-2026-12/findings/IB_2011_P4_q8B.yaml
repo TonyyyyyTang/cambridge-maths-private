@@ -1,0 +1,27 @@
+id: IB/2011/P4/q8B
+kind: justification_gap
+request: |
+  Show that the method is of order $p$ if $\sum_{l=0}^s\rho_l=0$, $\sum_{l=0}^sl^k\rho_l=k\sum_{l=0}^sl^{k-1}\sigma_l$, $k=1,2,\ldots,p$
+problem: |
+  Quoted step: "Taylor expansion around $t_n$ gives constant coefficient $\sum\rho_l$; for $k\ge1$ the coefficient of $h^k y^{(k)}(t_n)/k!$ is $\sum l^k\rho_l-k\sum l^{k-1}\sigma_l$. This proves the moment conditions."
+  The coefficients are correct, but they are only asserted, and they are the conditions to be derived. The residual is not written down, the use of the differential equation, f(t_{n+l},y(t_{n+l}))=y'(t_{n+l}), is not mentioned, neither Taylor series is shown, and it is not said that the conditions for k<=p leave a residual O(h^{p+1}), which is the required conclusion.
+suggested_fix: |
+  Let $\mathbf y$ be a smooth exact solution, so that $\mathbf f(t_{n+l},\mathbf y(t_{n+l}))=\mathbf y'(t_{n+l})$, where $t_{n+l}=t_n+lh$. The residual is therefore
+  \[
+  \mathbf R=\sum_{l=0}^s\rho_l\mathbf y(t_n+lh)-h\sum_{l=0}^s\sigma_l\mathbf y'(t_n+lh).
+  \]
+  By Taylor's theorem (with $0^0=1$),
+  \[
+  \begin{aligned}
+  \mathbf y(t_n+lh)&=\sum_{k=0}^p\frac{l^kh^k}{k!}\mathbf y^{(k)}(t_n)+O(h^{p+1}),\\
+  h\mathbf y'(t_n+lh)&=\sum_{k=1}^p\frac{l^{k-1}h^k}{(k-1)!}\mathbf y^{(k)}(t_n)+O(h^{p+1}).
+  \end{aligned}
+  \]
+  Since $1/(k-1)!=k/k!$, substitution gives
+  \[
+  \mathbf R=\Bigl(\sum_{l=0}^s\rho_l\Bigr)\mathbf y(t_n)
+  +\sum_{k=1}^p\frac{h^k}{k!}\Bigl(\sum_{l=0}^sl^k\rho_l-k\sum_{l=0}^sl^{k-1}\sigma_l\Bigr)\mathbf y^{(k)}(t_n)+O(h^{p+1}).
+  \]
+  If the stated conditions hold, every bracket vanishes, so $\mathbf R=O(h^{p+1})$ and the method has order (at least) $p$.
+check_note: |
+  Rederived by hand: the h^k term of h y'(t_n+lh) is l^{k-1}h^k y^{(k)}/(k-1)! = k l^{k-1} h^k y^{(k)}/k!, which gives the bracket quoted in the stored solution. The later results are unchanged: the k=1,2,3 conditions were re-solved by hand for the two-step method and give the stored weights, with fourth moment residual theta-1 and, at theta=1, fifth moment residual -4/3.

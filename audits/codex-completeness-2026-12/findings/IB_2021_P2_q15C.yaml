@@ -1,0 +1,16 @@
+id: IB/2021/P2/q15C
+kind: justification_gap
+request: |
+  Show that if $\psi$ is a stationary state then the function $j$ is constant.
+problem: |
+  "The continuity equation $\rho_t+j_x=0$ follows from Schrödinger's equation and its conjugate. In a stationary state the time factor is a pure phase, so the density does not change in time. Thus $j_x=0$."
+  j_x=0 only shows that j(x,t) does not depend on x. Independence of t is not mentioned, so it is not shown that the function j is constant. The continuity equation, on which the argument rests, is asserted without the short calculation.
+suggested_fix: |
+  Schrödinger's equation gives $\psi_t=\frac{i\hbar}{2m}\psi_{xx}-\frac{i}{\hbar}V\psi$. Since $V|\psi|^2$ and $\psi_x^*\psi_x$ are real,
+  \[
+  \rho_t=2\operatorname{Re}(\psi^*\psi_t)=-\frac{\hbar}{m}\operatorname{Im}(\psi^*\psi_{xx})
+  =-\frac{\hbar}{m}\operatorname{Im}(\psi^*\psi_x)_x=-j_x.
+  \]
+  A stationary state is $\psi=e^{-iEt/\hbar}\chi(x)$ with $E$ real. The phases cancel in both $\rho=|\chi|^2$ and $j=(\hbar/m)\operatorname{Im}(\chi^*\chi')$, so neither depends on $t$. Hence $j_x=-\rho_t=0$, so $j$ does not depend on $x$ either, and $j$ is constant.
+check_note: |
+  Derived by hand: 2Re(psi* psi_t)=2Re((i hbar/2m)psi* psi_xx)=-(hbar/m)Im(psi* psi_xx), and (psi* psi_x)_x=|psi_x|^2+psi* psi_xx has the same imaginary part. The answer already assumes a real potential. The plane-wave results and T (with q=2k, ((q^2-k^2)/(2kq))^2=9/16) were rechecked and are correct. The fix renders with tex_subset.

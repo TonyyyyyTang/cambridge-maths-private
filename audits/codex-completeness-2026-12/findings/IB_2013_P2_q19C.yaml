@@ -1,0 +1,15 @@
+id: IB/2013/P2/q19C
+kind: justification_gap
+request: |
+  Find the linear stability domain of the backward Euler method.
+problem: |
+  "Bounded amplification is equivalent to $|1-z|\ge1$, the exterior of the open unit disk centred at one. Strict decay uses $|1-z|>1$; the singular stage $z=1$ is excluded."
+  The linear stability domain is never defined, and two different sets are offered without saying which is the answer. With the course definition ($y_n\to0$) it is $|1-z|>1$.
+suggested_fix: |
+  The linear stability domain is the set of $z=h\lambda\in\mathbb C$ for which the method applied to $y'=\lambda y$, $y(0)=1$, gives $y_n\to0$ as $n\to\infty$. Here $y_{n+1}=y_n+zy_{n+1}$, so for $z\ne1$ we have $y_n=(1-z)^{-n}$, while for $z=1$ the step has no solution when $y_n\ne0$. Thus $y_n\to0$ if and only if $|1-z|>1$, and the linear stability domain is
+  \[
+   \mathcal D=\{z\in\mathbb C:|1-z|>1\},
+  \]
+  the exterior of the closed unit disc centred at $1$.
+check_note: |
+  Derived by hand: |(1-z)^{-n}| = |1-z|^{-n} tends to 0 exactly when |1-z|>1. The passage replaces the whole last paragraph of solution.tex, including its first sentence on the amplification factor.

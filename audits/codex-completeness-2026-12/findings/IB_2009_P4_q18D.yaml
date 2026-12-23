@@ -1,0 +1,11 @@
+id: IB/2009/P4/q18D
+kind: justification_gap
+request: |
+  Why does your solution break down as $\Omega\to\omega$?
+problem: |
+  "At resonance there is no bounded periodic particular solution: a resonant term is $(\epsilon h\omega/2)t\cos\omega t$ times the horizontal mode. As the amplitude grows the small-amplitude approximation eventually fails."
+  This treats only exact resonance $\Omega=\omega$ and growth in time. The question asks about the solution just found as $\Omega\to\omega$. The reason, that its amplitude $\epsilon h\omega^2/|\Omega^2-\omega^2|$ tends to infinity, so that $\eta$ is no longer small and the linearised equations stop applying before $\Omega$ reaches $\omega$, is never stated.
+suggested_fix: |
+  As $\Omega\to\omega$ the amplitude of this solution, $\epsilon h\omega^2/|\Omega^2-\omega^2|$, tends to infinity. The equations were linearised on the assumption that $\eta$ is small (compared with $h$ and $1/k$). For fixed $\epsilon$, however small, this assumption fails once $|\Omega^2-\omega^2|$ is as small as order $\epsilon\omega^2$, so the neglected nonlinear terms matter and the linear solution is no longer valid. At $\Omega=\omega$ exactly the formula is undefined: the forcing is resonant and the linear equation has the particular solution $H=(\epsilon h\omega/2)t\cos\omega t$, which grows without bound, so the small-amplitude approximation again fails, after a time of order $1/(\epsilon\omega)$.
+check_note: |
+  Rederived $H''+\omega^2H=-\epsilon h\omega^2\sin\Omega t$ from $H'=k\tanh(kh)A$ and $A'=-gH-\epsilon gh\sin\Omega t$. The stored particular solution and the resonant solution both satisfy it (checked with sympy). The amplitude is comparable with $h$ when $|\Omega^2-\omega^2|$ is of order $\epsilon\omega^2$. The secular term is comparable with $h$ when $t$ is of order $1/(\epsilon\omega)$.

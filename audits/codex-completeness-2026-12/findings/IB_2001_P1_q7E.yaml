@@ -1,0 +1,35 @@
+id: IB/2001/P1/q7E
+kind: justification_gap
+request: |
+  Assuming that the function $f(z)$ is analytic in the disc $|z|<1$, prove that, for every $0<r<1$, it is true that
+  \[
+  \frac{d^nf(0)}{dz^n}=\frac{n!}{2\pi i}\int_{|\xi|=r}\frac{f(\xi)}{\xi^{n+1}}d\xi,\qquad n=0,1,\ldots.
+  \]
+problem: |
+  Quoted passage (everything after the statement of Cauchy's formula):
+  "Use the positive circle $|\xi|=r$. For $|z|\le r/2$, the kernel and each of its first $n$ derivatives in $z$ are uniformly bounded there since $|\xi-z|\ge r/2$. Differentiation under this finite contour integral is justified by uniform convergence of the kernel difference quotients on smaller closed discs, or by its uniformly convergent geometric series in $z/\xi$. The $n$th derivative is $n!(\xi-z)^{-n-1}$. Evaluating at zero proves the formula including $n=0$."
+
+  Passing from Cauchy's formula to the derivative formula is the whole content of the proof, and the interchange of limit and integral is only asserted. Two possible justifications are named, but neither is carried out: the difference quotients are not estimated, and the geometric series is not written down, bounded, integrated term by term or compared with the derivatives at 0. The result itself is correct.
+suggested_fix: |
+  Let $0<r<1$ and take the circle $|\xi|=r$ positively oriented. Since $r<1$, $f$ is analytic on and inside it, so for $|z|<r$
+  \[
+  f(z)=\frac{1}{2\pi i}\int_{|\xi|=r}\frac{f(\xi)}{\xi-z}\,d\xi.
+  \]
+  Fix $z$ with $|z|<r$. On the circle $|z/\xi|=|z|/r<1$, so
+  \[
+  \frac{f(\xi)}{\xi-z}=\frac{f(\xi)}{\xi}\,\frac{1}{1-z/\xi}=\sum_{k=0}^{\infty}\frac{f(\xi)}{\xi^{k+1}}z^k.
+  \]
+  As $f$ is continuous on the circle, $|f(\xi)|\le M$ there for some $M$. The $k$th term is therefore at most $M|z|^k/r^{k+1}$ in modulus, and $\sum_k M|z|^k/r^{k+1}$ converges. By the Weierstrass $M$-test the series converges uniformly in $\xi$ on the circle, so it may be integrated term by term:
+  \[
+  f(z)=\sum_{k=0}^{\infty}a_kz^k\quad(|z|<r),\qquad a_k=\frac{1}{2\pi i}\int_{|\xi|=r}\frac{f(\xi)}{\xi^{k+1}}\,d\xi.
+  \]
+  The $a_k$ do not depend on $z$, so this is a power series converging for $|z|<r$. It may be differentiated term by term any number of times inside its disc of convergence, giving
+  \[
+  f^{(n)}(z)=\sum_{k=n}^{\infty}k(k-1)\cdots(k-n+1)a_kz^{k-n}\quad(|z|<r).
+  \]
+  At $z=0$ only the term $k=n$ remains, so $f^{(n)}(0)=n!\,a_n$, that is,
+  \[
+  \frac{d^nf(0)}{dz^n}=\frac{n!}{2\pi i}\int_{|\xi|=r}\frac{f(\xi)}{\xi^{n+1}}\,d\xi,\qquad n=0,1,\ldots.
+  \]
+check_note: |
+  Rederived by hand: the geometric series is valid because |z|<r=|xi|, the M-test bound M|z|^k/r^(k+1) is independent of xi and summable, and the only quoted result is term-by-term differentiation of a power series inside its disc of convergence. Case n=0 gives f(0)=a_0, which is Cauchy's formula at 0. The fix replaces the quoted passage; the opening statement of Cauchy's integral formula stays. The file loads with yaml.safe_load and the fix renders with tex_subset.render.

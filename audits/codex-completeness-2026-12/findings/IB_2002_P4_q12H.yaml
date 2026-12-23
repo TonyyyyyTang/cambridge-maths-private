@@ -1,0 +1,15 @@
+id: IB/2002/P4/q12H
+kind: requested_step_missing
+request: |
+  Explain what is meant by a prior distribution, a posterior distribution, and a Bayes estimator.
+problem: |
+  "A prior distribution describes the parameter before observing data. Bayes' rule gives posterior density proportional to prior times sample likelihood."
+  The second sentence says how the posterior density is computed, but no sentence says what the posterior distribution is, namely the conditional distribution of the parameter given the observed data.
+suggested_fix: |
+  In Bayesian inference the parameter $\theta$ is treated as a random variable. Its prior distribution, with density $\pi(\theta)$, describes our beliefs about $\theta$ before the data are observed. Its posterior distribution is the conditional distribution of $\theta$ given the observed data $\mathbf x$. By Bayes' rule its density is
+  \[
+   \pi(\theta\mid\mathbf x)\propto\pi(\theta)f(\mathbf x\mid\theta),
+  \]
+  the prior density times the likelihood.
+check_note: |
+  Standard definition and Bayes' rule. The notation does not clash with the rest of the solution, and the following sentence on the Bayes estimator still reads correctly.

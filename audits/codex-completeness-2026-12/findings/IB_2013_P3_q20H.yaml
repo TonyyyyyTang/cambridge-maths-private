@@ -1,0 +1,35 @@
+id: IB/2013/P3/q20H
+kind: requested_step_missing
+request: |
+  Let $\alpha_i(\delta)=P(\delta(x_1)=1-i\mid H_i)$. State the Neyman-Pearson lemma using this notation.
+  ... Prove that for each value of $\pi_0\in(0,1)$ there exist $w_0,w_1$ (depending on $\pi_0$) such that $\operatorname{cost}(\delta^*)=\min_\delta\operatorname{cost}(\delta)$.
+problem: |
+  (1) The first two sentences, "For two simple hypotheses the Neyman–Pearson lemma says that a test rejecting $H_0$ where $f_1/f_0>k$ and accepting it where $f_1/f_0<k$, with ties chosen to obtain the desired size, minimises $\alpha_1$ among tests of at most that size. Here the ratio is $2x$.", state the lemma in words. The question asks for its notation: $\delta(x)=i$ and $\alpha_0(\delta)$ do not appear, size is not identified with $\alpha_0$, and $f_0,f_1$ are not introduced.
+  (2) In the second paragraph, "Action $0$ costs no more than $\star$ exactly for $x\le0.5$, and $\star$ costs no more than $1$ exactly for $x\le0.6$." is the decisive step of the proof, but it is only asserted. The chosen $w_0,w_1$ are never substituted.
+suggested_fix: |
+  Let $f_0,f_1$ be the densities of $x_1$ under $H_0,H_1$. The Neyman--Pearson lemma states: if for some $k\ge0$ the test $\delta$ satisfies
+  \[
+  \delta(x)=1\ \text{ when } f_1(x)>kf_0(x),\qquad \delta(x)=0\ \text{ when } f_1(x)<kf_0(x),
+  \]
+  then every test $\delta'$ with $\alpha_0(\delta')\le\alpha_0(\delta)$ has $\alpha_1(\delta')\ge\alpha_1(\delta)$. That is, $\delta$ minimises $\alpha_1$ among all tests of size at most $\alpha_0(\delta)$.
+
+  Here $f_1(x)/f_0(x)=2x$ is increasing, so the best test has $\delta(x)=1$ for $x>c$ and $\delta(x)=0$ for $x<c$, with the tie immaterial. Its size is $\alpha_0(\delta)=1-c=0.10$, so $c=0.9$. Then $\alpha_1(\delta)=\int_0^{0.9}2x\,dx=0.81$.
+
+  Write $p=\pi_0$, $q=1-p$. Then $\operatorname{cost}(\delta)=\int_0^1c_{\delta(x)}(x)\,dx$, where the pointwise cost densities of the actions $0,\star,1$ are
+  \[
+  c_0(x)=2xqw_1,\qquad c_\star(x)=p+2xq,\qquad c_1(x)=pw_0 .
+  \]
+  Choose
+  \[
+   w_1=1+p/q,\qquad w_0=1+1.2q/p .
+  \]
+  Then $qw_1=q+p=1$ and $pw_0=p+1.2q$, so $c_0(x)=2x$ and $c_1(x)=p+1.2q$. Since $p,q>0$,
+  \[
+  \begin{aligned}
+  c_0(x)\le c_\star(x)&\iff 2x(1-q)\le p\iff 2xp\le p\iff x\le0.5,\\
+  c_\star(x)\le c_1(x)&\iff 2xq\le1.2q\iff x\le0.6 .
+  \end{aligned}
+  \]
+  Hence $c_0\le c_\star\le c_1$ on $A_0$. On $A_\star$ we have $c_\star\le c_0$ and $c_\star\le c_1$. On $A_1$ we have $c_1\le c_\star\le c_0$. So $\delta^*(x)$ is a cheapest action at every $x$, that is, $c_{\delta^*(x)}(x)\le c_{\delta(x)}(x)$ for every test $\delta$. Integrating over $[0,1]$ gives $\operatorname{cost}(\delta^*)\le\operatorname{cost}(\delta)$, as required.
+check_note: |
+  The stated lemma was proved independently: (1_{delta=1}-1_{delta'=1})(f_1-k f_0) is nonnegative pointwise, and integrating gives alpha_1(delta')-alpha_1(delta) >= k(alpha_0(delta)-alpha_0(delta')) >= 0. The weights agree with the hint, and the comparisons were checked by hand and on a grid of x and pi_0. The fix replaces the first two paragraphs in full; the last paragraph is unchanged. It renders with tex_subset.

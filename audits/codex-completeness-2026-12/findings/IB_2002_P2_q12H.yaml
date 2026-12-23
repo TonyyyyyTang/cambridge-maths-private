@@ -1,0 +1,31 @@
+id: IB/2002/P2/q12H
+kind: justification_gap
+request: |
+  Derive carefully a (generalized) likelihood ratio test of this claim.
+problem: |
+  "At fixed $\mu$ the likelihood is maximized at $\hat\sigma^2=\sum(x_i-\mu)^2/n$. The unrestricted residual sum is $S=12.824$, and the null sum is $S+n(\bar x-75)^2$. The generalized likelihood ratio is therefore $[S/(S+n(\bar x-75)^2)]^{n/2}=[1+t^2/(n-1)]^{-n/2}$"
+  The likelihood is never written, the variance maximisation is asserted, and the maximised value $(2\pi e\hat\sigma^2)^{-n/2}$, which is what turns the two residual sums into the ratio, is missing. The question asks for a careful derivation. The result itself is correct.
+  The suggested fix replaces everything from "At fixed $\mu$" to "equivalently large $|t|$."
+suggested_fix: |
+  The likelihood is
+  \[
+   L(\mu,\sigma^2)=(2\pi\sigma^2)^{-n/2}\exp\left\{-\frac{Q(\mu)}{2\sigma^2}\right\},\qquad
+   Q(\mu)=\sum_{i=1}^n(x_i-\mu)^2=S+n(\bar x-\mu)^2,
+  \]
+  where $S=\sum_i(x_i-\bar x)^2=12.824$. At fixed $\mu$,
+  \[
+   \frac{\partial}{\partial\sigma^2}\log L=-\frac n{2\sigma^2}+\frac{Q(\mu)}{2\sigma^4}=\frac{Q(\mu)-n\sigma^2}{2\sigma^4},
+  \]
+  which is positive for $\sigma^2<Q(\mu)/n$ and negative for $\sigma^2>Q(\mu)/n$. So the maximum is at $\hat\sigma^2=Q(\mu)/n$, where the exponent is $-n/2$, and
+  \[
+   \max_{\sigma^2}L(\mu,\sigma^2)=\left(\frac{2\pi e\,Q(\mu)}n\right)^{-n/2}.
+  \]
+  Under $H_0$, $\mu=75$ and $Q(75)=S+n(\bar x-75)^2$. With $\mu$ unrestricted, the maximum is where $Q$ is least, at $\mu=\bar x$ with $Q(\bar x)=S$. The generalized likelihood ratio is therefore
+  \[
+   \Lambda=\frac{\max_{H_0}L}{\max L}=\left(\frac{Q(75)}{S}\right)^{-n/2}
+   =\left(1+\frac{n(\bar x-75)^2}S\right)^{-n/2}=\left(1+\frac{t^2}{n-1}\right)^{-n/2},
+   \qquad t=\frac{\bar x-75}{\sqrt{S/(n(n-1))}} .
+  \]
+  This is strictly decreasing in $|t|$, so rejecting for small $\Lambda$ is the same as rejecting for large $|t|$.
+check_note: |
+  Rederived by hand; t^2/(n-1)=n(xbar-75)^2/S. Checked numerically on the ten data values that xbar=74.56, S=12.824, t=-1.166 and that the ratio of maximised likelihoods equals (1+t^2/9)^(-5). The distribution theory and conclusion that follow are unchanged. render() accepts the fix.

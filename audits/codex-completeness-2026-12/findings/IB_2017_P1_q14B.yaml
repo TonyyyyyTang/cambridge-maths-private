@@ -1,0 +1,72 @@
+id: IB/2017/P1/q14B
+kind: justification_gap
+request: |
+  (a)(ii) "Find the Fourier transform ... and hence solve the boundary value problem. You should clearly state any properties of the Fourier transform that you use."
+  (b) "Starting from v~(k,t) derive d'Alembert's solution for the wave equation ... You should state clearly any properties of the Fourier transform that you use."
+problem: |
+  (a)(ii) "Under this convention differentiation gives multiplication by $ik$ by integration by parts. Thus for $b=|\omega|>0$, $b\ne1$, [u~ and u]": the transformed equation is not written, and the inversion does not say that it uses linearity, uniqueness of the inverse and part (i) with a=1 and a=b.
+  (b) "Inverting the product by the convolution theorem, for data admitting these operations, gives [the printed formula]": the convolution theorem is named but not stated, and the integral of g against the indicator, which produces the limits x-t and x+t, is not written. The splitting of cos kt into exponentials is also missing. These are the steps of the requested derivation of a printed result.
+  The suggested fix replaces the whole of solution.tex; all results are unchanged.
+suggested_fix: |
+  (a) (i) Use $\widetilde h(k)=\int_{-\infty}^\infty h(x)e^{-ikx}\,dx$, with inverse $h(x)=\frac1{2\pi}\int_{-\infty}^\infty\widetilde h(k)e^{ikx}\,dk$. Splitting at zero gives
+  \[
+  \widetilde h(k)=\frac1{a+ik}+\frac1{a-ik}=\frac{2a}{a^2+k^2}.
+  \]
+
+  (ii) The properties used are:
+  \begin{itemize}
+  \item linearity of the transform and of its inverse;
+  \item differentiation: if $u,u'\to0$ as $|x|\to\infty$, integration by parts shows that $u'$ has transform $ik\widetilde u$, so $u''$ has transform $-k^2\widetilde u$;
+  \item inversion: a function is determined by its transform.
+  \end{itemize}
+  Let $b=|\omega|$, and first take $b>0$, $b\ne1$. By part (i) with $a=1$, the transformed equation is
+  \[
+  (k^2+b^2)\widetilde u=\frac2{k^2+1},
+  \]
+  so
+  \[
+  \widetilde u=\frac{2}{(k^2+1)(k^2+b^2)}=\frac{1}{b^2-1}\left(\frac2{k^2+1}-\frac1b\,\frac{2b}{k^2+b^2}\right).
+  \]
+  By part (i) with $a=1$ and $a=b$, the two fractions are the transforms of $e^{-|x|}$ and $e^{-b|x|}$. Linearity and inversion therefore give
+  \[
+  u(x)=\frac{e^{-|x|}-b^{-1}e^{-b|x|}}{b^2-1}.
+  \]
+  The first derivatives match at zero and the solution decays at both ends. No nonzero global homogeneous solution decays at both ends, so this is the only solution.
+
+  The stated range also admits $\omega=0$. In that case $u''=-e^{-|x|}$ is integrable, so $u'$ has limits at both ends, necessarily zero for a decaying $u$. Integration would give $0=-2$, so no such solution or its transform exists.
+
+  (b) Transform in $x$. By the differentiation property, $v_{xx}$ has transform $-k^2\widetilde v$, and $\partial_t$ may be taken outside the integral over $x$. Hence
+  \[
+  \widetilde v_{tt}+k^2\widetilde v=0,\qquad \widetilde v(k,0)=\widetilde f(k),\quad \widetilde v_t(k,0)=\widetilde g(k).
+  \]
+  The general solution is $A(k)\cos kt+B(k)\sin kt$, and the initial conditions give $A=\widetilde f$, $kB=\widetilde g$. Thus
+  \[
+  \widetilde v(k,t)=\widetilde f(k)\cos kt+\frac{\widetilde g(k)}{k}\sin kt,
+  \]
+  where $\sin(kt)/k$ takes its limiting value $t$ at $k=0$.
+
+  To invert this, for data admitting these operations, we use linearity and two further properties.
+  \begin{itemize}
+  \item Translation: $f(x+c)$ has transform $e^{ikc}\widetilde f(k)$, by the substitution $y=x+c$.
+  \item Convolution theorem: $(g*p)(x)=\int_{-\infty}^\infty g(\xi)p(x-\xi)\,d\xi$ has transform $\widetilde g(k)\widetilde p(k)$.
+  \end{itemize}
+  For the first term,
+  \[
+  \widetilde f(k)\cos kt=\tfrac12\left(e^{ikt}\widetilde f(k)+e^{-ikt}\widetilde f(k)\right),
+  \]
+  which by translation with $c=\pm t$ is the transform of $\frac12\left(f(x+t)+f(x-t)\right)$.
+
+  For the second term, let $p(x)=\frac12$ for $|x|<t$ and $p(x)=0$ otherwise. Then
+  \[
+  \widetilde p(k)=\frac12\int_{-t}^{t}e^{-ikx}\,dx=\frac{e^{ikt}-e^{-ikt}}{2ik}=\frac{\sin kt}{k}.
+  \]
+  By the convolution theorem $\widetilde g(k)\sin(kt)/k$ is the transform of
+  \[
+  \int_{-\infty}^\infty g(\xi)p(x-\xi)\,d\xi=\frac12\int_{x-t}^{x+t}g(\xi)\,d\xi,
+  \]
+  since $p(x-\xi)=\frac12$ exactly when $|x-\xi|<t$, that is $x-t<\xi<x+t$. Adding the two terms,
+  \[
+  v(x,t)=\frac12\left(f(x-t)+f(x+t)\right)+\frac12\int_{x-t}^{x+t}g(\xi)\,d\xi .
+  \]
+check_note: |
+  Rederived by hand. Sympy confirms the partial fractions, that u satisfies -u''+b^2u=e^{-|x|} for x>0 (even, with u'(0+)=0), and that the transform of p is sin(kt)/k. The fix renders with tex_subset.render.

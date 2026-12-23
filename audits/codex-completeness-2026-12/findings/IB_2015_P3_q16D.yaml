@@ -1,0 +1,21 @@
+id: IB/2015/P3/q16D
+kind: requested_step_missing
+request: |
+  Show that $(\hat L_x+i\hat L_y)\psi$ is also an eigenstate of both $\hat L_z$ and $\hat L^2$ and determine the corresponding eigenvalues.
+problem: |
+  "For $\hat L_+=\hat L_x+i\hat L_y$, the algebra gives $[\hat L_z,\hat L_+]=\hbar\hat L_+$ and $[\hat L^2,\hat L_+]=0$. Thus if $\hat L_+\psi\ne0$ its eigenvalues are $\hbar$ for $\hat L_z$ and $\hbar^2l(l+1)$ for $\hat L^2$."
+  This is the "show that" step, but $[\hat L_z,\hat L_+]$ is not worked out from the component relations, and neither operator is applied to $\hat L_+\psi$. The eigenvalue equations themselves are never written, so the eigenvalues are only asserted.
+suggested_fix: |
+  Let $\hat L_+=\hat L_x+i\hat L_y$. Then
+  \[
+  [\hat L_z,\hat L_+]=[\hat L_z,\hat L_x]+i[\hat L_z,\hat L_y]=i\hbar\hat L_y+i(-i\hbar\hat L_x)=\hbar\hat L_+,
+  \]
+  and $[\hat L^2,\hat L_+]=0$ because $\hat L^2$ commutes with each component. Since $\hat L_z\psi=0$ and $\hat L^2\psi=\hbar^2l(l+1)\psi$,
+  \[
+  \hat L_z(\hat L_+\psi)=\hat L_+\hat L_z\psi+\hbar\hat L_+\psi=\hbar\,\hat L_+\psi,
+  \qquad
+  \hat L^2(\hat L_+\psi)=\hat L_+\hat L^2\psi=\hbar^2l(l+1)\,\hat L_+\psi.
+  \]
+  Thus if $\hat L_+\psi\ne0$ it is an eigenstate of both, with eigenvalues $\hbar$ for $\hat L_z$ and $\hbar^2l(l+1)$ for $\hat L^2$.
+check_note: |
+  Derived by hand from [L_i,L_j]=i hbar eps_ijk L_k; both commutators also checked symbolically (sympy) on a general f(x,y,z). The following sentence on the norm and the l=0 exception still applies unchanged. Rendered with tex_subset.

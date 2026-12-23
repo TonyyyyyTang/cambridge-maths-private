@@ -1,0 +1,15 @@
+id: IB/2025/P3/q8H
+kind: justification_gap
+request: |
+  Prove that the Markov chain $(X_n)_{n\ge0}$ is recurrent if and only if $p=1/2$. [You may use the fact that there is a constant $A>0$ such that $k!\,(e/k)^kk^{-1/2}\to A$ as $k\to\infty$.]
+problem: |
+  Quoted step: "For $p=1/2$, the allowed factorial asymptotic gives $\binom{2k}{k}4^{-k}\sim(\sqrt2/A)k^{-1/2}$. The return sum then diverges, giving recurrence exactly at $p=1/2$."
+  The result is correct, but the substitution of the given asymptotic into $(2k)!/(k!)^2$ is not written. This is the decisive computation of the case $p=1/2$, and the one the hint is given for. The reason for divergence (comparison with $\sum k^{-1/2}$) is also left unsaid.
+suggested_fix: |
+  For $p=1/2$, the given fact says $k!\sim Ak^{1/2}(k/e)^k$, so
+  \[
+  \mathbb P_0(X_{2k}=0)=\frac{(2k)!}{(k!)^2}4^{-k}\sim\frac{A(2k)^{1/2}(2k/e)^{2k}}{A^2k(k/e)^{2k}}4^{-k}=\frac{\sqrt2}{A}k^{-1/2}.
+  \]
+  Since $\sum_{k\ge1}k^{-1/2}=\infty$, the return sum diverges by comparison, and the chain is recurrent. Hence the chain is recurrent if and only if $p=1/2$.
+check_note: |
+  Rederived by hand: $(2k/e)^{2k}/(k/e)^{2k}=4^k$ cancels $4^{-k}$, leaving $A\sqrt{2k}/(A^2k)=\sqrt2/(A\sqrt k)$. With $A=\sqrt{2\pi}$ this is $1/\sqrt{\pi k}$; numerically $\binom{2k}{k}4^{-k}\sqrt{\pi k}$ tends to 1. The fix renders with tex_subset.

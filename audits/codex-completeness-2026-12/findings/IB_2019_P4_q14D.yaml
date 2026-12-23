@@ -1,0 +1,28 @@
+id: IB/2019/P4/q14D
+kind: justification_gap
+request: |
+  (b) Find an explicit expression for $U(r,s)=\int_0^{\infty}e^{-st}\,u(r,t)\,dt$.
+problem: |
+  Quoted step: "Its transform has the form $A(s)\sinh(r\sqrt s)$ on a right half-plane. Transforming the edge condition gives $U_r(a,s)+k[U(a,s)-u_0/s]=-k/s^2$. With $x=a\sqrt s$, substitution yields" the final formula.
+  The result is correct, but the transformed equation $sW=W_{rr}$ is not written, and the equation that determines $A(s)$ (from differentiating $A\sinh(r\sqrt s)/r$ at $r=a$) never appears. The step that produces the bracket in the denominator is only asserted by "substitution yields".
+suggested_fix: |
+  Its transform $W(r,s)=r(U-u_0/s)$ satisfies $sW=W_{rr}$ with $W(0,s)=0$, so $W=A(s)\sinh(r\sqrt s)$ and
+  \[
+  U(r,s)=\frac{u_0}{s}+\frac{A(s)\sinh(r\sqrt s)}{r}.
+  \]
+  Transforming the edge condition gives $U_r(a,s)+k[U(a,s)-u_0/s]=-k/s^2$. With $x=a\sqrt s$,
+  \[
+  U_r(a,s)=A\left(\frac{\sqrt s\cosh x}{a}-\frac{\sinh x}{a^2}\right)
+  =\frac{A}{a^2}(x\cosh x-\sinh x),
+  \]
+  so the edge condition becomes
+  \[
+  \frac{A}{a^2}\left[(ak-1)\sinh x+x\cosh x\right]=-\frac{k}{s^2}.
+  \]
+  Solving for $A$,
+  \[
+  U(r,s)=\frac{u_0}{s}-\frac{k a^2\sinh(r\sqrt s)}
+  {r s^2[(ak-1)\sinh x+x\cosh x]}.
+  \]
+check_note: |
+  Rederived by hand and checked with sympy: the final U satisfies the transformed heat equation sU - u_0 = (rU)_rr / r and the transformed edge condition identically, and is finite at r=0. The passage replaces the text from "Its transform has the form" to the end of the displayed formula; the following sentence on r=0 stays.

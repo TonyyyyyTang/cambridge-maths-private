@@ -1,0 +1,21 @@
+id: IB/2008/P3/q6D
+kind: justification_gap
+request: |
+  show that a solution of \mathcal L y=S(x), for a given function $S(x),$ is given by y(x)=\int_{-\infty}^\infty G(x;\xi)S(\xi)\,d\xi.
+problem: |
+  "Integrating $\mathcal L_xG=\delta(x-\xi)$ against $S(\xi)$ gives $\mathcal Ly=S(x)$ distributionally and classically for a continuous suitable source. For example a continuous compactly supported source gives a decaying solution at both ends by the explicit kernel."
+  This is the main "show that" of the question. The function y is not written as the integral, and the line taking L under the integral and using the delta function is missing. The conditions y -> 0 at both ends, which are part of the definition of the operator, are only asserted, and only for an example.
+suggested_fix: |
+  Let $y(x)=\int_{-\infty}^\infty G(x;\xi)S(\xi)\,d\xi$, where $S$ is continuous and tends to zero at $\pm\infty$ (some such condition is needed for a decaying solution: $S=1$ would give $y=-1/k^2$). Since $\mathcal L$ acts on $x$ only,
+  \[
+  \mathcal Ly(x)=\int_{-\infty}^\infty \mathcal L_xG(x;\xi)\,S(\xi)\,d\xi
+  =\int_{-\infty}^\infty\delta(x-\xi)S(\xi)\,d\xi=S(x).
+  \]
+  For the boundary conditions, let $|S|\le M$ and take $x>0$. Splitting the integral at $\xi=x/2$,
+  \[
+  |y(x)|\le\frac1{2\kappa}\left(M\int_{-\infty}^{x/2}e^{-\kappa(x-\xi)}\,d\xi+\sup_{\xi\ge x/2}|S(\xi)|\int_{-\infty}^\infty e^{-\kappa|x-\xi|}\,d\xi\right)
+  =\frac{M e^{-\kappa x/2}}{2\kappa^2}+\frac1{\kappa^2}\sup_{\xi\ge x/2}|S(\xi)|,
+  \]
+  which tends to $0$ as $x\to\infty$. Applying this to $S(-x)$ gives $y\to0$ as $x\to-\infty$. So $y$ is a solution.
+check_note: |
+  Checked independently by differentiating y=-(1/(2 kappa))(e^{-kappa x} int_{-inf}^x e^{kappa t}S dt + e^{kappa x} int_x^inf e^{-kappa t}S dt) twice: the boundary terms cancel in y' and give S in y'', so y''-kappa^2 y=S. The integrals in the bound are e^{-kappa x/2}/kappa and 2/kappa. S=1 gives y=-1/kappa^2, so a decay condition on S is needed. The fix renders with tex_subset.

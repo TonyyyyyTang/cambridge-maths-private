@@ -1,0 +1,63 @@
+id: IB/2006/P4/q16B
+kind: justification_gap
+request: |
+  By considering perturbed paths of the form $y(x)+\epsilon\eta(x)$, with $\epsilon\ll1$, show that d/dx(dF/dy')-dF/dy=0 and that dF/dy'|_{x=b}=0. [...] For a prescribed $x_0$ find both the shape of the wire, and the value of $y(x_0)$, for which $T$ is as small as possible.
+problem: |
+  Two decisive steps are missing. All stated results are correct.
+  (1) "For a smooth variation fixing $y(a)$ we have $\eta(a)=0$ while $\eta(b)$ is arbitrary. Integration by parts in the first variation gives $0=F_{y'}(b)\eta(b)+\int_a^b(F_y-dF_{y'}/dx)\eta\,dx$."
+  The perturbed integral I[y+epsilon eta] is never written or expanded, and the first variation \int(F_y eta+F_{y'}eta')dx never appears, although the question asks for the argument by perturbed paths.
+  (2) "The free-end condition gives $u'(x_0)=0$ and the first integral gives $u(1+u'^2)=2c$, a positive constant. The descending branch from rest is $u=c(1-\cos\theta)$, $x=c(\theta-\sin\theta)$ (differentiate both to verify). The first horizontal tangent is at $\theta=\pi$. Hence $c=x_0/\pi$, $y(x_0)=-2x_0/\pi$, and $T=\pi\sqrt{c/g}=\sqrt{\pi x_0/g}$."
+  F_{u'} and F-u'F_{u'} are not evaluated, and the integration giving the cycloid (the shape asked for) is left to the reader.
+  The suggested fix replaces the first two paragraphs of solution.tex. The last two paragraphs (global minimality; x_0<=0) stay unchanged.
+suggested_fix: |
+  Let $\eta$ be smooth with $\eta(a)=0$ and $\eta(b)$ arbitrary, so that $y+\epsilon\eta$ is in the class. Expanding in $\epsilon$,
+  \[
+  I[y+\epsilon\eta]=\int_a^bF(y+\epsilon\eta,y'+\epsilon\eta')\,dx
+  =I[y]+\epsilon\int_a^b\Bigl(\eta\frac{\partial F}{\partial y}+\eta'\frac{\partial F}{\partial y'}\Bigr)dx+O(\epsilon^2).
+  \]
+  Since $y$ extremises $I$, the coefficient of $\epsilon$ is zero. Integrating its second term by parts and using $\eta(a)=0$,
+  \[
+  0=\eta(b)\frac{\partial F}{\partial y'}\Big|_{x=b}+\int_a^b\eta\Bigl[\frac{\partial F}{\partial y}-\frac d{dx}\Bigl(\frac{\partial F}{\partial y'}\Bigr)\Bigr]dx.
+  \]
+  This holds in particular for every $\eta$ with $\eta(b)=0$, so by the fundamental lemma the square bracket vanishes on $[a,b]$, which is the first equation. The integral is then zero for every $\eta$, and taking $\eta(b)=1$ gives $\partial F/\partial y'|_{x=b}=0$.
+
+  Since $F$ has no explicit $x$, the chain rule gives
+  \[
+  \frac d{dx}\Bigl(F-y'\frac{\partial F}{\partial y'}\Bigr)
+  =y'\frac{\partial F}{\partial y}+y''\frac{\partial F}{\partial y'}-y''\frac{\partial F}{\partial y'}-y'\frac d{dx}\Bigl(\frac{\partial F}{\partial y'}\Bigr)=0,
+  \]
+  so $F-y'\,\partial F/\partial y'=k$ is constant.
+
+  Assume $x_0>0$, with the opposite sign obtained by reflection. Set depth $u=-y$. Conservation of energy gives speed $\sqrt{2gu}$, so
+  \[
+  T=\int_0^{x_0}F\,dx,\qquad F(u,u')=\sqrt{\frac{1+u'^2}{2gu}},\qquad
+  \frac{\partial F}{\partial u'}=\frac{u'}{\sqrt{2gu(1+u'^2)}}.
+  \]
+  The value $u(x_0)$ is free, so $\partial F/\partial u'=0$ at $x_0$, that is $u'(x_0)=0$. The first integral is
+  \[
+  k=F-u'\frac{\partial F}{\partial u'}=\frac{(1+u'^2)-u'^2}{\sqrt{2gu(1+u'^2)}}=\frac1{\sqrt{2gu(1+u'^2)}},
+  \]
+  so $u(1+u'^2)=2c$ with $c=1/(4gk^2)>0$.
+
+  Put $u=c(1-\cos\theta)$, with $\theta=0$ at $A$. Then
+  \[
+  u'^2=\frac{2c-u}{u}=\frac{1+\cos\theta}{1-\cos\theta}=\frac{\sin^2\theta}{(1-\cos\theta)^2}.
+  \]
+  The wire descends from $A$, so $u'=\sin\theta/(1-\cos\theta)$, and
+  \[
+  \frac{dx}{d\theta}=\frac{du/d\theta}{u'}=c\sin\theta\,\frac{1-\cos\theta}{\sin\theta}=c(1-\cos\theta).
+  \]
+  Since $x=0$ at $\theta=0$, the wire is the cycloid
+  \[
+  x=c(\theta-\sin\theta),\qquad y=-c(1-\cos\theta).
+  \]
+  Here $u'=\cot(\theta/2)$, which first vanishes at $\theta=\pi$, so $B$ is at $\theta=\pi$ and $0\le\theta\le\pi$ on the wire. Then $x_0=c\pi$, giving
+  \[
+  c=\frac{x_0}\pi,\qquad y(x_0)=-2c=-\frac{2x_0}\pi.
+  \]
+  On this curve $1+u'^2=2c/u$, so
+  \[
+  T=\int_0^{x_0}\sqrt{\frac cg}\,\frac{dx}u=\sqrt{\frac cg}\int_0^\pi d\theta=\pi\sqrt{\frac cg}=\sqrt{\frac{\pi x_0}g}.
+  \]
+check_note: |
+  Rederived by hand: first variation, both natural and Euler-Lagrange conditions, F_{u'} and the first integral, dx/dtheta, and T. Confirmed with sympy that u(1+u'^2)=2c on the cycloid, F-u'F_{u'}=1/sqrt(2gu(1+u'^2)), and F dx/dtheta=sqrt(c/g). Results agree with the stored answer, and T equals the lower bound sqrt(pi x_0/g) in its unchanged global-minimality paragraph, which was also re-checked. The passage renders with tex_subset.render.

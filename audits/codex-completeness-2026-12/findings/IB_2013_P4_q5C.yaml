@@ -1,0 +1,26 @@
+id: IB/2013/P4/q5C
+kind: justification_gap
+request: |
+  Show that the general solution of the wave equation
+  \[
+  \frac{1}{c^2}\frac{\partial^2 y}{\partial t^2}-\frac{\partial^2 y}{\partial x^2}=0
+  \]
+  can be written in the form
+  \[
+  y(x,t)=f(ct-x)+g(ct+x).
+  \]
+problem: |
+  Quoted passage, to be replaced: "The transformed wave equation is $4y_{uv}=0$. Integrating in these variables gives $y=f(u)+g(v)$ for twice differentiable waves on the usual strip or full plane. Conversely substitution verifies the equation."
+  This is the whole answer to the first request. The chain-rule calculation that turns the wave equation into $4y_{uv}=0$ is absent, the two integrations are not shown, and the converse is only "substitution verifies the equation". The result is correct.
+suggested_fix: |
+  By the chain rule $y_t=c(y_u+y_v)$ and $y_x=-y_u+y_v$, so for twice continuously differentiable $y$
+  \[
+  \frac1{c^2}y_{tt}=y_{uu}+2y_{uv}+y_{vv},\qquad y_{xx}=y_{uu}-2y_{uv}+y_{vv}.
+  \]
+  Subtracting, the wave equation becomes $4y_{uv}=0$. Thus $\partial_v(y_u)=0$, so $y_u=F(u)$ is a function of $u$ alone. If $f'=F$, then $\partial_u(y-f(u))=0$, so $y-f(u)$ is a function $g(v)$ of $v$ alone. Hence
+  \[
+  y=f(u)+g(v)=f(ct-x)+g(ct+x).
+  \]
+  This holds on the full plane or on the strip $0<x<L$, $t>0$, since lines of constant $u$ or $v$ meet either region in an interval. Conversely, for twice differentiable $f,g$, this $y$ has $c^{-2}y_{tt}=f''(ct-x)+g''(ct+x)=y_{xx}$, so it solves the wave equation.
+check_note: |
+  Rederived by hand with u=ct-x, v=ct+x: u_t=v_t=c, u_x=-1, v_x=1, giving the two second derivatives and the difference 4y_uv. Both regions are convex, so each characteristic line meets them in an interval and a zero derivative along it implies constancy. The rest of the solution (g=-f, 2L-periodicity, energy) was reworked and is correct; it uses the same f and g.

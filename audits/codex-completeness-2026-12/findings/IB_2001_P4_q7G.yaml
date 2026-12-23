@@ -1,0 +1,21 @@
+id: IB/2001/P4/q7G
+kind: justification_gap
+request: |
+  Starting from the Euler equation, derive the vorticity equation for the motion of an inviscid incompressible fluid under a conservative body force.
+problem: |
+  "Taking the curl removes both gradients. Expanding the curl of the cross product and using $\nabla\cdot\mathbf u=\nabla\cdot\boldsymbol\omega=0$ yields
+  \[
+  \partial_t\boldsymbol\omega+(\mathbf u\cdot\nabla)\boldsymbol\omega=(\boldsymbol\omega\cdot\nabla)\mathbf u.
+  \]"
+  The expansion is described but not written: neither the curled equation nor the four-term identity for $\nabla\times(\mathbf u\times\boldsymbol\omega)$ appears, and this is the step that produces the vorticity equation.
+suggested_fix: |
+  The curl of a gradient vanishes, so taking the curl gives $\partial_t\boldsymbol\omega=\nabla\times(\mathbf u\times\boldsymbol\omega)$. Now
+  \[
+  \nabla\times(\mathbf u\times\boldsymbol\omega)=\mathbf u(\nabla\cdot\boldsymbol\omega)-\boldsymbol\omega(\nabla\cdot\mathbf u)+(\boldsymbol\omega\cdot\nabla)\mathbf u-(\mathbf u\cdot\nabla)\boldsymbol\omega,
+  \]
+  where $\nabla\cdot\boldsymbol\omega=\nabla\cdot(\nabla\times\mathbf u)=0$ and $\nabla\cdot\mathbf u=0$ by incompressibility. Hence
+  \[
+  \partial_t\boldsymbol\omega+(\mathbf u\cdot\nabla)\boldsymbol\omega=(\boldsymbol\omega\cdot\nabla)\mathbf u.
+  \]
+check_note: |
+  The four-term identity was confirmed componentwise in sympy for general vector fields. The final equation is the one in the unchanged text that follows.

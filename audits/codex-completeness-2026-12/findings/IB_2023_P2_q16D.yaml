@@ -1,0 +1,30 @@
+id: IB/2023/P2/q16D
+kind: justification_gap
+request: |
+  Decompose the equation in terms of the temporal and spatial components.
+problem: |
+  Quoted passage: "With $d/d\tau=\gamma d/dt$, its temporal and spatial components become
+  \[
+   \frac{d\mathcal E}{dt}=q\mathbf E\cdot\mathbf v,\qquad
+   \frac{d\mathbf p}{dt}=q(\mathbf E+\mathbf v\times\mathbf B).
+  \]"
+  Both equations are correct, but the decomposition is only asserted: the $\mu=0$ and $\mu=i$ contractions, the lowered components $u_\nu$ and the signs that turn $F^{ij}u_j$ into $\mathbf v\times\mathbf B$ are not shown.
+suggested_fix: |
+  Lowering the index gives $u_\nu=\gamma(c,-\mathbf v)$, and $d/d\tau=\gamma\,d/dt$. The temporal component $\mu=0$ is
+  \[
+   \frac{\gamma}{c}\frac{d\mathcal E}{dt}=qF^{0i}u_i
+   =q\left(-\frac{E_i}{c}\right)(-\gamma v_i)=\frac{\gamma q}{c}\mathbf E\cdot\mathbf v,
+  \]
+  and the spatial components $\mu=i$ are
+  \[
+   \gamma\frac{dp_i}{dt}=q(F^{i0}u_0+F^{ij}u_j)
+   =q\left(\frac{E_i}{c}\gamma c+\epsilon_{ijk}B_k\gamma v_j\right)
+   =\gamma q(\mathbf E+\mathbf v\times\mathbf B)_i,
+  \]
+  where $p_i$ denotes the $i$th component of the vector $\mathbf p$. Cancelling $\gamma$,
+  \[
+   \frac{d\mathcal E}{dt}=q\mathbf E\cdot\mathbf v,\qquad
+   \frac{d\mathbf p}{dt}=q(\mathbf E+\mathbf v\times\mathbf B).
+  \]
+check_note: |
+  Rederived by hand from the F components and metric (+,-,-,-) stated in the solution: F^{0i}u_i = (-E_i/c)(-gamma v_i), F^{i0}u_0 = gamma E_i, F^{ij}u_j = (-eps_ijk B_k)(-gamma v_j) = gamma (v x B)_i. The results are the stored ones, so parts (b)-(e) are unaffected. The fix renders with tex_subset.

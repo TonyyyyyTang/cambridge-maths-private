@@ -1,0 +1,21 @@
+id: IB/2007/P1/q15B
+kind: justification_gap
+request: |
+  Solve this equation for a spherically symmetric state of the deuteron, which is a bound state of a proton and neutron, giving the condition on $U$ for this state to exist.
+problem: |
+  "The reduced equation gives
+  \[
+  u(r)=\begin{cases}A\sin(kr),&r\le a,\\ A\sin(ka)e^{-\kappa(r-a)},&r\ge a.\end{cases}
+  \]"
+  The reduced equation is never written. The use of the hint to turn the Schrödinger equation into an equation for $u$, the two equations $u''=-k^2u$ and $u''=\kappa^2u$, and the rejection of the $\cos(kr)$ and $e^{\kappa r}$ solutions are all missing, so the solving of the equation is not on the page.
+suggested_fix: |
+  By the hint $\nabla^2\psi=u''/r$, so multiplying the Schrödinger equation $-\frac{\hbar^2}{2m}\nabla^2\psi+V\psi=E\psi$ by $r$ gives
+  \[
+  -\frac{\hbar^2}{2m}u''+V(r)u=Eu,\qquad\text{i.e.}\qquad u''=\begin{cases}-k^2u,&r<a,\\ \kappa^2u,&r>a.\end{cases}
+  \]
+  For $r<a$ the general solution is $A\sin(kr)+B\cos(kr)$, and $u(0)=0$ gives $B=0$. For $r>a$ it is $Ce^{-\kappa r}+De^{\kappa r}$, and square integrability gives $D=0$. Continuity of $u$ at $r=a$ fixes $C$, so
+  \[
+  u(r)=\begin{cases}A\sin(kr),&r\le a,\\ A\sin(ka)e^{-\kappa(r-a)},&r\ge a.\end{cases}
+  \]
+check_note: |
+  With V=-U, u''=-(2m/hbar^2)(E+U)u=-k^2 u; with V=0, u''=-(2m/hbar^2)E u=kappa^2 u, matching the solution's definitions of k and kappa. C=A sin(ka)e^{kappa a} reproduces the stored u(r), so the matching condition k cot(ka)=-kappa and U>pi^2 hbar^2/(8ma^2) that follow are unchanged. Rendered with tex_subset.

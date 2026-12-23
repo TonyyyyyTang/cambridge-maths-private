@@ -1,0 +1,33 @@
+id: IB/2021/P1/q15D
+kind: justification_gap
+request: |
+  Hence obtain an expression for the magnetic vector potential due to a static, thin wire, in the form of a simple, closed curve $C$, that carries an electric current $I$.
+  By combining the results of parts (a) and (b), or otherwise, derive Neumann’s formula for the mutual inductance,
+problem: |
+  (b) "For a localized current with the vector potential vanishing at infinity, use the free-space Green function $1/(4\pi|\mathbf x-\mathbf x'|)$ for the negative Laplacian on each component. Substituting the line delta distribution gives, off the wire," is followed at once by the answer. The general solution of Poisson's equation is not written and the delta-function integration is not shown.
+
+  (c) "Integrate the potential due to wire two along wire one and divide by $I_2$. The resulting double integral is the stated Neumann formula." The derivation asked for contains no equation: neither $\Phi_{12}=\oint_{C_1}\mathbf A_2\cdot d\mathbf x_1$ nor the double integral obtained from it is written.
+
+  The fix has two passages. The first replaces the text of (b) from "For a localized current" to the end of the displayed formula; the second replaces the first two sentences of (c). The rest of the solution is correct and stays.
+suggested_fix: |
+  For a localised current with $\mathbf A\to\mathbf 0$ at infinity, the free-space Green function $1/(4\pi|\mathbf x-\mathbf y|)$ of $-\nabla^2$, applied to each Cartesian component, gives
+  \[
+   \mathbf A(\mathbf x)=\frac{\mu_0}{4\pi}\int\frac{\mathbf J(\mathbf y)}{|\mathbf x-\mathbf y|}\,d^3\mathbf y.
+  \]
+  Put $\mathbf J(\mathbf y)=I\oint_C\delta^{(3)}(\mathbf y-\mathbf x')\,d\mathbf x'$ and do the $\mathbf y$ integral first. For $\mathbf x$ off the wire,
+  \[
+   \mathbf A(\mathbf x)=\frac{\mu_0 I}{4\pi}\oint_C\left(\int\frac{\delta^{(3)}(\mathbf y-\mathbf x')}{|\mathbf x-\mathbf y|}\,d^3\mathbf y\right)d\mathbf x'
+   =\frac{\mu_0 I}{4\pi}\oint_C\frac{d\mathbf x'}{|\mathbf x-\mathbf x'|}.
+  \]
+
+  (c) Let $\mathbf A_2$ be the potential due to the current $I_2$ in $C_2$. By (a) and then (b), the flux through $C_1$ is
+  \[
+   \Phi_{12}=\oint_{C_1}\mathbf A_2(\mathbf x_1)\cdot d\mathbf x_1
+   =\oint_{C_1}\left(\frac{\mu_0 I_2}{4\pi}\oint_{C_2}\frac{d\mathbf x_2}{|\mathbf x_1-\mathbf x_2|}\right)\cdot d\mathbf x_1.
+  \]
+  Dividing by $I_2$,
+  \[
+   L_{12}=\frac{\Phi_{12}}{I_2}=\frac{\mu_0}{4\pi}\oint_{C_1}\oint_{C_2}\frac{d\mathbf x_1\cdot d\mathbf x_2}{|\mathbf x_1-\mathbf x_2|}.
+  \]
+check_note: |
+  Rederived by hand: the sifting property evaluates the kernel at y = x', and dividing the flux by I_2 gives the printed formula. The passage passes tex_subset.render.

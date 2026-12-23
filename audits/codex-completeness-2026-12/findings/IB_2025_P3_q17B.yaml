@@ -1,0 +1,19 @@
+id: IB/2025/P3/q17B
+kind: justification_gap
+request: |
+  Prove that for $n>1$ we have $P_n(x)=\det(xI-A_n)$.
+problem: |
+  Part (b): "Last-row cofactor expansion gives $D_k=(x-\alpha_k)D_{k-1}-\beta_kD_{k-2}$: the adjacent off-diagonal entries are both $-\sqrt{\beta_k}$ and their product enters with a minus."
+  This expansion is the whole content of part (b), but its second term is only asserted. The minor of the $(k,k-1)$ entry is not evaluated and the cofactor sign is not given.
+suggested_fix: |
+  (b) Put $D_0=1$ and $D_k=\det(xI_k-A_k)$. For $k\ge2$ the last row of $xI_k-A_k$ is $(0,\ldots,0,-\sqrt{\beta_k},x-\alpha_k)$. Expanding along it gives
+  \[
+   D_k=(x-\alpha_k)D_{k-1}+(-1)^{k+(k-1)}(-\sqrt{\beta_k})M_k=(x-\alpha_k)D_{k-1}+\sqrt{\beta_k}\,M_k,
+  \]
+  where $M_k$ is the minor obtained by deleting row $k$ and column $k-1$. The last column of this minor is column $k$ of $xI_k-A_k$ without its last entry, so its only nonzero entry is $-\sqrt{\beta_k}$, in the bottom right corner. Deleting the row and column of that entry leaves $xI_{k-2}-A_{k-2}$ (nothing if $k=2$), so $M_k=-\sqrt{\beta_k}\,D_{k-2}$. Hence
+  \[
+   D_k=(x-\alpha_k)D_{k-1}-\beta_kD_{k-2},\qquad k\ge2.
+  \]
+  This is the recurrence satisfied by $P_k$, and $D_0=1=P_0$, $D_1=x-\alpha_1=P_1$. By induction $D_k=P_k$ for all $k$.
+check_note: |
+  Derived by hand; sympy confirms both the value of the minor M_k and the recurrence for k = 2,...,5 with symbolic alpha and beta.

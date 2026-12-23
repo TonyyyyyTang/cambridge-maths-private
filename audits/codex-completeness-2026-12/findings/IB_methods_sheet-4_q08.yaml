@@ -1,0 +1,30 @@
+id: IB/methods/sheet-4/q08
+kind: justification_gap
+request: |
+  Hence show that the solution is given by (another!) Poisson's integral formula
+problem: |
+  Quoted passage, from "At the boundary the outward derivative is" to the display ending "P_y(s)=\frac{y}{\pi(s^2+y^2)}.":
+  "\partial_nG=-\partial_\eta G=\frac{y}{\pi[(x-\xi)^2+y^2]}." and "Green's second identity, first for regular decaying data and a solution for which the distant semicircle contributes zero, yields".
+  The normal derivative is the kernel to be shown, but the logarithms are never differentiated. Green's identity is named without being written, so the page does not show how the zero trace of G removes the unknown normal derivative of psi.
+suggested_fix: |
+  Differentiating the logarithms,
+  \[
+  \partial_\eta G=\frac1{2\pi}\left[\frac{\eta-y}{(\xi-x)^2+(\eta-y)^2}-\frac{\eta+y}{(\xi-x)^2+(\eta+y)^2}\right],
+  \]
+  so at the boundary $\eta=0$ the outward derivative is
+  \[
+  \partial_nG=-\partial_\eta G\big|_{\eta=0}=\frac{y}{\pi[(x-\xi)^2+y^2]}.
+  \]
+  Apply Green’s second identity in a large half-disc, first for regular decaying data and a solution for which the distant semicircle contributes zero. In the limit of infinite radius,
+  \[
+  \psi(x,y)=\int_{\eta>0}(\psi\Delta_zG-G\Delta_z\psi)\,d\xi\,d\eta
+  =\int_{\mathbb R}\bigl(\psi\,\partial_nG-G\,\partial_n\psi\bigr)\big|_{\eta=0}\,d\xi .
+  \]
+  Here $\Delta_zG=\delta_p$ and $\Delta_z\psi=0$. Since $G=0$ and $\psi=f$ on $\eta=0$,
+  \[
+  \psi(x,y)=\int_{\mathbb R}f(\xi)\partial_nG((\xi,0);p)\,d\xi
+  =\int_{\mathbb R}P_y(x-\xi)f(\xi)\,d\xi,
+  \qquad P_y(s)=\frac{y}{\pi(s^2+y^2)}.
+  \]
+check_note: |
+  Differentiated G with sympy and confirmed both the general eta-derivative and its value at eta=0. The sign follows from Delta G=delta_p with the outward normal -eta. The fix renders with tex_subset.

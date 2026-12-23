@@ -1,0 +1,18 @@
+id: IB/2012/P2/q16C
+kind: justification_gap
+request: |
+  Show that your piecewise solution is continuous at x=\mu and has the value y(\mu)=\frac12(1+e^{-2\mu}-2e^{-\mu}).
+problem: |
+  Quoted step: "Both values at $\mu$ are $(1+e^{-2\mu}-2e^{-\mu})/2$."
+  This only restates the printed claim. Neither one-sided value is written down or expanded into the stated form, although the question says "show". The claim is correct.
+suggested_fix: |
+  At $x=\mu$ the two formulae give
+  \[
+  \begin{aligned}
+   y(\mu-)&=1-e^{-\mu}-\tfrac12e^{-\mu}(e^{\mu}-e^{-\mu})=\tfrac12(1+e^{-2\mu}-2e^{-\mu}),\\
+   y(\mu+)&=e^{-\mu}\left(\tfrac12(e^{\mu}+e^{-\mu})-1\right)=\tfrac12(1+e^{-2\mu}-2e^{-\mu}).
+  \end{aligned}
+  \]
+  These are equal, so $y$ is continuous at $\mu$ with the stated value.
+check_note: |
+  Expanded both by hand: 1-e^{-mu}-1/2+e^{-2mu}/2 and 1/2+e^{-2mu}/2-e^{-mu} agree with the printed value; also checked symbolically with sympy. Rendered with tex_subset.

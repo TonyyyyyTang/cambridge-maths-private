@@ -1,0 +1,14 @@
+id: IB/2011/P3/q19B
+kind: justification_gap
+request: |
+  "Show that the Gaussian quadrature formulae for \nu=2,3 are" the two displayed rules.
+problem: |
+  "At $\nu=2$ the roots of $p_2$ are $\pm1/\sqrt5$; equal weights and $\mu_0=4/3$ give $2/3$ each. At $\nu=3$ the roots are $0,\pm a$, $a=\sqrt{3/7}$. For the common outer weight $B$ and the central weight $C$, $2Ba^2=\mu_2=4/15$, $2B+C=4/3$, so $B=14/45,\ C=32/45$."
+  Equality of the two weights at \nu=2, and of the two outer weights at \nu=3, is assumed without a reason.
+  It is part of the formulae to be shown; exactness for f(x)=x (zero first moment) supplies it in one line.
+suggested_fix: |
+  At $\nu=2$ the roots of $p_2$ are $\pm1/\sqrt5$. Exactness for $f(x)=x$ gives $(b_2-b_1)/\sqrt5=\mu_1=0$, so $b_1=b_2$, and exactness for $f=1$ gives $b_1+b_2=\mu_0=4/3$. Hence $b_1=b_2=2/3$. At $\nu=3$ the roots are $-a,0,a$ with $a=\sqrt{3/7}$. Exactness for $f(x)=x$ gives $a(b_3-b_1)=\mu_1=0$, so the outer weights have a common value $B$. With central weight $C$, exactness for $x^2$ and $1$ gives $2Ba^2=\mu_2=4/15$ and $2B+C=\mu_0=4/3$, so $B=14/45,\ C=32/45$.
+check_note: |
+  Recomputed by hand: \mu_0=2-2/3=4/3, \mu_1=0, \mu_2=2/3-2/5=4/15; B=(2/15)(7/3)=14/45,
+  C=4/3-28/45=32/45; also 2Ba^4=(28/45)(9/49)=4/35=2/5-2/7=\mu_4. Agrees with the printed rules.
+  Exactness for x is available since 2\nu-1>=1. The passage renders with tex_subset.

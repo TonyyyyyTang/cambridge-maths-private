@@ -1,0 +1,38 @@
+id: IB/2003/P1/q12H
+kind: justification_gap
+request: |
+  Derive carefully the likelihood ratio test of the hypothesis $H_0:\sigma_X^2=\sigma_Y^2$ against $H_1:\sigma_X^2>\sigma_Y^2$
+problem: |
+  "For each variance the corresponding likelihood is maximized over its mean at the sample mean. With common variance the MLE is $(A+B)/(m+n)$; with unrestricted variances they are $u=A/m,v=B/n$ by differentiating the profiled log likelihood."
+  The likelihood and the profiled log likelihood are never written down, so the maximisations, and the cancellation of the exponential factors that produces $\Lambda$, are asserted and not derived. The question asks for a careful derivation.
+  The later step "$2(d/dr)\log\Lambda=m/r-m(m+n)/(mr+n)<0$" also asserts the sign without the simplification $mn(1-r)/(r(mr+n))$. All stated results are correct.
+  The suggested fix replaces everything from "For each variance the corresponding likelihood" to "Hence the rejection region has large variance ratio."
+suggested_fix: |
+  The likelihood is
+  \[
+   L=(2\pi)^{-(m+n)/2}(\sigma_X^2)^{-m/2}(\sigma_Y^2)^{-n/2}
+   \exp\left\{-\frac{A+m(\bar x-\mu_X)^2}{2\sigma_X^2}-\frac{B+n(\bar y-\mu_Y)^2}{2\sigma_Y^2}\right\}.
+  \]
+  For any variances it is maximised over the means at $\mu_X=\bar x$, $\mu_Y=\bar y$. Writing $s=\sigma_X^2$, $t=\sigma_Y^2$, the profiled log likelihood is
+  \[
+   \ell(s,t)=-\frac{m+n}2\log(2\pi)-\frac m2\log s-\frac A{2s}-\frac n2\log t-\frac B{2t}.
+  \]
+  Here $\partial\ell/\partial s=(A-ms)/(2s^2)$, so $\ell$ increases in $s$ up to $u=A/m$ and then decreases. In the same way it increases in $t$ up to $v=B/n$ and then decreases.
+
+  Under $H_0$ we have $s=t$, and $\frac{d}{ds}\ell(s,s)=(A+B-(m+n)s)/(2s^2)$. The maximum is at $s_0=(A+B)/(m+n)=(mu+nv)/(m+n)$. There the exponent is $-(A+B)/(2s_0)=-(m+n)/2$, so
+  \[
+   \max_{H_0}L=(2\pi e)^{-(m+n)/2}s_0^{-(m+n)/2}.
+  \]
+  Now maximise over $H_0\cup H_1$, that is, over $s\ge t$. If $u>v$, the unrestricted maximum $(u,v)$ lies in this region. The exponent there is $-A/(2u)-B/(2v)=-(m+n)/2$, so the maximum is $(2\pi e)^{-(m+n)/2}u^{-m/2}v^{-n/2}$. The exponential factors cancel and the likelihood ratio is
+  \[
+   \Lambda=\frac{\max_{H_0}L}{\max_{H_0\cup H_1}L}=\frac{u^{m/2}v^{n/2}}{[(mu+nv)/(m+n)]^{(m+n)/2}} .
+  \]
+  If $u\le v$, take any point with $s>t$. Lowering $s$ to $\max(t,u)$ if $s>u$, and then raising $t$ to $s$ if still $t<s$ (now $s\le u\le v$), never decreases $\ell$. So the maximum is attained on $s=t$, giving $\Lambda=1$ and no evidence against $H_0$.
+
+  For $r=u/v>1$ we have $2\log\Lambda=m\log r-(m+n)\log(mr+n)+\text{constant}$, so
+  \[
+   2\frac{d}{dr}\log\Lambda=\frac mr-\frac{m(m+n)}{mr+n}=\frac{mn(1-r)}{r(mr+n)}<0 .
+  \]
+  Thus $\Lambda$ falls strictly from $1$ as $r$ increases from $1$. Rejecting for small $\Lambda$ is therefore the same as rejecting for large $u/v$, that is, for large $A/B$.
+check_note: |
+  Rederived by hand: the derivatives of the profiled log likelihood, both maxima, the case u <= v, and m(mr+n)-mr(m+n)=mn(1-r). Checked numerically with m=6, n=21, A=30, B=40 that the closed form of Lambda equals the ratio of maximised likelihoods and that the derivative formula agrees with a finite difference. The 5% cutoff F=2.71 corresponds to r=2.37>1, so the test lies in the region where Lambda<1. The following paragraph (F law and conclusion) is unchanged. render() accepts the fix.

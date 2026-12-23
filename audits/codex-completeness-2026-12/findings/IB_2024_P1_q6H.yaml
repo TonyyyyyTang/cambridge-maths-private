@@ -1,0 +1,11 @@
+id: IB/2024/P1/q6H
+kind: requested_step_missing
+request: |
+  State the factorization criterion.
+problem: |
+  Quoted passage: "For a family with densities with respect to a common dominating measure, the factorisation criterion is $f_\sigma(x)=g_\sigma(T(x))h(x)$ almost everywhere for suitable nonnegative functions, with $h$ independent of $\sigma$."
+  Only the factorised form is written. The theorem's conclusion, that T is sufficient if and only if the density factorises in this way, is missing.
+suggested_fix: |
+  The factorisation criterion: let $X$ have density or mass function $f_\sigma$, with respect to a measure not depending on $\sigma$. Then $T$ is sufficient for $\sigma$ if and only if there are nonnegative functions $g_\sigma$ and $h$, with $h$ not depending on $\sigma$, such that $f_\sigma(x)=g_\sigma(T(x))h(x)$ for every $\sigma$ and (almost) every $x$.
+check_note: |
+  This is the standard Fisher-Neyman theorem, compared with the course statement; the use of it in part (c) (g_sigma(t) = (2 pi)^(-1/2) sigma^(-1) exp(-t^2/(2 sigma^2)), h = 1, T = |x|) is the "if" direction and is unaffected.

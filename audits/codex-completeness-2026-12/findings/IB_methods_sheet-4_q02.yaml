@@ -1,0 +1,19 @@
+id: IB/methods/sheet-4/q02
+kind: justification_gap
+request: |
+  Reduce the equation u_{xx}+yu_{yy}+\frac{1}{2}u_y=0, to the simple canonical form $u_{\xi\eta}=0$ in its hyperbolic region
+problem: |
+  "For $L=\partial_x^2+y\partial_y^2+\tfrac12\partial_y$ the first derivatives of the coordinates in $y$ are $-1/r$ and $1/r$, giving $L\xi=L\eta=0$."
+  The target form is given, and the vanishing of the first-order terms is the step that uses the coefficient 1/2. It depends on the second derivatives of the coordinates in y, which are never written, so the cancellation is only asserted.
+suggested_fix: |
+  For $L=\partial_x^2+y\partial_y^2+\tfrac12\partial_y$, note that $r_y=-1/(2r)$ and $y=-r^2$. Hence
+  \[
+  \xi_y=-\frac1r,\qquad \eta_y=\frac1r,\qquad \xi_{yy}=-\frac1{2r^3},\qquad \eta_{yy}=\frac1{2r^3},
+  \]
+  while $\xi_{xx}=\eta_{xx}=0$. The coefficient of $U_\xi$ in $Lu$ is therefore
+  \[
+  L\xi=y\xi_{yy}+\tfrac12\xi_y=\frac1{2r}-\frac1{2r}=0,
+  \]
+  and that of $U_\eta$ is $L\eta=-\frac1{2r}+\frac1{2r}=0$.
+check_note: |
+  Derivatives recomputed by hand and with sympy for y<0: L(x+2r)=L(x-2r)=0, the pure second-order coefficients vanish and the mixed coefficient is 4, as the rest of the solution states. The fix renders with tex_subset.

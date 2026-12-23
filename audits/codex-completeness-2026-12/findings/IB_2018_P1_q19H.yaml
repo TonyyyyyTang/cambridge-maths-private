@@ -1,0 +1,16 @@
+id: IB/2018/P1/q19H
+kind: justification_gap
+request: |
+  Show that, provided the matrix $X$ is of rank $p$, the least squares estimate of $\theta$ is $\hat\theta=(X^{\mathrm T}X)^{-1}X^{\mathrm T}Y$.
+problem: |
+  Quoted passage: "Expanding $\|Y-Xt\|^2$ gives the normal equations $X^\top X\hat\theta=X^\top Y$. For $t\ne0$, $t^\top X^\top Xt=\|Xt\|^2>0$ by full column rank. Thus the criterion is strictly convex and its unique minimiser is $(X^\top X)^{-1}X^\top Y$."
+  Deriving the normal equations is the main step of this "show that", but neither the expansion nor its gradient is written; the step is only named. The result is correct.
+suggested_fix: |
+  The least squares estimate minimises over $t\in\mathbb R^p$
+  \[
+  Q(t)=\|Y-Xt\|^2=Y^\top Y-2t^\top X^\top Y+t^\top X^\top Xt,
+  \qquad \nabla Q(t)=-2X^\top Y+2X^\top Xt.
+  \]
+  So a stationary point $\hat\theta$ satisfies the normal equations $X^\top X\hat\theta=X^\top Y$. For $t\ne0$, $t^\top X^\top Xt=\|Xt\|^2>0$ because $X$ has rank $p$. Thus $X^\top X$ is positive definite, hence invertible, and $Q$, whose Hessian is $2X^\top X$, is strictly convex. Its unique minimiser is therefore $\hat\theta=(X^\top X)^{-1}X^\top Y$.
+check_note: |
+  Expansion uses that the scalar Y^T X t equals t^T X^T Y; gradient of t^T A t is 2At for symmetric A = X^T X. Cross-checked by completing the square: Q(t) = Q(theta-hat) + ||X(t - theta-hat)||^2, since X^T(Y - X theta-hat) = 0.

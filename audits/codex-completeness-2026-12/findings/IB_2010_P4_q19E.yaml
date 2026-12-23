@@ -1,0 +1,45 @@
+id: IB/2010/P4/q19E
+kind: justification_gap
+request: |
+  Prove that if the joint density of $X_1,\ldots,X_n$ satisfies the factorisation criterion for a statistic $T$, then $T$ is sufficient for $\theta$.
+  Find a two-dimensional sufficient statistic $T=(T_1,T_2)$. ... Clearly state any results you use.
+problem: |
+  "Changing measure conditionally gives for an event $A$ the ratio
+  \[
+  \frac{\mathbb E_Q[1_A g_\theta(T)H\mid T]}{\mathbb E_Q[g_\theta(T)H\mid T]}
+  =\frac{\mathbb E_Q[1_A H\mid T]}{\mathbb E_Q[H\mid T]}.
+  \]"
+  The ratio is never said to equal $\mathbb P_\theta(X\in A\mid T)$, and the conditional change-of-measure formula that makes it so is not justified. That formula is the whole content of the proof requested.
+  "Take $T=(\min_i X_i,\max_i X_i)$ and $M=\max(|T_1|,|T_2|)$. The joint density is $(2\sqrt\theta)^{-n}1_{\{M\le\sqrt\theta\}}$ for $\theta>0$."
+  The solution never says that this $T$ is sufficient, or that the factorisation criterion is the reason, although the question asks for the results used to be stated.
+  The fix replaces the first paragraph and the second paragraph up to and including "The joint density is ... for $\theta>0$."
+suggested_fix: |
+  $T$ is sufficient for $\theta$ if the conditional distribution of $X=(X_1,\ldots,X_n)$ given $T$ does not depend on $\theta$.
+
+  Suppose the joint density is $g_\theta(T(x))h(x)$ with $g_\theta,h\ge0$ and $h$ independent of $\theta$. Fix a probability law $Q$ on $\mathbb R^n$ with everywhere positive density $q$, for example that of independent $N(0,1)$ variables, and put $H=h/q$. For every $\phi\ge0$,
+  \[
+  \mathbb E_\theta[\phi(X)]=\int\phi(x)\,g_\theta(T(x))\,h(x)\,dx=\mathbb E_Q[\phi\,g_\theta(T)\,H].\qquad(1)
+  \]
+  Let $R=\mathbb E_Q[H\mid T]$ and, for an event $A\subseteq\mathbb R^n$, define
+  \[
+  K_A(T)=\frac{\mathbb E_Q[1_AH\mid T]}{R}\quad\text{if }0<R<\infty,
+  \]
+  with $K_A(T)=Q(A)$ otherwise. Neither $Q$ nor $H$ involves $\theta$, so $K_A$ does not depend on $\theta$. We show that $\mathbb P_\theta(X\in A\mid T)=K_A(T)$ for every $\theta$.
+
+  By (1), conditioning on $T$, $\mathbb E_Q[g_\theta(T)R]=\mathbb E_\theta[1]=1$. So $g_\theta(T)R<\infty$ almost surely under $Q$, and $g_\theta(T)=0$ almost surely where $R=\infty$. Hence $\mathbb P_\theta(R=0\text{ or }\infty)=\mathbb E_Q[1_{\{R=0\text{ or }\infty\}}g_\theta(T)R]=0$. Now let $B$ be any set of values of $T$, and let $D=\{T\in B,\ 0<R<\infty\}$, which is determined by $T$. Using (1) and conditioning on $T$ under $Q$,
+  \[
+  \begin{aligned}
+  \mathbb E_\theta[1_{\{T\in B\}}K_A(T)]&=\mathbb E_Q[1_D\,g_\theta(T)K_A(T)H]=\mathbb E_Q[1_D\,g_\theta(T)K_A(T)R]\\
+  &=\mathbb E_Q\big[1_D\,g_\theta(T)\,\mathbb E_Q[1_AH\mid T]\big]=\mathbb E_Q[1_D1_A\,g_\theta(T)H]\\
+  &=\mathbb P_\theta(X\in A,\ T\in B).
+  \end{aligned}
+  \]
+  This is the defining property of the conditional probability, so $\mathbb P_\theta(X\in A\mid T)=K_A(T)$, which does not depend on $\theta$. Hence $T$ is sufficient.
+
+  For the uniform sample take $T=(T_1,T_2)=(\min_iX_i,\max_iX_i)$ and $M=\max_i|X_i|=\max(|T_1|,|T_2|)$. For $\theta>0$ the joint density is
+  \[
+  \prod_{i=1}^n\frac{1_{\{|x_i|\le\sqrt\theta\}}}{2\sqrt\theta}=(2\sqrt\theta)^{-n}\,1_{\{\max(|T_1|,|T_2|)\le\sqrt\theta\}},
+  \]
+  which is a function of $T$ and $\theta$ alone. By the factorisation criterion, with $h=1$, $T$ is sufficient for $\theta$. The estimator below is a function of $T$, and its mean and variance are calculated directly.
+check_note: |
+  Each equality in the display uses only (1) and E_Q[phi(T)Y] = E_Q[phi(T)E_Q[Y|T]] for nonnegative variables, so no integrability is assumed. The exceptional set R = 0 or infinity has P_theta probability zero, which gives the first and last equalities. The remaining text of the second paragraph is unchanged; re-derived there: E[M^2] = n theta/(n+2), Var((n+2)M^2/n) = 4 theta^2/(n(n+4)), Var(3X_1^2) = 4 theta^2/5, and the former is smaller exactly for n > 1. Rendered with tex_subset.

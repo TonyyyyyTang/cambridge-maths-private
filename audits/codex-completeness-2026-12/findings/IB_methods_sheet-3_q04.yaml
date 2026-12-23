@@ -1,0 +1,18 @@
+id: IB/methods/sheet-3/q04
+kind: justification_gap
+request: |
+  Hence show that the solution to the equation $Ly=f$ with $y(0)=y(1)=0$ is given by
+  \[
+  y(x)=\frac{1}{\lambda\sinh\lambda}\left[\sinh(\lambda x)\int_x^1 f(\xi)\sinh[\lambda(1-\xi)]\dd\xi+\sinh[\lambda(1-x)]\int_0^x f(\xi)\sinh(\lambda\xi)\dd\xi\right].
+  \]
+problem: |
+  Quoted passage: "Splitting the integral of $G(x,\xi)f(\xi)$ at $\xi=x$ gives the unique solution"
+  Splitting the integral only produces the displayed formula. That y = int_0^1 G f dxi satisfies Ly = f and y(0) = y(1) = 0, which is what "hence show" asks for, is asserted with no reason: neither LG = delta(x-xi) nor the boundary values of G is used.
+suggested_fix: |
+  Put $y(x)=\int_0^1G(x,\xi)f(\xi)\dd\xi$. Since $L$ acts on $x$ only,
+  \[
+  Ly(x)=\int_0^1LG(x,\xi)\,f(\xi)\dd\xi=\int_0^1\delta(x-\xi)f(\xi)\dd\xi=f(x),
+  \]
+  and $y(0)=y(1)=0$ because $G(0,\xi)=G(1,\xi)=0$. This solution is unique, since the difference of two solutions satisfies the homogeneous problem and so is zero. In the integral, $m=\xi$, $M=x$ for $\xi<x$ and $m=x$, $M=\xi$ for $\xi>x$. Splitting it at $\xi=x$ therefore gives
+check_note: |
+  The fix leads into the existing display. Checked directly by differentiating the displayed formula: the boundary terms cancel in y', and in y'' they give -f(x)[cosh(lambda x) sinh(lambda(1-x)) + cosh(lambda(1-x)) sinh(lambda x)]/sinh(lambda) = -f(x), so -y'' + lambda^2 y = f. sympy confirms Ly = f and the end values for f = 1, x and x^2.

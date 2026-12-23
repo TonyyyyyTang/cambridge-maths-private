@@ -1,0 +1,43 @@
+id: IB/2005/P2/q16G
+kind: justification_gap
+request: |
+  Show that $[a,a^\dagger]=1.$
+  ... hence that the energy of any state satisfies the bound $E\ge\tfrac12\hbar\omega$.
+  By considering $H$ acting on $a^\dagger\Psi_0$, $(a^\dagger)^2\Psi_0$, and so on, show that states of the form $(a^\dagger)^n\Psi_0$ $(n>0)$ are also eigenstates and that their energies are given by $E_n=\left(n+\tfrac12\right)\hbar\omega$.
+problem: |
+  The whole solution, from "Put $X=\beta x,\ P=p/(\beta\hbar)$ so $[X,P]=i$." to "Each raised vector is nonzero since $\|a^\dagger v\|^2=\|av\|^2+\|v\|^2$ on these states.", is to be replaced, because the decisive line is missing in three places.
+  (1) "Then $a=(X+iP)/\sqrt2$, $a^\dagger=(X-iP)/\sqrt2$, whence $[a,a^\dagger]=1$." The expansion of the commutator, which is the whole of this part, is not written.
+  (2) "Thus the stated lower bound holds for normalized states" is about the integral only. Nothing connects it to the energy $E$ through $H\Psi=E\Psi$.
+  (3) "Now $[H,a^\dagger]=\hbar\omega a^\dagger$, so by induction $(a^\dagger)^n\Psi_0$ has energy $(n+1/2)\hbar\omega$." The commutator is asserted without derivation, and the action of $H$ on $a^\dagger\Psi$, which the question asks to be considered, is not written.
+suggested_fix: |
+  Put $X=\beta x$, $P=p/(\beta\hbar)$. Since $[x,p]=i\hbar$, we have $[X,P]=i$. Then $a=(X+iP)/\sqrt2$, $a^\dagger=(X-iP)/\sqrt2$ and
+  \[
+  [a,a^\dagger]=\tfrac12\bigl(-i[X,P]+i[P,X]\bigr)=\tfrac12(1+1)=1.
+  \]
+  Addition and subtraction give $x=(a+a^\dagger)/(\sqrt2\beta)$ and $p=\beta\hbar(a-a^\dagger)/(i\sqrt2)$. Also
+  \[
+  a^\dagger a=\tfrac12\bigl(X^2+P^2+i[X,P]\bigr)=\tfrac12(X^2+P^2-1),\qquad H=\frac{p^2}{2m}+\tfrac12m\omega^2x^2=\tfrac12\hbar\omega(P^2+X^2),
+  \]
+  so $H=\hbar\omega(a^\dagger a+\tfrac12)$.
+
+  Let $\Psi$ be normalized. As $x$ and $p$ are Hermitian, $a^\dagger$ is the adjoint of $a$, so
+  \[
+  \int\Psi^*H\Psi\,dx=\hbar\omega\int|a\Psi|^2\,dx+\tfrac12\hbar\omega\ge\tfrac12\hbar\omega.
+  \]
+  If $\Psi$ is a state of energy $E$, then $H\Psi=E\Psi$ and the left side is $E\int|\Psi|^2dx=E$, so $E\ge\tfrac12\hbar\omega$. Equality holds precisely when $a\Psi=0$, i.e. $\Psi'=-\beta^2x\Psi$. This has the normalized solution $\Psi_0=(\beta^2/\pi)^{1/4}e^{-\beta^2x^2/2}$, so the bound is attained. Hence the ground state satisfies $a\Psi_0=0$ and $E_0=\tfrac12\hbar\omega$.
+
+  Next,
+  \[
+  [H,a^\dagger]=\hbar\omega[a^\dagger a,a^\dagger]=\hbar\omega a^\dagger[a,a^\dagger]=\hbar\omega a^\dagger.
+  \]
+  So if $H\Psi=E\Psi$, then
+  \[
+  H(a^\dagger\Psi)=a^\dagger H\Psi+\hbar\omega a^\dagger\Psi=(E+\hbar\omega)a^\dagger\Psi.
+  \]
+  Starting from $H\Psi_0=\tfrac12\hbar\omega\Psi_0$, induction on $n$ gives $H(a^\dagger)^n\Psi_0=(n+\tfrac12)\hbar\omega(a^\dagger)^n\Psi_0$. These states are nonzero, since
+  \[
+  \int|a^\dagger\Psi|^2dx=\int\Psi^*aa^\dagger\Psi\,dx=\int|a\Psi|^2dx+\int|\Psi|^2dx>0\quad\text{for }\Psi\ne0.
+  \]
+  Hence they are eigenstates with $E_n=(n+\tfrac12)\hbar\omega$.
+check_note: |
+  Rederived by hand. -i[X,P]=-i(i)=1 and i[P,X]=i(-i)=1. (X-iP)(X+iP)=X^2+P^2+i[X,P]. With beta^2=m omega/hbar, hbar omega P^2/2=p^2/(2m) and hbar omega X^2/2=m omega^2 x^2/2. a=(beta x+beta^{-1}d/dx)/sqrt2, so a Psi=0 is Psi'=-beta^2 x Psi. [a^dagger a,a^dagger]=a^dagger[a,a^dagger]. All results of the stored solution are kept. Rendered with tex_subset.

@@ -1,0 +1,25 @@
+id: IB/2004/P4/q16C
+kind: justification_gap
+request: |
+  Use the Green function to determine that the solution of the differential equation [...] is \[y=\frac1{k^2}\left[1-\frac{\sin kx}{x\sin k}\right].\]
+problem: |
+  "Substitution and the sine addition formula yield
+  \[
+   y(x)=\frac1{k^2}\left(1-\frac{\sin(kx)}{x\sin k}\right).
+  \]"
+  The answer is printed in the question, so the marks are for reaching it. The two integrals are evaluated, but they are never put together: $y=\int_0^1G\,d\xi$ with its prefactors, the cancellation of the $\sin(kx)\sin(k(1-x))/k^2$ terms and the use of the addition formula are all missing.
+suggested_fix: |
+  Hence
+  \[
+  \begin{aligned}
+  y(x)&=\int_0^1G(x,\xi)\,d\xi
+  =-\frac{1}{xk\sin k}\left[\sin(k(1-x))\int_0^x\xi\sin(k\xi)\,d\xi+\sin(kx)\int_x^1\xi\sin(k(1-\xi))\,d\xi\right]\\
+  &=-\frac{1}{xk\sin k}\left[\frac{\sin(kx)}k-\frac xk\bigl(\sin(k(1-x))\cos(kx)+\cos(k(1-x))\sin(kx)\bigr)\right],
+  \end{aligned}
+  \]
+  since the two terms $\pm\sin(kx)\sin(k(1-x))/k^2$ cancel. By the sine addition formula the inner bracket is $\sin(k(1-x)+kx)=\sin k$, so
+  \[
+   y(x)=-\frac{\sin(kx)-x\sin k}{xk^2\sin k}=\frac1{k^2}\left(1-\frac{\sin(kx)}{x\sin k}\right).
+  \]
+check_note: |
+  Re-derived by hand, including both integrals. Sympy confirms that the bracket equals (sin kx - x sin k)/k. Numerical quadrature of G at k=2.3, x=0.4 gives -0.3151756644, equal to the stated y. Rendered with tex_subset.

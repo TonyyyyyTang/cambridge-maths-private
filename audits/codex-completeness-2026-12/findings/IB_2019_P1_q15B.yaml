@@ -1,0 +1,25 @@
+id: IB/2019/P1/q15B
+kind: justification_gap
+request: |
+  Starting from the time-dependent Schrödinger equation, show that a stationary state $\psi(x)$ of a particle of mass $m$ in a harmonic oscillator potential in one dimension with frequency $\omega$ satisfies
+  \[
+  -\frac{\hbar^2}{2m}\frac{d^2\psi}{dx^2}+\frac12m\omega^2x^2\psi=E\psi.
+  \]
+problem: |
+  Quoted passage: "Substitution into $i\hbar\partial_t\Psi=[-(\hbar^2/2m)\partial_x^2+m\omega^2 x^2/2]\Psi$ cancels the phase and gives the printed eigenvalue equation."
+  The equation to be shown is printed in the question, and the substitution that produces it is only asserted. The time derivative $i\hbar\partial_t\Psi=E\,e^{-iEt/\hbar}\psi$, which is where the right-hand side $E\psi$ comes from, is not written.
+suggested_fix: |
+  Substitute this into $i\hbar\partial_t\Psi=[-(\hbar^2/2m)\partial_x^2+m\omega^2 x^2/2]\Psi$. The two sides are
+  \[
+  i\hbar\frac{\partial\Psi}{\partial t}=i\hbar\left(-\frac{iE}{\hbar}\right)e^{-iEt/\hbar}\psi=E\,e^{-iEt/\hbar}\psi
+  \]
+  and
+  \[
+  -\frac{\hbar^2}{2m}\frac{\partial^2\Psi}{\partial x^2}+\frac12m\omega^2x^2\Psi=e^{-iEt/\hbar}\left(-\frac{\hbar^2}{2m}\frac{d^2\psi}{dx^2}+\frac12m\omega^2x^2\psi\right).
+  \]
+  Equating them and cancelling the non-zero factor $e^{-iEt/\hbar}$ gives
+  \[
+  -\frac{\hbar^2}{2m}\frac{d^2\psi}{dx^2}+\frac12m\omega^2x^2\psi=E\psi.
+  \]
+check_note: |
+  Differentiated by hand: $i\hbar\cdot(-iE/\hbar)=E$, and the phase does not depend on $x$, so it factors out of the right-hand side. The result is the printed equation. The rest of the solution is unchanged.

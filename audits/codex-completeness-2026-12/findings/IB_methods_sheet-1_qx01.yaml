@@ -1,0 +1,21 @@
+id: IB/methods/sheet-1/qx01
+kind: justification_gap
+request: |
+  (c) Find the Fourier series of $f(\theta)=\theta e^{i\theta}$.
+problem: |
+  "The sawtooth has $d_0=0$ and $d_n=i(-1)^n/n$ for $n\ne0$. Multiplication by $e^{i\theta}$ shifts these coefficients:"
+  The values are correct, but this is the only integral in part (c) and it is stated with no working: neither the
+  definition of $d_n$ nor the integration by parts that evaluates it is on the page.
+suggested_fix: |
+  Let $d_n$ be the complex Fourier coefficients of the sawtooth $\theta$ on $[-\pi,\pi)$. Then $d_0=\frac1{2\pi}\int_{-\pi}^{\pi}\theta\,d\theta=0$ by oddness, and for $n\ne0$ integration by parts gives
+  \[
+  d_n=\frac1{2\pi}\int_{-\pi}^{\pi}\theta e^{-in\theta}\,d\theta
+  =\frac1{2\pi}\left[\frac{\theta e^{-in\theta}}{-in}\right]_{-\pi}^{\pi}
+  +\frac1{2\pi in}\int_{-\pi}^{\pi}e^{-in\theta}\,d\theta
+  =\frac{2\pi(-1)^n}{2\pi(-in)}+0=\frac{i(-1)^n}{n}.
+  \]
+  The coefficients of $\theta e^{i\theta}$ are $c_n=\frac1{2\pi}\int_{-\pi}^{\pi}\theta e^{-i(n-1)\theta}\,d\theta=d_{n-1}$, so
+check_note: |
+  Derived by hand: the boundary term is (pi(-1)^n + pi(-1)^n)/(-in) and the remaining integral vanishes for n != 0.
+  Confirmed with sympy for n = -4,...,4 (n != 0), together with c_n = d_{n-1}. The passage leads straight into the
+  existing display for theta e^{i theta}, which is unchanged.

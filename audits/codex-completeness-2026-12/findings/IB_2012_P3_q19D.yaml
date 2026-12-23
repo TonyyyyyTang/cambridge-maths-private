@@ -1,0 +1,18 @@
+id: IB/2012/P3/q19D
+kind: justification_gap
+request: |
+  Define the QR factorization of an $m\times n$ matrix $A$ and explain how it can be used to solve the least squares problem of finding the vector $x^*\in\R^n$ which minimises $\|Ax^*-b\|$
+problem: |
+  Quoted passage (start of solution.tex):
+  "Write $A=QR$ with $Q$ orthogonal and $R$ upper trapezoidal (zeros below the main diagonal). If $Q^{\mathsf T}b=(c,d)$ with $c$ of length $n$ and $R_1$ the top square block, then $\|Ax-b\|^2=\|R_1x-c\|^2+\|d\|^2$. For full column rank solve $R_1x=c$ by back substitution; in deficient rank the reduced least-squares problem still gives the minimizers, which need not be unique."
+  The splitting $\|Ax-b\|^2=\|R_1x-c\|^2+\|d\|^2$ is the whole explanation asked for, but it is asserted without its reason: that $Q^{\mathsf T}$ preserves the Euclidean norm, so $\|Ax-b\|=\|Rx-Q^{\mathsf T}b\|$, and that the last $m-n$ rows of $R$ vanish. The minimum value $\|d\|$ is not stated, although it is used in the last part. The definition is only an instruction to write $A=QR$ and omits the sizes of $Q$ and $R$. The mathematics and the numerical answers are correct.
+suggested_fix: |
+  A QR factorization of an $m\times n$ matrix $A$ is an expression $A=QR$, where $Q$ is an $m\times m$ orthogonal matrix and $R$ is an $m\times n$ upper triangular matrix, that is, $R_{ij}=0$ for $i>j$.
+
+  Since $m>n$, the last $m-n$ rows of $R$ are zero; let $R_1$ be its top $n\times n$ block, and write $Q^{\mathsf T}b=(c,d)$ with $c\in\R^n$ and $d\in\R^{m-n}$. The orthogonal matrix $Q^{\mathsf T}$ preserves the Euclidean norm, as $\|Q^{\mathsf T}y\|^2=y^{\mathsf T}QQ^{\mathsf T}y=\|y\|^2$. Hence
+  \[
+  \|Ax-b\|^2=\|Q^{\mathsf T}(Ax-b)\|^2=\|Rx-Q^{\mathsf T}b\|^2=\|R_1x-c\|^2+\|d\|^2.
+  \]
+  The term $\|d\|^2$ does not depend on $x$, so $x^*$ is a minimiser exactly when it minimises $\|R_1x-c\|$. If $A$ has full column rank, then $R_1$ is non-singular, and $x^*$ is the unique solution of $R_1x^*=c$, found by back substitution, with $\|Ax^*-b\|=\|d\|$. If the rank is deficient, the minimisers of $\|R_1x-c\|$ are still the required ones, but they are not unique.
+check_note: |
+  Rederived by hand: $Q^{\mathsf T}Q=QQ^{\mathsf T}=I$ gives norm preservation and $Q^{\mathsf T}A=R$; splitting the first $n$ and last $m-n$ components gives the identity. $A$ and $R$ have equal rank, so $R_1$ is non-singular exactly when $A$ has full column rank; otherwise adding a null vector of $A$ to a minimiser gives another, so uniqueness fails. Consistent with the unchanged worked example: $H$ sends $(3,4)$ to $(5,0)$ and $(-1,2)$ to $(1,-2)$, giving $x^*=(1,1,1/5)$ and $\|d\|=2$; directly, $Ax^*-b=(0,0,8/5,-6/5)$ has norm $2$. The fix loads with yaml.safe_load and passes tex_subset.render.

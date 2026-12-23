@@ -1,0 +1,17 @@
+id: IB/2020/P1/q15A
+kind: justification_gap
+request: |
+  Show that if $\Psi$ is a \emph{stationary state} then $\langle Q\rangle_\Psi$ is independent of time, if the observable $Q$ is independent of time.
+problem: |
+  "A time-independent expectation takes the inner product with the evolved state on both sides of $Q$, so that the phase and its conjugate cancel."
+  This is the whole argument for a "show that". The one-line calculation of <Q> is not written, the sentence calls the expectation time-independent at the outset, and it does not say that E is real (needed for the exponentials to cancel) or that Q commutes with the factor depending only on t. The conclusion is not stated.
+suggested_fix: |
+  Here $H\psi=E\psi$, and $E$ is real because $H$ is Hermitian. Since $Q$ is linear and does not involve $t$, the factor $e^{-iEt/\hbar}$ passes through it. With $\Psi$ normalised,
+  \[
+  \langle Q\rangle_\Psi=\int\Psi^*Q\Psi\,dx
+  =\int e^{iEt/\hbar}\psi^*\,Q\,e^{-iEt/\hbar}\psi\,dx
+  =\int\psi^*Q\psi\,dx.
+  \]
+  The last integral does not contain $t$, so $\langle Q\rangle_\Psi$ is independent of time.
+check_note: |
+  Direct calculation: for real E the conjugate of e^{-iEt/hbar} is e^{iEt/hbar} and the product is 1. The passage follows the existing first sentence, which gives Psi=e^{-iEt/hbar}psi(x). The rest of the answer was checked and is correct (x_12=-16a/(9 pi^2), omega=3 pi^2 hbar/(2ma^2), and the bound). The fix renders with tex_subset.

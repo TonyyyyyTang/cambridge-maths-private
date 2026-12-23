@@ -1,0 +1,22 @@
+id: IB/2005/P4/q18E
+kind: justification_gap
+request: |
+  derive the dispersion relation
+  \[
+  \omega^2=\frac{\rho_2-\rho_1}{\rho_2+\rho_1}gk,
+  \]
+problem: |
+  Quoted passage: "Substitution into the pressure condition yields $\omega^2=g|k|(\rho_2-\rho_1)/(\rho_2+\rho_1)$, the printed law for $k>0$."
+  The relation is printed in the question, and the equation obtained by the substitution is not written, so the decisive step of the derivation is only asserted. The result is correct.
+suggested_fix: |
+  Since $\partial_t$ multiplies by $-i\omega$, at $z=0$ the vertical parts of $(\phi_1)_t$ and $(\phi_2)_t$ are $-i\omega A_1=\omega^2\eta/|k|$ and $-i\omega A_2=-\omega^2\eta/|k|$. The pressure condition becomes
+  \[
+  \rho_1\left(g+\frac{\omega^2}{|k|}\right)\eta=\rho_2\left(g-\frac{\omega^2}{|k|}\right)\eta.
+  \]
+  For $\eta\ne0$ this gives $(\rho_1+\rho_2)\omega^2/|k|=(\rho_2-\rho_1)g$, so
+  \[
+  \omega^2=\frac{\rho_2-\rho_1}{\rho_2+\rho_1}g|k|,
+  \]
+  the printed law for $k>0$.
+check_note: |
+  Rederived by hand from the linearised conditions in the stored solution; sympy confirms the amplitudes A_1, A_2 from the kinematic conditions and solves the pressure condition to the printed relation.

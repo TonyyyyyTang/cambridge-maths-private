@@ -1,0 +1,16 @@
+id: IB/2004/P1/q7B
+kind: justification_gap
+request: |
+  Write down Maxwell's equations and show that they imply the conservation of charge.
+problem: |
+  Quoted passage: "Taking the divergence of the last equation and using the first gives $\partial_t\rho+\nabla\cdot\mathbf J=0$, the local conservation law."
+  The method is right, but the calculation that is asked for is only described. The decisive line is missing: the divergence of the curl vanishes, so $0=\mu_0\nabla\cdot\mathbf J+\mu_0\epsilon_0\partial_t(\nabla\cdot\mathbf E)$, into which Gauss's law is substituted. The gap is small.
+suggested_fix: |
+  Take the divergence of the last equation. Since $\nabla\cdot(\nabla\times\mathbf B)=0$ and $\nabla\cdot\mathbf E=\rho/\epsilon_0$,
+  \[
+   0=\mu_0\nabla\cdot\mathbf J+\mu_0\epsilon_0\,\partial_t(\nabla\cdot\mathbf E)
+    =\mu_0\bigl(\nabla\cdot\mathbf J+\partial_t\rho\bigr),
+  \]
+  so $\partial_t\rho+\nabla\cdot\mathbf J=0$, the local conservation law.
+check_note: |
+  Derived by hand from the four equations in the solution: div curl B = 0, the time derivative commutes with the divergence, and mu_0 epsilon_0 times rho/epsilon_0 is mu_0 rho.

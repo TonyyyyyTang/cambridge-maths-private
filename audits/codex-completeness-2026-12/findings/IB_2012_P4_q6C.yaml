@@ -1,0 +1,27 @@
+id: IB/2012/P4/q6C
+kind: requested_step_missing
+request: |
+  Find the allowed energies by considering a stationary state wavefunction of the form
+  \chi(x,y,z)=X(x)Y(y)Z(z)\,.
+problem: |
+  "Inside the box, separation gives one Dirichlet sine factor per coordinate, since $\chi$ vanishes on each infinite wall. For a side of length $d$, the nonzero separated solutions of $-X''=k^2X$ with $X(0)=X(d)=0$ are $\sin(n\pi x/d)$ with positive integer $n$. Thus
+  \[
+   E_{ijk}=\frac{\pi^2\hbar^2}{2ma^2}(i^2+j^2+s k^2),\qquad s=a^2/c^2 .
+  \]"
+  The separation of variables is named but not carried out. The Schrödinger equation is not written, $XYZ$ is not substituted, there is no reason why each term is constant, and the relation between $E$ and the three separation constants is missing, so the energy formula does not follow from what is written.
+suggested_fix: |
+  Inside the box the time-independent Schrödinger equation is $-\frac{\hbar^2}{2m}\nabla^2\chi=E\chi$. Substituting $\chi=XYZ$ and dividing by $XYZ$ gives
+  \[
+  -\frac{\hbar^2}{2m}\left(\frac{X''}{X}+\frac{Y''}{Y}+\frac{Z''}{Z}\right)=E .
+  \]
+  The three terms depend on different variables and their sum is constant, so each is constant:
+  \[
+  X''=-\lambda_1X,\qquad Y''=-\lambda_2Y,\qquad Z''=-\lambda_3Z,\qquad E=\frac{\hbar^2}{2m}(\lambda_1+\lambda_2+\lambda_3).
+  \]
+  Since $\chi=0$ on the walls, $X(0)=X(a)=0$, $Y(0)=Y(a)=0$ and $Z(0)=Z(c)=0$. For $\lambda_1\le0$ the only solution with $X(0)=X(a)=0$ is $X=0$. For $\lambda_1>0$, $X(0)=0$ gives $X\propto\sin(\sqrt{\lambda_1}\,x)$, and $X(a)=0$ then requires $\sqrt{\lambda_1}\,a=i\pi$ with $i=1,2,\dots$. The same argument gives $\sqrt{\lambda_2}\,a=j\pi$ and $\sqrt{\lambda_3}\,c=k\pi$ with $j,k=1,2,\dots$. Thus
+  \[
+   E_{ijk}=\frac{\hbar^2\pi^2}{2m}\left(\frac{i^2}{a^2}+\frac{j^2}{a^2}+\frac{k^2}{c^2}\right)
+  =\frac{\pi^2\hbar^2}{2ma^2}(i^2+j^2+s k^2),\qquad s=a^2/c^2 .
+  \]
+check_note: |
+  Derived by hand; the final formula agrees with the stored one, so the ground state and the excited levels 5+s, 2+4s, 8+s (ordering rechecked for 1<s<2) are unaffected. Here i, j, k are positive integers as in the stored label E_ijk. Rendered with tex_subset.

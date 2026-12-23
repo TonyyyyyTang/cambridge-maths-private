@@ -1,0 +1,27 @@
+id: IB/quantum-mechanics/sheet-3/q02
+kind: requested_step_missing
+request: |
+  by calculating the commutator of $\hat H$ with each component of $\hat{\mathbf x}$ and $\hat{\mathbf p}$.
+problem: |
+  "Using $[\hat x_j,\hat p_k]=i\hbar\delta_{jk}$, the commuting position components and the commuting momentum components gives
+  \[
+  [\hat x_j,\hat H]=\frac{i\hbar}{m}\hat p_j,\qquad
+  [\hat p_j,\hat H]=-i\hbar\,(\partial_j U)(\hat{\mathbf x}).
+  \]
+  For the second identity apply $-i\hbar\partial_j$ to $U\psi$ and subtract $U(-i\hbar\partial_j\psi)$."
+  Both commutators are stated, not calculated. The product expansion of $[\hat x_j,\hat p_k\hat p_k]$ is missing, and for the momentum the reader is told what to compute but the product-rule line is not written. The passage should be replaced by the calculation.
+suggested_fix: |
+  Since $[\hat x_j,\hat p_k]=i\hbar\delta_{jk}$ and $\hat x_j$ commutes with $U(\hat{\mathbf x})$,
+  \[
+  [\hat x_j,\hat H]=\frac1{2m}\sum_k[\hat x_j,\hat p_k\hat p_k]
+  =\frac1{2m}\sum_k\big([\hat x_j,\hat p_k]\hat p_k+\hat p_k[\hat x_j,\hat p_k]\big)
+  =\frac{i\hbar}{m}\hat p_j.
+  \]
+  Since $\hat p_j$ commutes with $\hat{\mathbf p}^2$, only the potential contributes to $[\hat p_j,\hat H]$, and for any $\psi$
+  \[
+  [\hat p_j,U]\psi=-i\hbar\,\partial_j(U\psi)+i\hbar\,U\partial_j\psi=-i\hbar\,(\partial_jU)\psi,
+  \qquad\text{so}\qquad
+  [\hat p_j,\hat H]=-i\hbar\,(\partial_jU)(\hat{\mathbf x}).
+  \]
+check_note: |
+  Expanded by hand, and checked symbolically (sympy) by acting on a general f(x,y,z) with general U for all three components: both identities hold. The rest of the solution uses the same two results. Rendered with tex_subset.

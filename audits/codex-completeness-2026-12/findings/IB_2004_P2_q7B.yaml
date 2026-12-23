@@ -1,0 +1,18 @@
+id: IB/2004/P2/q7B
+kind: requested_step_missing
+request: |
+  Show that the boundary conditions satisfied by the magnetic field on either side of a sheet carrying a surface current of density s, with normal n to the sheet, are n x B_+ - n x B_- = mu_0 s.
+problem: |
+  Quoted passage: "Since this holds for all tangents, $\mathbf n\times(\mathbf B_+-\mathbf B_-)=\mu_0\mathbf s$."
+  The Ampere loop gives t.(B_+ - B_-) = mu_0 s.(n x t), which is not the printed form. The vector step that converts it into the printed cross-product result is not written, so the given answer is asserted at the last line. The result is correct; the gap is small.
+suggested_fix: |
+  Put $\mathbf u=\mathbf n\times\mathbf t$, so that $\mathbf t=\mathbf u\times\mathbf n$ and
+  \[
+  \mu_0\mathbf s\cdot\mathbf u=(\mathbf u\times\mathbf n)\cdot(\mathbf B_+-\mathbf B_-)=\mathbf u\cdot[\mathbf n\times(\mathbf B_+-\mathbf B_-)].
+  \]
+  As $\mathbf t$ varies, $\mathbf u$ runs over all tangent unit vectors. Both $\mathbf s$ and $\mathbf n\times(\mathbf B_+-\mathbf B_-)$ are tangential, so they are determined by these components, and
+  \[
+  \mathbf n\times\mathbf B_+-\mathbf n\times\mathbf B_-=\mu_0\mathbf s.
+  \]
+check_note: |
+  (n x t) x n = t - (n.t)n = t for tangent t, and (u x n).D = u.(n x D) by the cyclic scalar triple product. Both identities were confirmed in sympy with n = e_z, t = (cos a, sin a, 0) and general D.

@@ -1,0 +1,24 @@
+id: IB/2004/P1/q21H
+kind: requested_step_missing
+request: |
+  State and prove the Rao–Blackwell Theorem.
+problem: |
+  The first paragraph, from "For a square-integrable estimator $W$ of a target $g(\theta)$ and sufficient $T$, the conditional estimator $W^*=E_\theta[W\mid T]$ is a function of the data through $T$ alone" to "More generally conditional Jensen proves the weak risk inequality for convex loss in the estimate when expectations exist.", goes straight into the argument. The theorem is never stated: its conclusion (same expectation, mean squared error no larger for every $\theta$, equality only if $W=W^*$ almost surely) has to be collected from the proof.
+suggested_fix: |
+  \textbf{Theorem (Rao--Blackwell).} Let $T$ be a sufficient statistic for $\theta$ and let $W$ be an estimator of $g(\theta)$ with $E_\theta W^2<\infty$ for all $\theta$. Put $W^*=E_\theta[W\mid T]$. Then $W^*$ is an estimator which is a function of $T$ alone, $E_\theta W^*=E_\theta W$ (so $W^*$ is unbiased if $W$ is), and for all $\theta$
+  \[
+  E_\theta\big[(W^*-g(\theta))^2\big]\le E_\theta\big[(W-g(\theta))^2\big],
+  \]
+  with equality if and only if $W=W^*$ almost surely under $\theta$.
+
+  \textbf{Proof.} Since $T$ is sufficient, the conditional law of the sample given $T$ does not depend on $\theta$. Hence $W^*$ does not depend on the unknown parameter, and it is a function of $T$ alone. By the tower property $E_\theta W^*=E_\theta\big[E_\theta[W\mid T]\big]=E_\theta W$, so $W$ and $W^*$ have the same bias $b(\theta)$. By the conditional variance formula
+  \[
+  \operatorname{Var}_\theta W=\operatorname{Var}_\theta W^*+E_\theta[\operatorname{Var}(W\mid T)].
+  \]
+  Mean squared error is variance plus $b(\theta)^2$, so
+  \[
+  E_\theta\big[(W-g(\theta))^2\big]-E_\theta\big[(W^*-g(\theta))^2\big]=E_\theta[\operatorname{Var}(W\mid T)]\ge0 .
+  \]
+  Equality holds if and only if $\operatorname{Var}(W\mid T)=0$ almost surely, that is, $W=E_\theta[W\mid T]=W^*$ almost surely. More generally, conditional Jensen proves the weak risk inequality for any loss convex in the estimate when the expectations exist.
+check_note: |
+  Re-derived from the tower property and the conditional variance formula. The bias is unchanged, so the difference in mean squared error equals the difference in variance; the equality case follows because a nonnegative variable has zero mean only if it vanishes almost surely. The fix renders with tex_subset.

@@ -1,0 +1,15 @@
+id: IB/2007/P4/q9C
+kind: justification_gap
+request: |
+  Prove that communication is an equivalence relation on $S$
+problem: |
+  Quoted passage: "Communication is reflexive by the zero-step path, symmetric by definition, and transitive by concatenating positive-probability paths in each direction."
+  Reachability was defined by $(P^n)_{ij}>0$, but transitivity, the only part of this requested proof with content, is only described in a phrase. The inequality $(P^{m+n})_{ik}\ge(P^m)_{ij}(P^n)_{jk}>0$ is not written, and "paths" are not linked to the definition used. The idea is right and nothing is false; the gap is small.
+suggested_fix: |
+  Communication is reflexive, since $(P^0)_{ii}=1$, and symmetric by definition. For transitivity, suppose $i\to j$ and $j\to k$, say $(P^m)_{ij}>0$ and $(P^n)_{jk}>0$. By Chapman--Kolmogorov,
+  \[
+  (P^{m+n})_{ik}=\sum_{l\in S}(P^m)_{il}(P^n)_{lk}\ge(P^m)_{ij}(P^n)_{jk}>0,
+  \]
+  so $i\to k$. If $i,j$ communicate and $j,k$ communicate, this gives $i\to k$ and, applied to $k\to j\to i$, also $k\to i$. Hence $i,k$ communicate, and communication is an equivalence relation.
+check_note: |
+  Checked by hand: all terms of the Chapman-Kolmogorov sum are non-negative, so the sum is at least its l=j term; m,n>=0 is allowed by the definition in the solution. The remainder of the solution (G_i as a geometric series, and G_j >= cd G_i) was also checked and is correct.

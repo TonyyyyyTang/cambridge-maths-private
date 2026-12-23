@@ -1,0 +1,10 @@
+id: IB/2008/P3/q16A
+kind: justification_gap
+request: |
+  "For both cases, use your expressions for $\psi$ to calculate the probability currents in these two regions." and "Show that $T=0$ if $0<E<V_0$."
+problem: |
+  "For $0<E<V_0$ retain only the decaying wave $\psi=Ce^{-\kappa(x-a)}$, $\kappa=\sqrt{2m(V_0-E)}/\hbar$; its current is zero." The current is asserted, not calculated from $\psi$: the reason, that $\psi^*\psi'$ is real, is missing. The later claim "below threshold $T=0$", which the question asks to be shown, rests entirely on this assertion.
+suggested_fix: |
+  For $0<E<V_0$ retain only the decaying wave $\psi=Ce^{-\kappa(x-a)}$, $\kappa=\sqrt{2m(V_0-E)}/\hbar$. Then $\psi^*\psi'=-\kappa|C|^2e^{-2\kappa(x-a)}$ is real, so $j_R=(\hbar/m)\operatorname{Im}(\psi^*\psi')=0$.
+check_note: |
+  Differentiated by hand: $\psi'=-\kappa\psi$, so $\psi^*\psi'=-\kappa|\psi|^2$, which is real for complex $C$ because $\kappa$ is real. With $j_R=0$ the definition of $T$ in the solution gives $T=0$, and the existing current-conservation argument gives $R=1$.

@@ -1,0 +1,26 @@
+id: IB/2012/P4/q14A
+kind: justification_gap
+request: |
+  and hence that \phi(x,y)=\frac1\pi[\tan^{-1}((1-x)/y)+\tan^{-1}((1+x)/y)].
+problem: |
+  Quoted passage:
+  "Therefore convolution with the boundary indicator gives
+  \[
+   \phi(x,y)=\frac1\pi\int_{-1}^1\frac{y\,dt}{y^2+(t-x)^2}
+   =\frac1\pi\left[\arctan\frac{1-x}{y}+\arctan\frac{1+x}{y}\right].
+  \]"
+  The final formula is printed in the question, and the solution only writes it after an equals sign. The integration that proves it is missing: no antiderivative or substitution, no limits, and no use of the oddness of arctan to turn -\arctan((-1-x)/y) into +\arctan((1+x)/y).
+suggested_fix: |
+  Therefore convolution with the boundary indicator gives
+  \[
+   \phi(x,y)=\frac1\pi\int_{-1}^1\frac{y\,dt}{y^2+(t-x)^2}
+   =\frac y\pi\int_{-1}^1\frac{dt}{y^2+(x-t)^2}.
+  \]
+  For fixed $y>0$, $\frac{d}{dt}\arctan\frac{t-x}{y}=\frac{1/y}{1+(t-x)^2/y^2}=\frac{y}{y^2+(t-x)^2}$. Hence, since $\arctan$ is odd,
+  \[
+   \phi(x,y)=\frac1\pi\left[\arctan\frac{t-x}{y}\right]_{t=-1}^{t=1}
+   =\frac1\pi\left[\arctan\frac{1-x}{y}-\arctan\frac{-1-x}{y}\right]
+   =\frac1\pi\left[\arctan\frac{1-x}{y}+\arctan\frac{1+x}{y}\right].
+  \]
+check_note: |
+  Differentiated the antiderivative by hand and compared the integral with the closed form numerically at several (x,y) with y>0.

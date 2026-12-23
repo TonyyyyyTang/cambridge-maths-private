@@ -1,0 +1,23 @@
+id: IB/quantum-mechanics/sheet-2/q08
+kind: justification_gap
+request: |
+  show that $|B|^2+|C|^2=1$.
+problem: |
+  Quoted passage: "For a wave $a e^{ikx}+b e^{-ikx}$ with real $k>0$, substitution in the current cancels the cross terms and gives $J=(\hbar k/m)(|a|^2-|b|^2)$."
+  This is the one calculation on which the result rests, and it is only asserted. The expansion of $\psi^*\psi'-\psi\psi'^*$ showing that the $e^{\pm2ikx}$ terms cancel is not written.
+suggested_fix: |
+  For a wave $\psi=a e^{ikx}+b e^{-ikx}$ with real $k>0$,
+  \[
+  \psi^*\psi'=ik\left(a^*e^{-ikx}+b^*e^{ikx}\right)\left(ae^{ikx}-be^{-ikx}\right)
+  =ik\left(|a|^2-|b|^2+ab^*e^{2ikx}-a^*be^{-2ikx}\right).
+  \]
+  The complex conjugate is
+  \[
+  \psi\psi'^*=-ik\left(|a|^2-|b|^2+a^*be^{-2ikx}-ab^*e^{2ikx}\right).
+  \]
+  On subtracting, the cross terms cancel and $\psi^*\psi'-\psi\psi'^*=2ik(|a|^2-|b|^2)$. Hence
+  \[
+  J=\frac{\hbar}{2mi}\,2ik\left(|a|^2-|b|^2\right)=\frac{\hbar k}{m}\left(|a|^2-|b|^2\right).
+  \]
+check_note: |
+  Expanded by hand and checked symbolically with sympy for general complex $a,b$ and real $k,x$: the current equals $(\hbar k/m)(|a|^2-|b|^2)$. With $(a,b)=(1,B)$ and $(C,0)$ this gives the currents already used in the solution.

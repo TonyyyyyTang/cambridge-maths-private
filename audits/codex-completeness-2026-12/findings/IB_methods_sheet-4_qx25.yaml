@@ -1,0 +1,16 @@
+id: IB/methods/sheet-4/qx25
+kind: justification_gap
+request: |
+  Verify that the Euler-Lagrange equations, with this choice of $L$, yield the equation of motion \frac{d}{dt}(m_0\gamma\mathbf v)=q(\mathbf E+\mathbf v\times\mathbf B)
+problem: |
+  "Expansion of the cross products identifies the last term in parentheses with the $i$th component of $\mathbf v\times(\nabla\times\mathbf A)$."
+  The result is given and is to be verified. The expansion that produces the magnetic force is the decisive step, but it is announced and not carried out.
+suggested_fix: |
+  For the last term, since $\mathbf B=\nabla\times\mathbf A$,
+  \[
+  (\mathbf v\times\mathbf B)_i=\epsilon_{ijk}v_j\epsilon_{klm}\partial_lA_m
+  =(\delta_{il}\delta_{jm}-\delta_{im}\delta_{jl})v_j\partial_lA_m
+  =v_j(\partial_iA_j-\partial_jA_i).
+  \]
+check_note: |
+  The contraction epsilon_{ijk}epsilon_{klm}=delta_{il}delta_{jm}-delta_{im}delta_{jl} was used by hand, and the three components of v x curl A were compared with v_j(d_i A_j-d_j A_i) in sympy for general A(x,y,z). The following sentence of the solution then completes the proof unchanged. The fix renders with tex_subset.

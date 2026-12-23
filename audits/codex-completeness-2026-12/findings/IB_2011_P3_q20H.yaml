@@ -1,0 +1,18 @@
+id: IB/2011/P3/q20H
+kind: justification_gap
+request: |
+  (ii) Derive the distribution of $\widehat{\beta}$. Is $\widehat{\beta}$ an unbiased estimator of $\beta$?
+problem: |
+  "Since $AX=I$ and affine images of a normal vector are normal, \[ \widehat\beta\sim N_p(\beta,\sigma^2(X^TX)^{-1}). \]"
+  The reasons given cover normality and the mean only. The covariance matrix is stated without the computation $\sigma^2AA^T=\sigma^2(X^TX)^{-1}$, although the part asks for the distribution to be derived.
+suggested_fix: |
+  Since $Y\sim N_n(X\beta,\sigma^2I)$ and linear images of a normal vector are normal, $\widehat\beta=AY$ is normal. As $AX=(X^TX)^{-1}X^TX=I$, its mean is $AX\beta=\beta$, and its covariance matrix is
+  \[
+  A(\sigma^2I)A^T=\sigma^2(X^TX)^{-1}X^TX(X^TX)^{-1}=\sigma^2(X^TX)^{-1}.
+  \]
+  Hence
+  \[
+  \widehat\beta\sim N_p(\beta,\sigma^2(X^TX)^{-1}).
+  \]
+check_note: |
+  Checked by hand, using that $X^TX$ is symmetric so $A^T=X(X^TX)^{-1}$, and numerically for a random full-rank $X$. The following sentence on unbiasedness still applies.

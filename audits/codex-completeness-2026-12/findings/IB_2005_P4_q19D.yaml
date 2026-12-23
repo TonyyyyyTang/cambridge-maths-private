@@ -1,0 +1,32 @@
+id: IB/2005/P4/q19D
+kind: justification_gap
+request: |
+  (i) Determine the maximum-likelihood estimates $(\widehat\beta,\widehat\sigma^2)$ of $(\beta,\sigma^2)$.
+problem: |
+  Part (i) is only: "Least squares minimizes $\sum(Y_i-bx_i)^2$ at $\widehat\beta=x^TY/D$. Maximizing the normal likelihood in $\sigma^2$ gives $\widehat\sigma^2=\|Y-x\widehat\beta\|^2/n$ when the residual sum is positive, as holds almost surely."
+  The likelihood is never written, nothing says why its maximiser in $\beta$ is the least-squares value, and neither maximisation is carried out, so both estimates are quoted without working. The estimates are correct.
+  Also, the closing remark "With one nonzero design observation the residual degrees of freedom vanish." is wrong for $n\ge2$: if $x=(1,0,\ldots,0)$ the residual still has $n-1$ degrees of freedom. They vanish only when $n=1$. No requested result depends on this remark.
+  The suggested fix replaces the whole of solution.tex; only part (i) and the closing remark differ in content.
+suggested_fix: |
+  Set $D=x^Tx>0$ and assume $n\ge2$. The log-likelihood is
+  \[
+  \ell(\beta,\sigma^2)=-\frac n2\log(2\pi\sigma^2)-\frac{S(\beta)}{2\sigma^2},\qquad S(\beta)=\sum_{i=1}^n(Y_i-\beta x_i)^2.
+  \]
+  For every fixed $\sigma^2$ it is maximised over $\beta$ by minimising $S$. With $\widehat\beta=x^TY/D$, completing the square gives
+  \[
+  S(\beta)=Y^TY-2\beta x^TY+\beta^2D=S(\widehat\beta)+D(\beta-\widehat\beta)^2,
+  \]
+  so the unique maximiser is $\widehat\beta=x^TY/D=\sum x_iY_i/\sum x_i^2$, whatever $\sigma^2$ is. Next,
+  \[
+  \frac{\partial}{\partial\sigma^2}\ell(\widehat\beta,\sigma^2)=-\frac n{2\sigma^2}+\frac{S(\widehat\beta)}{2\sigma^4}
+  =\frac{n}{2\sigma^4}\left(\frac{S(\widehat\beta)}n-\sigma^2\right),
+  \]
+  which is positive for $\sigma^2<S(\widehat\beta)/n$ and negative for $\sigma^2>S(\widehat\beta)/n$. Hence the maximum is at $\widehat\sigma^2=S(\widehat\beta)/n=\|Y-x\widehat\beta\|^2/n$, which is positive almost surely.
+
+  Since $\widehat\beta=\beta+x^T\epsilon/D$, it is $N(\beta,\sigma^2/D)$. Choose an orthonormal basis with first vector $x/\sqrt D$. In this basis the Gaussian noise coordinates are independent $N(0,\sigma^2)$, the first alone determines $\widehat\beta$, and the other $n-1$ form the residual. Thus $n\widehat\sigma^2/\sigma^2$ is $\chi^2_{n-1}$ independently of $\widehat\beta$, giving their joint law. Under $H_0$,
+  \[
+   T=\frac{\sqrt D(\widehat\beta-\beta_0)}{\sqrt{n\widehat\sigma^2/(n-1)}}\sim t_{n-1}.
+  \]
+  Reject at size $\alpha$ when $|T|>t_{n-1,1-\alpha/2}$. If $D=0$ the slope is unidentifiable. If $n=1$ there are no residual degrees of freedom, so this test is unavailable.
+check_note: |
+  Rederived by hand: the cross term in S(beta) vanishes because x^T(Y - x beta-hat) = 0, and the sign of the sigma^2 derivative shows a global maximum. The residual projection I - xx^T/D has rank n-1 for every nonzero x, which confirms the corrected closing remark. Everything after part (i) is the stored text. The fix renders with tex_subset.render.

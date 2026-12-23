@@ -1,0 +1,17 @@
+id: IB/2012/P4/q5D
+kind: justification_gap
+request: |
+  Show that the general solution of the wave equation can be written in the form $y(x,t)=f(x-ct)+g(x+ct)$.
+problem: |
+  Quoted passage: "The wave operator becomes $-4\partial_\xi\partial_\eta$, so $y_{\xi\eta}=0$. On the whole line and time domain, integrating in the two variables gives $y=f(\xi)+g(\eta)$,"
+  The chain-rule calculation, which is the main step of this "show that", is asserted without $\partial_x$, $\partial_t$ or the expansion. The integration is also compressed: the intermediate statement that $y_\eta$ depends on $\eta$ only is missing. The result is correct.
+suggested_fix: |
+  By the chain rule $\partial_x=\partial_\xi+\partial_\eta$ and $\partial_t=c(\partial_\eta-\partial_\xi)$, so
+  \[
+   \frac1{c^2}y_{tt}-y_{xx}
+   =(\partial_\eta-\partial_\xi)^2y-(\partial_\xi+\partial_\eta)^2y
+   =-4y_{\xi\eta}.
+  \]
+  Thus the wave equation is $\partial_\xi(y_\eta)=0$. On the whole line and time domain, integrating in $\xi$ gives $y_\eta=G(\eta)$ for some function $G$. Integrating in $\eta$ then gives $y=f(\xi)+g(\eta)$, where $g'=G$ and $f(\xi)$ is the constant of integration at fixed $\xi$,
+check_note: |
+  Operator identity expanded by hand ((b-a)^2-(a+b)^2=-4ab) and checked in sympy on a generic polynomial in xi, eta. The passage ends with a comma so that it runs on into the unchanged words "and direct differentiation confirms ...".

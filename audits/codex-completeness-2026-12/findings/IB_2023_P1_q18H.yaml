@@ -1,0 +1,42 @@
+id: IB/2023/P1/q18H
+kind: justification_gap
+request: |
+  (b) Prove that $T=X_1+X_2$ is a sufficient statistic for $\mu$.
+  (c) Find the mean square error of $S$. You may use the fact that $\mathbb E[Z^4]=3$ for $Z\sim\mathcal N(0,1)$.
+problem: |
+  (b) "The factorisation theorem gives sufficiency of $T=x_1+x_2$."
+  This is the whole proof. The factorisation $f_\mu(x)=g_\mu(T(x))h(x)$ that the theorem needs is never written, although exhibiting it is the point of the question.
+  (c) "The two terms have zero covariance by the zero odd moments. Hence $\operatorname{MSE}(S)=4\mu^2+2$."
+  The step that uses the supplied fact, $\mathbb E[(Z^2-1)^2]=\mathbb E[Z^4]-2\mathbb E[Z^2]+1=2$, is missing, so the term 2 appears without calculation.
+  The results are correct. The fix is the complete solution; only (b) and (c) are changed.
+suggested_fix: |
+  \begin{enumerate}
+  \item[(a)] Independence gives the joint density on $\mathbb R^2$:
+  \[
+  f_\mu(x_1,x_2)=(2\pi)^{-1}\exp\big(-(x_1^2+x_2^2)/2+\mu(x_1+x_2)-\mu^2\big).
+  \]
+  \item[(b)] With $T(x)=x_1+x_2$ we have $f_\mu(x)=g_\mu(T(x))h(x)$, where
+  \[
+  g_\mu(t)=e^{\mu t-\mu^2},\qquad h(x)=(2\pi)^{-1}e^{-(x_1^2+x_2^2)/2},
+  \]
+  and $h$ does not depend on $\mu$. By the factorisation theorem $T$ is sufficient for $\mu$.
+
+  It is also minimal sufficient. All the densities are strictly positive, and for two data pairs $x,y$
+  \[
+  \frac{f_\mu(x)}{f_\mu(y)}=\frac{h(x)}{h(y)}\exp\big(\mu(T(x)-T(y))\big).
+  \]
+  This is independent of $\mu\in\mathbb R$ if and only if $T(x)=T(y)$, which is the likelihood-ratio criterion for minimal sufficiency.
+  \item[(c)] Since $\mathbb E[X_1^2]=1+\mu^2$, $S=X_1^2-1$ is unbiased for $\theta=\mu^2$. Writing $X_1=\mu+Z$ with $Z\sim\mathcal N(0,1)$ gives $S-\theta=2\mu Z+(Z^2-1)$. Hence
+  \[
+  \operatorname{MSE}(S)=4\mu^2\mathbb E[Z^2]+4\mu\,\mathbb E[Z^3-Z]+\mathbb E[(Z^2-1)^2].
+  \]
+  Here $\mathbb E[Z^2]=1$, the odd moments vanish, and $\mathbb E[(Z^2-1)^2]=\mathbb E[Z^4]-2\mathbb E[Z^2]+1=3-2+1=2$. Therefore $\operatorname{MSE}(S)=4\mu^2+2$.
+  \item[(d)] The difference $D=X_1-X_2$ is jointly Gaussian with $T$, has mean zero and variance two, and has covariance $1-1=0$ with $T$. It is independent of $T$. Since $X_1=(T+D)/2$, the conditional law given $T=t$ is $\mathcal N(t/2,1/2)$, with density $\pi^{-1/2}\exp(-(x-t/2)^2)$ for real $x$.
+  \item[(e)] Rao–Blackwellisation gives $S^*=\mathbb E[S\mid T]=T^2/4-1/2$. This remains unbiased by iterated expectation. Since $T/2\sim\mathcal N(\mu,1/2)$, the same centered-square calculation gives
+  \[
+  \operatorname{MSE}(S^*)=4\mu^2(1/2)+2(1/2)^2=2\mu^2+1/2.
+  \]
+  The decrease $2\mu^2+3/2$ is strictly positive for every real $\mu$, including zero.
+  \end{enumerate}
+check_note: |
+  g_mu(T)h multiplies out to the density in (a). Expanding (2 mu Z + Z^2 - 1)^2 gives 4 mu^2 Z^2 + 4 mu (Z^3 - Z) + (Z^2-1)^2, with expectation 4 mu^2 + 0 + 2. Parts (a), (d), (e) are copied unchanged; the values in (e) were re-derived with T/2 = mu + Z/sqrt 2. Rendered with tex_subset.

@@ -1,0 +1,17 @@
+id: IB/2019/P3/q19C
+kind: justification_gap
+request: |
+  (a) "Show that \langle f,g\rangle=\int_a^b f(x)g(x)w(x)\,dx defines an inner product on C[a,b]."
+problem: |
+  "The integral is finite by boundedness, symmetric and bilinear."
+  Symmetry and bilinearity are two of the axioms to be shown, but they are only asserted; no reason
+  (fg=gf, linearity of the integral) is written. Positivity is argued properly and is kept.
+suggested_fix: |
+  The integral is finite by boundedness. It is symmetric, since $f(x)g(x)=g(x)f(x)$ for every $x$. For real $\lambda,\mu$, linearity of the integral gives
+  \[
+  \langle\lambda f+\mu h,g\rangle=\int_a^b(\lambda f+\mu h)gw\,dx=\lambda\int_a^b fgw\,dx+\mu\int_a^b hgw\,dx=\lambda\langle f,g\rangle+\mu\langle h,g\rangle,
+  \]
+  and linearity in the second argument follows by symmetry.
+check_note: |
+  Checked by hand: with the existing finiteness and positivity sentences, all the axioms of a real inner
+  product are now verified. The passage replaces only the quoted sentence and renders with tex_subset.

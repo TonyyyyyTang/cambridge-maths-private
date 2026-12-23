@@ -1,0 +1,34 @@
+id: IB/2010/P1/q17B
+kind: justification_gap
+request: |
+  Using Bernoulli's theorem, show that $\xi(t)$ obeys the equation
+  \[
+  \rho(\ell_1+\ell_2)\ddot{\xi}+\frac{p_1\xi}{h-\ell_1-\xi}+\frac{p_2\xi}{h-\ell_2+\xi}+2\rho g\xi=0.
+  \]
+problem: |
+  Quoted passage:
+  "Subtract the equilibrium balance $p_1-p_2+\rho g(\ell_1-\ell_2)=0$ from Bernoulli's difference to obtain
+  \[
+  \rho(\ell_1+\ell_2)\ddot\xi+\frac{p_1\xi}{h-\ell_1-\xi}+\frac{p_2\xi}{h-\ell_2+\xi}+2\rho g\xi=0.
+  \]"
+  The equation is printed in the question, so the steps to it carry the marks. "Bernoulli's difference" is never written down, the surface heights l_1+xi and l_2-xi (the source of the 2 rho g xi term) are not stated, and the reduction of P_1-p_1 and P_2-p_2 to the two pressure terms is missing.
+suggested_fix: |
+  The surfaces are at heights $\ell_1+\xi$ and $\ell_2-\xi$. Equating $\phi_t+|\mathbf u|^2/2+p/\rho+gz$ at the two surfaces and multiplying by $\rho$ gives
+  \[
+  \rho(\ell_1+\ell_2)\ddot\xi+P_1-P_2+\rho g(\ell_1-\ell_2+2\xi)=0.
+  \]
+  In equilibrium $p_1-p_2+\rho g(\ell_1-\ell_2)=0$. Subtracting,
+  \[
+  \rho(\ell_1+\ell_2)\ddot\xi+(P_1-p_1)-(P_2-p_2)+2\rho g\xi=0.
+  \]
+  Here
+  \[
+  P_1-p_1=p_1\left(\frac{h-\ell_1}{h-\ell_1-\xi}-1\right)=\frac{p_1\xi}{h-\ell_1-\xi},\qquad
+  P_2-p_2=p_2\left(\frac{h-\ell_2}{h-\ell_2+\xi}-1\right)=-\frac{p_2\xi}{h-\ell_2+\xi},
+  \]
+  and therefore
+  \[
+  \rho(\ell_1+\ell_2)\ddot\xi+\frac{p_1\xi}{h-\ell_1-\xi}+\frac{p_2\xi}{h-\ell_2+\xi}+2\rho g\xi=0.
+  \]
+check_note: |
+  Checked symbolically with sympy: the Bernoulli difference minus the equilibrium balance, with the stored P_1 and P_2, equals the left-hand side of the printed equation identically. The sign of the phi_t term agrees with phi = xi' s, s measured from surface 2 to surface 1.

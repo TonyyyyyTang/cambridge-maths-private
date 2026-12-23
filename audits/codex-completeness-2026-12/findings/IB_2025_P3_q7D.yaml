@@ -1,0 +1,26 @@
+id: IB/2025/P3/q7D
+kind: justification_gap
+request: |
+  Write down the equations governing steady, parallel flow of the viscous fluid, and solve them to determine its pressure and velocity fields.
+problem: |
+  Quoted passage: "With the pressure condition this gives \[ p(x,z)=p_*+\rho_a gz,\qquad w(x)=\frac{(\rho-\rho_a)g}{2\mu}(2hx-x^2),\quad 0\le x\le h . \]"
+  The solution goes straight from the momentum equations to the final velocity. The reduced equation mu w'' = -(rho-rho_a)g, its integration, and the use of w'(h)=0 and w(0)=0 to fix the two constants are not written, and the answer is not verified. The question asks for the equations to be solved.
+suggested_fix: |
+  Since $p_x=0$, $p$ depends only on $z$, and the condition $p(h,z)=p_a(z)$ gives
+  \[
+   p(x,z)=p_*+\rho_a gz,\qquad 0\le x\le h .
+  \]
+  Hence $p_z=\rho_a g$ and the axial equation becomes
+  \[
+   \mu w''=-(\rho-\rho_a)g .
+  \]
+  Integrating once and using $w'(h)=0$,
+  \[
+   w'(x)=\frac{(\rho-\rho_a)g}{\mu}(h-x),
+  \]
+  and integrating again with $w(0)=0$,
+  \[
+   w(x)=\frac{(\rho-\rho_a)g}{2\mu}(2hx-x^2),\quad 0\le x\le h .
+  \]
+check_note: |
+  Checked with sympy that w satisfies mu w'' = -(rho-rho_a)g, w(0)=0 and w'(h)=0. The final fields are unchanged. The fix renders with tex_subset.

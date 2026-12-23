@@ -1,0 +1,24 @@
+id: IB/markov-chains/sheet-1/qx04
+kind: justification_gap
+request: |
+  Show that if $(X_n)_{n\ge0}$ is a discrete-time Markov chain with transition matrix $P$ and $Y_n=X_{kn}$, then $(Y_n)_{n\ge0}$ is a Markov chain with transition matrix $P^k$.
+problem: |
+  Quoted passage:
+  "Given a history up to time $kn$ ending in $i$, the Markov property, applied to the next $k$ steps and summed over all intermediate states, gives
+  \[
+  P(X_{kn+k}=j\mid X_0,\ldots,X_{kn})=(P^k)_{ij}
+  \]
+  on $\{X_{kn}=i\}$."
+  The appearance of $P^k$ is the main content of the question, but the calculation is only described. The probability of a path, $p_{ii_1}p_{i_1i_2}\cdots p_{i_{k-1}j}$, the sum over $i_1,\ldots,i_{k-1}$, and its identification with the $(i,j)$ entry of $P^k$ are not written. The result and the rest of the argument are correct.
+suggested_fix: |
+  Fix a history $H=\{X_0=x_0,\ldots,X_{kn}=x_{kn}\}$ of positive probability with $x_{kn}=i$. For states $i_1,\ldots,i_{k-1},j$, multiplying conditional probabilities and using the Markov property of $X$ at each step gives
+  \[
+  P(X_{kn+1}=i_1,\ldots,X_{kn+k-1}=i_{k-1},X_{kn+k}=j\mid H)=p_{ii_1}p_{i_1i_2}\cdots p_{i_{k-1}j}.
+  \]
+  (If the path has probability zero after some step, then the factor at the first such step is zero, so both sides vanish.) These events are disjoint for different $(i_1,\ldots,i_{k-1})$, so summing over the intermediate states gives
+  \[
+  P(X_{kn+k}=j\mid H)=\sum_{i_1,\ldots,i_{k-1}}p_{ii_1}p_{i_1i_2}\cdots p_{i_{k-1}j}=(P^k)_{ij},
+  \]
+  by the definition of matrix multiplication. Thus $P(X_{kn+k}=j\mid X_0,\ldots,X_{kn})=(P^k)_{ij}$ on $\{X_{kn}=i\}$.
+check_note: |
+  Derived by hand: the chain rule for conditional probabilities gives the product, zero-probability prefixes were treated separately, and countable additivity gives the sum, which is the (i,j) entry of P^k (for k=1 there are no intermediate states and it is p_ij). The last line is the original displayed equality, so the following text on conditioning on Y_0,...,Y_n still applies. The file loads with yaml.safe_load and the fix renders with tex_subset.render.

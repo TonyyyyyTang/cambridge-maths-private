@@ -1,0 +1,15 @@
+id: IB/2010/P3/q20E
+kind: justification_gap
+request: |
+  Show that $\theta/\hat\theta$ has the $\Gamma(n,n)$ distribution.
+problem: |
+  "Therefore $\theta/\hat\theta=\theta S/n\sim\Gamma(n,n)$."
+  The passage from $S\sim\Gamma(n,\theta)$ to $\theta S/n\sim\Gamma(n,n)$ is the whole content of this "show that", but the effect of the scaling on the gamma distribution is neither stated nor computed.
+suggested_fix: |
+  If $W\sim\Gamma(k,\lambda)$ and $c>0$, then $cW$ has density
+  \[
+  \frac1c f(x/c;k,\lambda)=\frac{(\lambda/c)^kx^{k-1}e^{-(\lambda/c)x}}{\Gamma(k)}\qquad(x>0),
+  \]
+  so $cW\sim\Gamma(k,\lambda/c)$. Taking $W=S\sim\Gamma(n,\theta)$ and $c=\theta/n$ gives $\theta/\hat\theta=\theta S/n\sim\Gamma(n,n)$.
+check_note: |
+  Change of variables checked by hand: $(1/c)\lambda^k(x/c)^{k-1}=(\lambda/c)^kx^{k-1}$, and $\lambda/c=\theta/(\theta/n)=n$. Cross-check by Laplace transform: $(\theta/(\theta+t\theta/n))^n=(n/(n+t))^n$. The same scaling fact with $c=1/\hat\theta_B$ gives the later claim $\theta/\hat\theta_B\sim\Gamma(n+k,n+k)$.

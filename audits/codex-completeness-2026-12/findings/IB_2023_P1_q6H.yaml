@@ -1,0 +1,11 @@
+id: IB/2023/P1/q6H
+kind: requested_step_missing
+request: |
+  Define the generalized likelihood ratio test statistic and state Wilks' Theorem.
+problem: |
+  Quoted passage: "Wilks' theorem says that under a regular true null parameter $G$ converges in law to $\chi^2_d$, where $d$ is the difference of the dimensions of the full and null models. This requires the usual identifiable smooth model, nonsingular information, an interior parameter and a smooth null submodel."
+  The theorem is a limit statement, but the limit is never named: neither the sample X_1,...,X_n of independent identically distributed observations nor n tending to infinity appears.
+suggested_fix: |
+  Wilks' theorem: let $X_1,\ldots,X_n$ be independent and identically distributed with a density or mass function $f(\cdot\mid\theta)$, $\theta\in\Theta$, and let $\Theta_0\subset\Theta$ with $\dim\Theta-\dim\Theta_0=d$. If $H_0:\theta\in\Theta_0$ is true, then under regularity conditions $G=-2\log\Lambda$ converges in distribution to $\chi^2_d$ as $n\to\infty$. The usual conditions are an identifiable smooth model with nonsingular information, a true parameter in the interior of $\Theta$, and a smooth null submodel $\Theta_0$.
+check_note: |
+  Compared with the standard statement of Wilks' theorem; the sign convention G = -2 log Lambda with Lambda = sup over Theta_0 divided by sup over Theta matches the definition kept in the answer, and d = 2 - 1 = 1 in part (b) is consistent.

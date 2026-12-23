@@ -1,0 +1,22 @@
+id: IB/2016/P1/q14A
+kind: justification_gap
+request: |
+  Calculate the complete set of eigenfunctions and associated eigenvalues for this problem. [Hint: You may find it useful to make the substitution $x=e^s$.]
+problem: |
+  Quoted passage: "Direct differentiation reduces the equation to $v''+\lambda v=0$, $v(0)=v(1)=0$."
+  This is the decisive calculation of (b)(ii), but only its outcome is stated: neither $y'$ nor $y''$ in terms of $v$, nor the substituted equation, is written. The result is correct.
+suggested_fix: |
+  Writing primes on $v$ for $d/ds$ and using $ds/dx=1/x$,
+  \[
+   y'=\frac{v'-v}{x^2},\qquad
+   y''=\frac{v''-v'}{x^3}-\frac{2(v'-v)}{x^3}=\frac{v''-3v'+2v}{x^3}.
+  \]
+  Hence
+  \[
+   xy''+3y'+\frac{1+\lambda}{x}y
+   =\frac{(v''-3v'+2v)+3(v'-v)+(1+\lambda)v}{x^2}
+   =\frac{v''+\lambda v}{x^2},
+  \]
+  so the problem becomes $v''+\lambda v=0$ with $v(0)=v(1)=0$.
+check_note: |
+  Derived by hand with the chain rule and checked in sympy: with y = v(log x)/x for an arbitrary function v, x^2 times the left-hand side minus (v''+lambda v) simplifies to zero. The end points x=1, e correspond to s=0, 1.

@@ -1,0 +1,20 @@
+id: IB/2022/P3/q18H
+kind: justification_gap
+request: |
+  (b) Find the distribution of $\hat\beta$.
+problem: |
+  Quoted passage: "The linear transformation of the Gaussian vector has mean $\beta$ and covariance $\sigma^2 M^{-1}$. Thus $\hat\beta\sim N(\beta,\sigma^2M^{-1})$."
+  The answer is correct, but the mean and covariance are only asserted. They are the whole content of part (b): the mean needs $M^{-1}X^TWX=I$, and the covariance needs the cancellation $W\Sigma_0W=W$ in $M^{-1}X^TW(\sigma^2\Sigma_0)WXM^{-1}$. Neither line is written.
+suggested_fix: |
+  (b) Since $Y\sim N(X\beta,\sigma^2\Sigma_0)$ and $\hat\beta=M^{-1}X^TWY$ is a linear function of $Y$, $\hat\beta$ is Gaussian. Its mean is
+  \[
+   \mathbb E\hat\beta=M^{-1}X^TWX\beta=M^{-1}M\beta=\beta.
+  \]
+  As $W$ and $M$ are symmetric and $W\Sigma_0W=W$, its covariance is
+  \[
+   \operatorname{Cov}(\hat\beta)=M^{-1}X^TW(\sigma^2\Sigma_0)WXM^{-1}
+   =\sigma^2M^{-1}X^TWXM^{-1}=\sigma^2M^{-1}.
+  \]
+  Thus $\hat\beta\sim N(\beta,\sigma^2M^{-1})$, where $M=X^T\Sigma_0^{-1}X$.
+check_note: |
+  Rederived by hand from $W=\Sigma_0^{-1}$ and $M=X^TWX$ as defined in part (a); the result agrees with the stored answer. The replacement covers the whole of paragraph (b), and a numerical check with a random X and Sigma_0 confirmed both matrix identities.

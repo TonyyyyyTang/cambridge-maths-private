@@ -1,0 +1,15 @@
+id: IB/2008/P1/q13C
+kind: justification_gap
+request: |
+  (b) \[\int_0^\infty\frac{x^{1/2}\log x}{1+x^2}\,dx=\frac{\pi^2}{2\sqrt2}.\]
+problem: |
+  "Thus (b) is $F'(1/2)=\pi^2/(2\sqrt2)$."
+  The value is printed in the question, so the working has to be shown. The derivative of F(s)=pi/(2cos(pi s/2)) and its evaluation at s=1/2 are never written; the sentence only restates the required result.
+suggested_fix: |
+  Thus we may differentiate under the integral sign at $s=1/2$, and since $\frac{d}{ds}x^s=x^s\log x$,
+  \[\int_0^\infty\frac{x^{1/2}\log x}{1+x^2}\,dx=F'(1/2).\]
+  From $F(s)=\pi/(2\cos(\pi s/2))$,
+  \[F'(s)=\frac{\pi^2}{4}\,\frac{\sin(\pi s/2)}{\cos^2(\pi s/2)},\qquad F'(1/2)=\frac{\pi^2}{4}\cdot\frac{1/\sqrt2}{1/2}=\frac{\pi^2}{2\sqrt2},\]
+  which proves (b).
+check_note: |
+  Differentiated by hand: d/ds of (pi/2)sec(pi s/2) is (pi^2/4)sin(pi s/2)/cos^2(pi s/2); at s=1/2 sin=cos=1/sqrt2, giving (pi^2/4)sqrt2=pi^2/(2 sqrt2). Confirmed numerically by quadrature of the integral (after x=e^t). The contour argument, F(s) and the dominating functions (|s-1/2|<=1/4) were rechecked and are correct.

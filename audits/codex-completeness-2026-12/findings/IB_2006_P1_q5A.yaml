@@ -1,0 +1,18 @@
+id: IB/2006/P1/q5A
+kind: justification_gap
+request: |
+  Use the Euler equation for the motion of an inviscid fluid to derive the vorticity equation in the form
+  \[D\boldsymbol\omega/Dt=\boldsymbol\omega\cdot\nabla\mathbf u.\]
+problem: |
+  "Taking curl and expanding gives $\partial_t\boldsymbol\omega=(\boldsymbol\omega\cdot\nabla)\mathbf u-(\mathbf u\cdot\nabla)\boldsymbol\omega$ since both divergences vanish. The left side of the material form is change of vorticity along a particle; the right describes stretching and tilting by the velocity gradient."
+  The derivation is the point of this part, but the expansion of $\nabla\times(\mathbf u\times\boldsymbol\omega)$ is not written, nor that the gradient terms have zero curl. The requested equation $D\boldsymbol\omega/Dt=(\boldsymbol\omega\cdot\nabla)\mathbf u$ is never written down, only referred to as "the material form".
+suggested_fix: |
+  Take the curl. The curl of a gradient is zero, so
+  \[\partial_t\boldsymbol\omega=\nabla\times(\mathbf u\times\boldsymbol\omega)
+  =(\boldsymbol\omega\cdot\nabla)\mathbf u-(\mathbf u\cdot\nabla)\boldsymbol\omega
+  +\mathbf u(\nabla\cdot\boldsymbol\omega)-\boldsymbol\omega(\nabla\cdot\mathbf u).\]
+  Here $\nabla\cdot\mathbf u=0$ by incompressibility and $\nabla\cdot\boldsymbol\omega=\nabla\cdot(\nabla\times\mathbf u)=0$, so the last two terms vanish. Moving $(\mathbf u\cdot\nabla)\boldsymbol\omega$ to the left gives
+  \[\frac{D\boldsymbol\omega}{Dt}=\partial_t\boldsymbol\omega+(\mathbf u\cdot\nabla)\boldsymbol\omega=(\boldsymbol\omega\cdot\nabla)\mathbf u.\]
+  The left side is the rate of change of vorticity following a fluid particle; the right side describes the stretching and tilting of vortex lines by the velocity gradient.
+check_note: |
+  Checked the identity for $\nabla\times(\mathbf u\times\boldsymbol\omega)$, with all four signs, in sympy for general smooth vector fields. The rest of the stored answer follows on unchanged: "Along a trajectory it is a homogeneous linear ODE" now refers to the displayed equation.

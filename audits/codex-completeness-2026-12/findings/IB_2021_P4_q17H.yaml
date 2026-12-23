@@ -1,0 +1,34 @@
+id: IB/2021/P4/q17H
+kind: justification_gap
+request: |
+  (d) Show that $\tilde\theta=w\hat\theta+(1-w)\theta_0,\qquad(*)$ where $w$ and $\theta_0$ depend on $n$, $\alpha$ and $\beta$.
+  (e) Determine the mean squared error $g_{w,\theta_0}(\theta)$ of $\tilde\theta$ as defined by $(*)$.
+problem: |
+  (d) "Its mean minimizes the weighted quadratic, giving
+  \[
+   \tilde\theta=\frac{X+\alpha}{n+\alpha+\beta},\qquad
+   w=\frac n{n+\alpha+\beta},\quad \theta_0=\frac\alpha{\alpha+\beta}.
+  \]"
+  The identity $(*)$ that is to be shown is neither written nor checked; $w$ and $\theta_0$ are only listed next to $\tilde\theta$.
+  (e) "Thus its mean squared error is the sum of that variance and the square of that bias."
+  No formula for $g_{w,\theta_0}(\theta)$ is written, although it is the answer requested.
+  The fix replaces the text from "Its mean minimizes the weighted quadratic" in (d) to the end of (e).
+suggested_fix: |
+  Its mean minimises the weighted quadratic, giving
+  \[
+  \tilde\theta=\frac{X+\alpha}{n+\alpha+\beta}
+  =\frac n{n+\alpha+\beta}\cdot\frac Xn+\frac{\alpha+\beta}{n+\alpha+\beta}\cdot\frac\alpha{\alpha+\beta}
+  =w\hat\theta+(1-w)\theta_0,
+  \]
+  where
+  \[
+  w=\frac n{n+\alpha+\beta},\qquad 1-w=\frac{\alpha+\beta}{n+\alpha+\beta},\qquad \theta_0=\frac\alpha{\alpha+\beta}.
+  \]
+  This is $(*)$. The normalisation is finite and positive also for $X=0,n$.
+
+  (e) Since $\mathbb E\hat\theta=\theta$ and $\operatorname{Var}\hat\theta=\theta(1-\theta)/n$, the estimator $w\hat\theta+(1-w)\theta_0$ has variance $w^2\theta(1-\theta)/n$ and bias $w\theta+(1-w)\theta_0-\theta=(1-w)(\theta_0-\theta)$. The mean squared error is the variance plus the squared bias, so
+  \[
+  g_{w,\theta_0}(\theta)=\frac{w^2\theta(1-\theta)}n+(1-w)^2(\theta_0-\theta)^2 .
+  \]
+check_note: |
+  The two terms in (d) add to (X + alpha)/(n + alpha + beta). Putting theta_0 = 1/2 and theta(1-theta) = 1/4 - z in the formula for g gives the expression already used in (f), so (f) is unchanged and correct. Rendered with tex_subset.

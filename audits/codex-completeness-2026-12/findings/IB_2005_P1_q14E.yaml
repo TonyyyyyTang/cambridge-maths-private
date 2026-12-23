@@ -1,0 +1,17 @@
+id: IB/2005/P1/q14E
+kind: justification_gap
+request: |
+  Find the Fourier Series of the function f(\theta)=1 for 0\le\theta<\pi, -1 for \pi\le\theta<2\pi.
+problem: |
+  Quoted step: "Its mean and cosine coefficients vanish. The sine coefficients are $b_n=2(1-(-1)^n)/(\pi n)$, so the Fourier series is $\sum_{n\ \mathrm{odd}}4\sin(n\theta)/(\pi n)$."
+  The coefficients are correct but only asserted. No reason (oddness) is given for the vanishing of the mean and cosine coefficients, and the integral that gives b_n is not written, although finding the series is the first request.
+suggested_fix: |
+  Off the jumps the extended $f$ is odd, so its mean and cosine coefficients vanish. The sine coefficients are
+  \[
+   b_n=\frac1\pi\int_0^{2\pi}f\sin(n\theta)\,d\theta
+   =\frac2\pi\int_0^\pi\sin(n\theta)\,d\theta
+   =\frac{2(1-(-1)^n)}{\pi n},
+  \]
+  which is $4/(\pi n)$ for odd $n$ and zero for even $n$. So the Fourier series is $\sum_{n\ \mathrm{odd}}4\sin(n\theta)/(\pi n)$.
+check_note: |
+  Derived by hand and checked with sympy for n=1..6: the integral of f sin(n theta) over [0,2 pi] divided by pi equals 2(1-(-1)^n)/(pi n), and the mean and cosine integrals are zero. The rest of the solution was rederived and is unchanged. The fix renders with tex_subset.

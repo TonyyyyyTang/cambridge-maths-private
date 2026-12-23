@@ -1,0 +1,19 @@
+id: IB/2007/P4/q5B
+kind: justification_gap
+request: |
+  Show that the general solution of the wave equation ... is \[ y=f(x+ct)+g(x-ct), \] where $f$ and $g$ are twice differentiable functions.
+problem: |
+  "The chain rule converts the wave equation to $-4c^2y_{uv}=0$. Hence $y_u$ depends only on $u$, and integrating yields $y=f(u)+g(v)$. Conversely each such twice differentiable expression satisfies the equation."
+  The change of variables is the decisive step of this "show that", but only its result is asserted: no first or second derivatives in terms of u and v are written. The converse is likewise only asserted. Both statements are correct.
+suggested_fix: |
+  By the chain rule
+  \[
+  y_x=y_u+y_v,\qquad y_t=c(y_u-y_v),
+  \]
+  and applying these rules again,
+  \[
+  y_{xx}=y_{uu}+2y_{uv}+y_{vv},\qquad y_{tt}=c^2(y_{uu}-2y_{uv}+y_{vv}).
+  \]
+  Hence $y_{tt}-c^2y_{xx}=-4c^2y_{uv}$, and the wave equation is equivalent to $y_{uv}=0$. Thus $y_u$ depends only on $u$, say $y_u=F(u)$, and integrating with respect to $u$ gives $y=f(u)+g(v)$, where $f'=F$ and $g$ is the function of integration. Conversely, if $y=f(x+ct)+g(x-ct)$ with $f,g$ twice differentiable, then $y_{tt}=c^2(f''+g'')=c^2y_{xx}$.
+check_note: |
+  Derived by hand; checked with sympy on a general quartic polynomial in u and v that the stated formulae for y_xx and y_tt hold and that y_tt - c^2 y_xx = -4c^2 y_uv, and that f(x+ct)+g(x-ct) satisfies the equation for arbitrary f and g.

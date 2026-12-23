@@ -1,0 +1,27 @@
+id: IB/2014/P2/q7B
+kind: justification_gap
+request: |
+  Show that $\psi$ is given by \[ \psi=\epsilon xy-\frac{\gamma}{2}(x^2+y^2). \] Hence show that the streamlines are defined by \[ (\epsilon-\gamma)(x+y)^2-(\epsilon+\gamma)(x-y)^2=C \]
+problem: |
+  Quoted passage: "Integrating $u=\epsilon x-\gamma y$ with respect to $y$ and matching $v=\gamma x-\epsilon y$ gives \[ \psi=\epsilon xy-\tfrac{\gamma}{2}(x^2+y^2) \] up to a constant. Since $\mathbf u\cdot\nabla\psi=0$, streamlines lie on its levels. Expanding squares gives $4\psi=(\epsilon-\gamma)(x+y)^2-(\epsilon+\gamma)(x-y)^2$."
+  The formula is printed in the question, so the working is what is being asked for. The integrated form with its function of x, and the equation f'(x) = -gamma x that fixes it, are not written, and the result is not checked by differentiation. The expansion behind the second printed formula is also only named.
+suggested_fix: |
+  Integrating $\psi_y=u=\epsilon x-\gamma y$ with respect to $y$ gives
+  \[
+  \psi=\epsilon xy-\tfrac{\gamma}{2}y^2+f(x).
+  \]
+  Then $-\psi_x=-\epsilon y-f'(x)$ must equal $v=\gamma x-\epsilon y$, so $f'(x)=-\gamma x$ and $f(x)=-\tfrac{\gamma}{2}x^2$ up to a constant. Hence, choosing the constant to be zero,
+  \[
+  \psi=\epsilon xy-\tfrac{\gamma}{2}(x^2+y^2).
+  \]
+  Since $\mathbf u\cdot\nabla\psi=\psi_y\psi_x-\psi_x\psi_y=0$, $\psi$ is constant along each streamline. Using $(x+y)^2-(x-y)^2=4xy$ and $(x+y)^2+(x-y)^2=2(x^2+y^2)$,
+  \[
+  \begin{aligned}
+  (\epsilon-\gamma)(x+y)^2-(\epsilon+\gamma)(x-y)^2
+  &=\epsilon\cdot4xy-\gamma\cdot2(x^2+y^2)\\
+  &=4\psi,
+  \end{aligned}
+  \]
+  so the streamlines are given by $(\epsilon-\gamma)(x+y)^2-(\epsilon+\gamma)(x-y)^2=C$ with $C$ constant.
+check_note: |
+  Checked with sympy that psi_y = u, -psi_x = v and that the quadratic form equals 4 psi. The fix renders with tex_subset.

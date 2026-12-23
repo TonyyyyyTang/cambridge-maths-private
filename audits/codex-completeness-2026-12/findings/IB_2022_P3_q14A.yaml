@@ -1,0 +1,15 @@
+id: IB/2022/P3/q14A
+kind: justification_gap
+request: |
+  (b)(iii) Hence find the solution in the form u(x_0,y_0,z_0)=\int\int p(x,y)f(x-x_0,y-y_0,z_0) dx dy, where f is to be determined.
+problem: |
+  Quoted step: "On $z=0$ one has $\partial_nG=0$ and $\partial_nu=-p$. The distant boundary term vanishes, giving $u(\mathbf r_0)=\int pG\,dx\,dy$ with kernel"
+  Part (a) proves the identity only for G_fs. The solution uses it with G in place of G_fs without writing the identity for G or saying why it holds: the image term is harmonic in z>0, so Green's second identity makes its contribution zero. The answer for f is correct.
+suggested_fix: |
+  (iii) The image term $H=G_{fs}(\mathbf r;\mathbf r_0^*)$ is harmonic in $z>0$, since its pole $\mathbf r_0^*$ lies in $z<0$. Green's second identity for the two harmonic functions $u,H$ therefore gives $\int_S(u\,\partial_nH-H\,\partial_nu)\,dS=0$. Adding this to the identity in (a), with $S$ the boundary of a large half-ball, gives
+  \[
+   u(\mathbf r_0)=\int_S\left(u\frac{\partial G}{\partial n}-G\frac{\partial u}{\partial n}\right)\,dS.
+  \]
+  The integral over the hemisphere tends to zero by the assumed decay. On $z=0$ the outward normal is $-\mathbf e_z$, so $\partial_nG=0$ and $\partial_nu=-p$. Hence $u(\mathbf r_0)=\int pG|_{z=0}\,dx\,dy$. On $z=0$ the two terms of $G$ are equal, so the kernel is
+check_note: |
+  Derived by hand: div(u grad H - H grad u)=0 in z>0, so adding the H integral to (a) replaces G_fs by G. On z=0, |r-r_0|=|r-r_0^*|, so G=-2/(4 pi sqrt(X^2+Y^2+z_0^2)), the stored f. The passage replaces the text from "(iii)" up to "with kernel"; the displayed f and the sentence after it stay. Rendered with tex_subset.

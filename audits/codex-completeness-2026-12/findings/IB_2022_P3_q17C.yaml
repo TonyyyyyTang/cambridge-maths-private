@@ -1,0 +1,49 @@
+id: IB/2022/P3/q17C
+kind: justification_gap
+request: |
+  (a) Prove that this method is of order p if and only if [the identity holds] for all polynomials P of degree p. (b) ... Determine the values of a for which this method is convergent, and find its order.
+problem: |
+  (a) "Conversely testing $(s-t)^j$ for $0\le j\le p$ isolates $j!C_j h^j$, so order at least $p$ forces each to vanish. Every smooth test function can itself be an exact solution of $y'=v'(s)$. This proves the equivalence with polynomial exactness."
+  Only "order at least p iff C_0=...=C_p=0" is proved. Neither direction of the link with the polynomial identity is written: that C_0=...=C_p=0 makes L_hP=0 because the Taylor expansion of P terminates, and that L_hP=0 for all such P forces each C_j=0.
+  (b) "The moments $j!C_j$ for $j=0,1,2$ vanish for all $a$." and "The third and fourth raw moments are $6-a$ and $36-6a$.": the order rests on these values, but none of the sums is written.
+  The fix replaces everything from "For sufficiently smooth solutions Taylor's remainder" to the end of the solution. All stated results are correct and kept.
+suggested_fix: |
+  Thus, for sufficiently smooth $v$, Taylor's theorem gives
+  \[
+   L_hv=\sum_{j=0}^pC_jh^jv^{(j)}(t)+O(h^{p+1}).\qquad(1)
+  \]
+  The method has order at least $p$ when $L_hy=O(h^{p+1})$ for every sufficiently smooth solution $y$ of an equation $y'=f(t,y)$. We show that this and the polynomial identity are each equivalent to $C_0=\cdots=C_p=0$.
+
+  \emph{Order.} If $C_0=\cdots=C_p=0$, then (1) gives $L_hy=O(h^{p+1})$. Conversely, every smooth $v$ is an exact solution of $y'=v'(s)$, so order at least $p$ gives $L_hv=O(h^{p+1})$ for $v(s)=(s-t)^j$, $0\le j\le p$. For this $v$ the only non-zero derivative at $t$ is $v^{(j)}(t)=j!$, so $L_hv=j!\,C_jh^j$ exactly. As $j\le p$, this is $O(h^{p+1})$ only if $C_j=0$.
+
+  \emph{Polynomials.} The stated identity is $L_hP=0$ with $t=t_n$. If $C_0=\cdots=C_p=0$ and $P$ has degree at most $p$, then $P^{(j)}=0$ for $j>p$, so the Taylor expansion of $P$ terminates and there is no remainder:
+  \[
+   L_hP=\sum_{j=0}^pC_jh^jP^{(j)}(t)=0.
+  \]
+  Conversely, suppose $L_hP=0$ for all $P$ of degree $p$. If $Q$ has degree less than $p$, then $s^p+Q$ and $s^p$ have degree $p$, so $L_hQ=L_h(s^p+Q)-L_h(s^p)=0$ by linearity. Thus $L_hP=0$ for all $P$ of degree at most $p$, and $P(s)=(s-t)^j$ gives $0=j!\,C_jh^j$, so $C_j=0$ for $0\le j\le p$.
+
+  This proves the equivalence, with order $p$ meaning order at least $p$. The order is exactly $p$ if in addition the identity fails for some polynomial of degree $p+1$, that is, $C_{p+1}\ne0$.
+
+  (b) For a linear multistep method, convergence for smooth Lipschitz initial-value problems with consistent starting values is equivalent to consistency and zero stability. Consistency means $C_0=C_1=0$. Zero stability requires all roots of the first characteristic polynomial to have modulus at most one, and each root of modulus one to be simple. Here
+  \[
+   \rho(z)=(z-1)\big[z^2+2(a-1)z+1\big],\qquad \sigma(z)=a(z^2+z).
+  \]
+  The moments $j!C_j=\sum_k\rho_kk^j-j\sum_k\sigma_kk^{j-1}$ are
+  \[
+   \begin{aligned}
+   j=0:&\quad 1+(2a-3)(1-1)-1=0,\\
+   j=1:&\quad 3+(2a-3)(2-1)-2a=0,\\
+   j=2:&\quad 9+(2a-3)(4-1)-2a(2+1)=0,\\
+   j=3:&\quad 27+(2a-3)(8-1)-3a(4+1)=6-a,\\
+   j=4:&\quad 81+(2a-3)(16-1)-4a(8+1)=36-6a.
+   \end{aligned}
+  \]
+  So the method is consistent for all $a$. The quadratic factor of $\rho$ has discriminant $4a(a-2)$, product of roots $1$, and value $2a\ne0$ at $z=1$. For $0<a<2$ it has distinct conjugate reciprocal roots on the unit circle, neither equal to one. For $a<0$ or $a>2$ its two distinct real reciprocal roots include one of modulus greater than one. At $a=2$ the root $-1$ is double; at the excluded $a=0$ the root one would be triple. Thus convergence holds precisely for $0<a<2$.
+
+  The moments for $j=0,1,2$ vanish, and that for $j=3$ is $6-a\ne0$ when $0<a<2$. By (a) the order is two throughout the convergent range, and indeed whenever $a\ne6$. At $a=6$ the third and fourth moments both vanish but the fifth is
+  \[
+   243+(2a-3)(32-1)-5a(16+1)=150-23a=12\ne0;
+  \]
+  the formal order there is four and the method is not zero stable.
+check_note: |
+  Both directions rederived by hand; the factorisation of rho, the discriminant and the moments for j=0,...,5 checked with sympy. The fix passes the restricted LaTeX renderer.

@@ -1,0 +1,17 @@
+id: IB/2011/P1/q16D
+kind: justification_gap
+request: |
+  Find the potential and the electric field in the limit $d\to0$ with $\lambda d=p$ where $p$ is fixed.
+problem: |
+  "For fixed $(x,y)\ne(0,0)$, expansion of the logarithm gives $\Phi=-Cy/(x^2+y^2)$, $C=p/(2\pi\epsilon_0)$, in the limit."
+  The limit is the main calculation of this part, but the expansion is not written: neither r_-^2/r_+^2 in powers of d, nor the first-order term of the logarithm, nor the step where lambda d = p removes d. Only the method and the answer appear.
+suggested_fix: |
+  Fix $(x,y)\ne(0,0)$ and write $r^2=x^2+y^2$. Then $r_+^2=r^2$ and $r_-^2=r^2-2yd+d^2$, so
+  \[
+  \Phi=\frac{\lambda}{4\pi\epsilon_0}\log\left(1-\frac{2yd}{r^2}+\frac{d^2}{r^2}\right)
+  =\frac{\lambda}{4\pi\epsilon_0}\left(-\frac{2yd}{r^2}+O(d^2)\right)
+  =-\frac{p}{2\pi\epsilon_0}\frac{y}{r^2}+O(d),
+  \]
+  since $\lambda d=p$ is fixed. Hence in the limit $\Phi=-Cy/(x^2+y^2)$ with $C=p/(2\pi\epsilon_0)$.
+check_note: |
+  Expanded by hand and checked symbolically with sympy: the limit d -> 0 of (p/d) log(r_-/r_+)/(2 pi eps0) is -p y/(2 pi eps0 (x^2+y^2)), and minus its gradient is the electric field stated in the solution. The fragment renders with tex_subset.

@@ -1,0 +1,11 @@
+id: IB/2004/P2/q19D
+kind: justification_gap
+request: |
+  If $f$ is a polynomial of degree $n$, show that $n$ must be odd in order for $\psi_0$ to be normalisable.
+problem: |
+  Quoted step: "If $f$ is a nonzero polynomial, square integrability requires its primitive to tend to positive infinity at both ends. Thus the degree of $f$ must be odd and its leading coefficient positive; these conditions also suffice."
+  The conclusion is correct, but the parity argument that the question asks for is missing. The solution never says that the primitive is a polynomial of degree n+1, nor that for even n its leading term has opposite signs at the two ends, so that psi_0 blows up at one of them.
+suggested_fix: |
+  If $f$ is a polynomial of degree $n$ with leading coefficient $c\ne0$, its primitive $F(x)=\int_0^x f(t)\,dt$ is a polynomial of degree $n+1$ with leading term $cx^{n+1}/(n+1)$. If $n$ is even, then $n+1$ is odd, so $F\to-\infty$ at one of the two ends. There $|\psi_0|=|C|e^{-F/\hbar}\to\infty$, and $\psi_0$ is not normalisable. Hence $n$ must be odd. For $n$ odd, $F\to+\infty$ at both ends if $c>0$ and $F\to-\infty$ at both ends if $c<0$, so $\psi_0$ is normalisable exactly when also $c>0$; in that case $F$ grows at least as fast as a multiple of $x^2$, and $|\psi_0|^2$ is integrable.
+check_note: |
+  Derived by hand: A psi_0 = 0 gives psi_0' = -(f/hbar) psi_0, so psi_0 = C exp(-F/hbar) with F of degree n+1. For n even, x^{n+1} is odd, so c x^{n+1}/(n+1) tends to minus infinity at one end for either sign of c (n = 0 included). For n odd and c > 0, n+1 >= 2 is even and exp(-2F/hbar) has Gaussian or faster decay. This agrees with the case f = m omega x used later. The passage renders with tex_subset.

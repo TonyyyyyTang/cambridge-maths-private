@@ -1,0 +1,16 @@
+id: IB/2012/P4/q17D
+kind: justification_gap
+request: |
+  deduce that if the point $\mathbf r$ lies on the unit circle, then $|\mathbf r-\mathbf r_0|=|\mathbf r_0|\,|\mathbf r-\mathbf r_0^*|$, where $\mathbf r_0^*=\mathbf r_0/|\mathbf r_0|^2$
+problem: |
+  "When $|\mathbf r|=1$, taking nonnegative square roots gives $|\mathbf r-\mathbf r_0|=|\mathbf r_0|\,|\mathbf r-\mathbf r_0^*|$ with $\mathbf r_0^*=\mathbf r_0/|\mathbf r_0|^2$."
+  Taking square roots gives only the preceding identity, for all nonzero vectors. The deduction itself is missing: put $|\mathbf r|=1$ in the left side and take the factor $|\mathbf r_0|$ out of the right side, which is where $\mathbf r_0^*$ comes from. The sentence only restates the claim. The result is correct; the gap is small.
+suggested_fix: |
+  Taking nonnegative square roots proves the identity. When $|\mathbf r|=1$ its left side is $|\mathbf r-\mathbf r_0|$, so
+  \[
+  |\mathbf r-\mathbf r_0|=\left|\frac{\mathbf r_0}{|\mathbf r_0|}-\mathbf r|\mathbf r_0|\right|
+  =|\mathbf r_0|\left|\frac{\mathbf r_0}{|\mathbf r_0|^2}-\mathbf r\right|
+  =|\mathbf r_0|\,|\mathbf r-\mathbf r_0^*|,\qquad \mathbf r_0^*=\frac{\mathbf r_0}{|\mathbf r_0|^2}.
+  \]
+check_note: |
+  Checked by hand: for |r|=1 both sides squared equal 1-2r.r0+|r0|^2, since |r0|^2 |r-r0*|^2 = |r0|^2 - 2r.r0 + 1. The text before ("both expand to ...") and after ("Hence for 0<|r0|<1 take") still fits. Rendered with tex_subset.

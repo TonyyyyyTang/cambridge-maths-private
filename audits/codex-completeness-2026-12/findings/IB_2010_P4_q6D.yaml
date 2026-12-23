@@ -1,0 +1,20 @@
+id: IB/2010/P4/q6D
+kind: justification_gap
+request: |
+  Determine the possible values of the energy of a particle free to move inside a cube of side $a$, confined there by a potential which is infinite outside and zero inside.
+problem: |
+  "In each coordinate the Dirichlet conditions on the opposite faces give the sine modes $\sin(n\pi x/a)$ with positive integer $n$ (after choosing a corner as origin). Products of the three one-dimensional sine bases form the complete separated basis. Summing the three kinetic energies gives"
+  The Schrödinger equation is never written and the energy of a single mode is never stated, so the energy formula appears without the substitution that gives it.
+suggested_fix: |
+  Let the particle have mass $m$ and take the cube to be $0<x,y,z<a$. Inside it
+  \[
+  -\frac{\hbar^2}{2m}\nabla^2\psi=E\psi,\qquad \psi=0\text{ on the faces.}
+  \]
+  Put $\psi=X(x)Y(y)Z(z)$. Dividing by $\psi$ shows that $X''/X$, $Y''/Y$ and $Z''/Z$ are constants. With $X(0)=X(a)=0$ the constant must be negative, $X''=-k^2X$, so $X\propto\sin kx$ with $ka=n_x\pi$, $n_x=1,2,\ldots$; the same holds for $Y$ and $Z$. Hence
+  \[
+  \psi=\sin\frac{n_x\pi x}{a}\sin\frac{n_y\pi y}{a}\sin\frac{n_z\pi z}{a},\qquad
+  \nabla^2\psi=-\frac{\pi^2}{a^2}(n_x^2+n_y^2+n_z^2)\psi .
+  \]
+  Products of the three one-dimensional sine bases form a complete set, so there are no other energies. Substituting in the Schrödinger equation gives
+check_note: |
+  Separated the equation by hand; sympy confirms the Laplacian of the product of sines. A constant X''/X >= 0 with X(0)=X(a)=0 forces X=0. The passage runs into the existing displayed formula for E, which is unchanged. Rendered with tex_subset.

@@ -1,0 +1,27 @@
+id: IB/2023/P4/q16C
+kind: requested_step_missing
+request: |
+  Using the kinematic boundary condition, show that the shape of the interface is of the form
+  \[
+  \eta(x,y,t)=\cos(\pi x/L)\cos(2\pi y/L)H(t),
+  \]
+  and derive the relationship between $H(t)$ and $F(t)$.
+problem: |
+  Quoted passage: "The forced mode's height $\eta=C H(t)$ is compatible with the spatial factor in both surface equations. In particular the kinematic condition gives $H'=kF$, and the dynamic condition gives $F'+gH=-(p_0/\rho)\cos(\omega t)$."
+  The form of $\eta$ is assumed and called compatible; it is not derived from the kinematic condition as asked. The integration in time, and the time-independent part it leaves, are not dealt with. The relations $H'=kF$ and $F'+gH=-(p_0/\rho)\cos(\omega t)$ are correct.
+suggested_fix: |
+  The kinematic condition gives
+  \[
+  \eta_t=\phi_z|_{z=0}=Z'(0)C(x,y)F(t)=kC(x,y)F(t).
+  \]
+  Integrating in time, $\eta=C(x,y)H_0(t)+\eta_0(x,y)$ with $H_0'=kF$. The dynamic condition then reads
+  \[
+  C\left(F'+gH_0\right)+g\eta_0=-\frac{p_0}{\rho}C\cos(\omega t),
+  \]
+  so $g\eta_0(x,y)$ is $C(x,y)$ times a function of $t$ only. As $\eta_0$ does not depend on $t$, $\eta_0=cC$ with $c$ constant. Put $H=H_0+c$. Then
+  \[
+  \eta=C(x,y)H(t),\qquad H'=kF,
+  \]
+  and the factor $C$ cancels from the dynamic condition, which is therefore consistent with the separated form and becomes $F'+gH=-(p_0/\rho)\cos(\omega t)$.
+check_note: |
+  Rederived by hand. eta_0 = C times G(t) with G(t) = -[(p_0/rho)cos(omega t)+F'+g H_0]/g; fixing any one time shows eta_0 = cC. Sympy confirms that eta = C H, phi = C e^{kz} F with H'=kF satisfies the kinematic condition and reduces the dynamic condition to the stated ODE; this leads to the stored equation for H.

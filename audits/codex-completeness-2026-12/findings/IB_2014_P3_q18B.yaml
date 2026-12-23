@@ -1,0 +1,21 @@
+id: IB/2014/P3/q18B
+kind: justification_gap
+request: |
+  Show that the excess pressure $p_s-p_\infty$ at the bubble surface $r=R$ is
+  \[p_s-p_\infty=\frac\rho2\left(3\dot R^2+2R\ddot R\right),\]
+  and hence that
+  \[p_s-p_\infty=\frac{\rho}{2R^2}\frac d{dR}\left(R^3\dot R^2\right).\]
+problem: |
+  "At $r=R$, expansion of the derivative yields $p_s-p_\infty=\rho(R\ddot R+\tfrac32\dot R^2)$. On a monotone segment $d(\dot R^2)/dR=2\ddot R$, which gives
+  \[p_s-p_\infty=\frac{\rho}{2R^2}\frac d{dR}(R^3\dot R^2).\]"
+  Both results are printed in the question, so the expansion is the whole of the working. It is announced but not written: $\frac{d}{dt}(R^2\dot R)=2R\dot R^2+R^2\ddot R$ and its combination with $-\frac12\dot R^2$ are missing. The product rule for $\frac{d}{dR}(R^3\dot R^2)$ is also omitted.
+suggested_fix: |
+  At $r=R$ the second term of the pressure equation is $\frac12\dot R^2$, and $\frac d{dt}(R^2\dot R)=2R\dot R^2+R^2\ddot R$. Hence
+  \[\frac{p_s-p_\infty}\rho=\frac1R\left(2R\dot R^2+R^2\ddot R\right)-\frac12\dot R^2
+  =\frac32\dot R^2+R\ddot R,\]
+  that is, $p_s-p_\infty=\frac\rho2(3\dot R^2+2R\ddot R)$. On a monotone segment regard $\dot R$ as a function of $R$. Then $\frac{d}{dR}(\dot R^2)=2\dot R\frac{d\dot R}{dR}=2\ddot R$, so
+  \[\frac d{dR}\left(R^3\dot R^2\right)=3R^2\dot R^2+2R^3\ddot R=R^2\left(3\dot R^2+2R\ddot R\right),\]
+  and therefore
+  \[p_s-p_\infty=\frac{\rho}{2R^2}\frac d{dR}(R^3\dot R^2).\]
+check_note: |
+  Rederived both formulas by hand from the pressure equation at $r=R$ and checked them in sympy. The remaining stored steps, including $p_0=14p_\infty/3$, were also rederived and are correct.

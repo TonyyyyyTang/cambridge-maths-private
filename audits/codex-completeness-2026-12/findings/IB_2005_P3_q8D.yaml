@@ -1,0 +1,25 @@
+id: IB/2005/P3/q8D
+kind: requested_step_missing
+request: |
+  Derive the form of the size-$\alpha$ generalized likelihood-ratio test of the hypothesis $H_0:\mu=\mu_0$ against $H_1:\mu\ne\mu_0$
+problem: |
+  Quoted passage: "The sum about $\mu$ is $S+n(\bar X-\mu)^2$. The likelihood maximized over variance at fixed mean uses this sum divided by $n$; after substitution it is proportional to the sum to power $-n/2$."
+  The derivation of the ratio is the question, but the likelihood is never written, the maximisation over the variance is only described, and it is not said that the unrestricted maximum is at mu = bar X or that the test rejects for small Lambda. The resulting Lambda and test are correct.
+suggested_fix: |
+  The likelihood is
+  \[
+  L(\mu,\sigma^2)=(2\pi\sigma^2)^{-n/2}\exp\left(-\frac{Q(\mu)}{2\sigma^2}\right),\qquad
+  Q(\mu)=\sum(X_i-\mu)^2=S+n(\bar X-\mu)^2,
+  \]
+  the cross term vanishing because $\sum(X_i-\bar X)=0$. For fixed $\mu$,
+  \[
+  \frac{\partial\log L}{\partial\sigma^2}=-\frac{n}{2\sigma^2}+\frac{Q(\mu)}{2\sigma^4}
+  =\frac{n}{2\sigma^4}\left(\frac{Q(\mu)}{n}-\sigma^2\right),
+  \]
+  which is positive for $\sigma^2<Q(\mu)/n$ and negative for $\sigma^2>Q(\mu)/n$, so the maximum over $\sigma^2$ is at $\sigma^2=Q(\mu)/n$ and
+  \[
+  \max_{\sigma^2}L(\mu,\sigma^2)=\left(\frac{2\pi e\,Q(\mu)}{n}\right)^{-n/2}.
+  \]
+  Under $H_0$ we have $\mu=\mu_0$, giving $Q(\mu_0)=S+n(\bar X-\mu_0)^2$. With $\mu$ unrestricted, $Q(\mu)$ is least at $\mu=\bar X$, giving $Q(\bar X)=S$. The generalized likelihood-ratio test rejects $H_0$ when the ratio $\Lambda$ of these maxima is small.
+check_note: |
+  Derived by hand: d/d(sigma^2) of -(n/2)log(sigma^2) - Q/(2 sigma^2) gives the stated derivative; substituting sigma^2 = Q/n gives exponent -n/2, hence (2 pi e Q/n)^(-n/2). The quotient (Q(mu_0)/S)^(-n/2) is the Lambda displayed next in the stored solution, so the text continues unchanged with "Thus the null maximum divided by the unrestricted maximum is".

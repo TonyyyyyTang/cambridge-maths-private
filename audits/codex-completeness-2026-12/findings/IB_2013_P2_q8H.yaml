@@ -1,0 +1,23 @@
+id: IB/2013/P2/q8H
+kind: requested_step_missing
+request: |
+  State and prove the Rao–Blackwell theorem.
+problem: |
+  There is no statement of the theorem. The first paragraph goes straight into the proof:
+  "Let $T$ be sufficient, meaning the conditional distribution of the data given $T$ does not depend on the unknown parameter. If $U$ estimates $\theta$ with finite second moment, the conditional expectation $U^*=E(U\mid T)$ is a statistic independent of the unknown parameter in its construction. The tower property gives $EU^*=EU$, and [the variance decomposition]. Indeed the residual $U-U^*$ has conditional mean zero, so is uncorrelated with $U^*$. Thus Rao–Blackwellisation leaves bias unchanged and does not increase variance or squared-error risk. The improvement is strict exactly when the conditional variance is positive with positive probability."
+  The hypotheses open the proof and the conclusion appears only as its last remark, so the reader has to assemble the theorem. The fix replaces this whole paragraph, display included.
+suggested_fix: |
+  \textbf{Theorem (Rao–Blackwell).} Let $T$ be a sufficient statistic for the unknown parameter, and let $U$ be an estimator of $\theta$ with $E(U^2)<\infty$ for all parameter values. Put $U^*=E(U\mid T)$. Then $U^*$ is an estimator with $E(U^*)=E(U)$, and for all parameter values
+  \[
+   E\left[(U^*-\theta)^2\right]\le E\left[(U-\theta)^2\right],\qquad \operatorname{Var}(U^*)\le\operatorname{Var}(U).
+  \]
+  Both inequalities are strict unless $U=U^*$ with probability $1$, that is, unless $U$ is almost surely a function of $T$.
+
+  \textbf{Proof.} Since $T$ is sufficient, the conditional distribution of the data given $T$ does not depend on the unknown parameter. Hence $U^*$ is a function of $T$ not involving the parameter, so it is an estimator. The tower property gives $E(U^*)=E[E(U\mid T)]=E(U)$, so the bias is unchanged. The residual $U-U^*$ has $E(U-U^*\mid T)=0$, so it is uncorrelated with $U^*$, which is a function of $T$. Therefore
+  \[
+   \operatorname{Var}(U)=\operatorname{Var}(U^*)+E\left[(U-U^*)^2\right]
+   =\operatorname{Var}(U^*)+E\left[\operatorname{Var}(U\mid T)\right]\ge\operatorname{Var}(U^*).
+  \]
+  Mean squared error is variance plus squared bias, so the same inequality holds for it. Equality holds only if $E[(U-U^*)^2]=0$, that is, $U=U^*$ almost surely. So the improvement is strict exactly when $\operatorname{Var}(U\mid T)$ is positive with positive probability.
+check_note: |
+  Rederived by hand: with $E(U^2)<\infty$ the variance decomposition holds and gives both inequalities and the equality case. The later part of the solution uses unbiasedness of $U^*$ and strictness when the conditional variance is positive with positive probability; both are kept. The passage renders with tex_subset.

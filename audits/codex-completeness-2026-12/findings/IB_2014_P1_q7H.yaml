@@ -1,0 +1,19 @@
+id: IB/2014/P1/q7H
+kind: justification_gap
+request: |
+  Show that the mean squared error of $\hat\theta$ is the sum of its variance and the square of its bias.
+problem: |
+  "Writing $\hat\theta-\theta=(\hat\theta-\mathbb E_\theta\hat\theta)+B_\theta$ and expanding, the cross term has expectation zero."
+  The expansion is not written and no reason is given for the cross term vanishing. That $B_\theta$ is a constant and $\mathbb E_\theta(\hat\theta-\mathbb E_\theta\hat\theta)=0$ is the whole content of this "show".
+suggested_fix: |
+  Write $\hat\theta-\theta=(\hat\theta-\mathbb E_\theta\hat\theta)+B_\theta$, where $B_\theta$ is not random. Since $\mathbb E_\theta(\hat\theta^2)<\infty$, all the expectations below are finite, and
+  \[
+  \begin{aligned}
+  \mathbb E_\theta[(\hat\theta-\theta)^2]
+  &=\mathbb E_\theta[(\hat\theta-\mathbb E_\theta\hat\theta)^2]+2B_\theta\,\mathbb E_\theta[\hat\theta-\mathbb E_\theta\hat\theta]+B_\theta^2\\
+  &=\operatorname{Var}_\theta(\hat\theta)+B_\theta^2,
+  \end{aligned}
+  \]
+  because $\mathbb E_\theta[\hat\theta-\mathbb E_\theta\hat\theta]=\mathbb E_\theta\hat\theta-\mathbb E_\theta\hat\theta=0$.
+check_note: |
+  Expanded the square by hand and used linearity of expectation with B_theta constant. The passage replaces everything from "Writing" to "$\operatorname{Var}_\theta(\hat\theta)+B_\theta^2$." in the first paragraph; the rest is unchanged. Renders with tex_subset.

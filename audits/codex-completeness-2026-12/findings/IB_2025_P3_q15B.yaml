@@ -1,0 +1,25 @@
+id: IB/2025/P3/q15B
+kind: justification_gap
+request: |
+  Determine the components of the fields $\mathbf E'$ and $\mathbf B'$ in the new frame $S'$.
+problem: |
+  Quoted passage: "Multiplying the upper-index matrix as $F'=\Lambda F\Lambda^T$ and reading the fields in the same convention gives $E'_x=B'_x=0$ and \[ E'_y=\gamma(E_y-vB_z),\quad E'_z=\gamma(E_z+vB_y),\qquad B'_y=\gamma(B_y+vE_z/c^2),\quad B'_z=\gamma(B_z-vE_y/c^2). \]"
+  The results are correct, but the upper-index matrix is never written and no transformed entry is computed, so the page goes from the general rule straight to the four answers. The working for this part is missing.
+suggested_fix: |
+  Raising both indices gives $F^{0i}=-E_i/c$, $F^{12}=-B_z$, $F^{13}=B_y$, $F^{23}=-B_x$, and here $F^{01}=F^{23}=0$. Since $F'^{\mu\nu}=\Lambda^\mu{}_\alpha\Lambda^\nu{}_\beta F^{\alpha\beta}$,
+  \[
+  \begin{aligned}
+  F'^{01}&=\gamma^2(1-v^2/c^2)F^{01}=0,\qquad F'^{23}=F^{23}=0,\\
+  F'^{02}&=\gamma F^{02}-\frac{\gamma v}{c}F^{12}=-\frac{\gamma}{c}(E_y-vB_z),\\
+  F'^{03}&=\gamma F^{03}-\frac{\gamma v}{c}F^{13}=-\frac{\gamma}{c}(E_z+vB_y),\\
+  F'^{12}&=\gamma F^{12}-\frac{\gamma v}{c}F^{02}=-\gamma(B_z-vE_y/c^2),\\
+  F'^{13}&=\gamma F^{13}-\frac{\gamma v}{c}F^{03}=\gamma(B_y+vE_z/c^2).
+  \end{aligned}
+  \]
+  Comparing with $F'^{0i}=-E'_i/c$, $F'^{12}=-B'_z$, $F'^{13}=B'_y$, $F'^{23}=-B'_x$ gives $E'_x=B'_x=0$ and
+  \[
+   E'_y=\gamma(E_y-vB_z),\quad E'_z=\gamma(E_z+vB_y),\qquad
+   B'_y=\gamma(B_y+vE_z/c^2),\quad B'_z=\gamma(B_z-vE_y/c^2).
+  \]
+check_note: |
+  Sympy: raised the solution's F_{mu nu} with diag(1,-1,-1,-1), formed Lambda F Lambda^T and compared all six independent entries with the ones in the fix; all differences simplify to zero.

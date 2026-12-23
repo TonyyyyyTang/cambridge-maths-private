@@ -1,0 +1,22 @@
+id: IB/2008/P1/q18H
+kind: justification_gap
+request: |
+  (i) Find (with careful justification) the form of the size-$\alpha$ likelihood–ratio test of the null hypothesis $H_0:\mu_Y=0$ against alternative $H_1:(\mu_X,\mu_Y)$ unrestricted.
+problem: |
+  The whole of part (i) is the first paragraph:
+  "The unconstrained likelihood is maximised at $(\bar X,\bar Y)$ by completing squares; the deviance relative to a candidate mean pair is $n[(\bar X-\mu_X)^2+(\bar Y-\mu_Y)^2]$. Thus minus twice the log likelihood ratio is the minimum of this expression over the null. In (i) it is $n\bar Y^2$, exactly $\chi^2_1$ under every null parameter. Reject for values above its $1-\alpha$ quantile."
+  The test is correct, but the question asks for careful justification. The likelihood is never written, the square is not completed, the null maximiser $\mu_X=\bar X$ is not given, and the null distribution is asserted without the reason $\sqrt n\,\bar Y\sim N(0,1)$ whatever $\mu_X$ is.
+suggested_fix: |
+  The likelihood is
+  \[
+  L(\mu_X,\mu_Y)=(2\pi)^{-n}\exp\left\{-\tfrac12\sum_{i=1}^n(X_i-\mu_X)^2-\tfrac12\sum_{i=1}^n(Y_i-\mu_Y)^2\right\}.
+  \]
+  Since $\sum(X_i-\bar X)=0$, we have $\sum(X_i-\mu_X)^2=\sum(X_i-\bar X)^2+n(\bar X-\mu_X)^2$, and the same holds for the $Y_i$. Hence $L$ is maximised over all $(\mu_X,\mu_Y)$ at $(\bar X,\bar Y)$, and
+  \[
+  -2\log\frac{L(\mu_X,\mu_Y)}{L(\bar X,\bar Y)}=n\left[(\bar X-\mu_X)^2+(\bar Y-\mu_Y)^2\right].
+  \]
+  The likelihood-ratio test rejects $H_0$ when $\sup_{H_0}L/L(\bar X,\bar Y)$ is small, that is, when the minimum of this expression over the null is large.
+
+  In (i) the null fixes $\mu_Y=0$ and leaves $\mu_X$ free, so the minimum is at $\mu_X=\bar X$ and equals $n\bar Y^2$. Under $H_0$, $\bar Y\sim N(0,1/n)$ whatever the value of $\mu_X$, so $\sqrt n\,\bar Y\sim N(0,1)$ and $n\bar Y^2\sim\chi^2_1$ exactly. The size-$\alpha$ test therefore rejects $H_0$ when $n\bar Y^2$ exceeds the $1-\alpha$ quantile of $\chi^2_1$, equivalently when $|\bar Y|>z_{\alpha/2}/\sqrt n$, where $P(N(0,1)>z_{\alpha/2})=\alpha/2$. Its rejection probability is $\alpha$ at every null parameter.
+check_note: |
+  Rederived by hand: the cross term in each square vanishes, the constrained minimum over $\mu_X$ is at $\bar X$, and $\bar Y$ has a law free of $\mu_X$. The result agrees with the stored test, and the displayed expression is the one part (ii) minimises over $\mu_X\geqslant A$, $\mu_Y=0$, so the rest of the solution follows unchanged. The passage renders with tex_subset.

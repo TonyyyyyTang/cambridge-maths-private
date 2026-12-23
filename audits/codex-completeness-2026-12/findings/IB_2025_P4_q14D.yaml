@@ -1,0 +1,38 @@
+id: IB/2025/P4/q14D
+kind: requested_step_missing
+request: |
+  determine the differential equation and initial conditions satisfied by $\tilde u(k,t)$. By solving this differential equation, determine $\tilde u(k,t)$ explicitly. Thence, by calculating an appropriate integral, calculate $u(x,t)$.
+problem: |
+  Quoted passage (everything from "Thus" to the end of the displayed answer):
+  "Thus $\tilde u_{tt}+c^2k^2\tilde u=0$, with $\tilde u_t(k,0)=0$. The Gaussian transform is $F(k)=\sqrt\pi e^{-k^2/4}$: differentiating the defining integral and using $x e^{-x^2}=-(e^{-x^2})'/2$ gives $F'=-kF/2$ and $F(0)=\sqrt\pi$. Consequently $\tilde u(k,t)=\sqrt\pi e^{-k^2/4}\cos(ckt)$, including $k=0$.
+  
+  Invert using $\cos(ckt)=(e^{ickt}+e^{-ickt})/2$ and the scaled Gaussian integral $\int e^{-k^2/4}e^{iky}\,dk=2\sqrt\pi e^{-y^2}$. With the inverse-transform factor $1/(2\pi)$ this yields
+  \[
+   u(x,t)=\tfrac12 e^{-(x-ct)^2}+\tfrac12 e^{-(x+ct)^2}.
+  \]"
+  Only one of the two requested initial conditions is stated. The condition $\tilde u(k,0)=\sqrt\pi e^{-k^2/4}$ is never written, and $F(k)$ is not identified with $\tilde u(k,0)$. The integral that the question asks to be calculated is quoted without the substitution that gives it. All stated results are correct.
+suggested_fix: |
+  Thus $\tilde u_{tt}+c^2k^2\tilde u=0$. Transforming the initial data gives the initial conditions
+  \[
+   \tilde u(k,0)=F(k):=\int_{-\infty}^\infty e^{-x^2}e^{-ikx}\,dx,\qquad \tilde u_t(k,0)=0.
+  \]
+  Differentiating the integral and using $xe^{-x^2}=-(e^{-x^2})'/2$, then integrating by parts, gives $F'=-kF/2$. Since $F(0)=\sqrt\pi$, the first condition is $\tilde u(k,0)=\sqrt\pi e^{-k^2/4}$.
+
+  For $k\ne0$ the general solution is $\tilde u=A(k)\cos(ckt)+B(k)\sin(ckt)$, and the initial conditions give $A=\sqrt\pi e^{-k^2/4}$, $B=0$. Hence
+  \[
+   \tilde u(k,t)=\sqrt\pi e^{-k^2/4}\cos(ckt),
+  \]
+  which also holds at $k=0$, where $\tilde u_{tt}=0$ makes $\tilde u$ constant in $t$.
+
+  To invert, we need $I(y)=\int_{-\infty}^\infty e^{-k^2/4}e^{iky}\,dk$. Putting $k=2s$ and using the transform $F$ found above,
+  \[
+   I(y)=2\int_{-\infty}^\infty e^{-s^2}e^{2isy}\,ds=2F(-2y)=2\sqrt\pi e^{-y^2}.
+  \]
+  Since $\cos(ckt)=(e^{ickt}+e^{-ickt})/2$,
+  \[
+   u(x,t)=\frac1{2\pi}\int_{-\infty}^\infty\tilde u(k,t)e^{ikx}\,dk
+   =\frac{\sqrt\pi}{4\pi}\bigl(I(x+ct)+I(x-ct)\bigr)
+   =\tfrac12 e^{-(x-ct)^2}+\tfrac12 e^{-(x+ct)^2}.
+  \]
+check_note: |
+  Rederived by hand: F'(k) = -i int x e^{-x^2} e^{-ikx} dx = -kF/2, F(0) = sqrt(pi); 2F(-2y) = 2 sqrt(pi) e^{-y^2}; the prefactor sqrt(pi)/(4 pi) times 2 sqrt(pi) is 1/2. The answer satisfies the wave equation, u(x,0) = e^{-x^2} and u_t(x,0) = 0. The integral I(y) and the inversion were also checked numerically. The fix passes tex_subset.render.

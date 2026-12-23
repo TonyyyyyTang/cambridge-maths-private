@@ -1,0 +1,17 @@
+id: IB/2012/P3/q20H
+kind: justification_gap
+request: |
+  Use what you know about constructing best tests to explain which of the two confidence intervals has the smaller expected length when $\theta=20$.
+problem: |
+  "Thus its Type II probability is minimal at each $\theta_0$ by Neyman--Pearson, and its integrated length is at most that for $C_2$."
+  The comparison with $C_2$ is only asserted. It is not said that $C_2$ is the inversion of another size-$0.10$ test of the same hypotheses, nor that $E[L_2\mid\theta=20]$ is the integral of that test's Type II error probability. Without these the optimality of $\phi(\theta_0)$ says nothing about $C_2$. (The later direct computation $16.2<18$ is correct but is not the requested explanation.)
+suggested_fix: |
+  Thus, by Neyman--Pearson, $\phi(\theta_0)$ has the least Type II error probability among all tests of $H_0:\theta=\theta_0$ against $H_1:\theta=20$ of size at most $0.10$.
+
+  Now $\theta_0\in C_2(X)$ if and only if $|X-\theta_0|\le9$, so $C_2$ comes in the same way from the tests $\phi'(\theta_0)$ which accept $H_0$ if and only if $|X-\theta_0|\le9$. Each of these has size $P_{\theta_0}(|X-\theta_0|>9)=2/20=0.10$. Let $\beta'(\theta_0)=P_{20}(|X-\theta_0|\le9)$ be the Type II error probability of $\phi'(\theta_0)$. Then $\beta(\theta_0)\le\beta'(\theta_0)$ for every $\theta_0\ne20$. The argument used for $L_1$ applies equally to $L_2$, so
+  \[
+  E[L_1(X)\mid\theta=20]=\int_{-\infty}^{\infty}\beta(\theta_0)\,d\theta_0\le\int_{-\infty}^{\infty}\beta'(\theta_0)\,d\theta_0=E[L_2(X)\mid\theta=20].
+  \]
+  Hence $C_1$ has the smaller expected length when $\theta=20$.
+check_note: |
+  Integrated both error functions: beta = (38-theta_0)/20 on (20,38) and its mirror image give 2*18^2/40 = 16.2; beta' integrates to E[L_2] = 18. These agree with the direct lengths in the final paragraph, which stays and shows the inequality is strict. Renders with tex_subset.

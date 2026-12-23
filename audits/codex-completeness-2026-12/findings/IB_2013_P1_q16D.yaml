@@ -1,0 +1,23 @@
+id: IB/2013/P1/q16D
+kind: requested_step_missing
+request: |
+  use Maxwell's equations (taking the charge density to be everywhere zero but allowing for a non-zero current density) to show that k^2 = (omega^2/c^2) epsilon_r where the relative permittivity epsilon_r = 1 + i sigma/(omega epsilon_0)
+problem: |
+  Quoted passage: "Taking a second cross product and using transversality gives \[ \mathbf k\cdot\mathbf k=(\omega^2/c^2)\epsilon_r,\qquad \epsilon_r=1+i\sigma/(\omega\epsilon_0). \]"
+  The elimination of B_0 is described but not carried out, and the answer is the printed one. The expansion of k x (k x E_0), the substitution of the Ampere-Maxwell equation, and the use of mu_0 epsilon_0 = 1/c^2 to turn mu_0 sigma into sigma/epsilon_0 are all absent. The result is correct.
+suggested_fix: |
+  Take the cross product of $\mathbf k$ with the first equation. Since $\mathbf k\cdot\mathbf E_0=0$,
+  \[
+   \mathbf k\times(\mathbf k\times\mathbf E_0)=(\mathbf k\cdot\mathbf E_0)\mathbf k-(\mathbf k\cdot\mathbf k)\mathbf E_0=-(\mathbf k\cdot\mathbf k)\mathbf E_0,
+  \]
+  while by the second equation
+  \[
+   \mathbf k\times(\mathbf k\times\mathbf E_0)=\omega\,\mathbf k\times\mathbf B_0=-i\omega\left(\mu_0\sigma-\frac{i\omega}{c^2}\right)\mathbf E_0=-\left(\frac{\omega^2}{c^2}+i\omega\mu_0\sigma\right)\mathbf E_0.
+  \]
+  As $\mathbf E_0\ne\mathbf 0$ and $\mu_0=1/(\epsilon_0c^2)$,
+  \[
+   \mathbf k\cdot\mathbf k=\frac{\omega^2}{c^2}+\frac{i\omega\sigma}{\epsilon_0c^2}=\frac{\omega^2}{c^2}\epsilon_r,\qquad
+   \epsilon_r=1+\frac{i\sigma}{\omega\epsilon_0}.
+  \]
+check_note: |
+  Derived by hand from curl E = -dB/dt and curl B = mu_0 J + c^{-2} dE/dt with exp(i k.x - i omega t); signs agree with the two equations already in solution.tex. The scalar identity i omega (mu_0 sigma - i omega/c^2) = (omega^2/c^2)(1 + i sigma/(omega epsilon_0)) with mu_0 = 1/(epsilon_0 c^2) was confirmed in sympy.

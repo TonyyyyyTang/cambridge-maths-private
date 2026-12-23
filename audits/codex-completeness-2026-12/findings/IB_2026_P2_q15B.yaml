@@ -1,0 +1,11 @@
+id: IB/2026/P2/q15B
+kind: justification_gap
+request: |
+  (ii) Explain the origin of each term in this equation, briefly.
+problem: |
+  "The Laplacian gives the nonrelativistic relative kinetic energy. In spherical coordinates the radial kinetic term on $R$ is $-\hbar^2(r^2 R')'/(2\mu r^2)$ and the angular term is $L^2/(2\mu r^2)$. The potential comes from the attraction of two point charges of opposite signs, with its zero at infinity."
+  The right-hand side E psi is never explained: E is not identified anywhere as the total energy (the eigenvalue of the Hamiltonian). The angular term is written down without saying that it is the kinetic energy of the orbital motion.
+suggested_fix: |
+  The Laplacian gives the nonrelativistic relative kinetic energy, from $\hat p^2/(2\mu)$ with $\hat p=-i\hbar\nabla$. In spherical coordinates it splits into two terms. The first, $-\hbar^2(r^2\psi_r)_r/(2\mu r^2)$, is the kinetic energy of radial motion. The second, $L^2\psi/(2\mu r^2)$, is the kinetic energy of orbital motion, where $L^2$ is the squared angular momentum operator. The potential term $-\kappa\psi/r$ is the Coulomb energy from the attraction of two point charges $\pm e$, with its zero at infinity. On the right, $E$ is the total energy, that is, the eigenvalue of the Hamiltonian: a stationary state has time factor $e^{-iEt/\hbar}$, so $i\hbar\,\partial_t$ in the time-dependent equation becomes $E$.
+check_note: |
+  Compared with the four terms in the question's hint (m_e replaced by mu); each is now explained. The split follows from -hbar^2 nabla^2 = -hbar^2 r^{-2} d_r(r^2 d_r) + L^2/r^2. The later results were rederived and are correct: R''+2R'/r=(alpha^2/4-2alpha/r)R, E=-hbar^2 alpha^2/(8mu), alpha=mu kappa/hbar^2. The fix renders with tex_subset.

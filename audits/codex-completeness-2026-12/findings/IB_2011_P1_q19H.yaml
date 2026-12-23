@@ -1,0 +1,53 @@
+id: IB/2011/P1/q19H
+kind: requested_step_missing
+request: |
+  (i) State, but do not prove, the factorisation criterion for sufficiency.
+  (ii) State and prove the Rao–Blackwell theorem.
+  (v) Find another unbiased estimator $\widehat{\theta}$ which is a function of the sufficient statistic $T$ and that has smaller variance than $\widetilde{\theta}$.
+problem: |
+  (i) "In a dominated model the factorisation criterion is $f_\theta(x)=h(x)g_\theta(T(x))$ for the joint density or mass, with $h$ independent of $\theta$."
+  Only the factorisation is written; the statement that $T$ is sufficient if and only if it holds is missing.
+  (ii) "then $U^*=\mathbb E[U\mid T]$ defines an estimator independent of the unknown parameter through its construction."
+  The theorem is never stated before its proof, and the one place where sufficiency is used is not explained: the conditional law of the sample given $T$ is free of $\theta$, so $\mathbb E[U\mid T]$ is a function of the data alone.
+  (v) "divide the product of the zero mass for $X_1$ and the Poisson mass with mean $(n-1)\lambda$ for the remaining sum by the Poisson mass with mean $n\lambda$. This yields the required estimator."
+  The quotient is described but not calculated, and $\widehat\theta=(1-1/n)^T$ is never written down.
+  The results are correct. The fix replaces the whole solution.
+suggested_fix: |
+  (i) $T=T(X)$ is sufficient for $\theta$ if the conditional distribution of $X=(X_1,\ldots,X_n)$ given $T$ does not depend on $\theta$.
+
+  Factorisation criterion: $T$ is sufficient for $\theta$ if and only if the joint mass function (or density) of $X$ can be written as $f_X(x;\theta)=g(T(x),\theta)h(x)$ for some functions $g$ and $h$, where $h$ does not depend on $\theta$.
+
+  (ii) Rao–Blackwell theorem: let $T$ be sufficient for $\theta$, let $U$ be an estimator of $\tau(\theta)$ with $\mathbb E_\theta[U^2]<\infty$ for all $\theta$, and let $U^*=\mathbb E[U\mid T]$. Then $U^*$ is an estimator and, for all $\theta$,
+  \[
+  \mathbb E_\theta[(U^*-\tau(\theta))^2]\leqslant\mathbb E_\theta[(U-\tau(\theta))^2],
+  \]
+  with equality if and only if $U=U^*$ almost surely. Moreover $\mathbb E_\theta U^*=\mathbb E_\theta U$, so if $U$ is unbiased then so is $U^*$, and $\operatorname{Var}_\theta(U^*)\leqslant\operatorname{Var}_\theta(U)$.
+
+  Proof. Since $T$ is sufficient, the conditional distribution of $X$ given $T$ does not involve $\theta$. Hence neither does $\mathbb E[U(X)\mid T]$, so $U^*$ is a function of the data alone, that is, an estimator. By iterated expectation $\mathbb E_\theta U^*=\mathbb E_\theta[\mathbb E(U\mid T)]=\mathbb E_\theta U$, so $U$ and $U^*$ have the same bias. The conditional variance formula gives
+  \[
+  \operatorname{Var}_\theta(U)=\operatorname{Var}_\theta(U^*)+\mathbb E_\theta[\operatorname{Var}(U\mid T)]\geqslant\operatorname{Var}_\theta(U^*).
+  \]
+  The mean squared error is the variance plus the squared bias, so the inequality follows. Equality holds if and only if $\mathbb E_\theta[(U-U^*)^2]=\mathbb E_\theta[\operatorname{Var}(U\mid T)]=0$, that is, $U=U^*$ almost surely.
+
+  (iii) Write $\lambda=-\log\theta>0$, so that $\theta=e^{-\lambda}$ and each $X_i$ is Poisson with mean $\lambda$. The joint mass function is
+  \[
+  \prod_{i=1}^n\frac{\lambda^{x_i}\theta}{x_i!}=\theta^n(-\log\theta)^{\sum_i x_i}\cdot\frac1{\prod_i x_i!},
+  \]
+  so $T=\sum_{i=1}^nX_i$ is sufficient by the factorisation criterion.
+
+  (iv) $\mathbb E_\theta\widetilde\theta=\mathbb P_\theta(X_1=0)=\frac1{0!}(-\log\theta)^0\theta=\theta$, so $\widetilde\theta$ is unbiased.
+
+  (v) Take $\widehat\theta=\mathbb E[\widetilde\theta\mid T]$. Let $n\geqslant2$. The sum $X_2+\cdots+X_n$ is independent of $X_1$ and is Poisson with mean $(n-1)\lambda$, and $T$ is Poisson with mean $n\lambda$. For $t=0,1,2,\ldots$
+  \[
+  \mathbb P(X_1=0\mid T=t)=\frac{\mathbb P(X_1=0)\,\mathbb P(X_2+\cdots+X_n=t)}{\mathbb P(T=t)}
+  =\frac{e^{-\lambda}\,e^{-(n-1)\lambda}((n-1)\lambda)^t/t!}{e^{-n\lambda}(n\lambda)^t/t!}=\Big(1-\frac1n\Big)^t.
+  \]
+  Hence
+  \[
+  \widehat\theta=\Big(1-\frac1n\Big)^T .
+  \]
+  By (ii) it is unbiased and $\operatorname{Var}_\theta(\widehat\theta)\leqslant\operatorname{Var}_\theta(\widetilde\theta)$. The inequality is strict, because $T=1$ has positive probability and then $\widehat\theta=1-1/n\in(0,1)$, whereas $\widetilde\theta\in\{0,1\}$.
+
+  If $n=1$ then $T=X_1$. An unbiased $u(T)$ satisfies $\sum_{t\geqslant0}u(t)\lambda^t/t!=1$ for all $\lambda>0$, so comparing coefficients gives $u(T)=\widetilde\theta$, and no improvement is possible.
+check_note: |
+  The Poisson quotient was cancelled by hand: ((n-1)/n)^t. Direct check of unbiasedness: E[(1-1/n)^T] = exp(-n lambda/n) = theta, and Var = theta^2(theta^(-1/n)-1) < theta(1-theta) for n = 2 and theta = 1/2 (0.104 < 0.25). The Rao-Blackwell equality case follows from E[(U-U*)^2] = E[Var(U|T)]. The case n = 1 agrees with the existing solution. Rendered with tex_subset.

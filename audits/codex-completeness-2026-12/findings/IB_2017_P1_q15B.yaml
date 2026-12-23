@@ -1,0 +1,18 @@
+id: IB/2017/P1/q15B
+kind: justification_gap
+request: |
+  Derive the conditions satisfied by the wavefunction \psi(x) around the points x=\pm a.
+problem: |
+  "Integrating the Schrödinger equation across $x_0$ yields \[ \psi'(x_0+)-\psi'(x_0-)=-\frac{2m\lambda}{\hbar^2}\psi(x_0). \]"
+  The jump condition is what is to be derived, but the integrated equation over $(x_0-\varepsilon,x_0+\varepsilon)$ is not written, and nothing says why the energy term drops out as $\varepsilon\to0$. The condition itself is correct.
+suggested_fix: |
+  Integrate the Schrödinger equation over $(x_0-\varepsilon,x_0+\varepsilon)$ with $0<\varepsilon<a$, so that only the delta function at $x_0$ contributes:
+  \[
+  -\frac{\hbar^2}{2m}\bigl[\psi'(x_0+\varepsilon)-\psi'(x_0-\varepsilon)\bigr]-\lambda\psi(x_0)=E\int_{x_0-\varepsilon}^{x_0+\varepsilon}\psi\,dx.
+  \]
+  Since $\psi$ is continuous, hence bounded near $x_0$, the right side tends to $0$ as $\varepsilon\to0$. Therefore
+  \[
+  \psi'(x_0+)-\psi'(x_0-)=-\frac{2m\lambda}{\hbar^2}\psi(x_0).
+  \]
+check_note: |
+  Derived by hand. The sign agrees with the later use: at x=a the even state gives -kappa C - kappa tanh(kappa a) C = -(2m lambda/hbar^2) C, i.e. s+s tanh s = 2m lambda a/hbar^2 with s=kappa a, as stored; similarly with coth for the odd state. For epsilon<a the interval contains only one of the points +/-a. Rendered with tex_subset.

@@ -1,0 +1,21 @@
+id: IB/2007/P2/q17E
+kind: justification_gap
+request: |
+  Show that Maxwell's equations for a vacuum permit plane wave solutions with $\mathbf E=E_0(0,1,0)\cos(kx-\omega t)$ with $E_0,k$ and $\omega$ constants, and determine the relationship between $k$ and $\omega$.
+problem: |
+  Quoted passage: "Both divergences vanish for transverse fields. Faraday requires $B_z=(k/\omega)E_0\cos\varphi$ for the wave component, with $B_x=B_y=0$. Ampère–Maxwell then gives $k^2=\mu_0\epsilon_0\omega^2$, so $|\omega/k|=c=1/\sqrt{\mu_0\epsilon_0}$ for a propagating wave."
+  Neither curl equation is evaluated on the given wave. The derivatives $\partial_xE_y=-\partial_tB_z$ and $-\partial_xB_z=\mu_0\epsilon_0\partial_tE_y$, which are the requested verification and give the relation between $k$ and $\omega$, are missing.
+suggested_fix: |
+  Since $E_y$ is the only component of $\mathbf E$ and depends only on $x,t$, $\nabla\cdot\mathbf E=0$ and $\nabla\times\mathbf E=(0,0,\partial_xE_y)$. Faraday's law therefore requires
+  \[
+  \partial_tB_z=-\partial_xE_y=kE_0\sin\varphi,
+  \]
+  and $\partial_tB_x=\partial_tB_y=0$. Omitting any static field, $\mathbf B=(0,0,(k/\omega)E_0\cos\varphi)$, for which $\nabla\cdot\mathbf B=\partial_zB_z=0$. With $\mathbf j=\mathbf 0$, the only non-zero component of $\nabla\times\mathbf B=\mu_0\epsilon_0\partial_t\mathbf E$ is the $y$ component:
+  \[
+  -\partial_xB_z=\frac{k^2}{\omega}E_0\sin\varphi,
+  \qquad
+  \mu_0\epsilon_0\partial_tE_y=\mu_0\epsilon_0\omega E_0\sin\varphi .
+  \]
+  These agree for all $x,t$ if and only if $k^2=\mu_0\epsilon_0\omega^2$ (for $E_0\ne0$). So the wave is a solution exactly when $|\omega/k|=c=1/\sqrt{\mu_0\epsilon_0}$.
+check_note: |
+  Derived by hand by differentiating $E_y$ and $B_z$ and checking signs in all four vacuum equations. The magnetic field and dispersion relation agree with the stored results, so the stored time average is unaffected. Rendered with tex_subset.

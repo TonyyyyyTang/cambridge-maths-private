@@ -1,0 +1,29 @@
+id: IB/2018/P3/q18D
+kind: justification_gap
+request: |
+  consider the pressure drop along the straw to show that subsequently
+  \[
+  a^3\ddot{a}+2a^2\dot{a}^2=-\frac{\gamma\epsilon^2}{2\rho L}
+  \]
+problem: |
+  "Thus
+  \[
+  \rho L\dot w=\frac{2\gamma}{a},\qquad
+  a^3\ddot a+2a^2\dot a^2=-C,\qquad C=\frac{\gamma\epsilon^2}{2\rho L}."
+  \]
+  The printed equation is stated directly after the pressure balance. The differentiation of
+  $w=-4a^2\dot a/\epsilon^2$ and its substitution, which produce the left-hand side and the constant, are not written.
+suggested_fix: |
+  Thus $\rho L\dot w=2\gamma/a$. Since $w=-4a^2\dot a/\epsilon^2$,
+  \[
+  \dot w=-\frac{4}{\epsilon^2}\left(a^2\ddot a+2a\dot a^2\right),
+  \qquad\text{so}\qquad
+  -\frac{4\rho L}{\epsilon^2}\left(a^2\ddot a+2a\dot a^2\right)=\frac{2\gamma}{a}.
+  \]
+  Multiplying by $-\epsilon^2a/(4\rho L)$ gives
+  \[
+  a^3\ddot a+2a^2\dot a^2=-C,\qquad C=\frac{\gamma\epsilon^2}{2\rho L}.
+  \]
+check_note: |
+  Rederived by hand and checked with sympy: d/dt(a^2 a') = a^2 a'' + 2a a'^2, and the multiplication gives
+  the printed equation. The first integral, the implicit solution and the final time were rechecked by hand and are correct.

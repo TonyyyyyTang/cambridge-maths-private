@@ -1,0 +1,21 @@
+id: IB/2004/P2/q21H
+kind: requested_step_missing
+request: |
+  Defining carefully the terminology that you use, state and prove the Neyman–Pearson Lemma.
+problem: |
+  "A size $\alpha$ test which takes value one where $f_1>kf_0$, zero where $f_1<kf_0$ and randomizes as required on equality is most powerful among tests of size at most $\alpha$, for $k\ge0$."
+  The term "most powerful" (the "best test" of the question) is used without a definition, and the hypotheses $H_0,H_1$ are never stated or tied to $f_0,f_1$, although careful definitions are explicitly requested. The replacement is for the whole first paragraph.
+suggested_fix: |
+  Let $X$ have density $f$ (with respect to a fixed common measure), and test the simple hypotheses $H_0:f=f_0$ against $H_1:f=f_1$. A test is a function $\phi$ with $0\le\phi(x)\le1$, where $\phi(x)$ is the probability of rejecting $H_0$ when $X=x$ is observed. Its size is $E_0\phi(X)$, the probability of rejecting $H_0$ when $H_0$ is true, and its power is $E_1\phi(X)$, the probability of rejecting $H_0$ when $H_1$ is true. A test $\phi$ of size $\alpha$ is best, or most powerful, if $E_1\phi\ge E_1\psi$ for every test $\psi$ of size at most $\alpha$.
+
+  \textbf{Neyman--Pearson Lemma.} Let $0<\alpha<1$. Suppose that $\phi$ has size $\alpha$ and that, for some constant $k\ge0$, $\phi(x)=1$ where $f_1(x)>kf_0(x)$ and $\phi(x)=0$ where $f_1(x)<kf_0(x)$. Then $\phi$ is a best test of size $\alpha$. Moreover, a test of this form exists for every such $\alpha$.
+
+  \textbf{Proof.} Let $\psi$ be a test of size at most $\alpha$. Where $f_1>kf_0$ we have $\phi-\psi=1-\psi\ge0$, and where $f_1<kf_0$ we have $\phi-\psi=-\psi\le0$. Hence $(\phi-\psi)(f_1-kf_0)\ge0$ at every $x$. Integrating,
+  \[
+  E_1\phi-E_1\psi\ge k(E_0\phi-E_0\psi)\ge0,
+  \]
+  since $E_0\phi=\alpha\ge E_0\psi$ and $k\ge0$. So $\phi$ is best.
+
+  For existence, let $\Lambda=f_1/f_0$, which is finite with probability one under $H_0$, and let $k$ be the least $t$ with $P_0(\Lambda>t)\le\alpha$. Then $k\ge0$, because $P_0(\Lambda>t)=1>\alpha$ for $t<0$, and letting $t$ increase to $k$ gives $P_0(\Lambda\ge k)\ge\alpha$. Therefore we can choose $\gamma\in[0,1]$ with $P_0(\Lambda>k)+\gamma P_0(\Lambda=k)=\alpha$. Take $\phi=1$ where $f_1>kf_0$, $\phi=\gamma$ where $f_1=kf_0$ and $\phi=0$ where $f_1<kf_0$. This has size $\alpha$, since points with $f_0=0$ have probability zero under $H_0$.
+check_note: |
+  Derived the pointwise inequality in each of the three regions and rechecked the existence step: P_0(Lambda>t) is right-continuous and tends to 0, so the least t exists and gamma lies in [0,1]. The lemma's form is the one used later for the double exponential, so the second paragraph is unaffected. Renders with tex_subset.

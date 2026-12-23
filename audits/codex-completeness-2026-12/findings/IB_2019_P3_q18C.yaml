@@ -1,0 +1,25 @@
+id: IB/2019/P3/q18C
+kind: justification_gap
+request: |
+  Derive the linearized equations and boundary conditions governing small disturbances to the initial state. In the case $\rho_2>\rho_1$, show that the angular frequencies $\omega$ of the normal modes are given by [the printed formula].
+problem: |
+  Two passages; everything between and around them stays.
+  Passage 1: "Both material faces of the interface have $w_1=w_2=\eta_t$ at $z=0$. Pressure continuity at the displaced interface, expanded to first order, gives $\pi_1-\pi_2=(\rho_1-\rho_2)g\eta$ there."
+  The linearised kinematic condition is asserted. The question says derive: the exact condition $w_j=\eta_t+\mathbf u_j\cdot\nabla\eta$ on $z=\eta$, the dropping of the quadratic term and the transfer to $z=0$ are missing. The pressure expansion is also only described.
+  Passage 2: "Their vertical derivatives at $z=0$ both equal $\dot A X_{mn}$. Substitution in the pressure jump gives \[\ddot A+\omega^2 A=0,\qquad \omega^2=\frac{\rho_2-\rho_1}{\rho_1+\rho_2}\,gk\tanh(kh).\]"
+  The formula is printed in the question, and the substitution that proves it is not shown.
+suggested_fix: |
+  Fluid particles on the interface stay on it, so $D(z-\eta)/Dt=0$ on each side, that is
+  \[w_j=\eta_t+u_j\eta_x+v_j\eta_y\quad\text{at }z=\eta.\]
+  The products are quadratic, and $w_j|_{z=\eta}=w_j|_{z=0}+\eta\,\partial_zw_j|_{z=0}+\cdots$ differs from $w_j|_{z=0}$ only by quadratic terms. Hence $w_1=w_2=\eta_t$ at $z=0$. Pressure is continuous at $z=\eta$, so $p_*-\rho_1g\eta+\pi_1=p_*-\rho_2g\eta+\pi_2$ there. Since $\pi_j|_{z=\eta}=\pi_j|_{z=0}$ to first order, $\pi_1-\pi_2=(\rho_1-\rho_2)g\eta$ at $z=0$.
+
+  [Passage 2]
+
+  Their vertical derivatives at $z=0$ both equal $\dot A X_{mn}$. At $z=0$,
+  \[\pi_1=-\rho_1\phi_{1t}=\frac{\rho_1\ddot A X_{mn}\coth kh}{k},\qquad \pi_2=-\rho_2\phi_{2t}=-\frac{\rho_2\ddot A X_{mn}\coth kh}{k},\]
+  so the pressure condition $\pi_1-\pi_2=(\rho_1-\rho_2)g\eta$ becomes
+  \[(\rho_1+\rho_2)\frac{\coth kh}{k}\,\ddot A=-(\rho_2-\rho_1)gA.\]
+  Hence
+  \[\ddot A+\omega^2 A=0,\qquad \omega^2=\frac{\rho_2-\rho_1}{\rho_1+\rho_2}\,gk\tanh(kh).\]
+check_note: |
+  The marker "[Passage 2]" separates the two replacements and is not part of the text. Re-derived by hand from the potentials kept in the solution: both have z-derivative A' X at z=0 and vanishing z-derivative at z=+h, z=-h; the pressure jump then gives the printed formula with the correct sign (sympy check of both). The definitions of eta, p_*, pi_j and phi_j are those of the unchanged text.

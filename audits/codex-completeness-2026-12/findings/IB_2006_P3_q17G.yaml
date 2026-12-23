@@ -1,0 +1,19 @@
+id: IB/2006/P3/q17G
+kind: justification_gap
+request: |
+  Write down Maxwell's equations in vacuo and show that they admit plane wave solutions [...] Find the corresponding magnetic field $\mathbf B(\mathbf x,t)$ and the relationship between $\omega$ and $\mathbf k$.
+problem: |
+  Quoted passage: "The divergence and curl equations give $\mathbf k\cdot\mathbf E_0=0$ and $\mathbf B_0=\mathbf k\times\mathbf E_0/\omega$. The second curl equation then gives $\omega^2=c^2|\mathbf k|^2$ for a nonzero wave. Use the same phase and take real parts for $\mathbf B$."
+  The final substitution, which both proves that the wave is a solution and gives the dispersion relation, is only asserted: the step $\mathbf k\times(\mathbf k\times\mathbf E_0)=-|\mathbf k|^2\mathbf E_0$, using $\mathbf k\cdot\mathbf E_0=0$, is missing. The equation $\nabla\cdot\mathbf B=0$ is never checked.
+suggested_fix: |
+  Then $\nabla\cdot\mathbf E=0$ holds because $\mathbf k\cdot\mathbf E_0=0$. The first curl equation becomes $-i\mathbf k\times\mathbf E_0=-i\omega\mathbf B_0$, so $\mathbf B_0=\mathbf k\times\mathbf E_0/\omega$ and
+  \[
+  \mathbf B(\mathbf x,t)=\Re\left(\frac{\mathbf k\times\mathbf E_0}{\omega}e^{i(\omega t-\mathbf k\cdot\mathbf x)}\right).
+  \]
+  Since $\mathbf k\cdot(\mathbf k\times\mathbf E_0)=0$, also $\nabla\cdot\mathbf B=0$. The second curl equation becomes $-i\mathbf k\times\mathbf B_0=i\omega\mathbf E_0/c^2$. Here
+  \[
+  -\mathbf k\times\mathbf B_0=-\frac1\omega\left[(\mathbf k\cdot\mathbf E_0)\mathbf k-|\mathbf k|^2\mathbf E_0\right]=\frac{|\mathbf k|^2}{\omega}\mathbf E_0,
+  \]
+  so for $\mathbf E_0\ne\mathbf 0$ it holds if and only if $\omega^2=c^2|\mathbf k|^2$. With this relation all four equations are satisfied.
+check_note: |
+  Derived by hand by substituting the complex wave into all four vacuum equations with the vector triple product. The field and dispersion relation agree with the stored results, and with $\mathbf k=(0,0,-k)$ they give the stored incident amplitude $-(E_0/c)\hat{\mathbf y}$. Rendered with tex_subset.

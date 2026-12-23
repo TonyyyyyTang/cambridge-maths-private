@@ -1,0 +1,24 @@
+id: IB/methods/sheet-3/qx30
+kind: justification_gap
+request: |
+  Show that $DFT_N(\underline a)$ can be expressed in terms of two applications of $DFT_{N/2}$. (Hint: consider separately the even and odd numbered components of $\underline a$).
+problem: |
+  Quoted passage: "Splitting the defining sum and using $\omega_N^2=\omega_{N/2}$ and $\omega_N^{N/2}=-1$ gives, for $0\le r<N/2$,
+  \[
+   H_r=E_r+\omega_N^r O_r,\qquad
+   H_{r+N/2}=E_r-\omega_N^r O_r .
+  \]"
+  The split sum, which is the whole of the requested proof, is not written down; $H_r$ is not defined; and the second formula also needs $E_{r+N/2}=E_r$ and $O_{r+N/2}=O_r$, which is not mentioned.
+suggested_fix: |
+  Write $H_r=\sum_{k=0}^{N-1}\omega_N^{rk}a_k$ for the components of $DFT_N(\underline a)$. Splitting into even $k=2j$ and odd $k=2j+1$, and using $\omega_N^2=\omega_{N/2}$,
+  \[
+   H_r=\sum_{j=0}^{N/2-1}\omega_N^{2rj}a_{2j}+\omega_N^r\sum_{j=0}^{N/2-1}\omega_N^{2rj}a_{2j+1}
+   =\sum_{j=0}^{N/2-1}\omega_{N/2}^{rj}a_{2j}+\omega_N^r\sum_{j=0}^{N/2-1}\omega_{N/2}^{rj}a_{2j+1}.
+  \]
+  For $0\le r<N/2$ the two sums are $E_r$ and $O_r$. Replacing $r$ by $r+N/2$ leaves both sums unchanged, since $\omega_{N/2}^{(N/2)j}=1$, while $\omega_N^{r+N/2}=-\omega_N^r$. Hence, for $0\le r<N/2$,
+  \[
+   H_r=E_r+\omega_N^r O_r,\qquad
+   H_{r+N/2}=E_r-\omega_N^r O_r .
+  \]
+check_note: |
+  Derived by hand from the definition and checked numerically against the direct DFT for N = 2, 4, 8, 16 with random complex input. The operation counts that follow use only these two formulae and are unchanged. Renders with tex_subset.

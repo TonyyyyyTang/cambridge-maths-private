@@ -1,0 +1,19 @@
+id: IB/2019/P3/q16B
+kind: requested_step_missing
+request: |
+  Find all the stationary states $\psi_n(x)$ and their energies $E_n$
+problem: |
+  "Integration by parts excludes $E\le0$ for a nonzero eigenstate, and the two endpoint conditions give $\psi_n(x)=\sqrt{2/\pi}\sin(nx)$, $E_n=\hbar^2n^2/2$, $n=1,2,\ldots$, with zero wavefunction outside."
+  The states and energies are written down without the general solution of the equation or the use of either end condition, which is the working that shows these are all the stationary states. The exclusion of $E\le0$ is named but not carried out.
+suggested_fix: |
+  Also $\psi(0)=\psi(\pi)=0$. Multiplying by $\overline\psi$ and integrating by parts gives
+  \[
+  E\int_0^\pi|\psi|^2\,dx=\frac{\hbar^2}{2}\int_0^\pi|\psi'|^2\,dx>0,
+  \]
+  since $\psi'\equiv0$ would make $\psi$ a constant vanishing at $0$. So $E=\hbar^2k^2/2$ with $k>0$, and $\psi=A\sin kx+B\cos kx$. The condition $\psi(0)=0$ gives $B=0$; then $\psi(\pi)=0$ with $A\ne0$ gives $\sin k\pi=0$, so $k=n$ with $n=1,2,\ldots$. As $\int_0^\pi\sin^2nx\,dx=\pi/2$, the normalised stationary states and their energies are
+  \[
+  \psi_n(x)=\sqrt{\frac2\pi}\sin(nx),\qquad E_n=\frac{\hbar^2n^2}{2},\qquad n=1,2,\ldots,
+  \]
+  with zero wavefunction outside the well.
+check_note: |
+  Derived by hand: -hbar^2 psi''/2 = E psi with E=hbar^2 k^2/2 gives psi''=-k^2 psi, and the end conditions force k=n. The result agrees with the existing states and energies, so the rest of the solution is unchanged. Rendered with tex_subset.

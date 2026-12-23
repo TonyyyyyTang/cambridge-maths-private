@@ -1,0 +1,18 @@
+id: IB/2009/P2/q15B
+kind: justification_gap
+request: |
+  The string is now fixed at $x=0$ and $x=L$. Derive the general separable solution for the amplitude $y(x,t)$.
+problem: |
+  Quoted passage (to be replaced):
+  "Separating $y=XT$ (here $T$ in the product denotes a time factor), the fixed ends impose $X(0)=X(L)=0$. Integration by parts gives the separation eigenvalue $\int |X'|^2/\int|X|^2>0$ for any nonzero mode. Solving $X''+k^2X=0$ gives $k_n=n\pi/L$, $n\ge1$, and time frequencies $\omega_n=ck_n$."
+  The question says "derive", but the separation itself is not written: the product is never substituted into the wave equation, the separation constant is never introduced, and the time equation and its solution do not appear before the final sum. The condition $\sin kL=0$ that fixes $k_n$ is also missing.
+suggested_fix: |
+  Put $y=X(x)G(t)$ in the wave equation and divide by $c^2XG$:
+  \[\frac{X''}{X}=\frac{G''}{c^2G}=-\lambda,\]
+  a constant, since the left side depends only on $x$ and the middle only on $t$. The fixed ends give $X(0)=X(L)=0$. Multiplying $X''=-\lambda X$ by $X$ and integrating by parts,
+  \[\lambda\int_0^LX^2\,dx=\int_0^L(X')^2\,dx>0,\]
+  because $X'\equiv0$ with $X(0)=0$ would give $X\equiv0$. So $\lambda=k^2$ with $k>0$, and
+  \[X''+k^2X=0,\qquad G''+c^2k^2G=0.\]
+  The condition $X(0)=0$ gives $X\propto\sin kx$, and $X(L)=0$ then requires $\sin kL=0$, so $k=k_n=n\pi/L$ with $n\ge1$. The time equation gives $G=A_n\cos\omega_nt+B_n\sin\omega_nt$ with $\omega_n=ck_n$.
+check_note: |
+  Derived by hand: each product sin(k_n x)(A_n cos(w_n t)+B_n sin(w_n t)) satisfies y_tt=c^2 y_xx and vanishes at x=0 and x=L. The result matches the sum that follows the passage in solution.tex, so the rest of the answer (also re-derived and correct) is unchanged. The time factor is called G to avoid a clash with the tension T. Rendered with tex_subset.

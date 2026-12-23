@@ -1,0 +1,15 @@
+id: IB/2001/P2/q18F
+kind: requested_step_missing
+request: |
+  Show that this result and its cyclic permutations imply
+  [L_3,L_1\pm iL_2]&=\pm\hbar\,(L_1\pm iL_2),\\
+problem: |
+  "Cyclic permutation gives $[L_3,L_1]=i\hbar L_2,\ [L_3,L_2]=-i\hbar L_1$ and the stated ladder commutators."
+  The first requested identity is only referred to as "the stated ladder commutators". The line combining the two component commutators into $\pm\hbar(L_1\pm iL_2)$, which is the whole of what is to be shown, is missing.
+suggested_fix: |
+  Cyclic permutation gives $[L_3,L_1]=i\hbar L_2$ and $[L_2,L_3]=i\hbar L_1$, that is $[L_3,L_2]=-i\hbar L_1$. Hence
+  \[
+  [L_3,L_1\pm iL_2]=i\hbar L_2\pm i(-i\hbar L_1)=\pm\hbar L_1+i\hbar L_2=\pm\hbar\,(L_1\pm iL_2).
+  \]
+check_note: |
+  Signs checked by hand for both choices, and symbolically (sympy) on a general f(x,y,z). The L^2 commutator argument that follows is complete and stays as it is. Rendered with tex_subset.

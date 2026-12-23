@@ -1,0 +1,28 @@
+id: IB/2012/P3/q16C
+kind: requested_step_missing
+request: |
+  Establish the commutation relations
+  \[
+  [\hat L_i,\hat L_j]=i\hbar\epsilon_{ijk}\hat L_k
+  \]
+problem: |
+  "On a common invariant domain the canonical relations imply
+  \[
+   [x_a p_b,x_c p_d]=-i\hbar\delta_{bc}x_a p_d+i\hbar\delta_{ad}x_c p_b .
+  \]
+  In particular substituting $L_1=x_2p_3-x_3p_2$ and $L_2=x_3p_1-x_1p_3$ gives $[L_1,L_2]=i\hbar(x_1p_2-x_2p_1)=i\hbar L_3$."
+  The canonical relations are not written down, the general bracket is stated without the product rule that gives it, and "substituting ... gives" replaces the expansion into four brackets, which is the calculation the question asks for.
+suggested_fix: |
+  On a common invariant domain $[x_i,x_j]=[p_i,p_j]=0$ and $[x_i,p_j]=i\hbar\delta_{ij}$, the last because $-i\hbar(x_i\partial_jf-\partial_j(x_if))=i\hbar\delta_{ij}f$. By the product rule for commutators,
+  \[
+   [x_a p_b,x_c p_d]=x_a[p_b,x_c]p_d+x_c[x_a,p_d]p_b=-i\hbar\delta_{bc}x_a p_d+i\hbar\delta_{ad}x_c p_b .
+  \]
+  With $L_1=x_2p_3-x_3p_2$ and $L_2=x_3p_1-x_1p_3$,
+  \[
+  \begin{aligned}
+  [L_1,L_2]&=[x_2p_3,x_3p_1]-[x_2p_3,x_1p_3]-[x_3p_2,x_3p_1]+[x_3p_2,x_1p_3]\\
+  &=-i\hbar x_2p_1-0-0+i\hbar x_1p_2=i\hbar L_3 .
+  \end{aligned}
+  \]
+check_note: |
+  Each of the four brackets was read off from the general formula: (a,b,c,d)=(2,3,3,1) gives -i hbar x_2p_1; (2,3,1,3) and (3,2,3,1) have delta_bc=delta_ad=0; (3,2,1,3) gives +i hbar x_1p_2. Also checked in sympy by applying [L_1,L_2]-i hbar L_3 and the four brackets to a general function f(x_1,x_2,x_3). The cyclic relabelling sentence follows on unchanged. Rendered with tex_subset.

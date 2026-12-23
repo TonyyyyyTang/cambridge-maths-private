@@ -1,0 +1,18 @@
+id: IB/2018/P1/q6D
+kind: justification_gap
+request: |
+  Show with an explicit example that there is a function $f$ for which the local truncation error is $Ah^{k+1}$ for some constant $A$.
+problem: |
+  "The exact solution is $t^3$; on every step its increment minus the trapezoidal approximation is exactly $-h^3/2$."
+  This value is the whole of what the question asks to be shown, but it is only asserted; the expansion that gives it is missing.
+suggested_fix: |
+  The exact solution is $y(t)=t^3$. On the step from $t$ to $t+h$ the local truncation error is
+  \[
+  \begin{aligned}
+   &(t+h)^3-t^3-\tfrac12h\left[3t^2+3(t+h)^2\right]\\
+   &\qquad=(3t^2h+3th^2+h^3)-(3t^2h+3th^2+\tfrac32h^3)=-\tfrac12h^3,
+  \end{aligned}
+  \]
+  which is $Ah^{k+1}$ with $k=2$ and $A=-\tfrac12$, for every $t$ and $h$.
+check_note: |
+  Expanded by hand and with sympy; the result is -h^3/2 identically in t. It agrees with the general formula -h^3 y'''/12 with y'''=6. The rest of the paragraph is unchanged.

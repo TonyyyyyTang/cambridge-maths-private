@@ -1,0 +1,21 @@
+id: IB/2021/P1/q12G
+kind: requested_step_missing
+request: |
+  Using this example, comment on the statement that Laurent coefficients are unique.
+problem: |
+  The whole comment is "Uniqueness concerns a specified centre and annulus."
+  The example is not used. The answer never says that the two expansions just
+  found are different Laurent series of the same f about the same centre 0, nor
+  why this does not contradict the uniqueness in the theorem.
+suggested_fix: |
+  Thus the same function $f$ has two different Laurent series about the same centre $0$: for instance $c_{-1}=-1$ on $A_1$ but $c_{-1}=0$ on $A_2$. This does not contradict the theorem, which says that the coefficients are unique once both the centre and the annulus are fixed. Here $A_1$ and $A_2$ are separated by the singularity at $z=1$, so no annulus centred at $0$ on which $f$ is analytic contains both. In the coefficient formula, a circle in $A_1$ cannot be deformed to one in $A_2$ without crossing $z=1$, and by the residue theorem the two values of $c_j$ differ by
+  \[
+   \operatorname{Res}_{z=1}\frac{f(z)}{z^{j+1}}=\operatorname{Res}_{z=1}\frac{1}{z^{j+2}(z-1)}=1
+  \]
+  for every $j$. So it is wrong to speak of the Laurent coefficients of $f$ about $0$ without naming the annulus.
+check_note: |
+  On A_1, c_j=-1 for j>=-1 and 0 otherwise; on A_2, c_j=1 for j<=-2 and 0
+  otherwise. So c_j(A_2)-c_j(A_1)=1 for every j, which agrees with the residue
+  1 of 1/(z^{j+2}(z-1)) at z=1. The passage replaces only the quoted sentence;
+  the following classification sentence is unchanged. Loads with yaml.safe_load
+  and renders with tex_subset.render.

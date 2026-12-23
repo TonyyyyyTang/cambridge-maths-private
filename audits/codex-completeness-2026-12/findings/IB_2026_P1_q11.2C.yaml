@@ -1,0 +1,14 @@
+id: IB/2026/P1/q11.2C
+kind: justification_gap
+request: |
+  (v) By considering the function $\log w$ (with the standard branch cut) and quoting any relevant properties of analytic functions, express this solution in terms of a function of $z$.
+problem: |
+  Quoted step: "The principal logarithm is analytic in the right half-plane and tends to zero as $w\to1$. The required real harmonic function is therefore \[ U(z)=\frac2\pi\operatorname{Im}\log\!\left(\frac{f(z)-R}{f(z)+R}\right). \]"
+  The question asks for the relevant properties of analytic functions to be quoted. The solution never says that the composition log(g(f(z))) is analytic in the exterior of the ellipse, nor that the imaginary part of an analytic function is harmonic. "Therefore" thus hides the only reason why U satisfies Laplace's equation. The formula itself is correct.
+suggested_fix: |
+  The principal logarithm is analytic in the right half-plane and tends to zero as $w\to1$. In the exterior of the ellipse $f$ is analytic with $|f(z)|>R$, so $w=g(f(z))$ is analytic with $\operatorname{Re}w>0$. A composition of analytic functions is analytic, so $\log g(f(z))$ is analytic there. The real and imaginary parts of an analytic function are harmonic, by the Cauchy--Riemann equations. Hence $\operatorname{Im}\log g(f(z))=\arg w$ satisfies Laplace's equation in the exterior, with boundary values $\pm\pi/2$ on the upper and lower halves of the ellipse. Multiplying by $2/\pi$, the required solution is
+  \[
+  U(z)=\frac2\pi\operatorname{Im}\log\!\left(\frac{f(z)-R}{f(z)+R}\right).
+  \]
+check_note: |
+  Derived by hand: f is analytic off the slit and maps the exterior to |zeta|>R; Re w=(|zeta|^2-R^2)/|zeta+R|^2>0 avoids the cut of the principal log; on zeta=Re^{i theta}, w=i tan(theta/2), so arg w=+pi/2 for 0<theta<pi (y=b sin theta>0) and -pi/2 for -pi<theta<0; w->1 at infinity gives U->0. The passage replaces the two quoted sentences and the display; the sentences before and after stay. Rendered with tex_subset.

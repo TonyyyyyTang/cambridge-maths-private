@@ -1,0 +1,31 @@
+id: IB/2008/P2/q15D
+kind: justification_gap
+request: |
+  (a) Show that there is a series solution for $y$ of the form $y=\sum_{k=0}^\infty a_kx^k$, where the $a_k$ satisfy the recurrence relation [...]. Hence deduce that there are solutions for $y(x)=P_n(x)$ that are polynomials of degree $n,$ provided that $\lambda=n(n+1).$
+problem: |
+  "Substitute the power series in $(1-x^2)y''-2xy'+\lambda y=0$. The $x^k$ coefficient gives $(k+2)(k+1)a_{k+2}=(k(k+1)-\lambda)a_k$. Independent choices of $a_0,a_1$ give even and odd series convergent for $|x|<1$ by the ratio test on each nonterminating parity. For $\lambda=n(n+1)$ choose the parity of $n$, set the other initial coefficient to zero, and the chosen series terminates precisely at $k=n$."
+  The recurrence is printed in the question, so the substitution is what has to be shown, but the passage only restates
+  the recurrence: the substituted series and the contributions of -x^2y'' and -2xy' to the x^k coefficient are missing.
+  Termination "precisely at k=n" is asserted without the reason: k(k+1)-n(n+1) vanishes at k=n (so a_{n+2}=0 and all
+  later terms vanish) and is nonzero for 0<=k<n (so a_n is nonzero and the degree is exactly n).
+suggested_fix: |
+  The equation is $(1-x^2)y''-2xy'+\lambda y=0$. Substituting $y=\sum_{k\ge0}a_kx^k$ gives
+  \[
+  \sum_{k\ge2}k(k-1)a_kx^{k-2}-\sum_{k\ge0}k(k-1)a_kx^k-\sum_{k\ge0}2ka_kx^k+\lambda\sum_{k\ge0}a_kx^k=0.
+  \]
+  Replacing $k$ by $k+2$ in the first sum, the coefficient of $x^k$ is
+  \[
+  (k+2)(k+1)a_{k+2}-\left[k(k-1)+2k-\lambda\right]a_k=0\qquad(k\ge0),
+  \]
+  and $k(k-1)+2k=k(k+1)$, so
+  \[
+  a_{k+2}=-\frac{\lambda-k(k+1)}{(k+1)(k+2)}a_k,
+  \]
+  as required. Here $a_0,a_1$ are arbitrary, and they give an even and an odd series. If such a series does not terminate, the ratio of successive terms is $a_{k+2}x^2/a_k\to x^2$, so it converges for $|x|<1$ and the termwise differentiation is valid there.
+
+  Now let $\lambda=n(n+1)$. Take $a_0\ne0$, $a_1=0$ if $n$ is even, and $a_0=0$, $a_1\ne0$ if $n$ is odd, so only powers of the parity of $n$ occur. The recurrence factor is proportional to $k(k+1)-n(n+1)=(k-n)(k+n+1)$. It is nonzero for $0\le k<n$, so $a_n\ne0$. It is zero at $k=n$, so $a_{n+2}=0$ and hence $a_{n+4}=a_{n+6}=\cdots=0$. The solution is therefore a polynomial of degree exactly $n$.
+check_note: |
+  Coefficient of x^k rederived by hand, and checked with sympy by applying the operator to a truncated series with
+  symbolic a_k and lambda. For n = 0,...,7 the recurrence was run with sympy: the result has degree exactly n and
+  satisfies the equation; n = 2 gives a_2 = -3a_0, consistent with the retained P_2 = (3x^2-1)/2. The sentences
+  after the quoted passage are unchanged.

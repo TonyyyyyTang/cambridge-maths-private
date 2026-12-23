@@ -1,0 +1,19 @@
+id: IB/methods/sheet-2/qx01
+kind: requested_step_missing
+request: |
+  Show that the solution of $\nabla^2\phi=0$ in the region $0<x<a,0<y<b,0<z<c$, with $\phi=1$ on the surface $z=0$ and $\phi=0$ on all the other surfaces is [the given double series].
+problem: |
+  Quoted passage: "For positive integers $m,n$ the side walls select $X_m=\sin(m\pi x/a)$ and $Y_n=\sin(n\pi y/b)$. The remaining equation is $Z''=k_{mn}^2 Z$ with $k_{mn}^2=(m\pi/a)^2+(n\pi/b)^2$."
+  The separation of variables is missing. The product form X(x)Y(y)Z(z), the separated form of Laplace's equation and the eigenvalue problems for X and Y are never written, so the sines and the equation for Z appear without derivation. The rest of the calculation is correct; the gap is small.
+suggested_fix: |
+  Seek separated solutions $\phi=X(x)Y(y)Z(z)$. Laplace's equation becomes
+  \[
+  \frac{X''}{X}+\frac{Y''}{Y}+\frac{Z''}{Z}=0 .
+  \]
+  Each term depends on a different variable, so each is constant. The conditions $\phi=0$ on $x=0,a$ and on $y=0,b$ give
+  \[
+  X''=-\lambda X,\quad X(0)=X(a)=0,\qquad Y''=-\mu Y,\quad Y(0)=Y(b)=0 .
+  \]
+  These have non-zero solutions only for $\lambda=(m\pi/a)^2$ and $\mu=(n\pi/b)^2$ with $m,n$ positive integers, namely $X_m=\sin(m\pi x/a)$ and $Y_n=\sin(n\pi y/b)$ up to constants. Then $Z''=k_{mn}^2Z$ with $k_{mn}^2=\lambda+\mu=(m\pi/a)^2+(n\pi/b)^2$.
+check_note: |
+  Derived by hand: the Dirichlet problems on [0,a] and [0,b] have exactly these eigenvalues, and Z''/Z = -(X''/X + Y''/Y) = lambda + mu. This leads into the existing next sentence (Z(0)=1, Z(c)=0) unchanged, and k_mn equals the printed l for m=2p+1, n=2q+1.

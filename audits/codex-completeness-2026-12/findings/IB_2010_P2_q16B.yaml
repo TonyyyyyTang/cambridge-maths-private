@@ -1,0 +1,15 @@
+id: IB/2010/P2/q16B
+kind: requested_step_missing
+request: |
+  Explain briefly the use of the method of characteristics to solve linear first-order partial differential equations.
+problem: |
+  Quoted passage: "For $a u_x+b u_y=c u+d$, solve $dx/ds=a$, $dy/ds=b$ and along these curves $du/ds=c u+d$. Data on a noncharacteristic curve set the constants locally; repeated intersections impose compatibility."
+  This is a recipe, not an explanation. It does not give the reason the method works, namely that by the chain rule a u_x + b u_y is the derivative of u along the curve. It also does not say that s and the starting point must be expressed in terms of (x,y) to recover u(x,y). The rest of the solution is correct; the gap is small.
+suggested_fix: |
+  Consider $a u_x+b u_y=c u+d$, where $a,b,c,d$ are functions of $(x,y)$. The characteristics are the curves $(x(s),y(s))$ with $dx/ds=a$ and $dy/ds=b$. Along such a curve the chain rule gives
+  \[
+  \frac{du}{ds}=u_x\frac{dx}{ds}+u_y\frac{dy}{ds}=a u_x+b u_y=c u+d,
+  \]
+  so the partial differential equation reduces to an ordinary differential equation on each characteristic. Suppose $u$ is given on a curve with parameter $t$. Solve the ordinary differential equations starting at $s=0$ from the point with parameter $t$, to obtain $x(s,t)$, $y(s,t)$ and $u(s,t)$. If the data curve is nowhere tangent to a characteristic, $s$ and $t$ can be found locally in terms of $x$ and $y$, and substitution gives $u(x,y)$. If a characteristic meets the data curve more than once, the data at those points must be compatible.
+check_note: |
+  Chain rule checked by hand. The Jacobian of (s,t) -> (x,y) at s=0 is a y_t - b x_t, which is non-zero exactly when the data curve is not tangent to (a,b), so the local inversion claim holds. Consistent with the rest of the solution, where s = theta and t = r_0 = r e^{-theta}; sympy confirms that u = r^2 e^{(alpha-2) theta} satisfies the equation.

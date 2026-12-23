@@ -1,0 +1,36 @@
+id: IB/2015/P2/q7B
+kind: justification_gap
+request: |
+  (ii) Derive the velocity potential, $\phi$, and the streamfunction, $\psi$.
+  (iv) Show that the complex function $w=\phi+i\psi$ (where $i^2=-1$) can be written solely as a function of the complex coordinate $z=x+iy$ and determine that function.
+problem: |
+  Main gap, part (iv), quoted passage: "Finally \[ w=\phi+i\psi=\tfrac13(x+iy)^3=z^3/3 \] when both constants are chosen zero."
+  The equality phi + i psi = (x+iy)^3/3 is the thing to be shown, and it is only asserted: neither phi + i psi nor the expansion of (x+iy)^3 is written out.
+  Part (ii), quoted passage: "Integrating $\phi_x=u$ and imposing $\phi_y=v$ gives $\phi=x^3/3-xy^2$ up to an additive constant. With $u=\psi_y$ and $v=-\psi_x$, integration yields $\psi=x^2y-y^3/3$, again up to a constant."
+  The question says "derive", but the functions of integration and the second conditions that fix them are not shown.
+suggested_fix: |
+  Replace the part (ii) passage by:
+
+  Integrating $\phi_x=u=x^2-y^2$ gives $\phi=\tfrac13x^3-xy^2+g(y)$. Then $\phi_y=-2xy+g'(y)$ must equal $v=-2xy$, so $g'(y)=0$ and
+  \[
+   \phi=\tfrac13x^3-xy^2
+  \]
+  up to an additive constant. With $u=\psi_y$ and $v=-\psi_x$, integrating $\psi_y=x^2-y^2$ gives $\psi=x^2y-\tfrac13y^3+f(x)$. Then $-\psi_x=-2xy-f'(x)$ must equal $-2xy$, so $f'(x)=0$ and
+  \[
+   \psi=x^2y-\tfrac13y^3,
+  \]
+  again up to a constant.
+
+  Replace the part (iv) passage by:
+
+  Finally, expanding the cube,
+  \[
+   (x+iy)^3=x^3+3ix^2y-3xy^2-iy^3=(x^3-3xy^2)+i(3x^2y-y^3).
+  \]
+  Taking both constants to be zero,
+  \[
+   w=\phi+i\psi=\tfrac13(x^3-3xy^2)+\tfrac{i}{3}(3x^2y-y^3)=\tfrac13(x+iy)^3=\tfrac13z^3,
+  \]
+  which is a function of $z$ alone. Other choices of the constants only add a constant to $w$.
+check_note: |
+  Checked with sympy that phi_x = psi_y = u, phi_y = -psi_x = v and phi + i psi = (x+iy)^3/3. The fix renders with tex_subset. It consists of two passages, each introduced by a line starting "Replace the part"; those two lines are not part of the solution text.

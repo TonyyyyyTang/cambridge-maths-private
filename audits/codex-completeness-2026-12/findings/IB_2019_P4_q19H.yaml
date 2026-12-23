@@ -1,0 +1,16 @@
+id: IB/2019/P4/q19H
+kind: justification_gap
+request: |
+  (a) Find the MLE $\widehat{\beta}$ of $\beta$. Explain why $\widehat{\beta}$ is the same as the least squares estimator of $\beta$.
+problem: |
+  "Completing the square shows the unique least-squares minimiser and likelihood maximiser in $\beta$ is $\widehat\beta=\sum_i x_iY_i/D$."
+  The completed square is not written, nor is the equation obtained by differentiating, so the calculation that finds the estimator is only named.
+suggested_fix: |
+  With $\widehat\beta=\sum_i x_iY_i/D$, completing the square gives
+  \[
+  \sum_i(Y_i-\beta x_i)^2=\sum_iY_i^2-2\beta\sum_ix_iY_i+\beta^2D
+  =D(\beta-\widehat\beta)^2+\sum_iY_i^2-D\widehat\beta^2.
+  \]
+  Since $D>0$, the unique minimiser of the sum of squares, and hence the unique maximiser of the likelihood in $\beta$, is $\widehat\beta$.
+check_note: |
+  Expanded by hand: D(beta-betahat)^2 = D beta^2 - 2 beta sum(x_i Y_i) + D betahat^2, because D betahat = sum(x_i Y_i); adding sum(Y_i^2) - D betahat^2 recovers the sum of squares. The rest of part (a) follows on unchanged. Rendered with tex_subset.

@@ -1,0 +1,18 @@
+id: IB/2008/P2/q19H
+kind: justification_gap
+request: |
+  prove that the maximum-likelihood estimators of $\alpha$ and $\beta$ based on a sample of size $n$ drawn from the distribution are $\hat\alpha=\overline X/(1+\overline X+\overline Y)$, $\hat\beta=\overline Y/(1+\overline X+\overline Y)$
+problem: |
+  "Positive totals give strict concavity and the score equations $S_X/\alpha=S_Y/\beta=n/d$, giving precisely the stated estimators." The estimators are printed in the question, so the solution of the score equations is what must be shown, and it is missing. Strict concavity, which makes the stationary point the maximum, is asserted without a reason.
+suggested_fix: |
+  Suppose $S_X,S_Y>0$. Here $\log d$ is concave in $(\alpha,\beta)$, being the logarithm of an affine function, and $S_X\log\alpha+S_Y\log\beta$ is strictly concave. So the log likelihood is strictly concave, and a stationary point is its unique global maximum. Setting the partial derivatives to zero gives
+  \[
+  \frac{S_X}{\alpha}-\frac nd=0,\qquad \frac{S_Y}{\beta}-\frac nd=0,
+  \]
+  that is, $\alpha=d\bar X$ and $\beta=d\bar Y$. Adding these, $1-d=\alpha+\beta=d(\bar X+\bar Y)$, so $d=1/(1+\bar X+\bar Y)$. Hence
+  \[
+  \hat\alpha=\frac{\bar X}{1+\bar X+\bar Y},\qquad \hat\beta=\frac{\bar Y}{1+\bar X+\bar Y}.
+  \]
+  Both are positive and $\hat\alpha+\hat\beta=1-d<1$, so this point lies in the parameter set and is the maximum-likelihood estimator.
+check_note: |
+  Solved the two score equations by hand and substituted back: S_X/alpha-hat = n(1+Xbar+Ybar) = n/d-hat, and likewise for beta. The solution lies in the open parameter set. The following sentence on zero totals is unchanged. The fix renders with tex_subset.

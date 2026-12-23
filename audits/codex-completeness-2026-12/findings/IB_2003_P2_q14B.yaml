@@ -1,0 +1,23 @@
+id: IB/2003/P2/q14B
+kind: justification_gap
+request: |
+  (b) Using the Peano kernel theorem prove that, for f in C^3[-1,1], ... the error satisfies the inequality |e(f)| <= (1/3) max |f'''(x)|.
+problem: |
+  "For $-1<t<0$ the second derivative at zero is one, and evaluation of the three nodes gives $K(t)=(1+t)^2/2$. For $0<t<1$ only the rightmost node contributes, giving $K(t)=-(1-t)^2/2$. The single knot value is immaterial. Therefore $\int |K|=2\int_0^1(1-t)^2/2\,dt=1/3$, and the desired inequality follows."
+  The kernel for t<0 is the decisive computation of the proof, but the node values and their combination are not written: the result is only asserted. The closing estimate |e(f)| <= max|f'''| int|K| is not written either. All stated results are correct.
+suggested_fix: |
+  For $-1<t<0$ the function $x\mapsto(x-t)_+^2/2$ has second derivative $1$ at $x=0$, and its values at $-1,0,1$ are $0$, $t^2/2$, $(1-t)^2/2$. Hence
+  \[
+   K(t)=1-\left[0-2\cdot\frac{t^2}{2}+\frac{(1-t)^2}{2}\right]
+   =\frac{2+2t^2-(1-2t+t^2)}{2}=\frac{(1+t)^2}{2}.
+  \]
+  For $0<t<1$ the second derivative at $0$ and the values at $-1,0$ all vanish, so only the rightmost node contributes and $K(t)=-(1-t)^2/2$. The single knot value is immaterial. Therefore
+  \[
+   \int_{-1}^1|K(t)|\,dt=\int_{-1}^0\frac{(1+t)^2}{2}\,dt+\int_0^1\frac{(1-t)^2}{2}\,dt=\frac16+\frac16=\frac13,
+  \]
+  and
+  \[
+   |e(f)|\le\int_{-1}^1|K(t)|\,|f'''(t)|\,dt\le\max_{x\in[-1,1]}|f'''(x)|\int_{-1}^1|K(t)|\,dt=\frac13\max_{x\in[-1,1]}|f'''(x)|.
+  \]
+check_note: |
+  Kernel recomputed by hand from the definition on both intervals and checked with sympy; f=x^3 gives e(f)=0, consistent with K being odd. The fix passes the restricted LaTeX renderer.

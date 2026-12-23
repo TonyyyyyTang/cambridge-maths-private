@@ -1,0 +1,19 @@
+id: IB/2010/P3/q18B
+kind: justification_gap
+request: |
+  Show how these may be approximated for small disturbances of a hydrostatic state about $z=0$.
+problem: |
+  "To first order about rest, evaluate at $z=0$ and discard products: $\eta_t=\phi_z$ and $\phi_t+g\eta=0$."
+  The question asks to show how the approximation is made. Moving the conditions from z=\eta to z=0 is the main step, and it is only asserted. The Taylor expansion about z=0, which shows that the correction is second order in the disturbance, is missing.
+suggested_fix: |
+  For a small disturbance $\eta$, $\phi$ and their derivatives are all small, of first order. Taylor expansion about $z=0$ gives
+  \[
+  \phi_z(x,\eta,t)=\phi_z(x,0,t)+\eta\phi_{zz}(x,0,t)+\cdots,\qquad
+  \phi_t(x,\eta,t)=\phi_t(x,0,t)+\eta\phi_{tz}(x,0,t)+\cdots,
+  \]
+  where the corrections are products of small quantities, hence second order. The terms $\phi_x\eta_x$ and $(\phi_x^2+\phi_z^2)/2$ are also second order. Keeping only first-order terms,
+  \[
+  \eta_t=\phi_z,\qquad \phi_t+g\eta=0\qquad\text{on }z=0.
+  \]
+check_note: |
+  Rederived by hand: each neglected term (eta phi_zz, eta phi_tz, phi_x eta_x, |grad phi|^2/2) is a product of two first-order quantities. The linear conditions agree with those used in the rest of the solution, and solving again with them reproduces the stored H.

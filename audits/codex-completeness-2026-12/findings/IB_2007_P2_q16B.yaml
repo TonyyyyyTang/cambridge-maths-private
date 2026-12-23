@@ -1,0 +1,29 @@
+id: IB/2007/P2/q16B
+kind: justification_gap
+request: |
+  Further, show that [L_i,p_j]=i\hbar\epsilon_{ijk}p_k. [...] Show that \Phi_3 and \Phi_1\pm i\Phi_2 are eigenfunctions of L_3 with eigenvalues 0,\pm\hbar respectively.
+problem: |
+  Passage 1: "By the product rule for commutators and $L_i=\sum_{ab}\epsilon_{iab}x_ap_b$, \[ [L_i,p_j]=i\hbar\sum_b\epsilon_{ijb}p_b,\qquad [L_i,x_j]=-i\hbar\sum_a\epsilon_{iaj}x_a=i\hbar\sum_a\epsilon_{ija}x_a. \]"
+  The result to be shown is written straight down. The one line that proves it, $[x_ap_b,p_j]=[x_a,p_j]p_b=i\hbar\delta_{aj}p_b$ summed against $\epsilon_{iab}$, is missing.
+  Passage 2: "Since $\Phi_j=(i/\hbar)p_j\Psi_0$, the computed commutator gives $L_3\Phi_1=i\hbar\Phi_2$, $L_3\Phi_2=-i\hbar\Phi_1$, $L_3\Phi_3=0$. Thus $\Phi_1\pm i\Phi_2$ have eigenvalues $\pm\hbar$ and $\Phi_3$ eigenvalue zero whenever these functions are nonzero."
+  The commutator gives $L_3p_j\Psi_0$ only after using $L_3\Psi_0=0$, and this is never said. The combination $L_3(\Phi_1\pm i\Phi_2)$ is not worked out either. All results are correct.
+suggested_fix: |
+  (Replaces passage 1.) Write $L_i=\sum_{ab}\epsilon_{iab}x_ap_b$. By the product rule for commutators, and since the $p$'s commute with each other and the $x$'s with each other,
+  \[
+  [L_i,p_j]=\sum_{ab}\epsilon_{iab}[x_a,p_j]p_b=i\hbar\sum_{ab}\epsilon_{iab}\delta_{aj}p_b=i\hbar\sum_b\epsilon_{ijb}p_b,
+  \]
+  \[
+  [L_i,x_j]=\sum_{ab}\epsilon_{iab}x_a[p_b,x_j]=-i\hbar\sum_a\epsilon_{iaj}x_a=i\hbar\sum_a\epsilon_{ija}x_a.
+  \]
+
+  (Replaces passage 2.) Since $\Phi_j=(i/\hbar)p_j\Psi_0$ and $L_3\Psi_0=0$,
+  \[
+  L_3\Phi_j=\frac{i}{\hbar}\bigl([L_3,p_j]+p_jL_3\bigr)\Psi_0=\frac{i}{\hbar}[L_3,p_j]\Psi_0=i\hbar\sum_k\epsilon_{3jk}\Phi_k.
+  \]
+  Thus $L_3\Phi_1=i\hbar\Phi_2$, $L_3\Phi_2=-i\hbar\Phi_1$, $L_3\Phi_3=0$, and
+  \[
+  L_3(\Phi_1\pm i\Phi_2)=i\hbar\Phi_2\pm\hbar\Phi_1=\pm\hbar(\Phi_1\pm i\Phi_2).
+  \]
+  So $\Phi_3$ and $\Phi_1\pm i\Phi_2$ are eigenfunctions of $L_3$ with eigenvalues $0$ and $\pm\hbar$ (whenever these functions are nonzero).
+check_note: |
+  Derived by hand from [x_a,p_j]=i hbar delta_aj and compared with the stored results: all agree. Signs: epsilon_312=1, epsilon_321=-1, and (+/-hbar)(+/-i)=i hbar, so the Phi_2 term matches. The two passages are replaced separately; the text between them is unchanged. Rendered with tex_subset.

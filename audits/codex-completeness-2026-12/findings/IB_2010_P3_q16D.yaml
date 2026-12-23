@@ -1,0 +1,14 @@
+id: IB/2010/P3/q16D
+kind: requested_step_missing
+request: |
+  show that this probability is given by $4\mu^3/3+O(\mu^4)$ if $\mu$ is very small
+problem: |
+  "Expanding the integrand gives $4\mu^3/3+O(\mu^4)$."
+  The expansion is not written: the sentence only repeats the result printed in the question. The expanded integrand and its integral are missing.
+suggested_fix: |
+  For small $u$, $e^{-2u}=1+O(u)$, so the integrand is $4u^2e^{-2u}=4u^2+O(u^3)$ and the probability is
+  \[
+  \int_0^\mu\left(4u^2+O(u^3)\right)du=\frac{4\mu^3}{3}+O(\mu^4).
+  \]
+check_note: |
+  0 <= 1-e^{-2u} <= 2u for u >= 0, so the error is at most 8*integral of u^3 = 2 mu^4. The sympy series of 1-e^{-2mu}(1+2mu+2mu^2) is 4mu^3/3-2mu^4+..., in agreement. Rendered with tex_subset.

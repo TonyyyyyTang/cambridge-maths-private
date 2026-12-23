@@ -1,0 +1,18 @@
+id: IB/2015/P3/q15C
+kind: justification_gap
+request: |
+  (ii) Show that $\lim_{r\to0}U(r)=1$ and that $U$ satisfies the equation $\frac{d^2U}{dr^2}+k^2U(r)=0$.
+problem: |
+  The solution says "Away from the pole $(\nabla^2+k^2)g=-(U''+k^2U)/(4\pi r)$, giving the stated equation." This identity is the whole content of the result to be shown, and it is asserted without the radial Laplacian or any differentiation of $U/r$. The identity is correct; the calculation is missing.
+suggested_fix: |
+  Away from the pole $g$ depends only on $r$, and for a radial function
+  \[
+  \nabla^2g=\frac1{r^2}\frac{d}{dr}\left(r^2\frac{dg}{dr}\right)=\frac{d^2g}{dr^2}+\frac2r\frac{dg}{dr}=\frac1r\frac{d^2(rg)}{dr^2}.
+  \]
+  Here $rg=-U/(4\pi)$, so for $r>0$
+  \[
+  0=(\nabla^2+k^2)g=-\frac1{4\pi r}\left(\frac{d^2U}{dr^2}+k^2U\right).
+  \]
+  Multiplying by $-4\pi r$ gives $U''+k^2U=0$.
+check_note: |
+  Expanded directly: g=-U/(4 pi r) has g'=-(U'/r-U/r^2)/(4 pi), so r^2 g'=-(rU'-U)/(4 pi), whose derivative is -rU''/(4 pi); dividing by r^2 gives -U''/(4 pi r). This agrees with the fix. The passage renders with tex_subset.

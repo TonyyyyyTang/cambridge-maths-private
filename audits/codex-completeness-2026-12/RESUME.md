@@ -1,8 +1,8 @@
 # Second screening pass: finished (2026-12-23)
 
-The first pass was too lenient on Analysis II and Linear Algebra. The second pass used about ten answers per agent, a strict examiner standard and an itemised list of requests. On seven hidden known gaps it found all seven (tested in the first 13 batches; the last 30 had no control cases).
+The first pass was too lenient. The second pass used about ten answers per agent, a strict examiner standard and an itemised list of requests; a fresh agent then confirmed each flag and wrote the fix. It covered all 1340 answers that had no finding from the first pass.
 
-- Done: all 43 batches (413 answers), 82 further gaps confirmed, no wrong result. First 13 batches: 123 answers, 22 confirmed. Last 30 batches: 290 answers, 69 flagged, 60 confirmed, 9 rejected.
-- Findings are in `findings/`, one file per unit, and are listed in `../REPAIRS-2026-12-23.md`. The repairs themselves have not been made.
-- `second-pass-remaining.json` is kept as the record of which answers the last 30 batches read.
-- The other Codex-written courses had only the lenient first pass, so they probably hold more small gaps. The user has not yet decided whether to run them through the second pass. To do so, write `SCRATCH/screen2/<batch>.md` with each unit's ID, `question.tex` and `solution.tex`, about ten units per batch, then run the Workflow `second-pass-workflow.js` with args `{root, scratch, out: "private/audits/codex-completeness-2026-12", controls: [], batches: [...]}`. Skip units already in `findings/`.
+- Analysis II and Linear Algebra: 43 batches, 413 answers, 82 gaps confirmed. `IB/2006/P3/q13F` had been left out of the batches by mistake; it was read separately on 2026-12-23, without a second confirming agent, and has one gap (83 in all). All seven known gaps hidden in the first 13 batches were found; the last 30 batches had no hidden cases. The last 30 batches are listed in `second-pass-remaining.json`.
+- The other 13 courses: 94 batches, 926 answers, 222 flagged, 199 confirmed, 23 rejected. 27 of the 28 known gaps hidden in them were found; `IB/2008/P4/q8D` was missed. Batches, hidden cases and rejected flags are in `other-courses-batches.json`.
+- No wrong result was found in either part. The fixes of the last 30 Analysis II and Linear Algebra batches and of all 94 other batches were read through once more, and none needed a change.
+- Findings are in `findings/`, one file per unit, and are listed in `../REPAIRS-2026-12-23.md`. The repairs themselves have not been made; that is the next step.

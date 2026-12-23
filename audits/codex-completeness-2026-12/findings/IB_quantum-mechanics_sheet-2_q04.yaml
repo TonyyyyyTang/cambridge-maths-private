@@ -1,0 +1,19 @@
+id: IB/quantum-mechanics/sheet-2/q04
+kind: requested_step_missing
+request: |
+  "deduce that the eigenvalues of $\hat A^\dagger\hat A$ are non-negative. Hence show that the ground state (with lowest energy) has $\mathcal E\ge-1$. Show that a wavefunction $\chi_0(x)$ is an energy eigenstate with $\mathcal E=-1$ iff $\chi_0'+\tanh x\,\chi_0=0$."
+problem: |
+  The solution says only: "The remaining integral is $\|\hat A\chi\|^2$. Its nonnegativity implies $\mathcal E\ge-1$ for every energy eigenstate.
+
+  Equality holds precisely when $\hat A\chi_0=0$, or $\chi_0'=-\tanh x\,\chi_0$."
+  The requested statement that the eigenvalues of $\hat A^\dagger\hat A$ are non-negative never appears, nor does the line that links an eigenvalue to the integral, $\lambda=\int\chi^*\hat A^\dagger\hat A\chi\,\mathrm dx=\|\hat A\chi\|^2$. The "iff" is only restated: neither $\mathcal E=-1\Rightarrow\hat A\chi_0=0$ nor the converse (that $\hat A\chi_0=0$ makes $\chi_0$ an energy eigenstate with $\mathcal E=-1$) is argued.
+suggested_fix: |
+  The remaining integral is $\int(\hat A\chi)^*(\hat A\chi)\,\mathrm dx=\|\hat A\chi\|^2$, as required. If $\hat A^\dagger\hat A\chi=\lambda\chi$ with $\chi$ normalised, then
+  \[
+  \lambda=\int\chi^*\hat A^\dagger\hat A\chi\,\mathrm dx=\|\hat A\chi\|^2\ge0,
+  \]
+  so the eigenvalues of $\hat A^\dagger\hat A$ are non-negative. An energy eigenstate has $\lambda=\mathcal E+1$, so $\mathcal E\ge-1$ for every energy eigenstate, and in particular for the ground state.
+
+  If $\chi_0$ is a normalised energy eigenstate with $\mathcal E=-1$, then $\|\hat A\chi_0\|^2=\mathcal E+1=0$, so $\hat A\chi_0=0$. Conversely, if $\hat A\chi_0=0$, then $\hat A^\dagger\hat A\chi_0=0=(-1+1)\chi_0$, which is the Schrödinger equation with $\mathcal E=-1$. Hence $\chi_0$ is an energy eigenstate with $\mathcal E=-1$ if and only if $\chi_0'=-\tanh x\,\chi_0$.
+check_note: |
+  Rederived by hand from $\hat A^\dagger\hat A\chi=(\mathcal E+1)\chi$ and the integration by parts already in the solution. Checked with sympy that $\chi_0=\operatorname{sech}x/\sqrt2$ satisfies $\hat A\chi_0=0$ and $-\chi_0''-2\operatorname{sech}^2x\,\chi_0=-\chi_0$, so $\mathcal E=-1$. The fix replaces the two quoted passages, which are adjacent; the text from "Integrating gives" onwards is unchanged.

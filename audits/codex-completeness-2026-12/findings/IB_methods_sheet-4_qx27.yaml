@@ -1,0 +1,21 @@
+id: IB/methods/sheet-4/qx27
+kind: justification_gap
+request: |
+  Use the method of separation of variables to show that the solution is
+  \[
+  u(x,t)=\sum_{n=1}^{\infty}b_n\sin(nx)e^{n^2t},\quad \text{where}\quad b_n=\frac{2}{\pi}\int_0^{\pi} U(x)\sin(nx)dx.
+  \]
+problem: |
+  Quoted passage, to be replaced: "The zero endpoint values give only the zero spatial mode for $\lambda\le0$, and for $\lambda>0$ they give $\lambda=n^2$, $X=\sin(nx)$, $n=1,2,\ldots$. Thus the formal expansion is \[ u(x,t)=\sum_{n=1}^{\infty}b_ne^{n^2t}\sin(nx),\qquad b_n=\frac2\pi\int_0^\pi U(x)\sin(nx)\,dx, \] where sine orthogonality determines the coefficients."
+  The result is printed in the question, so the steps carry the marks. The case $\lambda\le0$ is asserted without a reason, $T'=n^2T$ is never solved, and the initial condition $u(x,0)=U(x)$ is never written, so there is nothing for orthogonality to act on. The result is correct.
+suggested_fix: |
+  The endpoint values require $X(0)=X(\pi)=0$. If $\lambda=0$, then $X=A+Bx$, and the conditions give $A=B=0$. If $\lambda=-k^2$ with $k>0$, then $X=A\cosh kx+B\sinh kx$; $X(0)=0$ gives $A=0$, and then $B\sinh k\pi=0$ gives $B=0$. If $\lambda=k^2$ with $k>0$, then $X=A\cos kx+B\sin kx$ with $A=0$ and $B\sin k\pi=0$, so a nonzero mode needs $k=n$, $n=1,2,\ldots$. Hence $\lambda=n^2$ and $X=\sin(nx)$, and $T'=n^2T$ gives $T\propto e^{n^2t}$. Superposing these modes gives the formal expansion
+  \[
+  u(x,t)=\sum_{n=1}^{\infty}b_ne^{n^2t}\sin(nx).
+  \]
+  At $t=0$ the initial condition requires $U(x)=\sum_{n=1}^{\infty}b_n\sin(nx)$. Multiplying by $\sin(mx)$, integrating over $[0,\pi]$ and using $\int_0^\pi\sin(mx)\sin(nx)\,dx=\frac{\pi}{2}\delta_{mn}$ gives
+  \[
+  b_m=\frac2\pi\int_0^\pi U(x)\sin(mx)\,dx .
+  \]
+check_note: |
+  Rederived by hand: u=XT in u_xx+u_t=0 gives -X''/X=T'/T=lambda, matching the first sentence of the solution, which is kept. e^{n^2 t} sin(nx) satisfies u_xx+u_t=(-n^2+n^2)u=0. The three cases for lambda are exhaustive for real lambda, and the orthogonality constant is pi/2. The sentence on convergence that follows still reads correctly after the fix.

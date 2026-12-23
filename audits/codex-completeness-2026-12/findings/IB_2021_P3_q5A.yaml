@@ -1,0 +1,20 @@
+id: IB/2021/P3/q5A
+kind: justification_gap
+request: |
+  Find the Fourier coefficients $a_n$ and $b_n$
+problem: |
+  Quoted passage: "The two sine integrals give $b_n=2(1-(-1)^n)/(n\pi)$ for $n\ge1$, hence zero for even $n$ and $4/(n\pi)$ for odd $n$."
+  The value is correct, but neither the coefficient formula nor the integrals over $(0,\pi)$ and $(\pi,2\pi)$ are written or evaluated, so the requested calculation is not shown.
+suggested_fix: |
+  For $n\ge1$,
+  \[
+  \begin{aligned}
+   b_n&=\frac1\pi\int_0^{2\pi}f(\theta)\sin n\theta\,d\theta
+   =\frac1\pi\left(\int_0^\pi\sin n\theta\,d\theta-\int_\pi^{2\pi}\sin n\theta\,d\theta\right)\\
+   &=\frac1{n\pi}\left(\bigl[-\cos n\theta\bigr]_0^\pi+\bigl[\cos n\theta\bigr]_\pi^{2\pi}\right)
+   =\frac{2(1-(-1)^n)}{n\pi},
+  \end{aligned}
+  \]
+  hence zero for even $n$ and $4/(n\pi)$ for odd $n$.
+check_note: |
+  Each bracket equals 1-(-1)^n. Checked in sympy for symbolic positive integer n and for n=1 to 6.

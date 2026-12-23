@@ -1,0 +1,18 @@
+id: IB/2005/P1/q3F
+kind: justification_gap
+request: |
+  Using the Cauchy integral formula, evaluate \int_{|z|=2} z^3/(z^2+1) dz.
+problem: |
+  Quoted passage: "places both simple poles inside the circle. The entire term integrates to zero, and the positively oriented integral equals $-2\pi i$."
+  The question requires the value to come from the Cauchy integral formula, but the formula is never applied. The function f and the points a are not named, and the value 2\pi i of each integral of 1/(z-i) and 1/(z+i) is not written, so the answer appears without the step that gives it.
+suggested_fix: |
+  places both simple poles inside the circle. The entire term $z$ integrates to zero by Cauchy's theorem. The Cauchy integral formula with $f\equiv1$ and $a=i$, then $a=-i$ (both inside, since $|\pm i|=1<2$), gives
+  \[
+   \oint_{|z|=2}\frac{dz}{z-i}=2\pi i,\qquad \oint_{|z|=2}\frac{dz}{z+i}=2\pi i.
+  \]
+  Hence the positively oriented integral equals
+  \[
+   0-\frac12(2\pi i+2\pi i)=-2\pi i.
+  \]
+check_note: |
+  Checked by hand: z - z/(z^2+1) = z^3/(z^2+1), and z/(z^2+1) = (1/2)(1/(z-i)+1/(z+i)). The residues of z^3/(z^2+1) are z^2/2 = -1/2 at each of z = i and z = -i, with sum -1, which gives -2\pi i. The integral was also evaluated numerically on |z|=2.

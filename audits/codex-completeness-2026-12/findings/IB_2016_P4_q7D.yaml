@@ -1,0 +1,22 @@
+id: IB/2016/P4/q7D
+kind: justification_gap
+request: |
+  (a) Starting from Maxwell's equations, show that in a vacuum, (1/c^2) d^2E/dt^2 - \nabla^2 E = 0 and \nabla\cdot E = 0, where c = \sqrt{1/(\epsilon_0\mu_0)}.
+problem: |
+  "Curling Faraday's equation and using $\nabla\times(\nabla\times\mathbf E)=\nabla(\nabla\cdot\mathbf E)-\nabla^2\mathbf E$ gives the stated wave equation with $1/c^2=\mu_0\epsilon_0$."
+  This is a "show that", but the decisive line is missing: the use of div E = 0, the interchange of curl and d/dt, and the substitution of the Ampere-Maxwell equation, which is what produces mu_0 epsilon_0 d^2E/dt^2, are not written. The sentence only asserts that the result follows.
+suggested_fix: |
+  Take the curl of Faraday's equation. Since $\nabla\cdot\mathbf E=0$,
+  \[
+  \nabla\times(\nabla\times\mathbf E)=\nabla(\nabla\cdot\mathbf E)-\nabla^2\mathbf E=-\nabla^2\mathbf E,
+  \]
+  while, interchanging the space and time derivatives and using the last equation,
+  \[
+  \nabla\times(\nabla\times\mathbf E)=-\frac{\partial}{\partial t}(\nabla\times\mathbf B)=-\mu_0\epsilon_0\frac{\partial^2\mathbf E}{\partial t^2}.
+  \]
+  Equating the two expressions gives
+  \[
+  \frac{1}{c^2}\frac{\partial^2\mathbf E}{\partial t^2}-\nabla^2\mathbf E=\mathbf 0,\qquad c=\frac{1}{\sqrt{\mu_0\epsilon_0}}.
+  \]
+check_note: |
+  Rederived by hand from the three vacuum equations already listed in the solution; the signs agree with the stated wave equation. The fragment renders with tex_subset.

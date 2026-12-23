@@ -1,0 +1,23 @@
+id: IB/quantum-mechanics/sheet-3/q04
+kind: requested_step_missing
+request: |
+  By considering stationary states of the form $\chi(x,y,z)=X(x)Y(y)Z(z)$, show that the allowed energy levels are
+problem: |
+  "With $\chi=XYZ$, division by the product where it is nonzero gives a sum of a function of $x$, one of $y$ and one of $z$, equal to a constant. Each is constant. Thus $X''=-k_x^2X$ and similarly for $Y,Z$. Each factor must vanish at both ends of its interval because the walls are infinite. The one-dimensional Dirichlet problem on $(0,a)$ has $k_x=n_1\pi/a$ and $X$ proportional to $\sin(n_1\pi x/a)$, $n_1=1,2,\ldots$. Zero and negative values of the eigenvalue of $-d^2/dx^2$ give only the zero function under the two conditions (integrate the equation against $\overline X$). The other two intervals give $k_y=n_2\pi/b$, $k_z=n_3\pi/c$."
+  The separated equation is described in words but never written, and the relation $E=\hbar^2(k_x^2+k_y^2+k_z^2)/(2m)$, which turns the three wavenumbers into the stated formula, is missing. The solution of the one-dimensional problem is asserted, with no general solution and no use of the two end conditions.
+suggested_fix: |
+  Put $\chi=XYZ$ and divide by $XYZ$ where it is nonzero:
+  \[
+  -\frac{\hbar^2}{2m}\left(\frac{X''}{X}+\frac{Y''}{Y}+\frac{Z''}{Z}\right)=E.
+  \]
+  The three terms depend on $x$, $y$ and $z$ separately and have a constant sum, so each is constant. Write $X''=-\lambda_xX$, $Y''=-\lambda_yY$, $Z''=-\lambda_zZ$, so that
+  \[
+  E=\frac{\hbar^2}{2m}(\lambda_x+\lambda_y+\lambda_z).
+  \]
+  The walls are infinite, so $\chi=0$ on them and $X(0)=X(a)=0$. Multiplying $X''=-\lambda_xX$ by $\overline X$ and integrating by parts gives
+  \[
+  \lambda_x\int_0^a|X|^2\,dx=\int_0^a|X'|^2\,dx>0,
+  \]
+  since $X'\equiv0$ would make $X$ a constant vanishing at $0$. Hence $\lambda_x=k_x^2$ with $k_x>0$, and $X=A\sin k_xx+B\cos k_xx$. Now $X(0)=0$ gives $B=0$, and $X(a)=0$ with $A\ne0$ gives $\sin k_xa=0$, so $k_x=n_1\pi/a$ with $n_1=1,2,\ldots$. The same argument on $(0,b)$ and $(0,c)$ gives $\lambda_y=(n_2\pi/b)^2$ and $\lambda_z=(n_3\pi/c)^2$ with $n_2,n_3=1,2,\ldots$. Substitute these in the formula for $E$.
+check_note: |
+  Derived by hand; substituting the three values of lambda in E gives the printed formula, which is the display that follows in the existing solution. Positivity: the boundary term in the integration by parts vanishes because X(0)=X(a)=0. The remaining text (completeness, degeneracy 3) follows on unchanged. Rendered with tex_subset.

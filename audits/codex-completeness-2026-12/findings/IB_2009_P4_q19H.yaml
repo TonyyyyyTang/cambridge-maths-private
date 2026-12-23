@@ -1,0 +1,12 @@
+id: IB/2009/P4/q19H
+kind: requested_step_missing
+request: |
+  State the factorization criterion for a statistic to be sufficient.
+problem: |
+  The solution writes only: "For a dominated family the factorization criterion is that the density can be written $h(x)g_\theta(T(x))$ almost everywhere, with $h$ parameter independent."
+  This gives the condition but not the conclusion: it never says that T is sufficient for theta if and only if such a factorization holds (for every theta). The theorem is therefore not stated in full.
+suggested_fix: |
+  The factorization criterion: suppose $X$ has density (or mass function) $f(x;\theta)$ with respect to a fixed measure not depending on $\theta$. Then $T$ is sufficient for $\theta$ if and only if there are non-negative functions $h$ and $g_\theta$, with $h$ not depending on $\theta$, such that for every $\theta$
+  \[f(x;\theta)=h(x)\,g_\theta(T(x))\quad\text{for almost every }x.\]
+check_note: |
+  This is the standard Fisher-Neyman theorem for a dominated family. It replaces only the quoted sentence. The next step still applies it correctly, with h=1 on R^n, T=(U,V) and g_{(a,b)}(u,v)=(b-a)^{-n} 1{a<=u, v<=b}. The rest of the solution was rechecked: (nEU-EV)/(n-1)=a and (nEV-EU)/(n-1)=b. The fix renders with tex_subset.

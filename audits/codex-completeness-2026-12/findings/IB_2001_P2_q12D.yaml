@@ -1,0 +1,24 @@
+id: IB/2001/P2/q12D
+kind: requested_step_missing
+request: |
+  What is meant by a \emph{generalized likelihood ratio test}? Explain in detail how to perform such a test.
+problem: |
+  "For data $x$, maximize the likelihood over the null and over the whole parameter space. Form their ratio $\Lambda\le1$ and reject for a sufficiently small ratio, equivalently a large $D=-2\log\Lambda$."
+  This is only a recipe. The hypotheses $H_0:\theta\in\Theta_0$ and the parameter space $\Theta$ are never set up, $\Lambda$ is never defined by a formula, the size condition fixing the critical value is not written, and no sentence says what a generalized likelihood ratio test is.
+  The suggested fix replaces the whole first paragraph, from "For data $x$" to "independent null restrictions."
+suggested_fix: |
+  Let the data $x$ have likelihood $L(\theta;x)$ with $\theta\in\Theta$, and let $\Theta_0\subset\Theta$. To test $H_0:\theta\in\Theta_0$ against the general alternative $H_1:\theta\in\Theta$, define the generalized likelihood ratio
+  \[
+   \Lambda(x)=\frac{\sup_{\theta\in\Theta_0}L(\theta;x)}{\sup_{\theta\in\Theta}L(\theta;x)}\le1 .
+  \]
+  A \emph{generalized likelihood ratio test} is a test that rejects $H_0$ exactly when $\Lambda(x)\le c$, for some constant $c$. Equivalently, it rejects when $D(x)=-2\log\Lambda(x)$ is at least some constant $k$. Small $\Lambda$ means that the best explanation of the data under $H_0$ is much worse than the best one available without it.
+
+  To perform the test at level $\alpha$:
+  \begin{enumerate}
+  \item Find the maximum likelihood estimate $\widehat\theta_0$ over $\Theta_0$ and the maximum likelihood estimate $\widehat\theta$ over $\Theta$.
+  \item Compute $D=2\{\log L(\widehat\theta;x)-\log L(\widehat\theta_0;x)\}$, simplifying it if possible to a monotone function of a statistic whose null distribution is known.
+  \item Choose $k$ so that $\sup_{\theta\in\Theta_0}P_\theta(D\ge k)=\alpha$ (at most $\alpha$ if the distribution is discrete). Use the exact null distribution if it is available. Otherwise, for large samples and under the usual regularity conditions, Wilks' theorem says that under $H_0$ $D$ is approximately $\chi^2_p$, where $p=\dim\Theta-\dim\Theta_0$ is the number of independent restrictions imposed by $H_0$. Then $k$ is the upper $\alpha$ point of $\chi^2_p$.
+  \item Reject $H_0$ if the observed $D$ is at least $k$; otherwise do not reject it.
+  \end{enumerate}
+check_note: |
+  Compared with the standard course definition. D=-2 log Lambda agrees with the formula in step 2, and in the application p=n-(1)=n-1=6, matching the degrees of freedom used later in the solution. The rest of the solution uses the same D and is unchanged; the Poisson statistic, its expansion and the tail value 0.000127 were rechecked. render() accepts the fix.

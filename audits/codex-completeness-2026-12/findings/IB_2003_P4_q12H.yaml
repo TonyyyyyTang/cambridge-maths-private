@@ -1,0 +1,23 @@
+id: IB/2003/P4/q12H
+kind: requested_step_missing
+request: |
+  State and prove the Rao–Blackwell theorem.
+problem: |
+  The whole first paragraph is a proof with no statement of the theorem before it:
+  "For any square-integrable estimator $W$, conditioning on a sufficient statistic $T$ gives $W^*=E[W\mid T]$ expressible without the unknown parameter because the conditional sample law is parameter independent. Iteration of expectation preserves the mean and thus unbiasedness. The variance difference is $E[\operatorname{Var}(W\mid T)]\ge0$, so mean squared error cannot increase; equality holds exactly if $W=W^*$ almost surely. For convex loss the weak improvement also follows by conditional Jensen."
+  The hypotheses and the conclusion (mean squared error of $E[W\mid T]$ at most that of $W$ for every $\theta$) are never written as a statement; they have to be gathered from the argument. The question asks for the statement explicitly. The proof itself is correct.
+suggested_fix: |
+  \textbf{Theorem (Rao--Blackwell).} Let $T$ be a sufficient statistic for $\theta$ and let $W$ be an estimator of $\theta$ with $E_\theta[W^2]<\infty$ for all $\theta$. Put $W^*=E[W\mid T]$. Then $W^*$ is an estimator which is a function of $T$, it has the same mean as $W$ (so it is unbiased if $W$ is), and for every $\theta$
+  \[
+  E_\theta[(W^*-\theta)^2]\le E_\theta[(W-\theta)^2],
+  \]
+  with equality at $\theta$ if and only if $W=W^*$ almost surely under $\theta$.
+
+  \textbf{Proof.} Since $T$ is sufficient, the conditional law of the sample given $T$ does not depend on $\theta$. Hence $W^*=E[W\mid T]$ is a function of $T$ not involving $\theta$, so it is an estimator. By iterated expectation $E_\theta[W^*]=E_\theta[E[W\mid T]]=E_\theta[W]$, so $W$ and $W^*$ have the same bias. The conditional variance formula gives
+  \[
+  \operatorname{Var}_\theta(W)=\operatorname{Var}_\theta(E[W\mid T])+E_\theta[\operatorname{Var}(W\mid T)]
+  =\operatorname{Var}_\theta(W^*)+E_\theta[\operatorname{Var}(W\mid T)]\ge\operatorname{Var}_\theta(W^*).
+  \]
+  Mean squared error is variance plus squared bias, so the inequality follows. Equality holds if and only if $E_\theta[\operatorname{Var}(W\mid T)]=E_\theta[(W-W^*)^2]=0$, that is, $W=W^*$ almost surely. (For any convex loss the weak inequality also follows from the conditional Jensen inequality.)
+check_note: |
+  Replaces the first paragraph only; the uniform example is unchanged. Rederived by hand: equal means give equal bias, the conditional variance formula gives the variance drop, and E[Var(W|T)] = E[(W-W*)^2] by the tower property, which gives the equality case. The fix renders with tex_subset.render.

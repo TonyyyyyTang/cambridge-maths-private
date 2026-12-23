@@ -1,0 +1,19 @@
+id: IB/2005/P3/q7G
+kind: justification_gap
+request: |
+  Show that the expectation value of the energy is independent of time.
+problem: |
+  "Likewise $\langle H\rangle=\sum_n E_n|a_n|^2$ independently of time, for states with finite energy expectation."
+  This asserts the result to be shown. The expansion of $\Psi$ is not substituted into $\int\Psi^*H\Psi\,dx$, and neither the removal of the cross terms by orthonormality nor the cancellation of the phases is written.
+suggested_fix: |
+  For states with finite energy expectation, $Hu_n=E_nu_n$ and $\int u_m^*u_n\,dx=\delta_{mn}$ give
+  \[
+  \begin{aligned}
+  \langle H\rangle&=\int\Psi^*H\Psi\,dx
+  =\sum_{m,n}a_m^*a_nE_n\,e^{i(E_m-E_n)t/\hbar}\int u_m^*u_n\,dx\\
+  &=\sum_nE_n|a_n|^2.
+  \end{aligned}
+  \]
+  Only the terms $m=n$ survive, and their phases cancel, so $\langle H\rangle$ is independent of time.
+check_note: |
+  Psi^* contributes a_m^* e^{+iE_m t/hbar} u_m^* and H Psi contributes a_n E_n e^{-iE_n t/hbar} u_n, which gives the stated phase; delta_mn sets it to 1. The basis was already taken to be orthonormal in the solution, so degenerate levels are covered. Same final formula as before. Rendered with tex_subset.

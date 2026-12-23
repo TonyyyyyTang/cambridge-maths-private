@@ -1,0 +1,23 @@
+id: IB/2010/P2/q13A
+kind: justification_gap
+request: |
+  (a) Prove that a complex differentiable map, $f(z)$, is conformal, i.e. preserves angles, provided a certain condition holds on the first complex derivative of $f(z)$.
+problem: |
+  Quoted passage (all of part (a)): "At an intersection point $p$ where $f'(p)\ne0$, the tangent to the image of a regular differentiable curve is $f'(p)$ times its tangent. Thus both tangent vectors undergo the same rotation and positive dilation, preserving their oriented angle."
+  The tangent formula is the whole content of the proof, and it is only asserted: no curve is parametrised, the chain rule is neither written nor named, and the argument calculation is missing.
+suggested_fix: |
+  (a) The condition is $f'(p)\ne0$ at the point $p$ considered. Let $z_1(t)$, $z_2(t)$ be differentiable curves with $z_j(0)=p$ and $z_j'(0)\ne0$. The angle between them at $p$ is $\arg z_2'(0)-\arg z_1'(0)$ (mod $2\pi$). The image curves are $w_j(t)=f(z_j(t))$, and by the chain rule
+  \[
+  w_j'(0)=\lim_{t\to0}\frac{f(z_j(t))-f(p)}{t}=f'(p)z_j'(0)\ne0,
+  \]
+  since $f(z)-f(p)=(f'(p)+\varepsilon(z))(z-p)$ with $\varepsilon(z)\to0$ as $z\to p$. So the image curves have well-defined tangent directions, with
+  \[
+  \arg w_j'(0)=\arg f'(p)+\arg z_j'(0)\pmod{2\pi}.
+  \]
+  Subtracting, the term $\arg f'(p)$ cancels:
+  \[
+  \arg w_2'(0)-\arg w_1'(0)=\arg z_2'(0)-\arg z_1'(0)\pmod{2\pi}.
+  \]
+  Hence $f$ preserves angles, including their orientation, wherever $f'\ne0$.
+check_note: |
+  Re-derived by hand: dividing f(z_j(t))-f(p)=(f'(p)+eps)(z_j(t)-p) by t and letting t->0 gives f'(p)z_j'(0); it is non-zero, so its argument is defined and additive. Parts (b)-(d) were re-derived and are correct. The fix renders with tex_subset.render.

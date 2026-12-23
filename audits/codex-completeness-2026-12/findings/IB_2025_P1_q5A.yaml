@@ -1,0 +1,12 @@
+id: IB/2025/P1/q5A
+kind: justification_gap
+request: |
+  Determine all values of $\alpha$ for which the method is convergent, and find the order of convergence.
+problem: |
+  The quadratic roots have product one. Both are on the unit circle and distinct for $0<\alpha<2$. At $\alpha=0$ the root $1$ is triple; at $\alpha=2$ the root $-1$ is double. Outside the closed interval the two real reciprocal roots include one of modulus greater than one. Thus zero-stability holds precisely in the open interval.
+
+  The location of the roots is only asserted. Product one does not by itself put the roots on the unit circle: the sign of the discriminant, which separates a non-real conjugate pair from two real reciprocal roots, is never computed. It is also not said that the quadratic roots differ from the root 1 of the factor z-1. The stated range is correct, and the conclusion for the printed scheme (no convergent parameter) is unaffected.
+suggested_fix: |
+  The quadratic has discriminant $4(\alpha-1)^2-4=4\alpha(\alpha-2)$, and its roots have product one. For $0<\alpha<2$ the discriminant is negative, so the roots are a non-real conjugate pair $z,\bar z$ with $|z|^2=z\bar z=1$. They are distinct, on the unit circle and different from $1$, so all three roots of $\rho$ are simple and the root condition holds. At $\alpha=0$, $\rho(z)=(z-1)^3$ has the triple root $1$; at $\alpha=2$, $\rho(z)=(z-1)(z+1)^2$ has the double root $-1$; the root condition fails in both cases. For $\alpha<0$ or $\alpha>2$ the discriminant is positive, so the roots are real and distinct with product one, and one of them has modulus greater than one. Thus zero-stability holds precisely for $0<\alpha<2$.
+check_note: |
+  Expanded (z-1)(z^2+2(alpha-1)z+1) by hand and recovered z^3+(2alpha-3)(z^2-z)-1. The discriminant is 4(alpha-1)^2-4 = 4alpha(alpha-2), negative exactly on (0,2). Root moduli were also checked numerically with numpy for alpha = -1, 0.01, 0.5, 1, 1.9, 2.5, 6.

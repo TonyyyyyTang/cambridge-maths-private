@@ -1,0 +1,15 @@
+id: IB/2019/P3/q7D
+kind: justification_gap
+request: |
+  Define the \emph{discrete Fourier transform} of a sequence $\{x_0,x_1,\ldots,x_{N-1}\}$ of $N$ complex numbers.
+problem: |
+  Quoted passage: "Use the forward transform $X_k=\sum_{n=0}^{N-1}x_n e^{-2\pi i kn/N}$ for $0\le k<N$, with inverse factor $1/N$."
+  The formula is correct, but it is only introduced as a convention being used. No sentence says that the discrete Fourier transform of $\{x_n\}$ is the sequence $\{X_k\}$, so the requested definition is not stated.
+suggested_fix: |
+  The \emph{discrete Fourier transform} of $\{x_0,\ldots,x_{N-1}\}$ is the sequence $\{X_0,\ldots,X_{N-1}\}$ of complex numbers given by
+  \[
+  X_k=\sum_{n=0}^{N-1}x_n e^{-2\pi i kn/N},\qquad k=0,\ldots,N-1.
+  \]
+  (With this convention the inverse transform carries the factor $1/N$.)
+check_note: |
+  Same convention and formula as the stored solution, so the computation X_k = binom(N-1,k) is unchanged; that value was confirmed numerically for N = 1 to 8. Renders with tex_subset.

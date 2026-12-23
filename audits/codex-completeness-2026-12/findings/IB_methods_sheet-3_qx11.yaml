@@ -1,0 +1,36 @@
+id: IB/methods/sheet-3/qx11
+kind: justification_gap
+request: |
+  Obtain the equivalent of the Euler-Lagrange equation for the function $x(t)$ that makes stationary the integral
+  \[
+  \int_{t_1}^{t_2} f(t,x(t),\dot x(t),\ddot x(t))dt
+  \]
+  for fixed values of both $x(t)$ and $\dot x(t)$ at both $t=t_1$ and $t=t_2$.
+problem: |
+  Quoted passage (to be replaced):
+  "For a smooth variation $x+\epsilon\eta$, fixed positions and velocities give $\eta=\dot\eta=0$ at each endpoint. Two integrations by parts yield
+  \[
+   \delta J=\int_{t_1}^{t_2}\left(f_x-\frac d{dt}f_{\dot x}
+   +\frac{d^2}{dt^2}f_{\ddot x}\right)\eta\,dt.
+  \]
+  Thus the bracket vanishes on the open interval by the fundamental lemma, and its vanishing suffices for stationarity."
+  Obtaining this equation is the whole of the first part, but the first variation $\int(f_x\eta+f_{\dot x}\dot\eta+f_{\ddot x}\ddot\eta)\,dt$ is never written and neither are the boundary terms, so the page does not show where the integrations by parts start or how the four endpoint conditions are used. The equation itself is also never displayed as an equation.
+suggested_fix: |
+  Let $J[x]$ be the integral and replace $x$ by $x+\epsilon\eta$ with $\eta$ smooth. Fixed positions and velocities give $\eta=\dot\eta=0$ at each endpoint. The first-order change in $J$ is $\epsilon\,\delta J$, where
+  \[
+   \delta J=\int_{t_1}^{t_2}\left(f_x\eta+f_{\dot x}\dot\eta+f_{\ddot x}\ddot\eta\right)dt.
+  \]
+  Integrating the second term by parts once and the third twice,
+  \[
+   \delta J=\left[f_{\dot x}\eta+f_{\ddot x}\dot\eta-\left(\frac d{dt}f_{\ddot x}\right)\eta\right]_{t_1}^{t_2}
+   +\int_{t_1}^{t_2}\left(f_x-\frac d{dt}f_{\dot x}
+   +\frac{d^2}{dt^2}f_{\ddot x}\right)\eta\,dt.
+  \]
+  The boundary terms vanish because $\eta=\dot\eta=0$ at both ends. Stationarity means $\delta J=0$ for every such $\eta$, so by the fundamental lemma this holds exactly when
+  \[
+   \frac{\partial f}{\partial x}-\frac d{dt}\frac{\partial f}{\partial\dot x}
+   +\frac{d^2}{dt^2}\frac{\partial f}{\partial\ddot x}=0
+   \qquad(t_1<t<t_2).
+  \]
+check_note: |
+  Checked by hand by differentiating the boundary bracket: its derivative plus the final integrand equals f_x eta + f_xdot etadot + f_xddot etaddot. With f=t^4 xddot^2 the equation gives (t^4 xddot)''=0, as used in the second part, which was re-derived and is correct (x=t^{-2}). Rendered with tex_subset.

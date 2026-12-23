@@ -1,0 +1,18 @@
+id: IB/2003/P3/q18C
+kind: justification_gap
+request: |
+  Show that \[ R^3\ddot R+2R^2\dot R^2=-\frac{\gamma a^2}{2\rho L}.\qquad(\dagger) \]
+problem: |
+  "Continuity gives $\pi a^2v=-4\pi R^2\dot R$. Combining yields $R^3\ddot R+2R^2\dot R^2=-K$, $K=\gamma a^2/(2\rho L)$."
+  The target equation is printed in the question, so the step that produces it must be shown. The continuity relation has to be differentiated in time, which is where the terms in \ddot R and \dot R^2 come from, and then substituted into L\dot v=2\gamma/(\rho R). Neither the differentiation nor the substitution is written; "Combining yields" only restates the claim.
+suggested_fix: |
+  Continuity gives $\pi a^2v=-4\pi R^2\dot R$, so $v=-4R^2\dot R/a^2$ and
+  \[
+  \dot v=-\frac4{a^2}\left(R^2\ddot R+2R\dot R^2\right).
+  \]
+  Substituting this into $L\dot v=2\gamma/(\rho R)$ and multiplying by $-a^2R/(4L)$ gives
+  \[
+  R^3\ddot R+2R^2\dot R^2=-\frac{\gamma a^2}{2\rho L}=-K,\qquad K=\frac{\gamma a^2}{2\rho L}.
+  \]
+check_note: |
+  Rederived by hand: d(R^2 R')/dt = R^2 R'' + 2R R'^2, and (2 gamma/(rho R)) * (-a^2 R/(4L)) = -gamma a^2/(2 rho L), which is the printed right-hand side. The definition of K used later in the solution is kept.

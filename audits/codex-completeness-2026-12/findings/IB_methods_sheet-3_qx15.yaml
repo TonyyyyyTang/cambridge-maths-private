@@ -1,0 +1,25 @@
+id: IB/methods/sheet-3/qx15
+kind: justification_gap
+request: |
+  (a) Show ... (iii) $q_n$ satisfies Legendre’s equation. [Hint: For (a)(iii) show $u=(x^2-1)^n$ satisfies $(x^2-1)u'-2nxu=0$ and differentiate further.]
+problem: |
+  The solution writes only
+  "Direct differentiation gives $(x^2-1)u'-2nxu=0$. Apply $n+1$ further derivatives. The product rule reduces this identity to
+  \[
+   (x^2-1)u^{(n+2)}+2x u^{(n+1)}-n(n+1)u^{(n)}=0.
+  \]"
+  The hint already gives the method, so the marks are for the calculation. The derivative $u'$ is not computed, and the Leibniz expansion with its binomial coefficients, from which $2x$ and $-n(n+1)$ arise, is missing. The stated result is correct.
+suggested_fix: |
+  Since $u'=2nx(x^2-1)^{n-1}$, we have $(x^2-1)u'-2nxu=0$. Differentiate this $n+1$ times by Leibniz's rule. Derivatives of $x^2-1$ beyond the second and of $x$ beyond the first vanish, so
+  \[
+  \begin{aligned}
+   0={}&(x^2-1)u^{(n+2)}+(n+1)(2x)u^{(n+1)}+\frac{(n+1)n}{2}\,2\,u^{(n)}\\
+   &-2n\left[xu^{(n+1)}+(n+1)u^{(n)}\right].
+  \end{aligned}
+  \]
+  The coefficient of $u^{(n+1)}$ is $2(n+1)x-2nx=2x$, and that of $u^{(n)}$ is $n(n+1)-2n(n+1)=-n(n+1)$. Hence
+  \[
+   (x^2-1)u^{(n+2)}+2x u^{(n+1)}-n(n+1)u^{(n)}=0.
+  \]
+check_note: |
+  Expansion derived by hand from Leibniz's rule; the expanded identity and the final equation were also checked symbolically with sympy for n = 1,...,6. The fix replaces the passage from "Direct differentiation gives" to the end of the first display; the next sentence (division by $-2^n n!$) still follows. The fragment passes tex_subset.render.

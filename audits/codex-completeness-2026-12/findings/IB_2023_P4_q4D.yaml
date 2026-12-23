@@ -1,0 +1,24 @@
+id: IB/2023/P4/q4D
+kind: justification_gap
+request: |
+  Prove Ehrenfest’s theorem in one-dimensional quantum mechanics: $\frac{d}{dt}\langle\hat O\rangle_\psi=\frac{i}{\hbar}\langle[\hat H,\hat O]\rangle_\psi+\left\langle\frac{\partial\hat O}{\partial t}\right\rangle_\psi$.
+problem: |
+  "The Schrödinger equation gives $\partial_t\psi=-iH\psi/\hbar$; its conjugate gives the opposite sign in the bra. Thus \[ \frac{\mathrm d}{\mathrm dt}\langle O\rangle= \frac{i}{\hbar}\big(\langle HO\rangle-\langle OH\rangle\big) +\langle\partial_t O\rangle. \]"
+  The proof goes from a description in words to the result. The three terms from differentiating $\int\psi^*O\psi\,dx$ are not written, and the decisive step $\int(H\psi)^*O\psi\,dx=\int\psi^*HO\psi\,dx$, where $H$ being Hermitian is used, does not appear; self-adjointness is mentioned only as an assumption about domains.
+suggested_fix: |
+  The Schrödinger equation gives $\partial_t\psi=-iH\psi/\hbar$, with conjugate $\partial_t\psi^*=i(H\psi)^*/\hbar$. Hence
+  \[
+  \begin{aligned}
+  \frac{\mathrm d}{\mathrm dt}\langle O\rangle
+  &=\int\left(\frac{\partial\psi^*}{\partial t}O\psi+\psi^*\frac{\partial O}{\partial t}\psi+\psi^*O\frac{\partial\psi}{\partial t}\right)dx\\
+  &=\frac{i}{\hbar}\int(H\psi)^*O\psi\,dx-\frac{i}{\hbar}\int\psi^*OH\psi\,dx+\langle\partial_tO\rangle .
+  \end{aligned}
+  \]
+  Since $H$ is Hermitian, $\int(H\psi)^*O\psi\,dx=\int\psi^*HO\psi\,dx$, so
+  \[
+  \frac{\mathrm d}{\mathrm dt}\langle O\rangle
+  =\frac{i}{\hbar}\int\psi^*(HO-OH)\psi\,dx+\langle\partial_tO\rangle
+  =\frac{i}{\hbar}\langle[H,O]\rangle+\langle\partial_tO\rangle .
+  \]
+check_note: |
+  Signs: conjugating -iH psi/hbar gives +i(H psi)^*/hbar, and O d_t psi = -(i/hbar) O H psi, which gives (i/hbar)<HO - OH>. With O = x, [H,x] = -i hbar p/m gives d<x>/dt = <p>/m, consistent with part (b). The opening two sentences and part (b) are kept. Rendered with tex_subset.

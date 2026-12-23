@@ -1,0 +1,27 @@
+id: IB/methods/sheet-3/qx02
+kind: justification_gap
+request: |
+  Using the method of separation of variables show that \[ \phi(r,\theta)=2\sum_{n\,\mathrm{odd}}\frac{r^n\sin n\theta}{n}. \]
+problem: |
+  "Periodicity in $\theta$ gives angular modes $1,\cos(n\theta),\sin(n\theta)$ for $n\ge1$. The radial equations have solutions $1,\log r$ for the constant mode and $r^{\pm n}$ for order $n$. Regularity at the origin retains only $1,r^n$."
+  The question asks for the method of separation of variables, but the separation is not carried out: Laplace's equation in polars, the substitution phi = R(r)Theta(theta), the separation constant and the two ordinary differential equations are never written, although the text refers to "the radial equations". The general series into which the boundary data are put is also not written. The results quoted are correct.
+suggested_fix: |
+  In plane polars Laplace's equation is
+  \[
+  \frac1r\frac{\partial}{\partial r}\left(r\frac{\partial\phi}{\partial r}\right)+\frac1{r^2}\frac{\partial^2\phi}{\partial\theta^2}=0.
+  \]
+  Put $\phi=R(r)\Theta(\theta)$ and multiply by $r^2/(R\Theta)$:
+  \[
+  \frac{r(rR')'}{R}=-\frac{\Theta''}{\Theta}=\lambda,
+  \]
+  where $\lambda$ is constant, since the left side depends only on $r$ and the middle only on $\theta$. Thus
+  \[
+  \Theta''+\lambda\Theta=0,\qquad r(rR')'=\lambda R.
+  \]
+  Since $\Theta$ must be $2\pi$-periodic, $\lambda=n^2$ with $n=0,1,2,\ldots$, and $\Theta$ is constant for $n=0$ and a combination of $\cos(n\theta),\sin(n\theta)$ for $n\ge1$. The radial equation $r^2R''+rR'-n^2R=0$ has solutions $1,\log r$ for $n=0$ and $r^n,r^{-n}$ for $n\ge1$. Regularity at the origin excludes $\log r$ and $r^{-n}$, so by superposition
+  \[
+  \phi(r,\theta)=\frac{a_0}2+\sum_{n=1}^\infty r^n\left(a_n\cos(n\theta)+b_n\sin(n\theta)\right),
+  \]
+  where $a_n,b_n$ are the Fourier coefficients of the boundary data at $r=1$.
+check_note: |
+  Derived by hand; checked with sympy that r^n and r^(-n) solve r(rR')' = n^2 R, that 1 and log r solve the case n = 0, and that r^n sin(n theta) satisfies the polar Laplace equation as written. The passage leads directly into the existing sentence "The boundary step is odd away from its jumps, so it has only sine coefficients", and the existing b_n is unchanged.

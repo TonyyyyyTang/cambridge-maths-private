@@ -1,0 +1,23 @@
+id: IB/quantum-mechanics/sheet-2/qx02
+kind: justification_gap
+request: |
+  Show that the energy levels of the one-dimensional harmonic oscillator of angular frequency $\omega$ are $E_n=\left(n+\tfrac12\right)\hbar\omega$.
+problem: |
+  Quoted passage:
+  "Since $[d/dy,y]=1$, we have $[a,a^\dagger]=1$ and $H=\hbar\omega(N+\tfrac12)$ with $N=a^\dagger a$."
+  The Hamiltonian is never written down, in $x$ or in $y$, and $a^\dagger a$ is never expanded. The factorisation of $H$, on which every energy level (including the $\tfrac12$) rests, is only asserted.
+suggested_fix: |
+  Since $\hbar^2/(m\ell^2)=m\omega^2\ell^2=\hbar\omega$, the Hamiltonian is
+  \[
+  H=-\frac{\hbar^2}{2m}\frac{d^2}{dx^2}+\frac12m\omega^2x^2=\frac{\hbar\omega}{2}\left(y^2-\frac{d^2}{dy^2}\right).
+  \]
+  Using $\frac{d}{dy}(y\psi)=\psi+y\psi'$,
+  \[
+  a^\dagger a\psi=\frac12\left(y-\frac{d}{dy}\right)(y\psi+\psi')=\frac12\left(y^2\psi-\psi''-\psi\right),
+  \]
+  \[
+  aa^\dagger\psi=\frac12\left(y+\frac{d}{dy}\right)(y\psi-\psi')=\frac12\left(y^2\psi-\psi''+\psi\right).
+  \]
+  Hence $[a,a^\dagger]=1$ and $H=\hbar\omega(N+\tfrac12)$ with $N=a^\dagger a$.
+check_note: |
+  Both products and the change of variable $x=\ell y$ with $\ell^2=\hbar/(m\omega)$ were expanded by hand and checked with sympy on an arbitrary function. The following sentence ("Thus $[N,a]=-a$ ...") follows unchanged. The fix passes tex_subset.render.

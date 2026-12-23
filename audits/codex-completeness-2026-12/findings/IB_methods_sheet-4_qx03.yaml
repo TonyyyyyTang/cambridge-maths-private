@@ -1,0 +1,15 @@
+id: IB/methods/sheet-4/qx03
+kind: justification_gap
+request: |
+  Show that no current can flow in the direction $(\sqrt2,-1,1)$. Show also that the direction in which the conductivity is greatest is $(\sqrt2,3,1)$, and that the conductivity in that direction is $4$.
+problem: |
+  Quoted passage: "Direct multiplication gives $\sigma n=0$ and $\sigma u=4u$."
+  Both printed results (no current along $n$, conductivity $4$ along $u$) rest on these two products, which are only asserted. No component of either product is written out, although the direction $n$, the direction $u$ and the value $4$ are all given in the question and are what is to be shown.
+suggested_fix: |
+  Direct multiplication gives
+  \[
+  \sigma n=\begin{pmatrix}\sqrt2-\sqrt2+0\\2-3+1\\0-1+1\end{pmatrix}=0,\qquad
+  \sigma u=\begin{pmatrix}\sqrt2+3\sqrt2+0\\2+9+1\\0+3+1\end{pmatrix}=\begin{pmatrix}4\sqrt2\\12\\4\end{pmatrix}=4u.
+  \]
+check_note: |
+  Both products recomputed by hand and in sympy; the eigenvalues are 0, 1, 4, so the rest of the stored solution stands unchanged. The fix replaces only the quoted sentence. Renders with tex_subset.

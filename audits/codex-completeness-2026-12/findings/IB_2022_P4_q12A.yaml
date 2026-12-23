@@ -1,0 +1,19 @@
+id: IB/2022/P4/q12A
+kind: justification_gap
+request: |
+  (c) Verify the result in part (b) by using the results in part (a) and the convolution theorem.
+problem: |
+  Quoted step: "An antiderivative with respect to $u$ is $e^{-2u}[u^2/2+(1-t)u/2+(1-t)/4]$. Its endpoint difference gives exactly the expression in (b)."
+  The antiderivative is correct, but the values at $u=t$ and $u=0$ are not written. The agreement with (b), which is what has to be verified, is only asserted.
+suggested_fix: |
+  An antiderivative with respect to $u$ is $e^{-2u}[u^2/2+(1-t)u/2+(1-t)/4]$. At $u=t$ it equals
+  \[
+  e^{-2t}\left[\frac{t^2}{2}+\frac{t-t^2}{2}+\frac{1-t}{4}\right]=\frac{(t+1)e^{-2t}}{4},
+  \]
+  and at $u=0$ it equals $(1-t)/4$. Hence, by the convolution theorem,
+  \[
+  f(t)=\frac{(t+1)e^{-2t}}{4}-\frac{1-t}{4}=\frac{t-1+(t+1)e^{-2t}}{4},
+  \]
+  in agreement with (b).
+check_note: |
+  Checked with sympy: the antiderivative differentiates to (t-u)u e^{-2u}, its endpoint values are as stated, and their difference equals the expression in (b).

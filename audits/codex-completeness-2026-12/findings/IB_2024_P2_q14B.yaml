@@ -1,0 +1,23 @@
+id: IB/2024/P2/q14B
+kind: justification_gap
+request: |
+  Using the identity [...] and interchanging the order of integration, show that the convolution theorem with an appropriate choice of $g$ implies the Parseval identity
+problem: |
+  "Take $g(x)=\overline{f(-x)}$ and $h=f\ast g$. Then $\hat g=\overline{\hat f}$, $h(0)=\int_{\mathbb R}|f(y)|^2\,dy$ and $\hat h=|\hat f|^2$. Using the stated delta identity and the permitted interchange, \[ \frac1{2\pi}\int_{\mathbb R}\hat h(k)\,dk =\int_{\mathbb R}h(x)\delta(x)\,dx=h(0). \]"
+  The choice of $g$ is right, but $\hat g=\overline{\hat f}$, the property that makes it work, is only asserted: the substitution $x\to-x$ and the conjugation are missing. The double integral whose order the question tells the candidate to interchange is not written either. All results are correct.
+suggested_fix: |
+  Take $g(x)=\overline{f(-x)}$ and $h=f\ast g$. Substituting $y=-x$,
+  \[
+  \hat g(k)=\int_{\mathbb R}e^{-ikx}\overline{f(-x)}\,dx
+  =\int_{\mathbb R}e^{iky}\overline{f(y)}\,dy
+  =\overline{\int_{\mathbb R}e^{-iky}f(y)\,dy}=\overline{\hat f(k)},
+  \]
+  so the convolution theorem gives $\hat h=\hat f\hat g=|\hat f|^2$. Also $h(x)=\int_{\mathbb R}f(y)\overline{f(y-x)}\,dy$, so $h(0)=\int_{\mathbb R}|f(y)|^2\,dy$. Interchanging the order of integration and using the stated delta identity,
+  \[
+  \frac1{2\pi}\int_{\mathbb R}|\hat f(k)|^2\,dk
+  =\frac1{2\pi}\int_{\mathbb R}\int_{\mathbb R}e^{-ikx}h(x)\,dx\,dk
+  =\frac1{2\pi}\int_{\mathbb R}h(x)\left(\int_{\mathbb R}e^{-ikx}\,dk\right)dx
+  =\int_{\mathbb R}h(x)\delta(x)\,dx=h(0)=\int_{\mathbb R}|f(y)|^2\,dy.
+  \]
+check_note: |
+  Re-derived by hand with the convention of the question. Consistent with f=F: transform 1/(1+ik), g-hat = 1/(1-ik), h(x)=exp(-|x|)/2, h(0)=1/2, and (1/2pi) times the integral of 1/(1+k^2) is 1/2. The following sentence of the solution ("This is the claimed Parseval identity.") still fits. Rendered with tex_subset.

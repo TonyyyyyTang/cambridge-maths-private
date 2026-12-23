@@ -1,0 +1,24 @@
+id: IB/2024/P3/q7D
+kind: justification_gap
+request: |
+  show that the fluid level in the tank reaches the upper end of the tube after a time
+  \[
+  t=\sqrt2\left(\frac{A^2}{a^2}-1\right)^{1/2}\frac{\sqrt{H+h_0}-\sqrt H}{\sqrt g}.
+  \]
+problem: |
+  "Integrating from $h_0$ to zero gives the claimed time
+  \[
+   t=\sqrt{\frac{2}{g}}\sqrt{\frac{A^2}{a^2}-1}\,\big(\sqrt{H+h_0}-\sqrt H\big)."
+  \]
+  The answer is printed in the question, but the separated integral of dh/sqrt(H+h) and its value,
+  which produce the factor sqrt(2/g) and the difference of square roots, are not written.
+suggested_fix: |
+  The level reaches the inlet when $h=0$. Separating variables and integrating from $h=h_0$ to $h=0$,
+  \[
+   t=\frac{\sqrt{A^2/a^2-1}}{\sqrt{2g}}\int_0^{h_0}\frac{dh}{\sqrt{H+h}}
+   =\frac{\sqrt{A^2/a^2-1}}{\sqrt{2g}}\Big[2\sqrt{H+h}\Big]_0^{h_0}
+   =\sqrt{\frac{2}{g}}\sqrt{\frac{A^2}{a^2}-1}\,\big(\sqrt{H+h_0}-\sqrt H\big).
+  \]
+check_note: |
+  Rederived by hand: Bernoulli with v = Aw/a gives w^2(A^2/a^2-1) = 2g(H+h), and 2/sqrt(2g) = sqrt(2/g),
+  which gives the printed time. The integral was checked with sympy. The rest of the solution is correct.

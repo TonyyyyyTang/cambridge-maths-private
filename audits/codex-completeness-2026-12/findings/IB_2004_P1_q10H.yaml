@@ -1,0 +1,28 @@
+id: IB/2004/P1/q10H
+kind: justification_gap
+request: |
+  Use the generalized likelihood-ratio test to derive Student’s $t$-test for the equality of the means of two populations.
+problem: |
+  "The unrestricted residual sum of squares is minimized at the separate sample means giving $S$. Under the null the minimizing common mean is the combined mean, giving $S_0=S+(mn/N)(\bar X-\bar Y)^2$ by expanding the squares. For either model, maximizing over variance gives residual sum of squares divided by $N$. The restricted-to-unrestricted likelihood ratio is consequently $(S/S_0)^{N/2}$." The likelihood and its maximised value are never written, so the ratio $(S/S_0)^{N/2}$ is not derived. The key identity for $S_0$ is only claimed: neither the combined mean nor the expansion is given.
+suggested_fix: |
+  The likelihood is
+  \[
+  L(\mu_X,\mu_Y,\sigma^2)=(2\pi\sigma^2)^{-N/2}\exp\left(-\frac{Q}{2\sigma^2}\right),
+  \]
+  where, since the deviations from each sample mean sum to zero,
+  \[
+  Q=\sum_{i=1}^m(X_i-\mu_X)^2+\sum_{j=1}^n(Y_j-\mu_Y)^2
+  =S+m(\bar X-\mu_X)^2+n(\bar Y-\mu_Y)^2 .
+  \]
+  For fixed means, $\partial\log L/\partial\sigma^2=-N/(2\sigma^2)+Q/(2\sigma^4)$ is positive for $\sigma^2<Q/N$ and negative for $\sigma^2>Q/N$. So the maximum over $\sigma^2$ is at $\sigma^2=Q/N$, with value $(2\pi eQ/N)^{-N/2}$. This decreases in $Q$, so it remains to minimise $Q$ over the means in each model.
+
+  With no restriction the minimum is $Q=S$, at $\mu_X=\bar X$, $\mu_Y=\bar Y$. Under the null $\mu_X=\mu_Y=\mu$, and $m(\bar X-\mu)^2+n(\bar Y-\mu)^2$ is least at the combined mean $\hat\mu=(m\bar X+n\bar Y)/N$. Here $\bar X-\hat\mu=n(\bar X-\bar Y)/N$ and $\bar Y-\hat\mu=-m(\bar X-\bar Y)/N$, so the minimum of $Q$ is
+  \[
+  S_0=S+\frac{mn^2+nm^2}{N^2}(\bar X-\bar Y)^2=S+\frac{mn}{N}(\bar X-\bar Y)^2 .
+  \]
+  The restricted-to-unrestricted likelihood ratio is therefore
+  \[
+  \frac{(2\pi eS_0/N)^{-N/2}}{(2\pi eS/N)^{-N/2}}=\left(\frac{S}{S_0}\right)^{N/2}.
+  \]
+check_note: |
+  Re-derived by hand; mn^2+nm^2=mnN gives the factor mn/N. The identity for S_0 and the ratio were also checked numerically on random samples. With this S_0 the next paragraph's form (1+T^2/(N-2))^{-N/2} follows, since T^2=(N-2)(mn/N)(Xbar-Ybar)^2/S. The fix renders with tex_subset.

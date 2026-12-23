@@ -1,0 +1,35 @@
+id: IB/2003/P2/q12H
+kind: justification_gap
+request: |
+  Derive carefully the test of homogeneity and test the hypothesis that the distributions of scores among students in the two cities are the same.
+problem: |
+  Quoted passage (to be replaced): "The joint log likelihood up to constants is $\sum_{ij} O_{ij}\log p_{ij}$. With row-specific probabilities the maximizers subject to row sums one are $O_{ij}/500$; under the null, maximizing $\sum_j O_{+j}\log p_j$ gives $\hat p_j=O_{+j}/1000$. These follow by a Lagrange multiplier for each unit sum. Both rows thus have fitted counts $(121.5,140.5,238)$.
+
+  The twice-log likelihood difference is $G^2=2\sum O_{ij}\log(O_{ij}/E_{ij})$. Taylor expansion about $O=E$ gives, to second order, Pearson's $X^2=\sum(O-E)^2/E$ since the linear terms sum to zero. Under the null and large fitted counts either statistic has asymptotic chi-squared law with $4-2=2$ degrees of freedom, the difference in free parameter counts."
+  The question asks for a careful derivation. The two maximisations and the expansion that turns the likelihood ratio into Pearson's statistic are only named, not carried out; E_ij is given only as numbers; and the test itself (reject for large values, above which point) is never stated. All results are correct.
+suggested_fix: |
+  The joint log likelihood up to constants is $\sum_{i,j}O_{ij}\log p_{ij}$, where $\sum_jp_{ij}=1$ for each $i$. Write $n_i=500$ for the row totals, $O_{+j}$ for the column totals and $N=1000$.
+
+  To maximise $\sum_ja_j\log p_j$ subject to $\sum_jp_j=1$, where $a_j\ge0$ and $a=\sum_ja_j>0$, use $\log x\le x-1$:
+  \[
+  \sum_ja_j\log\frac{p_j}{a_j/a}\le\sum_{j:a_j>0}a_j\left(\frac{ap_j}{a_j}-1\right)\le a-a=0,
+  \]
+  with equality when $p_j=a_j/a$. So the maximiser is $\hat p_j=a_j/a$. Without the null hypothesis this applies to each row separately and gives $\hat p_{ij}=O_{ij}/n_i$. Under the null hypothesis $p_{ij}=p_j$ the log likelihood is $\sum_jO_{+j}\log p_j$, so $\hat p_j=O_{+j}/N$. The fitted null counts are
+  \[
+  E_{ij}=n_i\hat p_j=\frac{n_iO_{+j}}{N},
+  \]
+  which here are $(121.5,140.5,238)$ in both rows.
+
+  Twice the difference of the maximised log likelihoods is
+  \[
+  G^2=2\sum_{i,j}O_{ij}\log\frac{O_{ij}/n_i}{O_{+j}/N}=2\sum_{i,j}O_{ij}\log\frac{O_{ij}}{E_{ij}}.
+  \]
+  Put $\delta_{ij}=O_{ij}-E_{ij}$, so that $\sum_{i,j}\delta_{ij}=N-N=0$. Since $\log(1+x)=x-\frac12x^2+O(x^3)$,
+  \[
+  G^2=2\sum_{i,j}(E_{ij}+\delta_{ij})\log\left(1+\frac{\delta_{ij}}{E_{ij}}\right)
+  =2\sum_{i,j}\left(\delta_{ij}+\frac{\delta_{ij}^2}{2E_{ij}}+O\left(\frac{\delta_{ij}^3}{E_{ij}^2}\right)\right)
+  \approx\sum_{i,j}\frac{(O_{ij}-E_{ij})^2}{E_{ij}}=X^2.
+  \]
+  The full model has $2(3-1)=4$ free parameters and the null model has $3-1=2$. By Wilks' theorem, under the null hypothesis and for large samples, $G^2$, and hence $X^2$, is approximately $\chi^2_2$, since $4-2=2$. Large values favour the alternative, so the test of size $\alpha$ rejects homogeneity when $X^2$ exceeds the upper $\alpha$ point of $\chi^2_2$.
+check_note: |
+  Inequality: terms with a_j = 0 contribute 0 on the left, and the sum of a p_j over a_j > 0 is at most a. Expansion: (E+d)(d/E - d^2/(2E^2)) = d + d^2/(2E) + O(d^3/E^2). Recomputed numerically from the printed table (103,145,252; 140,136,224): E = (121.5,140.5,238), X^2 = 7.569, G^2 = 7.592, matching the unchanged remainder of the answer, which starts at "Here $X^2=7.569$".

@@ -1,0 +1,19 @@
+id: IB/2019/P3/q8B
+kind: justification_gap
+request: |
+  Show that, for wavefunctions with suitable decay as $x^2+y^2\to\infty$, the operators $x$ and $-i\hbar\frac{\partial}{\partial x}$ are Hermitian, and similarly $y$ and $-i\hbar\frac{\partial}{\partial y}$ are Hermitian.
+problem: |
+  Quoted passage:
+  "Multiplication by a real coordinate passes through the complex inner product unchanged. Integrating by parts in $x$ gives $\langle u,-i\hbar\partial_x v\rangle=\langle -i\hbar\partial_x u,v\rangle$, the boundary term vanishing by decay. The same argument applies to $y$."
+  The equation given is the claim itself. The inner product and the integration by parts are not written, nor is the step where the minus sign from the parts is absorbed by conjugating $i$, which is the point of this part.
+suggested_fix: |
+  The inner product is $\langle u,v\rangle=\int_{\mathbb R^2}u^*v\,dx\,dy$. As $x$ is real, $\langle u,xv\rangle=\int u^*xv\,dx\,dy=\int (xu)^*v\,dx\,dy=\langle xu,v\rangle$. Integrating by parts in $x$ for each fixed $y$,
+  \[
+  \begin{aligned}
+  \langle u,-i\hbar\partial_xv\rangle&=-i\hbar\int_{-\infty}^\infty\left[u^*v\right]_{x=-\infty}^{x=\infty}dy+i\hbar\int_{\mathbb R^2}(\partial_xu)^*v\,dx\,dy\\
+  &=\int_{\mathbb R^2}(-i\hbar\partial_xu)^*v\,dx\,dy=\langle -i\hbar\partial_xu,v\rangle,
+  \end{aligned}
+  \]
+  since $u^*v\to0$ as $|x|\to\infty$ and $(-i\hbar)^*=i\hbar$. So $x$ and $-i\hbar\partial_x$ are Hermitian. Exchanging the roles of $x$ and $y$ gives the same for $y$ and $-i\hbar\partial_y$.
+check_note: |
+  Rederived by hand: $u^*\partial_xv=\partial_x(u^*v)-(\partial_xu)^*v$, multiplied by $-i\hbar$, gives the stated signs. Also evaluated symbolically for a pair of complex Gaussian-type functions of $x$, both sides equal. The fix passes tex_subset.render.

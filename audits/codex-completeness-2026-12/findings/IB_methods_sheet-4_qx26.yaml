@@ -1,0 +1,23 @@
+id: IB/methods/sheet-4/qx26
+kind: justification_gap
+request: |
+  Show that solutions $y(x)$ of the following three problems are equivalent for functions $y(x)$ satisfying the usual Sturm-Liouville boundary conditions: (i) $(py')'-qy=-\lambda wy$; (ii) Minimise $\int_a^b(py'^2+qy^2)dx$ subject to $\int_a^bwy^2dx=\text{constant}$; (iii) Minimise $Q[y]$.
+problem: |
+  Quoted passage, to be replaced: "Interior variations give (i), and conversely (i) makes the variation zero. Multiplying (i) by $y$ and integrating yields $A[y]=\lambda N[y]$. Direct differentiation gives $\delta Q=(\delta A-Q\delta N)/N$, so stationary values of $Q$ are precisely eigenvalues, with the respective eigenfunctions. Fixing $N=C>0$ chooses a normalization on every non-null ray and gives the same stationary directions and minimizing directions."
+  The constrained problem (ii) is never connected to $\delta(A-\lambda N)=0$: $\lambda$ is not identified as the Lagrange multiplier for $N=C$. The only other link to (ii) is the last sentence, which asserts that (ii) and (iii) have the same solutions without the reason, namely $Q[cy]=Q[y]$ and $A=CQ$ on $N=C$. The equivalence with (ii) is what the question asks to be shown. The results are correct.
+suggested_fix: |
+  \textbf{(i) and (ii).} Introduce a Lagrange multiplier $\lambda$ for the constraint $N[y]=C>0$. Since the variation $\eta=y$ gives $\delta N=2N[y]\ne0$, the multiplier rule applies: $y$ makes $A$ stationary subject to $N=C$ if and only if, for some constant $\lambda$, $\delta(A-\lambda N)=0$ for every admissible $\eta$. By the formula above with zero boundary term, this holds if and only if
+  \[
+  -(py')'+qy-\lambda wy=0,
+  \]
+  because $\eta$ is arbitrary in the interior. This is (i), and the multiplier is the eigenvalue.
+
+  \textbf{(i) and (iii).} Differentiating the quotient gives
+  \[
+  \delta Q=\frac{\delta A-Q\,\delta N}{N}.
+  \]
+  So $\delta Q=0$ for every $\eta$ if and only if $\delta(A-\lambda N)=0$ for every $\eta$ with $\lambda=Q[y]$, which is (i) with this $\lambda$. Conversely, if $y$ solves (i) with eigenvalue $\lambda$, multiplying by $y$ and integrating by parts gives $A[y]=\lambda N[y]$, so $\lambda=Q[y]$ and hence $\delta Q=0$. Thus the stationary values of $Q$ are precisely the eigenvalues, attained at the corresponding eigenfunctions.
+
+  \textbf{(ii) and (iii).} For a constant $k\ne0$, $A[ky]=k^2A[y]$ and $N[ky]=k^2N[y]$, so $Q[ky]=Q[y]$, and $ky$ satisfies the same homogeneous boundary conditions. Every $y$ with $N[y]>0$ can therefore be rescaled to have $N=C$ without changing $Q$, and on $N=C$ we have $A=CQ$. Hence minimising $A$ subject to $N=C$ is the same as minimising $Q$, up to the normalisation of $y$.
+check_note: |
+  Rederived by hand. The first variation is half delta(A-lambda N) = [p y' eta] + int(-(py')'+qy-lambda w y) eta, as in the sentence kept before the quoted passage. The multiplier rule needs delta N not identically zero, which eta=y supplies (admissible because the boundary conditions are homogeneous). Quotient rule: delta(A/N)=(delta A - (A/N) delta N)/N. Integration by parts uses [p y y']=0, the case eta=y of the assumption already made. The fix states stationarity where the equivalence is with stationarity; the later paragraph that only the lowest mode is the global minimum, and the Robin paragraph, remain valid and unchanged.

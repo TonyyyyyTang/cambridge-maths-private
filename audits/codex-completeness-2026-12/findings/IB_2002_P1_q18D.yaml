@@ -1,0 +1,15 @@
+id: IB/2002/P1/q18D
+kind: justification_gap
+request: |
+  By integrating this equation across $x=0$, show that the gradient of the wavefunction jumps across $x=0$ according to $\lim_{\epsilon\to0}(\frac{d\chi}{dx}(\epsilon)-\frac{d\chi}{dx}(-\epsilon))=-\frac1\Delta\chi(0)$.
+problem: |
+  "Integrating on $[-\epsilon,\epsilon]$ and shrinking the interval eliminates the bounded energy integral and gives $\chi'(0+)-\chi'(0-)=-\chi(0)/\Delta$ by continuity."
+  The integrated equation is never written, so the step the question asks for is described and then the printed result is restated. The integral of the energy term and the reason it tends to zero should be on the page.
+suggested_fix: |
+  Multiplying by $-2M/\hbar^2$ and integrating over $[-\epsilon,\epsilon]$ gives
+  \[
+  \chi'(\epsilon)-\chi'(-\epsilon)+\frac1\Delta\chi(0)=-\frac{2ME}{\hbar^2}\int_{-\epsilon}^{\epsilon}\chi(x)\,dx .
+  \]
+  Since $\chi$ is continuous, it is bounded near $0$, by $K$ say, so the right-hand side is at most $4M|E|K\epsilon/\hbar^2$ in modulus and tends to $0$ as $\epsilon\to0$. Hence $\chi'(0+)-\chi'(0-)=-\chi(0)/\Delta$.
+check_note: |
+  Rederived by hand: the equation is chi'' + delta(x) chi/Delta = -(2ME/hbar^2) chi, and |integral of chi| <= 2 epsilon K. The bound state exp(-|x|/(2 Delta)) used next satisfies the jump condition (sympy). Rendered with tex_subset.

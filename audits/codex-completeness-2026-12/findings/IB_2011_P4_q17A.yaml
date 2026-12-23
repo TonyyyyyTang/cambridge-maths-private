@@ -1,0 +1,22 @@
+id: IB/2011/P4/q17A
+kind: justification_gap
+request: |
+  "Show that the solution is given by the integral formula $\psi(x_0,y_0)=\frac{y_0}{\pi}\int_{-\infty}^\infty\frac{f(x)}{(x-x_0)^2+y_0^2}\,dx$."
+problem: |
+  "Reflect $r_0=(x_0,y_0)$ to $(x_0,-y_0)$ and subtract its logarithmic potential as in the hint. This second pole is exterior and the distances agree at $y=0$. There $\partial_n=-\partial_y$, whence \[ \partial_nG=\frac{y_0}{\pi((x-x_0)^2+y_0^2)}. \]"
+  The kernel is the printed answer, and the differentiation that produces it is missing: G is not written in coordinates and neither logarithm is differentiated at y=0. This is the main calculation of the last part.
+suggested_fix: |
+  Reflect $r_0=(x_0,y_0)$ to $\widetilde r_0=(x_0,-y_0)$ and use the hint:
+  \[
+  G=\frac1{4\pi}\left[\log\left((x-x_0)^2+(y-y_0)^2\right)-\log\left((x-x_0)^2+(y+y_0)^2\right)\right].
+  \]
+  The second pole is outside the half plane, so $\nabla^2G=\delta(r-r_0)$ for $y>0$, and the two logarithms agree at $y=0$, so $G=0$ there. Differentiating,
+  \[
+  \frac{\partial G}{\partial y}=\frac1{2\pi}\left[\frac{y-y_0}{(x-x_0)^2+(y-y_0)^2}-\frac{y+y_0}{(x-x_0)^2+(y+y_0)^2}\right].
+  \]
+  The outward normal on $y=0$ is in the direction of decreasing $y$, so
+  \[
+  \left.\frac{\partial G}{\partial n}\right|_{y=0}=-\left.\frac{\partial G}{\partial y}\right|_{y=0}=-\frac1{2\pi}\,\frac{-2y_0}{(x-x_0)^2+y_0^2}=\frac{y_0}{\pi\left((x-x_0)^2+y_0^2\right)}.
+  \]
+check_note: |
+  Differentiated by hand and confirmed with sympy; the sign and value match the printed kernel. The text after the quoted passage continues unchanged. The fix renders with tex_subset.render.

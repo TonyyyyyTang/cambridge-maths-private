@@ -1,0 +1,31 @@
+id: IB/methods/sheet-2/qx13
+kind: justification_gap
+request: |
+  By assuming that the temperature satisfies the diffusion equation in the disc (with unit diffusion coefficient) show that the solution is [the double Bessel series]. [...] Hence deduce the admissible forms for the initial conditions $\psi_0(r,\theta)$ so that the ratio $\Psi(r,\theta,t)=\psi(r,\theta,t)/\psi_0(r,\theta)$ is a function of time alone.
+problem: |
+  Two passages.
+  (1) "Separate the heat equation in polar coordinates. The angular modes are $e^{in\theta}$, $n\in\mathbb Z$. Writing the time factor as $e^{-j^2t}$ leaves \[(rR')'+(j^2r-n^2/r)R=0 .\]"
+  The question asks for this derivation, but the polar heat equation, the separated equations and the reason that $n$ is an integer ($2\pi$-periodicity) are not written.
+  (2) "Projection then requires $d(t)=e^{-j_{nk}^2t}$ for each occupied mode. Precisely the linear combinations in a single eigenspace work, including combinations of both angular signs."
+  The admissible $\psi_0$ are only described; the requested form is never written down, and the sufficiency is only asserted.
+suggested_fix: |
+  (1) In polar coordinates the diffusion equation is
+  \[
+  \psi_t=\psi_{rr}+\frac1r\psi_r+\frac1{r^2}\psi_{\theta\theta}.
+  \]
+  Put $\psi=R(r)\Theta(\theta)T(t)$ and divide by $\psi$:
+  \[
+  \frac{T'}T=\frac{R''}R+\frac{R'}{rR}+\frac1{r^2}\frac{\Theta''}\Theta .
+  \]
+  The left side depends only on $t$ and the right side only on $(r,\theta)$, so both equal a constant $-\lambda$. Multiplying by $r^2$ then shows that $\Theta''/\Theta$ is constant. Since $\Theta$ must be $2\pi$-periodic, this constant is $-n^2$ with $n$ an integer, and the angular modes are $e^{in\theta}$, $n\in\mathbb Z$. Writing $\lambda=j^2$, the time factor is $e^{-j^2t}$ and the radial equation is
+  \[
+  (rR')'+(j^2r-n^2/r)R=0 .
+  \]
+
+  (2) Projection gives $c_{nk}e^{-j_{nk}^2t}=d(t)c_{nk}$, so $d(t)=e^{-j_{nk}^2t}$ for every mode with $c_{nk}\ne0$. All occupied modes therefore have the same value of $j_{nk}$. Since $J_{-n}=(-1)^nJ_n$, the modes $\pm n$ share the zero $j_{nk}$, and positive zeros of $J_n$ and $J_m$ with $|n|\ne|m|$ are never equal (a standard result). Hence, for some single $n\ge0$ and $k\ge1$,
+  \[
+  \psi_0(r,\theta)=J_n(j_{nk}r)\left(Ae^{in\theta}+Be^{-in\theta}\right),
+  \]
+  with constants $A,B$ not both zero. Conversely, for each such $\psi_0$ the solution is $\psi=e^{-j_{nk}^2t}\psi_0$, so $\Psi=e^{-j_{nk}^2t}$ is a function of time alone.
+check_note: |
+  Separation and projection re-derived by hand; the mode J_2(j r)e^{2i theta}e^{-j^2 t} was checked numerically against the polar heat equation. The absence of common positive zeros for different integer orders is Bourget's hypothesis (proved by Siegel); without it the answer is any combination of modes with equal j_{nk}, as the original says. (1) and (2) replace the two quoted passages separately; the labels are not part of the text. The rest of the solution is unchanged. Rendered with tex_subset.

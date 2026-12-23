@@ -1,0 +1,20 @@
+id: IB/2014/P3/q19C
+kind: justification_gap
+request: |
+  Identify all values of $a$ for which the scheme is A-stable. Determine the linear stability domain for this range.
+problem: |
+  "so $|R(z)|\le1$ exactly on $\operatorname{Re}z\le0$. The pole $z=2$ is outside this set. Thus $a=1/2$ is the unique A-stable choice, with strict damping in the open left half-plane and neutral stability on its boundary."
+  The linear stability domain is neither defined nor named, so the requested set is never given: the text leaves open whether it is the open or the closed half-plane. With the course definition ($y_n\to0$) it is the open half-plane.
+suggested_fix: |
+  The linear stability domain $\mathcal D$ is the set of $z=h\lambda\in\mathbb C$ for which the numerical solution of $y'=\lambda y$ satisfies $y_n\to0$. As $y_n=R(z)^ny_0$, it is $\{z:|R(z)|<1\}$, and the scheme is A-stable when $\mathcal D$ contains the half-plane $\operatorname{Re}z<0$.
+
+  For $a\ne1/2$, $|R(z)|\to\infty$ as $z\to-\infty$ along the negative real axis (the numerator has degree two, the denominator degree at most one), so the scheme is not A-stable. For $a=1/2$, $R(z)=(1+z/2)/(1-z/2)$ and
+  \[
+   |1+z/2|^2-|1-z/2|^2=2\operatorname{Re}z,
+  \]
+  so $|R(z)|<1$ if and only if $\operatorname{Re}z<0$ (the pole $z=2$ is not in this set). Hence the scheme is A-stable only for $a=1/2$, and then its linear stability domain is exactly the open left half-plane
+  \[
+   \mathcal D=\{z\in\mathbb C:\operatorname{Re}z<0\}.
+  \]
+check_note: |
+  Rederived R(z) and the modulus identity by hand and with sympy. The passage replaces everything after the displayed formula for R(z); the results already there are kept.

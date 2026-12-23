@@ -1,0 +1,22 @@
+id: IB/methods/sheet-2/qx17
+kind: justification_gap
+request: |
+  Derive the same result using Fourier transforms, showing that the transfer or response function for this system is
+  \[
+  \widetilde R(\omega)=\frac1{2qi}\left[\frac1{(i\omega+p-qi)}-\frac1{(i\omega+p+qi)}\right].
+  \]
+problem: |
+  "Inverting the two fractions gives the causal kernel above, so Fourier inversion gives the same convolution."
+  The transform of $e^{bt}$ is calculated, but it is never applied: the values $b=-p\pm iq$, the inverse transform of $\widetilde R$ and its simplification to $e^{-pt}\sin(qt)/q$ are missing. The convolution theorem, and why the range reduces to $0\le\tau\le t$, are not stated either. The final step of the requested derivation is therefore only asserted. The result is correct.
+suggested_fix: |
+  Take $b=-p\pm iq$, for which $\operatorname{Re}b=-p<0$. The two fractions are then the transforms of $e^{(-p\pm iq)t}$ for $t\ge0$ (zero for $t<0$), so $R(t)=0$ for $t<0$ and
+  \[
+   R(t)=\frac{e^{(-p+iq)t}-e^{(-p-iq)t}}{2iq}=\frac1q e^{-pt}\sin(qt)\qquad(t\ge0).
+  \]
+  Since $\widetilde\theta=\widetilde R\widetilde f$, the convolution theorem gives $\theta(t)=\int_{-\infty}^\infty R(t-\tau)f(\tau)\,d\tau$. Here $f(\tau)=0$ for $\tau<0$ and $R(t-\tau)=0$ for $\tau>t$, so
+  \[
+   q\theta(t)=\int_0^t e^{-p(t-\tau)}\sin[q(t-\tau)]f(\tau)\,d\tau,
+  \]
+  as before.
+check_note: |
+  With b = -p+iq, 1/(i omega - b) = 1/(i omega + p - iq), the first fraction; b = -p-iq gives the second. The difference of exponentials is 2i e^{-pt} sin(qt), and dividing by 2iq gives the kernel of the first part. Transform of the kernel checked numerically against 1/((p+i omega)^2+q^2). The fix passes tex_subset.render.

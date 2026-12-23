@@ -1,0 +1,18 @@
+id: IB/2010/P1/q15D
+kind: justification_gap
+request: |
+  Hence write down $\psi(x,t)$ and show that its probability density is periodic in time with period $\pi/\omega$.
+problem: |
+  "At $t+\pi/\omega$ the common phase changes but the density does not."
+  This restates the claim. The reason, that each factor $e^{-2ij\omega t}$ in the sum is unchanged because $e^{-2\pi ij}=1$, is not written.
+suggested_fix: |
+  When $t$ increases by $\pi/\omega$, each factor in the sum is unchanged, since
+  \[
+  e^{-2ij\omega(t+\pi/\omega)}=e^{-2ij\omega t}e^{-2\pi ij}=e^{-2ij\omega t}
+  \]
+  for every integer $j$, while the common factor $e^{-i\omega t/2}$ is multiplied by $e^{-i\pi/2}=-i$. So $\psi(x,t+\pi/\omega)=-i\,\psi(x,t)$, and
+  \[
+  |\psi(x,t+\pi/\omega)|^2=|\psi(x,t)|^2 .
+  \]
+check_note: |
+  Checked from E_{2j} = (2j+1/2) hbar omega: the phase gained in time pi/omega is exp(-2 pi i j - i pi/2) = -i for all j. The other flag on this unit (restrictions on f_n) is not a gap: the raising step P -> (2qP-P')/sqrt2 is stated and correct, and with the ladder argument it proves that f_n is a polynomial of degree n and parity (-1)^n; the differential equation is an extra remark. Rendered with tex_subset.

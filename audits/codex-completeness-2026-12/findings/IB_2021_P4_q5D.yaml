@@ -1,0 +1,37 @@
+id: IB/2021/P4/q5D
+kind: justification_gap
+request: |
+  Show that they admit wave solutions with B(x,t)=Re[B_0 e^{i(k.x-omega t)}], where B_0, k and omega must obey certain conditions that you should determine.
+problem: |
+  "Hence a nonzero propagating wave with real wavevector satisfies $\omega^2=c^2|\mathbf k|^2$" is asserted straight after the list of amplitude relations. The elimination of E_0, k x (k x B_0) = -|k|^2 B_0 = -(omega^2/c^2) B_0, which gives the dispersion relation, is not written.
+  "These relations also suffice by direct substitution." The question asks to show that the waves are solutions, and no substitution is shown. The results themselves are correct.
+suggested_fix: |
+  For complex amplitudes with phase $\mathbf k\cdot\mathbf x-\omega t$ we have $\nabla\to i\mathbf k$ and $\partial_t\to-i\omega$, so (the equations being real and linear) Maxwell's equations hold for the real parts if
+  \[
+   \mathbf k\cdot\mathbf E_0=0,\qquad \mathbf k\cdot\mathbf B_0=0,\qquad
+   \mathbf k\times\mathbf E_0=\omega\mathbf B_0,\qquad
+   \mathbf k\times\mathbf B_0=-\frac{\omega}{c^2}\mathbf E_0,
+  \]
+  and these are also necessary for a wave with $\omega\neq0$.
+
+  Necessary conditions. Take $\mathbf B_0\neq\mathbf 0$, $\mathbf k$ real and $\omega\neq0$. Crossing the last equation with $\mathbf k$ and using the third,
+  \[
+   \mathbf k\times(\mathbf k\times\mathbf B_0)=-\frac{\omega}{c^2}\,\mathbf k\times\mathbf E_0=-\frac{\omega^2}{c^2}\mathbf B_0 .
+  \]
+  The left side is $\mathbf k(\mathbf k\cdot\mathbf B_0)-|\mathbf k|^2\mathbf B_0=-|\mathbf k|^2\mathbf B_0$. Hence the conditions are
+  \[
+   \mathbf k\cdot\mathbf B_0=0,\qquad \omega^2=c^2|\mathbf k|^2 ,
+  \]
+  and the last equation gives $\mathbf E_0=-(c^2/\omega)\,\mathbf k\times\mathbf B_0$, that is
+  \[
+   \mathbf E(\mathbf x,t)=\operatorname{Re}\left[-\frac{c^2}{\omega}(\mathbf k\times\mathbf B_0)e^{i(\mathbf k\cdot\mathbf x-\omega t)}\right].
+  \]
+
+  Sufficiency. Suppose $\mathbf k\cdot\mathbf B_0=0$ and $\omega^2=c^2|\mathbf k|^2\neq0$, and define $\mathbf E_0$ by this formula. The second and fourth equations hold at once, $\mathbf k\cdot\mathbf E_0=0$ because $\mathbf k\cdot(\mathbf k\times\mathbf B_0)=0$, and
+  \[
+   \mathbf k\times\mathbf E_0=-\frac{c^2}{\omega}\left[\mathbf k(\mathbf k\cdot\mathbf B_0)-|\mathbf k|^2\mathbf B_0\right]=\frac{c^2|\mathbf k|^2}{\omega}\mathbf B_0=\omega\mathbf B_0 .
+  \]
+  So all four equations hold and these waves are solutions.
+check_note: |
+  Replaces the text from "For complex amplitudes with phase" up to and including "These relations also suffice by direct substitution." The later remarks on static fields and k=0 stay.
+  Signs rederived from curl E = -dB/dt (i k x E_0 = i omega B_0) and curl B = c^{-2} dE/dt (i k x B_0 = -i omega E_0/c^2). Consistent with the second part: k=k e_x, B_0 along e_z gives E_0 = c B_0 e_y, as stored. The fix renders with tex_subset.

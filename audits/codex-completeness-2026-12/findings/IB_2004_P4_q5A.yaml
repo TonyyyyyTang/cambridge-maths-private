@@ -1,0 +1,37 @@
+id: IB/2004/P4/q5A
+kind: requested_step_missing
+request: |
+  State and prove the Parseval formula. [You may use without proof properties of convolution, as long as they are precisely stated.]
+problem: |
+  The solution says "For these functions convolution transforms into the pointwise product under the stated normalization." The question allows convolution properties only if they are precisely stated, but neither the definition of f*h nor the formula for its transform is written.
+  The statement "Parseval states $\int f\overline g\,dx=(2\pi)^{-1}\int\hat f\overline{\hat g}\,ds$" also gives no hypotheses on f and g; they appear only during the proof.
+  The mathematics is correct. The fix below replaces the whole solution.
+suggested_fix: |
+  Use $\hat f(s)=\int_{\R} f(x)e^{-isx}\,dx$, extended by continuity from Schwartz functions to $L^2(\R)$.
+
+  \textbf{Statement.} If $f,g\in L^2(\R)$, then
+  \[
+  \int_{\R} f(x)\overline{g(x)}\,dx=\frac1{2\pi}\int_{\R}\hat f(s)\overline{\hat g(s)}\,ds,
+  \qquad\text{in particular}\qquad
+  \int_{\R}|f|^2\,dx=\frac1{2\pi}\int_{\R}|\hat f|^2\,ds .
+  \]
+
+  \textbf{Property of convolution used.} For Schwartz functions $f,h$ define
+  \[
+  (f*h)(x)=\int_{\R} f(y)h(x-y)\,dy .
+  \]
+  Then $f*h$ is a Schwartz function and $\widehat{f*h}(s)=\hat f(s)\hat h(s)$ for all $s$.
+
+  \textbf{Proof.} First let $f,g$ be Schwartz functions and put $h(x)=\overline{g(-x)}$, which is also Schwartz. Substituting $y=-x$,
+  \[
+  \hat h(s)=\int_{\R}\overline{g(-x)}e^{-isx}\,dx=\int_{\R}\overline{g(y)}e^{isy}\,dy=\overline{\hat g(s)} .
+  \]
+  By the convolution property and Fourier inversion,
+  \[
+  (f*h)(x)=\frac1{2\pi}\int_{\R}\hat f(s)\overline{\hat g(s)}e^{isx}\,ds .
+  \]
+  At $x=0$ the left side is $\int f(y)h(-y)\,dy=\int f(y)\overline{g(y)}\,dy$, which proves the formula for Schwartz functions.
+
+  Taking $g=f$ gives $\|\hat f\|_2=\sqrt{2\pi}\,\|f\|_2$ on the Schwartz functions, which are dense in $L^2(\R)$. Hence the transform extends uniquely to a continuous linear map on $L^2(\R)$. For $f,g\in L^2(\R)$ choose Schwartz $f_n\to f$ and $g_n\to g$ in $L^2$; then $\hat f_n\to\hat f$ and $\hat g_n\to\hat g$ in $L^2$. By Cauchy--Schwarz both sides of the formula for $f_n,g_n$ converge to the corresponding sides for $f,g$, so the formula holds on $L^2(\R)$.
+check_note: |
+  Rederived by hand: the substitution y=-x gives the transform of h; the value of f*h at 0 is the integral of f times conj(g); the factor 1/(2 pi) comes from inversion in the stated normalisation. The Gaussian f=g=exp(-x^2/2) gives sqrt(pi) on both sides. The passage renders with tex_subset.

@@ -1,0 +1,19 @@
+id: IB/2002/P4/q3H
+kind: justification_gap
+request: |
+  obtain an unbiased estimate of this probability and explain how to find a $95\%$ confidence interval for it.
+problem: |
+  "If all 600 block outcomes are independent Bernoulli trials, the total is binomial. An approximate 95 per cent interval is $\hat p\pm1.96\sqrt{\hat p(1-\hat p)/600}$, approximately $(0.0850,0.1350)$."
+  The interval is quoted, not explained. The normal approximation to $\hat p$, its variance $p(1-p)/600$, the meaning of $1.96$ and the replacement of $p$ by $\hat p$ in the variance are all missing.
+suggested_fix: |
+  If all 600 block outcomes are independent Bernoulli trials with failure probability $p$, the total number of failures is $\operatorname{Bin}(600,p)$, so $\hat p$ has mean $p$ and variance $p(1-p)/600$. By the central limit theorem $\hat p$ is approximately normal, and $\Phi(1.96)=0.975$, so
+  \[
+  P\left(|\hat p-p|\le1.96\sqrt{p(1-p)/600}\right)\approx0.95.
+  \]
+  Since the sample is large, $p$ may be replaced by $\hat p$ in the variance. Rearranging for $p$ gives the approximate 95 per cent confidence interval
+  \[
+  \hat p\pm1.96\sqrt{\hat p(1-\hat p)/600}=0.11\pm0.0250,
+  \]
+  that is, approximately $(0.0850,0.1350)$.
+check_note: |
+  Recomputed: sqrt(0.11*0.89/600) = 0.012774 and 1.96 times this is 0.02504, giving (0.0850, 0.1350) as in the solution. The remarks on the exact interval and on correlated blocks follow on unchanged. Rendered with tex_subset.

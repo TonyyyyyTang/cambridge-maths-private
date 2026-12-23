@@ -1,0 +1,22 @@
+id: IB/2020/P1/q6H
+kind: justification_gap
+request: |
+  Derive the posterior mean.
+problem: |
+  "Completing the square in $\mu$ gives a normal distribution of precision $n+\tau^2$ and mean \[ m(X)=\frac{n\overline X+\tau^2\theta}{n+\tau^2}. \]"
+  The square is not completed on the page. After writing likelihood times prior this is the only real step of the requested derivation, and the answer is simply stated.
+suggested_fix: |
+  As a function of $\mu$, the expression in braces is
+  \[
+  \begin{aligned}
+  \sum_i(x_i-\mu)^2+\tau^2(\mu-\theta)^2
+  &=(n+\tau^2)\mu^2-2\mu(n\overline x+\tau^2\theta)+\text{const}\\
+  &=(n+\tau^2)\left(\mu-\frac{n\overline x+\tau^2\theta}{n+\tau^2}\right)^2+\text{const},
+  \end{aligned}
+  \]
+  where the constants do not depend on $\mu$. So the posterior density is proportional to $\exp[-\frac12(n+\tau^2)(\mu-m)^2]$, which is a normal density with precision $n+\tau^2$ and mean
+  \[
+  m(X)=\frac{n\overline X+\tau^2\theta}{n+\tau^2}.
+  \]
+check_note: |
+  Compared the coefficients of mu^2 and mu by hand on both sides. The mean agrees with the stored result, so the mean squared error part is unchanged. Renders with tex_subset.

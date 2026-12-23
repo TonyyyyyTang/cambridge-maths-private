@@ -1,0 +1,11 @@
+id: IB/2006/P3/q15G
+kind: justification_gap
+request: |
+  (b) Show that the eigenvalues \lambda ... are given by \lambda=-n^2\pi^2-\frac14, n=1,2,\ldots, and find the corresponding eigenfunctions y_n(x).
+problem: |
+  Quoted step: "Solving gives $\lambda_n=-n^2\pi^2-1/4$, $y_n=e^{-x/2}\sin(n\pi x)$."
+  The eigenvalues are printed in the question, so the step that produces them must be shown. The general solution of u''=-k^2u and the use of u(0)=0 and u(1)=0 to get sin k=0 are missing. The result is correct.
+suggested_fix: |
+  Write $\lambda+1/4=-k^2$ with $k>0$. Then $u''=-k^2u$, so $u=A\sin kx+B\cos kx$. The condition $u(0)=0$ gives $B=0$, and $u(1)=0$ with $A\ne0$ gives $\sin k=0$, so $k=n\pi$ with $n=1,2,\ldots$. Conversely, each such $k$ gives a nontrivial solution. Hence the eigenvalues are $\lambda_n=-n^2\pi^2-1/4$, with eigenfunctions $y_n=e^{-x/2}\sin(n\pi x)$ up to a constant factor.
+check_note: |
+  Derived by hand; L[e^{-x/2} sin(n pi x)]=(-n^2 pi^2-1/4) e^{-x/2} sin(n pi x) checked symbolically with sympy. The preceding sentence of the solution already proves lambda+1/4<0, so k>0 is legitimate. Rendered with tex_subset.

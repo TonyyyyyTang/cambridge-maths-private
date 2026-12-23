@@ -1,0 +1,27 @@
+id: IB/2016/P3/q19D
+kind: justification_gap
+request: |
+  Use this theorem to find the minimum values of the constants $\alpha$ and $\beta$ such that
+  \[ \left|f(1)-\tfrac{1}{3}\left[f(0)+3f(2)-f(3)\right]\right|\leq\alpha\max_{\xi\in[0,3]}\left|f^{(2)}(\xi)\right|, \]
+  and
+  \[ \left|f(1)-\tfrac{1}{3}\left[f(0)+3f(2)-f(3)\right]\right|\leq\beta\lVert f^{(2)}\rVert_1, \]
+  where $f\in C^2[0,3]$.
+problem: |
+  Quoted passage: "Thus $\alpha=\int |K|=1/2$ (split the middle segment at $3/2$) and $\beta=\max |K|=1/3$. These bounds are optimal."
+  The values are correct and optimality is argued afterwards, but the solution never writes the estimates that show the two inequalities hold for every f in C^2[0,3] with these constants. This is the step where the Peano kernel theorem is used: |Lf| = |int K f''| <= max|f''| int|K| and |Lf| <= max|K| ||f''||_1. "Thus" only names the constants, and "these bounds" have not been stated.
+suggested_fix: |
+  By the theorem $Lf=\int_0^3K(t)f''(t)\,dt$ for every $f\in C^2[0,3]$, so
+  \[
+  |Lf|\le\int_0^3|K(t)|\,|f''(t)|\,dt\le\left(\int_0^3|K(t)|\,dt\right)\max_{\xi\in[0,3]}|f''(\xi)|
+  \]
+  and
+  \[
+  |Lf|\le\int_0^3|K(t)|\,|f''(t)|\,dt\le\left(\max_{t\in[0,3]}|K(t)|\right)\lVert f''\rVert_1 .
+  \]
+  Since $K$ changes sign at $3/2$,
+  \[
+  \int_0^3|K(t)|\,dt=\tfrac16+\tfrac1{12}+\tfrac1{12}+\tfrac16=\tfrac12 ,
+  \]
+  the terms coming from $[0,1]$, $[1,3/2]$, $[3/2,2]$ and $[2,3]$. Also $\max|K|=1/3$, attained at $t=1$ and $t=2$. Hence the inequalities hold with $\alpha=1/2$ and $\beta=1/3$. These bounds are optimal.
+check_note: |
+  Recomputed K(t) = (1-t)_+ - (2-t)_+ + (3-t)/3 on each interval, which agrees with the stored kernel. The four triangle areas are 1/6, 1/12, 1/12, 1/6 with sum 1/2; |K(1)| = K(2) = 1/3 are the extreme values of the piecewise linear kernel. For x^3 the error is 2 and both bounds are 9, as stored. The existing optimality argument follows the replaced passage unchanged. The file loads and the fix renders with tex_subset.

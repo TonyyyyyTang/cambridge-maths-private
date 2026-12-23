@@ -1,0 +1,29 @@
+id: IB/2015/P1/q13B
+kind: justification_gap
+request: |
+  (ii) Show that the transformation $\zeta=\frac{z-\alpha}{\bar\alpha z-1}$, $|\alpha|<1$, maps the unit disk centered at $z=0$ onto itself.
+problem: |
+  Quoted passage: "Expanding moduli gives \[ 1-|T(z)|^2=\frac{(1-|\alpha|^2)(1-|z|^2)}{|1-\bar\alpha z|^2}. \] Hence $T$ maps the disk into itself; direct substitution gives $T(T(z))=z$, proving surjectivity."
+  Both halves of the "show" (into and onto) rest on calculations that are announced but not written: the expansion of $|1-\bar\alpha z|^2-|\alpha-z|^2$, and the substitution giving $T(T(z))=z$. The results stated are correct.
+suggested_fix: |
+  For $|z|\le1$,
+  \[
+  \begin{aligned}
+  |1-\bar\alpha z|^2-|\alpha-z|^2
+  &=\bigl(1-2\Re(\bar\alpha z)+|\alpha|^2|z|^2\bigr)-\bigl(|\alpha|^2-2\Re(\bar\alpha z)+|z|^2\bigr)\\
+  &=(1-|\alpha|^2)(1-|z|^2),
+  \end{aligned}
+  \]
+  and dividing by $|1-\bar\alpha z|^2$ gives
+  \[
+  1-|T(z)|^2=\frac{(1-|\alpha|^2)(1-|z|^2)}{|1-\bar\alpha z|^2}.
+  \]
+  This is positive when $|z|<1$ and zero when $|z|=1$, so $T$ maps the disk into itself and the unit circle into itself. Also
+  \[
+  T(T(z))=\frac{\alpha-\dfrac{\alpha-z}{1-\bar\alpha z}}{1-\bar\alpha\,\dfrac{\alpha-z}{1-\bar\alpha z}}
+  =\frac{\alpha-|\alpha|^2z-\alpha+z}{1-\bar\alpha z-|\alpha|^2+\bar\alpha z}
+  =\frac{(1-|\alpha|^2)z}{1-|\alpha|^2}=z .
+  \]
+  So every $w$ in the disk is the image of the point $T(w)$ of the disk, and $T$ maps the disk onto itself.
+check_note: |
+  Both calculations were done by hand and checked numerically at random alpha, z in the disk. Parts (i) and (iii) were re-derived and are correct. The fix renders with tex_subset.render.
