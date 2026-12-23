@@ -1,0 +1,33 @@
+id: IB/2004/P4/q15A
+kind: requested_step_missing
+request: |
+  (i) Show that the inverse Fourier transform of the function $\hat g(s)=e^s-e^{-s}$ for $|s|\leqslant1$, $0$ for $|s|\geqslant1$, is
+  \[
+  g(x)=\frac{2i}{\pi}\frac1{1+x^2}(x\sinh1\cos x-\cosh1\sin x)
+  \]
+problem: |
+  The integral that is the whole content of part (i) is asserted: "Splitting the exponential and integrating, or integrating the odd sine part, gives
+  \[
+   K_b(x)=-\frac{2i}{\pi}\int_0^1\sinh(bs)\sin(xs)ds
+   =\frac{2i}{\pi}\frac{x\sinh b\cos x-b\cosh b\sin x}{b^2+x^2}.
+  \]"
+  No antiderivative, integration by parts or split exponential integral is shown between the integral and the closed form, which at $b=1$ is the answer printed in the question. Part (ii) uses the same unevaluated formula.
+suggested_fix: |
+  For $b>0$ let $K_b$ be the inverse transform of the function equal to $2\sinh(bs)$ on $[-1,1]$ and $0$ elsewhere. Since $\sinh(bs)$ is odd, only the sine part of $e^{-isx}$ contributes:
+  \[
+  K_b(x)=\frac1{2\pi}\int_{-1}^12\sinh(bs)e^{-isx}\,ds=-\frac{2i}{\pi}\int_0^1\sinh(bs)\sin(xs)\,ds.
+  \]
+  Now
+  \[
+  \frac{d}{ds}\left[b\cosh(bs)\sin(xs)-x\sinh(bs)\cos(xs)\right]=(b^2+x^2)\sinh(bs)\sin(xs),
+  \]
+  because the terms in $\cosh(bs)\cos(xs)$ cancel. The bracket vanishes at $s=0$, so
+  \[
+  \int_0^1\sinh(bs)\sin(xs)\,ds=\frac{b\cosh b\sin x-x\sinh b\cos x}{b^2+x^2},
+  \]
+  and hence
+  \[
+  K_b(x)=\frac{2i}{\pi}\frac{x\sinh b\cos x-b\cosh b\sin x}{b^2+x^2}.
+  \]
+check_note: |
+  Derivative checked by hand and with sympy; the closed form of K_b agrees with numerical quadrature of the inversion integral at several (b,x), including b=1. The passage replaces the text from "For $b>0$ invert $2\sinh(bs)$ on $[-1,1]$." to the end of the display; the sentence "At $b=1$ this is the required $g$." and part (ii) are unchanged. The fix renders with tex_subset.

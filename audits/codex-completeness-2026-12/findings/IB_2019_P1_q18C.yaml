@@ -1,0 +1,28 @@
+id: IB/2019/P1/q18C
+kind: requested_step_missing
+request: |
+  (b) Show that the Adams–Moulton method ... is of third order and convergent.
+problem: |
+  The solution says "Expansion gives $\rho(e^z)-z\sigma(e^z)=-z^4/24+O(z^5)$, hence exact order three and consistency."
+  The result is correct, but no expansion is written: neither exponential series is expanded, and the cancellation of the
+  z, z^2, z^3 terms and the value of the z^4 coefficient are only asserted. This calculation is the whole content of
+  "show that the method is of third order", and the consistency used for convergence rests on it.
+  The quoted sentence is the only passage to replace; the rest of part (b) stands.
+suggested_fix: |
+  Expanding the exponentials,
+  \[
+  \begin{aligned}
+  \rho(e^z)&=e^{2z}-e^z=(2-1)z+\frac{4-1}{2}z^2+\frac{8-1}{6}z^3+\frac{16-1}{24}z^4+O(z^5)\\
+  &=z+\frac32z^2+\frac76z^3+\frac58z^4+O(z^5),\\
+  z\sigma(e^z)&=\frac z{12}\left[5\left(1+2z+2z^2+\frac43z^3\right)+8\left(1+z+\frac12z^2+\frac16z^3\right)-1+O(z^4)\right]\\
+  &=\frac z{12}\left(12+18z+14z^2+8z^3\right)+O(z^5)=z+\frac32z^2+\frac76z^3+\frac23z^4+O(z^5).
+  \end{aligned}
+  \]
+  Hence
+  \[
+  \rho(e^z)-z\sigma(e^z)=\left(\frac58-\frac23\right)z^4+O(z^5)=-\frac1{24}z^4+O(z^5).
+  \]
+  By (a) the method has order three, and not four since the coefficient of $z^4$ is non-zero. In particular its order is at least one, so it is consistent.
+check_note: |
+  Expanded by hand and checked with sympy: both series agree with those displayed through z^4, and the
+  difference is -z^4/24 + O(z^5). The fix renders with tex_subset.render.

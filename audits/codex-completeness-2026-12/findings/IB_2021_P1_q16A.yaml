@@ -1,0 +1,24 @@
+id: IB/2021/P1/q16A
+kind: requested_step_missing
+request: |
+  Show that the time-average of this velocity field is zero everywhere. Write down an expression for the acceleration of fluid particles, and find the time-average of this expression at a fixed point $(x,y)$.
+problem: |
+  Quoted from part (b): "Both velocity components have average zero at a fixed point over one period. The material acceleration is $\partial_t\mathbf u+(\mathbf u\cdot\nabla)\mathbf u$. Here the time derivative has zero fixed-point average."
+  The first sentence only restates what is to be shown: no integral over $0<t<2\pi$ is written and no reason is given. The acceleration is given only as the general formula, never for this flow, and the zero average of its time derivative is also asserted without a reason. The final mean acceleration is correct.
+suggested_fix: |
+  (b) At a fixed point $(x,y)$,
+  \[
+  \begin{aligned}
+  \langle u\rangle&=\frac{\epsilon y}{2\pi}\int_0^{2\pi}\cos(x-t)\,dt=\frac{\epsilon y}{2\pi}\bigl[-\sin(x-t)\bigr]_0^{2\pi}=0,\\
+  \langle v\rangle&=\frac{\epsilon}{2\pi}\int_0^{2\pi}\sin(x-t)\,dt=\frac{\epsilon}{2\pi}\bigl[\cos(x-t)\bigr]_0^{2\pi}=0,
+  \end{aligned}
+  \]
+  since $\sin(x-t)$ and $\cos(x-t)$ have period $2\pi$ in $t$. So $\langle\mathbf u\rangle=\mathbf 0$ everywhere.
+
+  The acceleration of fluid particles is $\partial_t\mathbf u+(\mathbf u\cdot\nabla)\mathbf u$. With $\theta=x-t$ this is
+  \[
+  \bigl(\epsilon y\sin\theta+\epsilon^2(1-y^2)\sin\theta\cos\theta,\;-\epsilon\cos\theta+\epsilon^2y\cos^2\theta\bigr).
+  \]
+  Over one period $\sin\theta$, $\cos\theta$ and $\sin\theta\cos\theta=\frac12\sin2\theta$ have zero average, and $\cos^2\theta=\frac12(1+\cos2\theta)$ has average $\frac12$. The mean acceleration is therefore $(0,\epsilon^2y/2)$.
+check_note: |
+  The passage replaces the whole of part (b). The acceleration components and all averages were recomputed symbolically with sympy from phi = eps*y*sin(x-t); the means are (0,0) for the velocity and (0, eps^2*y/2) for the acceleration, as in the stored answer.

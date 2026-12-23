@@ -1,0 +1,34 @@
+id: IB/2003/P4/q11D
+kind: requested_step_missing
+request: |
+  (a) Using separation of variables, derive the general solution to the equation above that is single-valued and finite in each of the domains (i) $0\leqslant r\leqslant a$; (ii) $a\leqslant r<\infty$.
+problem: |
+  The general solution is never written down for either domain; it is only narrated: "For $n\ge1$ combine $r^n,r^{-n}$ independently with $\cos n\theta,\sin n\theta$, summing the resulting modes. In the disc omit the logarithm and negative powers for regularity. In the exterior all of these modes are finite at finite $r\ge a$ (subject to series convergence); if finiteness is intended to mean bounded at infinity, keep only a constant and decaying powers."
+  The two requested formulae are missing, and the separation itself (the step producing the separation constant and forcing it to be $n^2$) is compressed into "Separation $R(r)A(\theta)$ gives".
+suggested_fix: |
+  \textbf{(a)} Put $\phi=R(r)A(\theta)$. Laplace's equation, multiplied by $r^2/(RA)$, becomes
+  \[
+  \frac{r(rR')'}{R}=-\frac{A''}{A}=\lambda,
+  \]
+  a constant, since the left side depends only on $r$ and the middle only on $\theta$. As $\phi$ is single-valued, $A$ is $2\pi$-periodic, and $A''+\lambda A=0$ then has non-zero solutions only for $\lambda=n^2$ with $n=0,1,2,\ldots$: $A$ is constant for $n=0$, and a combination of $\cos n\theta$ and $\sin n\theta$ for $n\geq1$. The radial equation is
+  \[
+  r^2R''+rR'-n^2R=0,
+  \]
+  with independent solutions $1,\log r$ for $n=0$ and $r^n,r^{-n}$ for $n\geq1$. We superpose these modes.
+
+  (i) For $0\leq r\leq a$, finiteness at $r=0$ excludes $\log r$ and every $r^{-n}$, so
+  \[
+  \phi=A_0+\sum_{n=1}^\infty r^n\left(A_n\cos n\theta+B_n\sin n\theta\right).
+  \]
+
+  (ii) For $a\leq r<\infty$ all the modes are finite at each finite $r$, so
+  \[
+  \phi=C_0+D_0\log r+\sum_{n=1}^\infty\left[r^n\left(A_n\cos n\theta+B_n\sin n\theta\right)+r^{-n}\left(C_n\cos n\theta+D_n\sin n\theta\right)\right].
+  \]
+  If finite is also to mean bounded as $r\to\infty$, then $D_0=A_n=B_n=0$ and
+  \[
+  \phi=C_0+\sum_{n=1}^\infty r^{-n}\left(C_n\cos n\theta+D_n\sin n\theta\right).
+  \]
+  The flow in (b) grows at infinity, so there we need the first form.
+check_note: |
+  Re-derived by hand; sympy confirms that 1, log r, r^n cos/sin(n theta) and r^{-n} cos/sin(n theta) are harmonic in polar coordinates. Negative lambda gives real exponentials and lambda=0 gives A linear in theta, neither periodic unless constant. Both readings of "finite" in the stored text are kept. The passage replaces the whole first paragraph of solution.tex ("Separation $R(r)A(\theta)$ gives" to "decaying powers."); the treatment of (b) and its figure are unchanged and follow from the first form in (ii). The fix renders with tex_subset.

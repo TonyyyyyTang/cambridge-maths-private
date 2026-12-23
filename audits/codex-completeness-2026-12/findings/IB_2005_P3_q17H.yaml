@@ -1,0 +1,18 @@
+id: IB/2005/P3/q17H
+kind: requested_step_missing
+request: |
+  If $\mathbf E(\mathbf x,t),\mathbf B(\mathbf x,t)$ are solutions of Maxwell’s equations in a region without any charges or currents show that $\mathbf E'(\mathbf x,t)=c\mathbf B(\mathbf x,t),$ $\mathbf B'(\mathbf x,t)=-\mathbf E(\mathbf x,t)/c$ are also solutions.
+problem: |
+  Quoted passage: "Direct substitution of $(c\mathbf B,-\mathbf E/c)$ interchanges these equations with the required sign and leaves both divergences zero."
+  This only asserts the result. The two curl equations for E', B', with their signs and factors of c, are the whole content of this "show that" part and are never written. The statement is correct; the vacuum equations it uses are stated in the preceding sentence.
+suggested_fix: |
+  For $\mathbf E'=c\mathbf B$, $\mathbf B'=-\mathbf E/c$ we have $\nabla\cdot\mathbf E'=c\nabla\cdot\mathbf B=0$, $\nabla\cdot\mathbf B'=-c^{-1}\nabla\cdot\mathbf E=0$, and
+  \[
+  \begin{aligned}
+  \nabla\times\mathbf E'&=c\nabla\times\mathbf B=\frac1c\frac{\partial\mathbf E}{\partial t}=-\frac{\partial\mathbf B'}{\partial t},\\
+  \nabla\times\mathbf B'&=-\frac1c\nabla\times\mathbf E=\frac1c\frac{\partial\mathbf B}{\partial t}=\frac1{c^2}\frac{\partial\mathbf E'}{\partial t}.
+  \end{aligned}
+  \]
+  So $\mathbf E',\mathbf B'$ satisfy all four vacuum equations.
+check_note: |
+  Derived by hand and checked in sympy for arbitrary fields E, B: curl E' + dB'/dt = c(curl B - c^{-2} dE/dt) and curl B' - c^{-2} dE'/dt = -(1/c)(curl E + dB/dt) identically, so both vanish when E, B solve the vacuum equations.

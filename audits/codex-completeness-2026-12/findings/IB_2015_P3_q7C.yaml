@@ -1,0 +1,40 @@
+id: IB/2015/P3/q7C
+kind: requested_step_missing
+request: |
+  From the defining property of the $\delta$ function [...] prove that (i) $\delta(-x)=\delta(x)$, (ii) $\delta(ax)=|a|^{-1}\delta(x)$ [...], (iii) [...] $\delta[g(x)]=\sum_i\frac{\delta(x-x_i)}{|g'(x_i)|}$.
+problem: |
+  All of part (a) in solution.tex is affected, chiefly (iii): "At an isolated simple zero $x_i$ the inverse function theorem permits $u=g(x)$ as a local coordinate. Testing in that neighbourhood gives $\varphi(x_i)/|g'(x_i)|$."
+  The second sentence restates the result to be proved. The change of variables in the integral, with its Jacobian $1/g'(x(u))$, is never written, and nothing explains why the modulus appears (the limits reverse when $g'(x_i)<0$).
+  Part (ii) is adequate in substance ("substitution $u=ax$ (reversing the limits if $a<0$) gives $\varphi(0)/|a|$"), but its integral is not displayed either, so the fix writes it out. The results and part (b) are correct.
+  The suggested fix replaces the whole of the paragraph beginning "(a) Work with smooth compactly supported test functions".
+suggested_fix: |
+  (a) Let $\varphi$ be a smooth compactly supported test function. Two expressions are equal as generalised functions if they have the same integral against every such $\varphi$.
+
+  (ii) Substitute $u=ax$. If $a>0$,
+  \[
+  \int_{-\infty}^{\infty}\delta(ax)\varphi(x)\,dx=\frac1a\int_{-\infty}^{\infty}\delta(u)\varphi(u/a)\,du=\frac{\varphi(0)}{a}.
+  \]
+  If $a<0$ the limits are reversed, so
+  \[
+  \int_{-\infty}^{\infty}\delta(ax)\varphi(x)\,dx=\frac1a\int_{\infty}^{-\infty}\delta(u)\varphi(u/a)\,du=-\frac{\varphi(0)}{a}=\frac{\varphi(0)}{|a|}.
+  \]
+  In both cases the result is $\int|a|^{-1}\delta(x)\varphi(x)\,dx$, so $\delta(ax)=|a|^{-1}\delta(x)$.
+
+  (i) This is the case $a=-1$ of (ii).
+
+  (iii) The zero set of $g$ is closed and its points are isolated, so only finitely many zeros $x_i$ lie in the support of $\varphi$. Around each of these choose disjoint intervals $(a_i,b_i)$ on which $g'\ne0$. Since $\delta(g(x))$ vanishes where $g(x)\ne0$,
+  \[
+  \int_{-\infty}^{\infty}\delta(g(x))\varphi(x)\,dx=\sum_i\int_{a_i}^{b_i}\delta(g(x))\varphi(x)\,dx.
+  \]
+  On $(a_i,b_i)$ the function $g$ is strictly monotonic, so it has a smooth inverse $x=x(u)$ with $x(0)=x_i$. Substituting $u=g(x)$, $du=g'(x)\,dx$,
+  \[
+  \int_{a_i}^{b_i}\delta(g(x))\varphi(x)\,dx=\int_{g(a_i)}^{g(b_i)}\delta(u)\,\frac{\varphi(x(u))}{g'(x(u))}\,du.
+  \]
+  If $g'(x_i)>0$ then $g(a_i)<0<g(b_i)$ and the integral is $\varphi(x_i)/g'(x_i)$. If $g'(x_i)<0$ then $g(a_i)>0>g(b_i)$, and reversing the limits gives $-\varphi(x_i)/g'(x_i)$. In both cases it equals $\varphi(x_i)/|g'(x_i)|$. Hence
+  \[
+  \int_{-\infty}^{\infty}\delta(g(x))\varphi(x)\,dx=\sum_i\frac{\varphi(x_i)}{|g'(x_i)|}
+  =\int_{-\infty}^{\infty}\sum_i\frac{\delta(x-x_i)}{|g'(x_i)|}\,\varphi(x)\,dx,
+  \]
+  which is the required identity.
+check_note: |
+  Derived independently by the change of variables, treating both signs of $g'(x_i)$. Checked numerically with a narrow Gaussian in place of $\delta$ for $g(x)=x^3-x$ (zeros with both signs of $g'$) and for $\delta(ax)$ with $a=-2$: the integrals agree with $\sum_i\varphi(x_i)/|g'(x_i)|$ and $\varphi(0)/|a|$.

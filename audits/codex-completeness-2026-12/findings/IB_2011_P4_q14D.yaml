@@ -1,0 +1,23 @@
+id: IB/2011/P4/q14D
+kind: requested_step_missing
+request: |
+  State and prove the convolution theorem for Laplace transforms.
+problem: |
+  Quoted passage (the first paragraph of the solution):
+  "For $(g*f)(t)=\int_0^t g(t-\tau)f(\tau)\,d\tau$, the transform is $\widehat g(s)\widehat f(s)$. Indeed absolute convergence permits Fubini on $0\le\tau\le t$; setting $u=t-\tau$ separates $e^{-s(u+\tau)}g(u)f(\tau)$ into the product of integrals over $u,\tau\ge0$."
+  The theorem is stated, but its proof is only described in words. The double integral for the transform, its limits after the order is reversed and the resulting product of integrals are never written, although this chain of equalities is the bookwork proof requested. The second part is correct and needs no change.
+suggested_fix: |
+  \textbf{Theorem.} Let $\widehat f(s)=\int_0^\infty e^{-st}f(t)\,dt$ and $\widehat g(s)=\int_0^\infty e^{-st}g(t)\,dt$ converge absolutely for $\operatorname{Re}s>\gamma$, and let $(g*f)(t)=\int_0^tg(t-\tau)f(\tau)\,d\tau$ for $t\ge0$. Then the Laplace transform of $g*f$ is $\widehat g(s)\widehat f(s)$ for $\operatorname{Re}s>\gamma$.
+
+  \textbf{Proof.} The transform of $g*f$ is an integral over the region $0\le\tau\le t<\infty$. For fixed $\tau\ge0$ the variable $t$ runs from $\tau$ to $\infty$, so reversing the order of integration and then putting $u=t-\tau$ gives
+  \[
+  \begin{aligned}
+  \int_0^\infty e^{-st}\int_0^tg(t-\tau)f(\tau)\,d\tau\,dt
+  &=\int_0^\infty f(\tau)\int_\tau^\infty e^{-st}g(t-\tau)\,dt\,d\tau\\
+  &=\int_0^\infty f(\tau)e^{-s\tau}\left(\int_0^\infty e^{-su}g(u)\,du\right)d\tau\\
+  &=\widehat g(s)\widehat f(s).
+  \end{aligned}
+  \]
+  The interchange is justified by Fubini's theorem, since the same calculation with absolute values gives $\int_0^\infty|e^{-s\tau}f(\tau)|\,d\tau\int_0^\infty|e^{-su}g(u)|\,du<\infty$.
+check_note: |
+  Derived independently; the region 0 <= tau <= t is described in both orders and e^{-st} = e^{-s tau} e^{-su}. Checked numerically (mpmath) at s = 5 for g = t^2 and f = cosh t - cos t, the functions of the second part: the transform of the convolution and the product of the transforms agree to 15 significant figures.

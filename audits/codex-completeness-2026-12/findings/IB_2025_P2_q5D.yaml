@@ -1,0 +1,35 @@
+id: IB/2025/P2/q5D
+kind: requested_step_missing
+request: |
+  Show that the vorticity is parallel to $\mathbf u$. Hence show that the vorticity is constant, independent of time.
+  Use the Euler equation to show that $H\equiv\frac12\rho|\mathbf u|^2+p$ is uniform in space.
+problem: |
+  Quoted: "Its initial vorticity derivative is zero." No reason is given; the decisive step, that $\boldsymbol\omega$ parallel to $\mathbf u$ makes $\mathbf u\times\boldsymbol\omega=\mathbf 0$ in the vorticity equation, is never written.
+  Quoted: "take $\mathbf u(\mathbf x,t)=\mathbf U(\mathbf x)$ and $p=C(t)-\rho|\mathbf U|^2/2$. These satisfy the momentum equation, so vorticity remains fixed in time (it varies in space) and $H=C(t)$ is spatially constant."
+  Here the pressure is chosen so that $H$ is uniform, and the claim that the momentum equation holds is not checked. The requested deduction of $\nabla H=\mathbf 0$ from the Euler equation is missing.
+  The curl is correct, but its component derivatives are also not shown ("Direct differentiation ... gives").
+suggested_fix: |
+  Write $\mathbf U$ for the displayed initial field. Then $\nabla\cdot\mathbf U=0$, since each component is independent of its own coordinate, and
+  \[
+  \nabla\times\mathbf U=
+  \begin{pmatrix}
+  \partial_y(B\cos x)-\partial_z(B\sin x+A\cos z)\\
+  \partial_z(A\sin z)-\partial_x(B\cos x)\\
+  \partial_x(B\sin x+A\cos z)-\partial_y(A\sin z)
+  \end{pmatrix}
+  =\begin{pmatrix}A\sin z\\A\cos z+B\sin x\\B\cos x\end{pmatrix}=\mathbf U.
+  \]
+  So $\boldsymbol\omega=\mathbf u$ at the initial time, and the vorticity is parallel to $\mathbf u$. Hence $\mathbf u\times\boldsymbol\omega=\mathbf 0$, and the vorticity equation gives
+  \[
+  \partial_t\boldsymbol\omega=\nabla\times(\mathbf u\times\boldsymbol\omega)=\mathbf 0 .
+  \]
+
+  With $\mathbf u\times\boldsymbol\omega=\mathbf 0$ the Euler equation becomes
+  \[
+  \partial_t\mathbf u=-\nabla H/\rho .
+  \]
+  Taking the divergence and using $\nabla\cdot\mathbf u=0$ gives $\nabla^2H=0$. We take the flow and pressure to have the spatial periodicity of $\mathbf U$. Then $H$ is a periodic harmonic function, so it attains its maximum and is constant in space by the maximum principle. Thus $\nabla H=\mathbf 0$, that is, $H$ is uniform in space, and $\partial_t\mathbf u=\mathbf 0$.
+
+  Therefore $\mathbf u(\mathbf x,t)=\mathbf U(\mathbf x)$, with $p=C(t)-\frac12\rho|\mathbf U|^2$, satisfies the Euler equations at all times, and by uniqueness of the smooth periodic solution it is the flow. So $\boldsymbol\omega=\mathbf U(\mathbf x)$ is independent of time (it varies in space), and $H=C(t)$ is uniform in space at every time.
+check_note: |
+  The passage replaces the text from "Direct differentiation of the displayed initial field" to "uniqueness gives this evolution."; the last paragraph on non-periodic pressures is kept. Checked with sympy: div U = 0, curl U = U, and (U.grad)U = grad(|U|^2/2), so U with p = C - rho|U|^2/2 satisfies the momentum equation. The periodicity assumption is the one already used by the stored solution, and its last paragraph shows that some such condition is needed.

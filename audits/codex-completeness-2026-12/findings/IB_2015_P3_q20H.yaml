@@ -1,0 +1,18 @@
+id: IB/2015/P3/q20H
+kind: requested_step_missing
+request: |
+  Write down the likelihood function for $\theta=(\theta_1,\theta_2,\theta_3)$ and find the maximum likelihood estimate of $\theta$.
+problem: |
+  The maximisation is not carried out: "Lagrange multipliers or concavity yield $\hat\theta_i=o_i/(2n)$, including zero cells on the boundary."
+  This names two possible methods and does neither. The stationarity condition, the value of the multiplier and the reason the point is a maximum are all missing. The stated estimate is correct.
+suggested_fix: |
+  We maximise $\sum_i o_i\log\theta_i$ subject to $\sum_i\theta_i=1/2$. If all $o_i>0$, the Lagrangian $\sum_i o_i\log\theta_i-\lambda\left(\sum_i\theta_i-\tfrac12\right)$ is stationary when $o_i/\theta_i=\lambda$, that is $\theta_i=o_i/\lambda$. The constraint gives $n/\lambda=1/2$, so $\lambda=2n$ and
+  \[
+  \hat\theta_i=\frac{o_i}{2n},\qquad i=1,2,3.
+  \]
+  This is the global maximum, also when some $o_i=0$: since $\log x\le x-1$, for any admissible $\theta$
+  \[
+  \sum_{o_i>0}o_i\log\frac{\theta_i}{\hat\theta_i}\le\sum_{o_i>0}o_i\left(\frac{2n\theta_i}{o_i}-1\right)=2n\sum_{o_i>0}\theta_i-n\le0 .
+  \]
+check_note: |
+  Re-derived by hand; the inequality uses sum over o_i>0 of theta_i <= 1/2 and sum of o_i = n. A numerical search over random admissible theta, including counts with a zero cell, found no larger likelihood than at o_i/(2n). The passage replaces the sentences "The grouped probabilities $2\theta_i$ have multinomial likelihood ... including zero cells on the boundary."; the text from "Under equality all $\theta_i=1/6$" is unchanged.

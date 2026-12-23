@@ -1,0 +1,27 @@
+id: IB/2010/P2/q8E
+kind: requested_step_missing
+request: |
+  Derive and carry out an appropriate test at the $5\%$ significance level of the hypothesis that the advertisement has had no effect on people’s preferences.
+problem: |
+  Passage to replace (from the second sentence of solution.tex up to and including the display):
+  "Under the null they have the same vector of three probabilities. Maximising the pooled likelihood gives estimated proportions $(80,80,40)/200=(0.4,0.4,0.2)$ and expected counts $(40,40,20)$ in each row. Pearson's statistic sums squared deviations divided by expected counts, giving
+  \[
+  X^2=2(4^2/40+7^2/40+3^2/20)=4.15.
+  \]"
+  The question says "Derive and carry out". The test is carried out correctly, but Pearson's statistic is quoted by name. The likelihood, the maximum likelihood estimates under each hypothesis, the generalised likelihood ratio and its expansion to Pearson's statistic are never written, so the derivation is missing.
+  The rest of the solution (degrees of freedom, critical value, p-value and conclusion) is correct and stays as it is.
+suggested_fix: |
+  Let $n_{ij}$ be the count for powder $j$ in row $i$, with probability $p_{ij}$, where $\sum_jp_{ij}=1$ for $i=1,2$. We test $H_0:p_{1j}=p_{2j}=p_j$ for all $j$ against $H_1$: the two rows of probabilities are unrestricted. The likelihood is
+  \[L(p)=\prod_{i=1}^2\frac{100!}{n_{i1}!\,n_{i2}!\,n_{i3}!}\prod_{j=1}^3p_{ij}^{n_{ij}}.\]
+  By a Lagrange multiplier, $\sum_ja_j\log p_j$ subject to $\sum_jp_j=1$ is maximised at $p_j=a_j/\sum_ka_k$. So under $H_1$ the estimates are $\hat p_{ij}=n_{ij}/100$. Under $H_0$ the log-likelihood is $\sum_j(n_{1j}+n_{2j})\log p_j$ plus a constant, so $\hat p_j=(n_{1j}+n_{2j})/200$. Write $e_{ij}=100\hat p_j$ for the expected counts under $H_0$. The generalised likelihood ratio statistic is
+  \[2\log\Lambda=2\log\frac{\sup_{H_1}L}{\sup_{H_0}L}=2\sum_{i,j}n_{ij}\log\frac{\hat p_{ij}}{\hat p_j}=2\sum_{i,j}n_{ij}\log\frac{n_{ij}}{e_{ij}},\]
+  and $H_0$ is rejected when it is large. Put $n_{ij}=e_{ij}+\delta_{ij}$, where $\sum_j\delta_{ij}=0$ for each $i$. For $\delta_{ij}$ small compared with $e_{ij}$,
+  \[2\log\Lambda=2\sum_{i,j}(e_{ij}+\delta_{ij})\left(\frac{\delta_{ij}}{e_{ij}}-\frac{\delta_{ij}^2}{2e_{ij}^2}+\cdots\right)\approx2\sum_{i,j}\left(\delta_{ij}+\frac{\delta_{ij}^2}{2e_{ij}}\right)=\sum_{i,j}\frac{(n_{ij}-e_{ij})^2}{e_{ij}}=X^2,\]
+  which is Pearson's statistic. Here $\hat p=(80,80,40)/200=(0.4,0.4,0.2)$, so the expected counts are $(40,40,20)$ in each row and
+  \[
+  X^2=2(4^2/40+7^2/40+3^2/20)=4.15.
+  \]
+check_note: |
+  Counts read from figures/washing-powders.png: (36,47,17) and (44,33,23). Computed 2 log Lambda = 4.167 and X^2 = 4.15, close as the expansion predicts, and both below 5.99. P(chi^2_2 > 4.15) = exp(-2.075) = 0.1256, as stated.
+  Expansion by hand: (e+d)(d/e - d^2/(2e^2)) = d + d^2/(2e) + O(d^3/e^2), and the linear terms sum to zero in each row.
+  The passage ends with the same display as before, so "its large-sample null law" in the next sentence still refers to X^2.

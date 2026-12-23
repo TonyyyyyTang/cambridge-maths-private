@@ -1,0 +1,24 @@
+id: IB/2023/P2/q8F
+kind: requested_step_missing
+request: |
+  For square matrices $X$ and $Y$ let us write $[X,Y]=XY-YX$. Given another square matrix $Z$, show that $[X,YZ]=[X,Y]Z+Y[X,Z]$. [...] Show that for any polynomial $\varphi(t)$ we have $[B,\varphi(A)]=\varphi'(A)[B,A]$.
+problem: |
+  The passage to replace is: "Expanding both sides gives $[X,YZ]=[X,Y]Z+Y[X,Z]$. Put $C=[B,A]$. From $AC=CA$, induction using the product rule gives $[B,A^j]=jA^{j-1}C$ for $j\ge1$ (constants commute). Linearity then gives $[B,\varphi(A)]=\varphi'(A)C$."
+  (1) The commutator identity is a separate "show that", and its whole content is the expansion, which is never written: the result is only asserted.
+  (2) The induction for $[B,A^j]$ is only named. The inductive step, the one place where $AC=CA$ is used, is not written.
+  Both results are correct; the rest of the solution is unaffected.
+suggested_fix: |
+  Expanding the right-hand side,
+  \[
+  [X,Y]Z+Y[X,Z]=XYZ-YXZ+YXZ-YZX=XYZ-YZX=[X,YZ].
+  \]
+  Put $C=[B,A]$, so that $AC=CA$. We show by induction that $[B,A^j]=jA^{j-1}C$ for $j\ge1$. The case $j=1$ is the definition of $C$. If $j\ge2$ and the result holds for $j-1$, then the identity above with $X=B$, $Y=A$, $Z=A^{j-1}$ gives
+  \[
+  [B,A^j]=[B,A]A^{j-1}+A[B,A^{j-1}]=CA^{j-1}+(j-1)A^{j-1}C=jA^{j-1}C,
+  \]
+  using $CA^{j-1}=A^{j-1}C$. Also $[B,I]=0$. Hence, for $\varphi(t)=\sum_{j=0}^m a_jt^j$, linearity of the commutator in its second argument gives
+  \[
+  [B,\varphi(A)]=\sum_{j=1}^m ja_jA^{j-1}C=\varphi'(A)C.
+  \]
+check_note: |
+  Derived by hand; the first identity was confirmed with noncommuting symbols in sympy. The formulae for $[B,A^j]$ ($1\le j\le6$) and $[B,\varphi(A)]$ (a quintic) were confirmed exactly for $A=2I+E_{23}$, $B=E_{12}$, where $C=E_{13}\ne0$ commutes with $A$. The fix passes tex_subset.render.

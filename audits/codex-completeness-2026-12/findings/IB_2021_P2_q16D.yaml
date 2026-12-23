@@ -1,0 +1,26 @@
+id: IB/2021/P2/q16D
+kind: requested_step_missing
+request: |
+  (a) Show that, for $|\mathbf x|\gg|\mathbf y|$, $\frac1{|\mathbf x-\mathbf y|}=\frac1{|\mathbf x|}\left[1+\frac{\mathbf x\cdot\mathbf y}{|\mathbf x|^2}+\frac{3(\mathbf x\cdot\mathbf y)^2-|\mathbf x|^2|\mathbf y|^2}{2|\mathbf x|^4}+O\left(\frac{|\mathbf y|^3}{|\mathbf x|^3}\right)\right]$.
+problem: |
+  The solution defines $u$ and quotes the binomial series, then says: "Multiplying by $1/r$ and retaining through second order produces exactly the stated expansion, uniformly in direction for $|\mathbf y|/r$ small."
+  The result is printed in the question, so the substitution is what has to be shown. The solution never writes $|\mathbf x-\mathbf y|^2=r^2(1+u)$, the size $u=O(|\mathbf y|/r)$, the value of $u^2$ to second order, or the collection of the second-order terms.
+suggested_fix: |
+  (a) Write $r=|\mathbf x|$. Then $|\mathbf x-\mathbf y|^2=r^2-2\mathbf x\cdot\mathbf y+|\mathbf y|^2=r^2(1+u)$, where
+  \[
+   u=-\frac{2\mathbf x\cdot\mathbf y}{r^2}+\frac{|\mathbf y|^2}{r^2}.
+  \]
+  Since $|\mathbf x\cdot\mathbf y|\le r|\mathbf y|$, we have $u=O(|\mathbf y|/r)$, uniformly in direction, and
+  \[
+   u^2=\frac{4(\mathbf x\cdot\mathbf y)^2}{r^4}+O\left(\frac{|\mathbf y|^3}{r^3}\right).
+  \]
+  Hence, using $(1+u)^{-1/2}=1-u/2+3u^2/8+O(u^3)$,
+  \[
+  \begin{aligned}
+   \frac1{|\mathbf x-\mathbf y|}
+   &=\frac1r\left[1+\frac{\mathbf x\cdot\mathbf y}{r^2}-\frac{|\mathbf y|^2}{2r^2}+\frac{3(\mathbf x\cdot\mathbf y)^2}{2r^4}+O\left(\frac{|\mathbf y|^3}{r^3}\right)\right]\\
+   &=\frac1r\left[1+\frac{\mathbf x\cdot\mathbf y}{r^2}+\frac{3(\mathbf x\cdot\mathbf y)^2-r^2|\mathbf y|^2}{2r^4}+O\left(\frac{|\mathbf y|^3}{r^3}\right)\right].
+  \end{aligned}
+  \]
+check_note: |
+  Replaces the whole of part (a). With e = |y|/r and c the cosine of the angle between x and y, u = -2ce + e^2. A sympy series of (1 - 2ce + e^2)^(-1/2) gives 1 + ce + (3c^2 - 1)e^2/2 + O(e^3), which is the stated result, and u^2 - 4c^2e^2 = -4ce^3 + e^4 = O(e^3). The passage renders with tex_subset.

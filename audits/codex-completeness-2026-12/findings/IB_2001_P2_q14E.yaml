@@ -1,0 +1,17 @@
+id: IB/2001/P2/q14E
+kind: requested_step_missing
+request: |
+  (a) "Define the Cholesky factorization of $B$ and prove that it is unique."
+problem: |
+  Uniqueness is the only proof part (a) asks for, and it is only asserted: "At every step that first row and the smaller factor are forced, proving uniqueness."
+  The preceding sentences construct one factor (existence). No arbitrary factorization B = R^T R is taken, the equations r^2 = b, r w = v and R_1^T R_1 = D - vv^T/b are never written, and the use of the positive diagonal (which excludes r = -sqrt(b)) is not mentioned. Part (b) relies on this uniqueness.
+suggested_fix: |
+  For uniqueness, induct on $n$ again. If $n=1$, then $R^2=b$ and $R>0$ give $R=\sqrt b$. For $n>1$ let $B=R^TR$ be any such factorization and write
+  \[
+  R=\begin{pmatrix} r&w^T\\ 0&R_1\end{pmatrix},\qquad
+  R^TR=\begin{pmatrix} r^2&rw^T\\ rw&ww^T+R_1^TR_1\end{pmatrix}
+  =\begin{pmatrix} b&v^T\\ v&D\end{pmatrix},
+  \]
+  where $r>0$ and $R_1$ is upper triangular with positive diagonal. Comparing blocks, $r^2=b$ with $r>0$ gives $r=\sqrt b$; then $rw=v$ gives $w=v/\sqrt b$; and then $R_1^TR_1=D-vv^T/b$. This matrix is determined by $B$ and is symmetric positive definite of size $n-1$, so $R_1$ is unique by the induction hypothesis. Hence $R$ is unique.
+check_note: |
+  The fix replaces only the quoted last sentence of (a); the definition and the existence argument stay. The block product was multiplied out by hand and the block identity was checked symbolically with sympy for n = 3. For the positive definite example B = [[4,2,-2],[2,5,1],[-2,1,6]], sympy finds exactly one solution R with positive diagonal. Positive definiteness of D - vv^T/b is already proved in the stored text. The fix renders with tex_subset.

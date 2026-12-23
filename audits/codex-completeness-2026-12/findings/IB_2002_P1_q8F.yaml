@@ -1,0 +1,14 @@
+id: IB/2002/P1/q8F
+kind: requested_step_missing
+request: |
+  Define the rank and signature of a symmetric bilinear form $\phi$ on a finite-dimensional real vector space. (If your definitions involve a matrix representation of $\phi$, you should explain why they are independent of the choice of representing matrix.)
+problem: |
+  The definition uses a diagonal normal form, so the explanation is required, but the solution only says:
+  "They are basis invariant by Sylvester's law (equivalently, each is the maximal dimension of a definite subspace of its sign)."
+  Sylvester's law is exactly the statement to be explained, and the maximal-dimension characterisation is asserted with no argument. The decisive step is missing: a positive definite subspace meets the span of the basis vectors with non-positive diagonal entries only in 0, so its dimension is at most p.
+suggested_fix: |
+  Let $\phi$ be a symmetric bilinear form on a real vector space $U$ of dimension $m$. There is a basis $e_1,\dots,e_m$ of $U$ in which the matrix of $\phi$ is diagonal. Let $p$ and $q$ be the numbers of positive and negative diagonal entries. The rank of $\phi$ is $p+q$ and its signature is $p-q$.
+
+  These do not depend on the basis, because $p$ is the largest dimension of a subspace on which $\phi$ is positive definite. Indeed, $\phi$ is positive definite on the span of the $p$ vectors $e_i$ with $\phi(e_i,e_i)>0$. Conversely, let $\phi$ be positive definite on a subspace $W$, and let $N$ be the span of the other $m-p$ basis vectors. If $v=\sum_i v_ie_i\in N$, then $\phi(v,v)=\sum_i v_i^2\phi(e_i,e_i)\leqslant0$, so $W\cap N=\{0\}$. Hence $\dim W+(m-p)\leqslant m$, that is, $\dim W\leqslant p$. This description of $p$ does not mention a basis. Applying it to $-\phi$ shows that $q$ is the largest dimension of a subspace on which $\phi$ is negative definite, so $q$ is also independent of the basis.
+check_note: |
+  The passage replaces the first paragraph of solution.tex. Argument checked by hand, including the edge cases p = 0 (N = U, W = 0) and p = m (N = 0), and zero diagonal entries (their basis vectors lie in N). Both inequalities are proved, so p and q are characterised without a basis. The second paragraph is unchanged and uses only p and q; its result (p = n(n+1)/2 - 1, q = n(n-1)/2 + 1, rank n^2, signature n - 2) was confirmed from the numerical eigenvalues of the Gram matrix of phi for n = 2,...,6.

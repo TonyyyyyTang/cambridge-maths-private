@@ -1,0 +1,21 @@
+id: IB/2012/P2/q8H
+kind: requested_step_missing
+request: |
+  Show that if a certain factorization criterion is satisfied then $T$ is sufficient for $\theta$.
+problem: |
+  Passage to replace (the rest of the first paragraph of solution.tex, after "with nonnegative measurable factors."):
+  "To see sufficiency, disintegrate the measure $h\,d\mu$ over the level sets of $T$ (for discrete data simply normalize its masses within each fibre). Multiplication by a function of $T$ changes only its marginal on the fibres, leaving their conditional laws independent of $\theta$. More explicitly on a usual Euclidean sample space, one can multiply $h$ by a positive integrable weight $w(z)$ to obtain a reference probability equivalent to $h\,d\mu$. Conditioning relative to it reweights the conditional expectations by $1/w(z)$; the common factor $g_\theta(T)$ cancels from numerator and denominator wherever the marginal is positive. This is the sufficiency direction of factorization."
+  The proof is only described in words. The conditional distribution of the sample given T is never written, even for discrete data, and the numerator and denominator in which g_theta(T) is said to cancel are not displayed. That calculation is the whole of this "show that".
+  The definition, the factorisation criterion, the T_1 part and the minimality part stay as they are.
+suggested_fix: |
+  Then $T$ is sufficient for $\theta$. For discrete data, let $t$ satisfy $P_\theta(T(X)=t)>0$. If $T(x)\ne t$ then $P_\theta(X=x\mid T(X)=t)=0$. If $T(x)=t$ then
+  \[P_\theta(X=x\mid T(X)=t)=\frac{P_\theta(X=x)}{P_\theta(T(X)=t)}=\frac{g_\theta(t)h(x)}{\sum_{z:T(z)=t}g_\theta(t)h(z)}=\frac{h(x)}{\sum_{z:T(z)=t}h(z)},\]
+  where $g_\theta(t)>0$ because the denominator is positive. Neither value depends on $\theta$, so $T$ is sufficient.
+
+  In general, choose a weight $w(z)>0$ with $\int wh\,d\mu=1$, and let $Q$ be the probability with density $wh$, which does not involve $\theta$. Then $P_\theta$ has density $g_\theta(T)/w$ with respect to $Q$. So for bounded $\phi$, wherever $g_\theta(T)>0$ (an event of $P_\theta$-probability $1$),
+  \[E_\theta[\phi(X)\mid T]=\frac{E_Q[\phi(X)g_\theta(T)/w(X)\mid T]}{E_Q[g_\theta(T)/w(X)\mid T]}=\frac{E_Q[\phi(X)/w(X)\mid T]}{E_Q[1/w(X)\mid T]},\]
+  since $g_\theta(T)$ is a function of $T$ and cancels. The right-hand side does not depend on $\theta$, so again $T$ is sufficient.
+check_note: |
+  Discrete case: direct from the definition of conditional probability; the event {X=x, T(X)=t} is {X=x} when T(x)=t and empty otherwise.
+  General case: P_theta has density g_theta(T)h = (g_theta(T)/w)(wh), so dP_theta/dQ = g_theta(T)/w and the first equality is the change-of-measure formula for conditional expectation. E_Q[g_theta(T)/w] = 1, so the denominators are finite and positive P_theta-almost surely.
+  Numerical check with exact fractions on a finite sample space with random g_theta, h, w: both displays agree with the directly computed conditional law for each theta.

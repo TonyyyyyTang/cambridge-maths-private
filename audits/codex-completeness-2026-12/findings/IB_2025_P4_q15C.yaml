@@ -1,0 +1,23 @@
+id: IB/2025/P4/q15C
+kind: requested_step_missing
+request: |
+  Show that if $f=f(r)$ ... is a smooth radial function, then if $m,n$ are nonnegative integers $\chi_{m,n}=(x_1+ix_2)^m x_3^n f(r)$ satisfies $L_3\chi_{m,n}=\lambda\chi_{m,n}$ for some $\lambda$ depending on $m,n$ which you should find. Find an analogous relation for $(x_1-ix_2)^m x_3^n f(r)$.
+problem: |
+  Quoted passage: "it annihilates $r$, every smooth radial function, and $x_3$. Applied to $x_1\pm i x_2$ it gives $\pm\hbar(x_1\pm ix_2)$. The product rule therefore gives eigenvalues $+m\hbar$ and $-m\hbar$ respectively".
+  The method is right and the results are correct, but no derivative is computed: $L_3f(r)=0$ and the action on $x_1\pm ix_2$ are only stated, and the product-rule line for $\chi_{m,n}$, with the resulting eigenvalue equations, is not written. These short calculations are the whole content of part (i). The gap is small.
+suggested_fix: |
+  Here $L_3=-i\hbar(x_1\partial_2-x_2\partial_1)$ is a first-order differential operator, so it obeys the product and chain rules. Clearly $L_3x_3=0$, and since $\partial_cr=x_c/r$ for $r\ne0$,
+  \[
+  L_3f(r)=-i\hbar f'(r)\left(\frac{x_1x_2}{r}-\frac{x_2x_1}{r}\right)=0;
+  \]
+  at $r=0$ this also holds, as the coefficients $x_1,x_2$ vanish there. Write $w_\pm=x_1\pm ix_2$. Then
+  \[
+  L_3w_\pm=-i\hbar(\pm ix_1-x_2)=\pm\hbar(x_1\pm ix_2)=\pm\hbar w_\pm,
+  \]
+  so $L_3w_\pm^m=mw_\pm^{m-1}L_3w_\pm=\pm m\hbar w_\pm^m$ for $m\ge1$, and $L_3w_\pm^0=0$. Hence, for every $m,n\ge0$,
+  \[
+  L_3\left(w_\pm^mx_3^nf(r)\right)=x_3^nf(r)L_3w_\pm^m=\pm m\hbar\,w_\pm^mx_3^nf(r).
+  \]
+  Thus $L_3\chi_{m,n}=m\hbar\chi_{m,n}$, so $\lambda=m\hbar$, independently of $n$, and $(x_1-ix_2)^mx_3^nf(r)$ has eigenvalue $-m\hbar$.
+check_note: |
+  Each line was derived by hand. In sympy, L_3 applied to (x1 +- i x2)^m x3^n f(r) with generic f, minus +-m hbar times the function, simplifies to zero for m = 0,...,3 and n = 0,1,2. The passage replaces the whole first paragraph of the solution.

@@ -1,0 +1,29 @@
+id: IB/2003/P2/q9A
+kind: requested_step_missing
+request: |
+  Show that the Hamiltonian of the system is hermitian. Show that d<x>/dt = <p>/m, d<p>/dt = <-V'(x)>.
+problem: |
+  Quoted passages, which are consecutive: "For $H=-\hbar^2\partial_x^2/(2m)+V(x)$, multiplication by a real $V$ is Hermitian. Two integrations by parts make the kinetic terms equal when the boundary form $[f^*g'-f'^*g]$ vanishes, e.g. for suitably decaying wavefunctions on the line." and "Differentiate $\langle A\rangle$ using the Schrödinger equation and its conjugate. For time-independent $A$ on suitable domains this gives $d\langle A\rangle/dt=(i/\hbar)\langle[H,A]\rangle$."
+  Hermiticity of H is an explicit request, but the integration by parts is only described and <f,Hg> = <Hf,g> is never written. The formula for d<A>/dt, on which the second request rests, is also only asserted: no line substitutes psi_t and psi_t^* or uses the hermiticity of H. The definition, the commutators and the final results are correct.
+suggested_fix: |
+  Here $H=-\dfrac{\hbar^2}{2m}\dfrac{d^2}{dx^2}+V(x)$. For $f,g$ which vanish with their derivatives as $x\to\pm\infty$, integrating by parts twice gives
+  \[
+  \int_{-\infty}^\infty f^*g''\,dx=\left[f^*g'-f'^*g\right]_{-\infty}^\infty+\int_{-\infty}^\infty f''^*g\,dx=\int_{-\infty}^\infty f''^*g\,dx.
+  \]
+  Since $V$ is real, $f^*Vg=(Vf)^*g$, and therefore
+  \[
+  \langle f,Hg\rangle=\int_{-\infty}^\infty f^*\left(-\frac{\hbar^2}{2m}g''+Vg\right)dx=\int_{-\infty}^\infty\left(-\frac{\hbar^2}{2m}f''+Vf\right)^*g\,dx=\langle Hf,g\rangle,
+  \]
+  so $H$ is hermitian.
+
+  Let $\psi$ satisfy $i\hbar\psi_t=H\psi$, so that $\psi_t=-(i/\hbar)H\psi$. For a time-independent operator $A$,
+  \[
+  \begin{aligned}
+  \frac{d}{dt}\langle A\rangle&=\langle\psi_t,A\psi\rangle+\langle\psi,A\psi_t\rangle
+  =\frac i\hbar\langle H\psi,A\psi\rangle-\frac i\hbar\langle\psi,AH\psi\rangle\\
+  &=\frac i\hbar\langle\psi,(HA-AH)\psi\rangle=\frac i\hbar\langle[H,A]\rangle,
+  \end{aligned}
+  \]
+  using the hermiticity of $H$ in the last line.
+check_note: |
+  The boundary form was checked in sympy: d/dx(f g' - f' g) = f g'' - f'' g. The sign i/hbar in the first term comes from conjugating -(i/hbar) in the first slot of the inner product. With the commutators already in the solution, (i/hbar)(-2i hbar p)/(2m) = p/m and (i/hbar)(i hbar V') = -V', confirmed in sympy on a general test function.

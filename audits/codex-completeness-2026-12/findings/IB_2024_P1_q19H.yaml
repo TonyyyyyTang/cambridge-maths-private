@@ -1,0 +1,29 @@
+id: IB/2024/P1/q19H
+kind: requested_step_missing
+request: |
+  (a) Compute $\mathbb E[N]$.
+problem: |
+  Part (a) ends with "Summing the tail probabilities gives $\mathbb E_iN=\alpha/(1-b)$."
+  Here b = P_j(T_j<T_i) is an auxiliary unknown introduced by the solution, so the
+  requested value is not computed. The expected answer E[N] = 1 is never stated as a
+  result: it appears only as a remark on one example chain in (b) ("The first has
+  $b=1-\alpha$ and mean one"). Part (b) does specialise its masses to the intended case
+  b = 1-alpha, but no matching conclusion is drawn for (a). The rest is correct.
+suggested_fix: |
+  Summing the tail probabilities gives $\mathbb E_iN=\alpha/(1-b)$ for $\alpha>0$, and $\mathbb E_iN=0$ if $\alpha=0$.
+
+  Suppose, as the question intends, that from $j$ the chain hits $\{i,j\}$ again almost surely. This holds in any recurrent irreducible chain. Since $T_i\ne T_j$ when either is finite, symmetry gives
+  \[
+  b=\mathbb P_j(T_j<T_i)=1-\mathbb P_j(T_i<T_j)=1-\alpha.
+  \]
+  Hence, for $\alpha>0$,
+  \[
+  \mathbb E_iN=\frac{\alpha}{1-(1-\alpha)}=1.
+  \]
+  Without this assumption $b$ is not determined by $\alpha$, as the example in (b) shows.
+check_note: |
+  Derivation: P(N>=k) = alpha b^{k-1}, so E[N] = alpha/(1-b), and b = 1-alpha gives 1.
+  This agrees with the masses in (b): sum over k>=1 of k alpha^2 (1-alpha)^{k-1}
+  = alpha^2/alpha^2 = 1. Also checked exactly in rational arithmetic on an irreducible
+  4-state chain with a symmetric transition matrix (uniform invariant distribution):
+  the two hitting probabilities are equal, b = 1-alpha and E_i[N] = 1.

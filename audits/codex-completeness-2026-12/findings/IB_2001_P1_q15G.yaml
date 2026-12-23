@@ -1,0 +1,16 @@
+id: IB/2001/P1/q15G
+kind: requested_step_missing
+request: |
+  Show that the time-average of this velocity field at every point (x,y) is zero.
+problem: |
+  Quoted passage: "Each component has zero mean at fixed position."
+  This restates what is to be shown. The average defined in the question is never written for either component and no reason (integration of sine and cosine over a full period) is given. The result is correct; the gap is small.
+suggested_fix: |
+  At fixed $(x,y)$ the time-averages of the two components are
+  \[
+  -\frac{\epsilon y}{2\pi}\int_0^{2\pi}\sin(x-t)\,dt=-\frac{\epsilon y}{2\pi}\bigl[\cos(x-t)\bigr]_0^{2\pi}=0,\qquad
+  \frac{\epsilon}{2\pi}\int_0^{2\pi}\cos(x-t)\,dt=\frac{\epsilon}{2\pi}\bigl[-\sin(x-t)\bigr]_0^{2\pi}=0,
+  \]
+  since $\cos(x-t)$ and $\sin(x-t)$ have period $2\pi$ in $t$.
+check_note: |
+  Antiderivatives checked by differentiation in t (d/dt cos(x-t) = sin(x-t), d/dt(-sin(x-t)) = cos(x-t)); sympy gives zero for both integrals with x symbolic.

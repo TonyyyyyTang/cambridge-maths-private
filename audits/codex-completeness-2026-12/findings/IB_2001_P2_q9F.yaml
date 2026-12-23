@@ -1,0 +1,23 @@
+id: IB/2001/P2/q9F
+kind: requested_step_missing
+request: |
+  Show that d<x>/dt = <p>/m, where p = (hbar/i) d/dx, and that d<p>/dt = <-dV/dx>. [You may assume that psi(x,t) vanishes as x -> +-infinity.]
+problem: |
+  Quoted passage (the whole first paragraph): "Use the normalized state and the real-potential Hamiltonian $H=p^2/(2m)+V$. For sufficiently regular decaying states so the derivatives, products and integrations by parts exist with zero boundary terms, $H$ is symmetric. Differentiating both factors in the expectation of a time-independent operator $A$ and substituting $i\hbar\partial_t\psi=H\psi$ gives $d\langle A\rangle/dt=(i/\hbar)\langle HA-AH\rangle$."
+  The time derivative of the integral is never written, and the integration by parts for which the question supplies its hint is only mentioned: neither d<A>/dt = int(psi_t^* A psi + psi^* A psi_t) dx with the Schroedinger equation substituted, nor the transfer of the second derivative from psi^* to A psi, appears. The commutators in the second paragraph and both results are correct and stay as they are.
+suggested_fix: |
+  Let $H=p^2/(2m)+V$ with $V$ real, so that $i\hbar\psi_t=H\psi$ and $-i\hbar\psi_t^*=(H\psi)^*$. For a time-independent operator $A$,
+  \[
+  \frac{d}{dt}\langle A\rangle=\int_{-\infty}^\infty\left(\psi_t^*A\psi+\psi^*A\psi_t\right)dx
+  =\frac i\hbar\int_{-\infty}^\infty\left((H\psi)^*A\psi-\psi^*AH\psi\right)dx.
+  \]
+  Put $\chi=A\psi$, where $A=x$ or $A=p$. Integrating by parts twice,
+  \[
+  \int_{-\infty}^\infty\psi_{xx}^*\chi\,dx=\left[\psi_x^*\chi-\psi^*\chi_x\right]_{-\infty}^\infty+\int_{-\infty}^\infty\psi^*\chi_{xx}\,dx=\int_{-\infty}^\infty\psi^*\chi_{xx}\,dx,
+  \]
+  because $\psi$ and its derivatives vanish as $x\to\pm\infty$ (fast enough that $x\psi$ and its derivative do not spoil this). Multiplying by $-\hbar^2/(2m)$ and adding $\int V\psi^*\chi\,dx$, with $V$ real, gives $\int(H\psi)^*\chi\,dx=\int\psi^*H\chi\,dx$. Hence
+  \[
+  \frac{d}{dt}\langle A\rangle=\frac i\hbar\int_{-\infty}^\infty\psi^*(HA-AH)\psi\,dx=\frac i\hbar\langle HA-AH\rangle.
+  \]
+check_note: |
+  The integration by parts was checked from d/dx(f_x g - f g_x) = f_xx g - f g_xx in sympy. The commutators kept from the second paragraph give (i/hbar)(-2i hbar p)/(2m) = p/m and (i/hbar)(i hbar V') = -V', confirmed in sympy on a general test function. The passage ends in the formula used by the unchanged second paragraph.

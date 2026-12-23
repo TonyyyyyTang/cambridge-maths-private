@@ -1,0 +1,15 @@
+id: IB/2025/P2/q16B
+kind: requested_step_missing
+request: |
+  Write down an equation of motion for the vertical position in each case and identify the asymptotic behaviour of the trajectories.
+problem: |
+  Quoted passage: "In the second, the magnetic drag is $-(K^2/R)\dot z\mathbf e_z$. For $K\ne0$, put $\tau=mR/K^2$. Solving from rest gives"
+  The equation of motion is written only for the first field. For the second the text goes from the drag straight to the integrated velocity and position, so the equation the question asks to be written down never appears. The drag, the solution and the terminal velocity are correct.
+suggested_fix: |
+  In the second, the magnetic force is $\mathbf F_2=-KI_2\mathbf e_z=-(K^2/R)\dot z\,\mathbf e_z$, which opposes the motion, so the equation of motion is
+  \[
+   m\ddot z=-mg-\frac{K^2}{R}\dot z .
+  \]
+  For $K\ne0$, put $\tau=mR/K^2$, so that $\ddot z+\dot z/\tau=-g$. Solving with $\dot z(0)=0$ and $z(0)=z_0$ gives
+check_note: |
+  The force follows from the solution's own F_2=-KI e_z and I_2=K zdot/R. With sympy, the stored z(t)=z0-g tau[t-tau(1-exp(-t/tau))] satisfies m z''=-mg-(K^2/R)z', z(0)=z0, z'(0)=0, and z' tends to -g tau. The passage leads into the existing display unchanged.

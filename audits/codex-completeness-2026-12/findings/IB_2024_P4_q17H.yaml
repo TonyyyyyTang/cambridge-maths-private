@@ -1,0 +1,30 @@
+id: IB/2024/P4/q17H
+kind: requested_step_missing
+request: |
+  (a) Derive expressions for maximum likelihood estimators $\hat\alpha$ and $\hat\beta$ for $\alpha$ and $\beta$, respectively.
+problem: |
+  The solution says "The intercept equation gives $\hat\alpha=\bar Y-\hat\beta\bar x$" and "minimising the residual sum after subtracting the means gives uniquely" the slope formula.
+  The intercept equation is never written, nor are the likelihood, the reduced sum of squares, its derivative or a completed square. The slope formula, which is the main thing to be derived, is therefore asserted; the closing remark that the objective is a quadratic with positive leading coefficient gives uniqueness only. The formulas are correct.
+  The suggested fix replaces the whole text of item (a).
+suggested_fix: |
+  The log-likelihood is
+  \[
+   \ell(\alpha,\beta)=-\frac n2\log(2\pi\sigma^2)-\frac1{2\sigma^2}\sum_i(Y_i-\alpha-\beta x_i)^2 ,
+  \]
+  so, $\sigma$ being known, we minimise $R(\alpha,\beta)=\sum_i(Y_i-\alpha-\beta x_i)^2$. For fixed $\beta$ this is a quadratic in $\alpha$ with positive leading coefficient $n$, minimised where
+  \[
+   \frac{\partial R}{\partial\alpha}=-2\sum_i(Y_i-\alpha-\beta x_i)=0,
+   \qquad\text{i.e. }\alpha=\bar Y-\beta\bar x .
+  \]
+  Write $S_{xx}=\sum_i(x_i-\bar x)^2$ and $S_{xY}=\sum_i(x_i-\bar x)(Y_i-\bar Y)$, and assume $S_{xx}>0$, i.e. the $x_i$ are not all equal. Substituting this $\alpha$ leaves
+  \[
+   \sum_i\big((Y_i-\bar Y)-\beta(x_i-\bar x)\big)^2
+   =\sum_i(Y_i-\bar Y)^2-2\beta S_{xY}+\beta^2S_{xx},
+  \]
+  whose derivative $-2S_{xY}+2\beta S_{xx}$ vanishes only at $\beta=S_{xY}/S_{xx}$. This is the minimum because $S_{xx}>0$. Hence the unique maximum likelihood estimators are
+  \[
+   \hat\beta=\frac{\sum_i(x_i-\bar x)(Y_i-\bar Y)}{\sum_i(x_i-\bar x)^2},
+   \qquad \hat\alpha=\bar Y-\hat\beta\bar x .
+  \]
+check_note: |
+  Derived by hand and confirmed symbolically with sympy (four data points): both partial derivatives of R vanish at the stated estimators, and the reduced objective equals the displayed quadratic. The notation S_xx agrees with the existing solution; the case S_xx = 0 is still treated in the closing paragraph of (e), and (b)-(e) are unchanged.

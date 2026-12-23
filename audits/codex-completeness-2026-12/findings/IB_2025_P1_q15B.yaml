@@ -1,0 +1,21 @@
+id: IB/2025/P1/q15B
+kind: requested_step_missing
+request: |
+  Use Maxwell's equations, to show that the electrostatic energy U=(1/2) int_V rho phi d^3x can be expressed in terms of the electric field E(x).
+problem: |
+  Quoted passage: "Integrate the product rule for $\nabla\cdot(\phi\mathbf E)$. The surface term vanishes by the boundary condition, giving $U=(\epsilon_0/2)\int_V |\mathbf E|^2\,d^3x$."
+  This describes the calculation without writing it. The product rule, the substitution of the two Maxwell relations and the resulting surface term are all absent, and they are the whole of the "show". The result is correct. The later field values are quoted from Gauss's law with no flux equation; that is terse but acceptable, and is not the ground for this finding.
+suggested_fix: |
+  The product rule gives
+  \[
+   \nabla\cdot(\phi\mathbf E)=\phi\,\nabla\cdot\mathbf E+\mathbf E\cdot\nabla\phi=\frac{\rho\phi}{\epsilon_0}-|\mathbf E|^2 .
+  \]
+  Integrating over $V$ and using the divergence theorem,
+  \[
+   U=\frac12\int_V\rho\phi\,d^3x
+   =\frac{\epsilon_0}2\int_{\partial V}\phi\mathbf E\cdot d\mathbf S+\frac{\epsilon_0}2\int_V|\mathbf E|^2\,d^3x
+   =\frac{\epsilon_0}2\int_V|\mathbf E|^2\,d^3x ,
+  \]
+  since $\phi=0$ on $\partial V$.
+check_note: |
+  Derived independently from rho=epsilon_0 div E and E=-grad phi; the identity div(phi E)=phi div E-|E|^2 was confirmed in sympy for a general phi(x,y,z). The formula also reproduces U=kq^2/(3R) for the three shells by both routes.

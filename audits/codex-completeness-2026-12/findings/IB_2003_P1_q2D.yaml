@@ -1,0 +1,20 @@
+id: IB/2003/P1/q2D
+kind: requested_step_missing
+request: |
+  show that the path of a light ray is given by the solution to c(y)y''+c'(y)(1+y'^2)=0
+problem: |
+  Quoted passage: "Substitution in $(F_{y'})'-F_y=0$ and multiplication by $c^2(1+y'^2)^{3/2}$ yields $cy''+c'(1+y'^2)=0$."
+  The target equation is printed in the question, and the calculation that produces it is only asserted: the total x-derivative of F_{y'} (including the term from c(y(x))) and the cancellation of the y'^2 terms against F_y are never written. The partial derivatives and the final result are correct; the gap is small.
+suggested_fix: |
+  Differentiating along the path, where $c=c(y(x))$,
+  \[
+  \frac{d}{dx}F_{y'}=\frac{y''}{c(1+y'^2)^{3/2}}-\frac{c'y'^2}{c^2\sqrt{1+y'^2}}.
+  \]
+  The Euler--Lagrange equation $(F_{y'})'-F_y=0$ is therefore
+  \[
+  0=\frac{y''}{c(1+y'^2)^{3/2}}+\frac{c'\bigl[(1+y'^2)-y'^2\bigr]}{c^2\sqrt{1+y'^2}}
+  =\frac{y''}{c(1+y'^2)^{3/2}}+\frac{c'}{c^2\sqrt{1+y'^2}},
+  \]
+  and multiplication by $c^2(1+y'^2)^{3/2}$ gives $cy''+c'(1+y'^2)=0$.
+check_note: |
+  Derived by hand; sympy with general c(y) and y(x) gives zero for the difference between the displayed derivative and d/dx F_{y'}, and for c^2(1+y'^2)^{3/2}[(F_{y'})'-F_y] - [c y''+c'(1+y'^2)].

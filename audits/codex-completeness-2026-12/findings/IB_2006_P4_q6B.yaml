@@ -1,0 +1,23 @@
+id: IB/2006/P4/q6B
+kind: requested_step_missing
+request: |
+  Give an expression for $\Delta_\psi A$ in terms of $\langle A^2\rangle_\psi$ and $\langle A\rangle_\psi$, and justify your answer.
+problem: |
+  "Expanding, using the reality of the mean, normalization and self-adjointness, gives $\sqrt{\langle A^2\rangle_\psi-\langle A\rangle_\psi^2}$ when the indicated moments exist. The second moment can also be understood as the quadratic form $\|A\psi\|^2$."
+  The formula is correct, but the justification asked for is only narrated: the expansion of the integral is never written, so it is not shown where self-adjointness and normalisation are used or how the cross term combines with the square of the mean.
+suggested_fix: |
+  Write $a=\langle A\rangle_\psi$, which is real because $A$ is self-adjoint. Then $A-a$ is also self-adjoint, so
+  \[
+  \begin{aligned}
+  (\Delta_\psi A)^2&=\int\left((A-a)\psi\right)^*(A-a)\psi\,d^3x=\int\psi^*(A-a)^2\psi\,d^3x\\
+  &=\int\psi^*A^2\psi\,d^3x-2a\int\psi^*A\psi\,d^3x+a^2\int\psi^*\psi\,d^3x\\
+  &=\langle A^2\rangle_\psi-2a^2+a^2=\langle A^2\rangle_\psi-\langle A\rangle_\psi^2,
+  \end{aligned}
+  \]
+  using $\int\psi^*\psi\,d^3x=1$. Hence
+  \[
+  \Delta_\psi A=\sqrt{\langle A^2\rangle_\psi-\langle A\rangle_\psi^2}
+  \]
+  whenever these expectation values exist.
+check_note: |
+  Rederived by hand. Checked numerically with random Hermitian 6x6 matrices and random unit vectors: ||(A-a)psi||^2 equals <A^2> - <A>^2 to rounding error.

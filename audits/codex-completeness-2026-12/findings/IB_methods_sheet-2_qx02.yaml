@@ -1,0 +1,52 @@
+id: IB/methods/sheet-2/qx02
+kind: requested_step_missing
+request: |
+  Using the method of separation of variables show that
+  \phi(r,\theta)=2\sum_{n=1}^\infty r^{2n-1}\frac{\sin(2n-1)\theta}{2n-1}.
+  Sum the series using the substitution z=re^{i\theta}.
+problem: |
+  The solution opens: "Regular separated harmonic modes in the disc are $1,r^n\cos(n\theta),r^n\sin(n\theta)$ for $n\ge1$. Periodicity fixes the angular frequencies and regularity excludes $r^{-n}$ and $\log r$."
+  The question names the method, but it is only narrated: the product form, the polar Laplace equation, the separated equations for R and Theta and their solutions are never written.
+  The sum is then given as "The logarithm series, absolutely convergent for $|z|<1$, gives \[\operatorname{Im}\log\frac{1+z}{1-z}=\arctan\frac{2r\sin\theta}{1-r^2}.\]" The logarithm series is not written, the expression is never identified with phi, and the step to the arctangent is not shown.
+  All the stated results are correct. The suggested fix replaces everything from the start of the solution up to and including the arctangent display; the text from "The quotient has positive real part" onwards stays.
+suggested_fix: |
+  Seek separated solutions $\phi=R(r)\Theta(\theta)$ of
+  \[
+  \nabla^2\phi=\frac1r\frac{\partial}{\partial r}\left(r\frac{\partial\phi}{\partial r}\right)+\frac1{r^2}\frac{\partial^2\phi}{\partial\theta^2}=0.
+  \]
+  Multiplying by $r^2/(R\Theta)$ gives
+  \[
+  \frac{r(rR')'}{R}=-\frac{\Theta''}{\Theta}=\lambda,
+  \]
+  where $\lambda$ is constant, since the first expression depends only on $r$ and the second only on $\theta$. Thus $\Theta''=-\lambda\Theta$, and $\Theta$ must be $2\pi$-periodic, so $\lambda=n^2$ with $n=0,1,2,\ldots$ The angular solutions are $\Theta=1$ for $n=0$ and $\Theta=\cos n\theta,\sin n\theta$ for $n\ge1$. The radial equation is
+  \[
+  r^2R''+rR'-n^2R=0,
+  \]
+  with solutions $r^n,r^{-n}$ for $n\ge1$ and $1,\log r$ for $n=0$. Since $\phi$ is regular at $r=0$, we discard $r^{-n}$ and $\log r$. Superposing the remaining solutions,
+  \[
+  \phi=\frac{a_0}2+\sum_{n=1}^\infty r^n(a_n\cos n\theta+b_n\sin n\theta).
+  \]
+  At $r=1$ this is the Fourier series of the boundary data. The data are odd in $\theta$ (apart from the values at the jumps), so $a_n=0$ for all $n\ge0$, and
+  \[
+  b_n=\frac1\pi\left(\int_0^\pi\frac\pi2\sin n\theta\,d\theta-\int_\pi^{2\pi}\frac\pi2\sin n\theta\,d\theta\right)
+  =\frac{1-(-1)^n}{n}.
+  \]
+  This is $2/n$ for $n$ odd and $0$ for $n$ even. Hence
+  \[
+  \phi(r,\theta)=2\sum_{n=1}^\infty r^{2n-1}\frac{\sin(2n-1)\theta}{2n-1}.
+  \]
+  To sum the series, let $z=re^{i\theta}$ with $r<1$, so that $r^{2n-1}\sin(2n-1)\theta=\operatorname{Im}z^{2n-1}$. Subtracting the series $\log(1\pm z)=-\sum_{m\ge1}(\mp z)^m/m$, which converge absolutely for $|z|<1$, gives
+  \[
+  \log(1+z)-\log(1-z)=2\sum_{n=1}^\infty\frac{z^{2n-1}}{2n-1}.
+  \]
+  Also
+  \[
+  \frac{1+z}{1-z}=\frac{(1+z)(1-\bar z)}{|1-z|^2}=\frac{1-r^2+2ir\sin\theta}{|1-z|^2}.
+  \]
+  Therefore
+  \[
+  \phi=\operatorname{Im}\log\frac{1+z}{1-z}=\arg\frac{1+z}{1-z}
+  =\arctan\frac{2r\sin\theta}{1-r^2}.
+  \]
+check_note: |
+  Rederived by hand. Numerically, the partial sum of the series, Im log((1+z)/(1-z)) and arctan(2r sin(theta)/(1-r^2)) agree to 1e-12 at several interior points, and the coefficients b_n agree with quadrature. The next stored sentence (positive real part, so the angle lies in (-pi/2, pi/2)) follows on directly and justifies the principal branch. The fix renders with tex_subset.render.

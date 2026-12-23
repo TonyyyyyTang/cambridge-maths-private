@@ -1,0 +1,36 @@
+id: IB/2026/P2/q14D
+kind: requested_step_missing
+request: |
+  "Deduce the following recurrence relations $\frac{d}{dz}\left(z^mJ_m(z)\right)=z^mJ_{m-1}(z)$ and $\frac{d}{dz}\left(z^{-m}J_m(z)\right)=-z^{-m}J_{m+1}(z)$."
+problem: |
+  The two deductions are described in words and neither differentiated series is written. The passage reads
+  "In $z^mJ_m$ the $n$th term has power $2m+2n$. Differentiation supplies $2(m+n)$, cancelling the factor $m+n$ in $(m+n)!$ and lowering the power by one. This is exactly the $n$th term of $z^mJ_{m-1}$ when $m\ge1$. In $z^{-m}J_m$ the power is $2n$. The constant term vanishes on differentiation, and shifting the remaining index from $n$ to $n-1$ yields the series of $-z^{-m}J_{m+1}$. Thus
+  \[
+  (z^mJ_m)'=z^mJ_{m-1},\qquad (z^{-m}J_m)'=-z^{-m}J_{m+1}.
+  \]"
+  For the second relation the cancellation of $2n$ with $n!$, the source of the minus sign, the new factorial $(n+m+1)!$ and the powers of 2 are never shown. As the results are printed in the question, these lines carry the marks.
+  The suggested fix replaces the quoted passage.
+suggested_fix: |
+  For $m\ge1$,
+  \[
+  \begin{aligned}
+  \frac{d}{dz}(z^mJ_m)
+  &=\frac{d}{dz}\sum_{n=0}^\infty\frac{(-1)^n z^{2m+2n}}{2^{m+2n}\,n!\,(n+m)!}
+  =\sum_{n=0}^\infty\frac{(-1)^n\,2(m+n)\,z^{2m+2n-1}}{2^{m+2n}\,n!\,(n+m)!}\\
+  &=z^m\sum_{n=0}^\infty\frac{(-1)^n}{n!\,(n+m-1)!}\left(\frac z2\right)^{m-1+2n}
+  =z^mJ_{m-1}.
+  \end{aligned}
+  \]
+  For $m\ge0$ the $n=0$ term of $z^{-m}J_m$ is constant, so, putting $n=k+1$,
+  \[
+  \begin{aligned}
+  \frac{d}{dz}(z^{-m}J_m)
+  &=\frac{d}{dz}\sum_{n=0}^\infty\frac{(-1)^n z^{2n}}{2^{m+2n}\,n!\,(n+m)!}
+  =\sum_{n=1}^\infty\frac{(-1)^n z^{2n-1}}{2^{m+2n-1}\,(n-1)!\,(n+m)!}\\
+  &=-\sum_{k=0}^\infty\frac{(-1)^k z^{2k+1}}{2^{m+2k+1}\,k!\,(k+m+1)!}
+  =-z^{-m}\sum_{k=0}^\infty\frac{(-1)^k}{k!\,(k+m+1)!}\left(\frac z2\right)^{m+1+2k}\\
+  &=-z^{-m}J_{m+1}.
+  \end{aligned}
+  \]
+check_note: |
+  Rederived by hand. Sympy confirms with exact coefficients that the differentiated series agree term by term with those of z^m J_{m-1} (m=1,...,4) and -z^{-m} J_{m+1} (m=0,...,4) for the first eight terms. The following sentence on m=0 still applies.

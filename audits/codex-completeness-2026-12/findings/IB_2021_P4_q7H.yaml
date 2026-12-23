@@ -1,0 +1,19 @@
+id: IB/2021/P4/q7H
+kind: justification_gap
+request: |
+  Show that the simple symmetric random walk on $\Z$ is recurrent. [You may assume without proof that there exist constants $A,B>0$ such that $A\sqrt n(n/e)^n\le n!\le B\sqrt n(n/e)^n$ for all positive integers $n$.]
+problem: |
+  Quoted step: "The two factorial bounds in the question give constants $c,C>0$ with $c n^{-1/2}\le u_{2n}\le C n^{-1/2}$ for $n\ge1$."
+  The bounds are true, but the substitution of the hint is only asserted. It is the one calculation the hint is there for: the lower bound gives divergence of the sum (recurrence) and the upper bound gives the summable $n^{-3/2}$ in the second part. The cancellation of $(n/e)^{2n}$ and $2^{2n}$ and the values of $c$ and $C$ are never shown. The rest of the solution is correct.
+suggested_fix: |
+  The factorial bounds in the question give, for $n\ge1$,
+  \[
+  u_{2n}=\frac{(2n)!}{(n!)^2}2^{-2n}\ge\frac{A\sqrt{2n}\,(2n/e)^{2n}}{B^2n\,(n/e)^{2n}}2^{-2n}=\frac{A\sqrt2}{B^2}\,n^{-1/2},
+  \]
+  and in the same way
+  \[
+  u_{2n}\le\frac{B\sqrt{2n}\,(2n/e)^{2n}}{A^2n\,(n/e)^{2n}}2^{-2n}=\frac{B\sqrt2}{A^2}\,n^{-1/2}.
+  \]
+  So $c n^{-1/2}\le u_{2n}\le C n^{-1/2}$ with $c=A\sqrt2/B^2$ and $C=B\sqrt2/A^2$.
+check_note: |
+  Derived by hand: $(2n/e)^{2n}=2^{2n}(n/e)^{2n}$, so both powers cancel and $\sqrt{2n}/n=\sqrt2\,n^{-1/2}$. Numerically, with the valid constants $A=\sqrt{2\pi}$ and $B=e$, both bounds hold for every n from 1 to 2000. The constants c and C are those used in the rest of the stored solution, which needs no other change.

@@ -1,0 +1,21 @@
+id: IB/2025/P3/q18H
+kind: requested_step_missing
+request: |
+  (c) Show that $\tilde q=X_1^2-X_1$ is an unbiased estimator of $q$. Find another unbiased estimator of $q$ that is a function of $T$ and that has strictly smaller variance than $\tilde q$.
+problem: |
+  The passage to be replaced is: "The Poisson factorial moment $\mathbb E[X_1(X_1-1)]=\mu^2=q$ follows by shifting its series index by two. Conditional on $T=t$, the vector of counts has multinomial mass $t!/(n^t\prod_i x_i!)$; in particular $X_1$ is binomial with parameters $t,1/n$. The Rao--Blackwell estimate is thus $T(T-1)/n^2$."
+  The first sentence is the whole answer to the "show": it states the result and names the method in words, but the series is never written or summed. The last sentence likewise gives the conditional expectation $\mathbb E[X_1(X_1-1)\mid T=t]$ without evaluating it. All stated results are correct.
+suggested_fix: |
+  Since $X_1$ is Poisson with mean $\mu$,
+  \[
+  \mathbb E[\tilde q]=\mathbb E[X_1(X_1-1)]=\sum_{x=2}^{\infty}x(x-1)\frac{e^{-\mu}\mu^x}{x!}
+  =\mu^2\sum_{x=2}^{\infty}\frac{e^{-\mu}\mu^{x-2}}{(x-2)!}=\mu^2=q,
+  \]
+  so $\tilde q$ is unbiased. Conditional on $T=t$, the vector of counts has multinomial mass $t!/(n^t\prod_i x_i!)$; in particular $X_1$ is binomial with parameters $t,1/n$. Hence, for $t\ge2$,
+  \[
+  \mathbb E[X_1(X_1-1)\mid T=t]=\sum_{x=2}^{t}x(x-1)\binom tx\frac1{n^x}\Bigl(1-\frac1n\Bigr)^{t-x}
+  =\frac{t(t-1)}{n^2}\sum_{x=2}^{t}\binom{t-2}{x-2}\frac1{n^{x-2}}\Bigl(1-\frac1n\Bigr)^{t-x}=\frac{t(t-1)}{n^2},
+  \]
+  and both sides vanish for $t=0,1$. The Rao--Blackwell estimator is thus $T(T-1)/n^2$, which is unbiased for $q$ by part (b).
+check_note: |
+  Rederived by hand using $x(x-1)/x!=1/(x-2)!$ and $x(x-1)\binom tx=t(t-1)\binom{t-2}{x-2}$. Exact rational evaluation of the binomial sum agrees with $t(t-1)/n^2$ for $2\le n\le6$, $0\le t\le12$, and the truncated Poisson series agrees with $\mu^2$ numerically. Independent check of unbiasedness: $T$ is Poisson with mean $n\mu$, so $\mathbb E[T(T-1)]/n^2=\mu^2$. The rest of the solution (strict improvement via $T=2$, and the case $q=0$) is unchanged and still follows.

@@ -1,0 +1,28 @@
+id: IB/methods/sheet-4/qx08
+kind: justification_gap
+request: |
+  what can be said about the transformation properties under rotations of the coordinate axes of (i) D_{ikm}, (ii) D_{ikm}+D_{imk}?
+problem: |
+  The solution says "Transfer the vector identity and both indices of the symmetric test tensor to the same frame. For each fixed first index, the difference between $H'$ and the tensor transform of $H$ then contracts to zero with every symmetric matrix."
+  This is the whole of the quotient-theorem argument for (ii), and it is only narrated: neither the transformation laws of a and b, nor the resulting identity (H'_{ikm} - Q_{ip}Q_{kq}Q_{mr}H_{pqr})a'_{km} = 0, nor the final transformation law is written down. The conclusions for (i) and (ii) and the counterexample are correct.
+  suggested_fix replaces the first paragraph of solution.tex; the second paragraph (the counterexample for (i)) stays as it is.
+suggested_fix: |
+  Write $D_{ikm}=H_{ikm}+K_{ikm}$, where $H_{ikm}=\frac12(D_{ikm}+D_{imk})$ and $K_{ikm}=\frac12(D_{ikm}-D_{imk})$ are the symmetric and antisymmetric parts in the last two indices. Since $a_{km}$ is symmetric, $K_{ikm}a_{km}=0$, so $b_i=H_{ikm}a_{km}$ in every frame.
+
+  Let the axes be rotated by an orthogonal matrix $Q$, so that $b'_i=Q_{ip}b_p$ and $a'_{km}=Q_{kq}Q_{mr}a_{qr}$, or equivalently $a_{qr}=Q_{kq}Q_{mr}a'_{km}$. Then
+  \[
+  H'_{ikm}a'_{km}=b'_i=Q_{ip}b_p=Q_{ip}H_{pqr}a_{qr}=Q_{ip}Q_{kq}Q_{mr}H_{pqr}a'_{km}.
+  \]
+  Hence
+  \[
+  E_{ikm}a'_{km}=0,\qquad E_{ikm}=H'_{ikm}-Q_{ip}Q_{kq}Q_{mr}H_{pqr},
+  \]
+  for every symmetric $a'$, since any symmetric $a'$ arises from the symmetric tensor $a_{qr}=Q_{kq}Q_{mr}a'_{km}$. Also $E_{ikm}=E_{imk}$, because $H$ and $H'$ are symmetric in their last two indices.
+
+  Fix $k$ and $m$. If $k=m$, take $a'_{kk}=1$ (no sum) and all other entries zero: this gives $E_{ikk}=0$ (no sum). If $k\ne m$, take $a'_{km}=a'_{mk}=1$ and all other entries zero: this gives $E_{ikm}+E_{imk}=2E_{ikm}=0$. So $E=0$, and multiplying by 2,
+  \[
+  D'_{ikm}+D'_{imk}=Q_{ip}Q_{kq}Q_{mr}(D_{pqr}+D_{prq}).
+  \]
+  Therefore $D_{ikm}+D_{imk}$ transforms as a rank-three tensor.
+check_note: |
+  Rederived by hand from the transformation laws of a and b. Checked numerically with a random rotation Q and random D: the array D'_{ikm}+D'_{imk} recovered only from b' on a basis of symmetric a' equals Q_{ip}Q_{kq}Q_{mr}(D_{pqr}+D_{prq}) to 1e-15. The fix renders with tex_subset.

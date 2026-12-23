@@ -1,0 +1,19 @@
+id: IB/2010/P2/q19C
+kind: justification_gap
+request: |
+  What is the order of each scheme?
+problem: |
+  "Scheme I averages the initial slope and the slope at the Euler predictor, giving the same expansion. Scheme II has $k_2=hf(y_{n+1})$, the implicit trapezoidal rule; expansion of this final slope about $y_n$ gives the same two terms."
+  The Taylor expansion of $k_2$ is what decides the order, and it is not written for either scheme; the agreement up to $O(h^3)$ is only asserted. The conclusion (order exactly two for both) is correct.
+suggested_fix: |
+  Scheme I: with $f,f'$ evaluated at $y_n$,
+  \[
+  k_2=hf(y_n+hf)=hf+h^2ff'+O(h^3),\qquad \tfrac12(k_1+k_2)=hf+\tfrac12h^2ff'+O(h^3).
+  \]
+  Scheme II: since $y_n+\frac12(k_1+k_2)=y_{n+1}$, we have $k_2=hf(y_{n+1})$, the implicit trapezoidal rule. As $k_1,k_2=O(h)$, first $k_2=hf+O(h^2)$, so $y_{n+1}=y_n+hf+O(h^2)$, and then
+  \[
+  k_2=hf\bigl(y_n+hf+O(h^2)\bigr)=hf+h^2ff'+O(h^3),\qquad \tfrac12(k_1+k_2)=hf+\tfrac12h^2ff'+O(h^3).
+  \]
+  Both increments agree with the exact one, so each local error is $O(h^3)$.
+check_note: |
+  Replaces the two quoted sentences; the first sentence (exact increment) and everything from "Under the usual local Lipschitz assumption" stay. Expansions derived by hand and confirmed in sympy with a general cubic Taylor polynomial for f: both increments minus the exact increment have zero h, h^2 coefficients.

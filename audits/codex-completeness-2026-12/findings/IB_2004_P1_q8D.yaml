@@ -1,0 +1,36 @@
+id: IB/2004/P1/q8D
+kind: requested_step_missing
+request: |
+  From the time-dependent Schroedinger equation for psi(x,t), derive the equation d(rho)/dt + dj/dx = 0 for rho = psi^* psi and some suitable j(x,t). Show that psi(x,t) = e^{i(kx-omega t)} is a solution of the time-dependent Schroedinger equation with zero potential for suitable omega(k) and calculate rho and j.
+problem: |
+  Quoted passage: "For real $V$, use $i\hbar\psi_t=-(\hbar^2/2m)\psi_{xx}+V\psi$ and its conjugate in $\rho_t=\psi_t^*\psi+\psi^*\psi_t$. The potential terms cancel, yielding $\rho_t=(i\hbar/2m)\partial_x(\psi^*\psi_x-\psi\psi_x^*)=-j_x$, where $j=\hbar(\psi^*\psi_x-\psi\psi_x^*)/(2mi)$. For the stated plane wave and zero potential the equation gives $\hbar\omega=\hbar^2k^2/(2m)$, $\rho=1$, $j=\hbar k/m$."
+  The substitution is described but not carried out: the expression with psi_xx and psi_xx^* and the two V terms, whose cancellation is the point of the derivation, is never written. The plane wave is not shown to be a solution, since no derivative of it is computed and nothing is substituted into the equation or into j. The results are correct.
+suggested_fix: |
+  The Schrödinger equation with real potential $V$ and its complex conjugate give
+  \[
+  \psi_t=\frac{i\hbar}{2m}\psi_{xx}-\frac i\hbar V\psi,\qquad
+  \psi_t^*=-\frac{i\hbar}{2m}\psi_{xx}^*+\frac i\hbar V\psi^*.
+  \]
+  Hence
+  \[
+  \begin{aligned}
+  \rho_t=\psi^*\psi_t+\psi\psi_t^*
+  &=\frac{i\hbar}{2m}\left(\psi^*\psi_{xx}-\psi\psi_{xx}^*\right)-\frac i\hbar V\psi^*\psi+\frac i\hbar V\psi\psi^*\\
+  &=\frac{i\hbar}{2m}\frac{\partial}{\partial x}\left(\psi^*\psi_x-\psi\psi_x^*\right),
+  \end{aligned}
+  \]
+  since the terms $\psi_x^*\psi_x$ cancel in the last derivative. This is $\rho_t+j_x=0$ with
+  \[
+  j=\frac{\hbar}{2mi}\left(\psi^*\psi_x-\psi\psi_x^*\right).
+  \]
+
+  For $\psi=e^{i(kx-\omega t)}$ we have $\psi_t=-i\omega\psi$, $\psi_x=ik\psi$ and $\psi_{xx}=-k^2\psi$. With $V=0$,
+  \[
+  i\hbar\psi_t=\hbar\omega\psi,\qquad -\frac{\hbar^2}{2m}\psi_{xx}=\frac{\hbar^2k^2}{2m}\psi,
+  \]
+  so $\psi$ is a solution exactly when $\omega=\hbar k^2/(2m)$. Taking $k$ real, $\rho=\psi^*\psi=1$ and
+  \[
+  j=\frac{\hbar}{2mi}\left(ik+ik\right)\psi^*\psi=\frac{\hbar k}{m}.
+  \]
+check_note: |
+  Checked in sympy with psi and psi^* as independent functions: substituting the two equations makes rho_t + j_x vanish identically, and the plane wave with omega = hbar k^2/(2m) satisfies the free equation and gives rho = 1, j = hbar k/m.

@@ -1,0 +1,26 @@
+id: IB/2010/P1/q6C
+kind: requested_step_missing
+request: |
+  Obtain the Cholesky decompositions of $H_3$ and $H_4$.
+problem: |
+  "Equating successive column entries below the diagonal gives" [the matrix $L_4$] ... "the remaining entries may be checked by multiplication."
+  The factor is stated, not obtained: no equation for $l_{22},l_{32},l_{42},l_{33}$ or $l_{43}$ is written, and the verification is left to the reader. Only the sum of squares $57/400$ in the last row is computed. Every stated entry is correct.
+suggested_fix: |
+  Write $H_4=LL^T$ with $L=(l_{ij})$ lower triangular with positive diagonal. The first column of $L$ is $(1,\frac12,\frac13,\frac14)^T$. Equating the remaining entries column by column,
+  \[
+  \begin{aligned}
+  l_{22}^2&=\tfrac13-\tfrac14=\tfrac1{12},&
+  l_{32}&=\sqrt{12}\left(\tfrac14-\tfrac13\cdot\tfrac12\right)=\tfrac1{\sqrt{12}},\\
+  l_{42}&=\sqrt{12}\left(\tfrac15-\tfrac14\cdot\tfrac12\right)=\tfrac{3\sqrt3}{20},&
+  l_{33}^2&=\tfrac15-\tfrac19-\tfrac1{12}=\tfrac1{180},\\
+  l_{43}&=\sqrt{180}\left(\tfrac16-\tfrac14\cdot\tfrac13-\tfrac{3\sqrt3}{20}\cdot\tfrac1{\sqrt{12}}\right)=\tfrac{\sqrt{180}}{120}=\tfrac{\sqrt5}{20},&
+  l_{44}^2&=\lambda-\tfrac1{16}-\tfrac{27}{400}-\tfrac5{400}=\lambda-\tfrac{57}{400}.
+  \end{aligned}
+  \]
+  Hence
+  \[
+  L_4=\begin{pmatrix}1&0&0&0\\1/2&1/\sqrt{12}&0&0\\1/3&1/\sqrt{12}&1/\sqrt{180}&0\\1/4&3\sqrt3/20&\sqrt5/20&\sqrt{\lambda-57/400}\end{pmatrix},
+  \]
+  the last entry requiring $\lambda>57/400$. The equations for the first three rows involve only $H_3$, so $H_3=L_3L_3^T$ with $L_3$ the leading three-by-three block of $L_4$.
+check_note: |
+  Replaces solution.tex from "Write $H_j=L_jL_j^T$" to "may be checked by multiplication."; the text from "Eliminating the positive first three pivots" onwards stays. Each displayed entry recomputed in sympy, and L_4 L_4^T = H_4 and L_3 L_3^T = H_3 confirmed exactly with symbolic lambda.

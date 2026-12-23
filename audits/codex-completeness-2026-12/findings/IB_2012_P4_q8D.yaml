@@ -1,0 +1,28 @@
+id: IB/2012/P4/q8D
+kind: justification_gap
+request: |
+  "is of order 2 for any $a$, and also of order 3 for $a=6$. Determine all values of $a$ for which the method is convergent, and find the order of convergence."
+problem: |
+  Quoted passage (the whole last paragraph): "However, consistency also requires $\rho'(1)=\sigma(1)$. Here $\rho'(1)=2a$ while $\sigma(1)=0$. Explicitly, inserting $y(t)=t$, $f=1$ yields residual $2ah$, which precludes even first order if $a\ne0$. At $a=0$ zero-stability fails. Consequently the printed method converges for no $a$ and has no order of convergence. If one used the separately asserted orders without checking the displayed formula, one would obtain $(0,2)$ and order two, since $6$ lies outside that interval. The two printed premises are incompatible."
+  The statements about the literal formula are correct, and the minus sign in $f_{n+2}-f_{n+1}$ is printed in the paper. But the question gives order 2 for every $a$ and order 3 at $a=6$, and both hold exactly when the sign is plus, so the minus sign is a misprint. The solution does not identify it, concludes "converges for no $a$", and mentions the required answer ($0<a<2$, order 2) only as what a reader who had not checked the formula would obtain. The order of the intended method is never verified, so the answer the question asks for is neither given as the conclusion nor justified.
+suggested_fix: |
+  The root condition does not involve $\sigma$. The order does, and here the printed right-hand side contains a misprint. With $\sigma(z)=a(z^2-z)$ we have $\sigma(1)=0$ but $\rho'(1)=2a$, so the printed formula is not even consistent for $a\ne0$, contrary to the stated order 2. The stated orders are those of the method with right-hand side $ha(f_{n+2}+f_{n+1})$, as we now check.
+
+  Measure $t$ from the midpoint of $[t_n,t_{n+3}]$, so that the nodes are $\pm\frac32h$ and $\pm\frac12h$, and insert $y=t^k$, $f=kt^{k-1}$. For $k=0$ and $k=2$ both sides vanish by symmetry. For $k=1$ the left side is $3h+(2a-3)h=2ah$ and the right side is $2ah$. For $k=3$ the left side minus the right side is
+  \[
+   h^3\left(\frac{27}{4}+\frac{2a-3}{4}\right)-\frac{3a}{2}h^3=(6-a)h^3.
+  \]
+  Hence the order is $2$ for every $a$, and it is at least $3$ if and only if $a=6$, exactly as stated in the question.
+
+  The method is therefore consistent for every $a$, and by the Dahlquist theorem it converges if and only if the root condition holds, that is, if and only if
+  \[
+   0<a<2 .
+  \]
+  Since $a=6$ is outside this interval, the order of convergence is $2$ for every such $a$ (with starting values accurate to $O(h^2)$).
+
+  \emph{Remark.} If the minus sign is taken literally, the method is inconsistent for $a\ne0$ and violates the root condition for $a=0$, so it would converge for no $a$.
+check_note: |
+  The text of page 3 of the archived paper was extracted: the right-hand side is printed as ha(f_{n+2} - f_{n+1}), so the transcription is faithful.
+  Sympy, residuals on y=t^k with centred nodes (h=1). Plus sign: k=0,1,2 give 0, k=3 gives 6-a, k=4 gives 0, k=5 gives (30-a)/2, so order exactly 2 for a not equal to 6 and order at least 3 at a=6. Minus sign: k=1 gives 2a.
+  Root condition rederived: rho=(z-1)(z^2+(2a-2)z+1), discriminant 4a(a-2), roots distinct on the unit circle iff 0<a<2, triple root 1 at a=0, double root -1 at a=2, a root outside the disc otherwise.
+  Numerical run on y'=-y with exact starting values, N=50 to 400. Plus sign: observed order 1.9 to 2.0 for a=0.5, 1, 1.5, 1.9 and blow-up for a=-0.3, 2.2, 6. Minus sign: error tends to a nonzero constant for a in (0,2).

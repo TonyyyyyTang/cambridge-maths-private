@@ -1,0 +1,50 @@
+id: IB/2005/P3/q16G
+kind: requested_step_missing
+request: |
+  Show that the time-independent Schroedinger equation can be separated in polar coordinates. Show that the angular part of the wave function has the form e^{im phi}, where m is an integer. Show that the radial part of the wave function satisfies the printed equation in rho. Show that, when m=0, the equation has the solution R = sum A_k rho^k, where A_k=0 if k is odd and A_{k+2} = -A_k/(k+2)^2 if k is even.
+problem: |
+  The passage to be replaced runs from the start of the solution to "all odd coefficients vanish." In it the following steps are only narrated.
+  (1) "For $\Psi=R(r)\Phi(\phi)$ substitute the polar Laplacian into $-\hbar^2\nabla^2\Psi/(2\mu)+V(r)\Psi=E\Psi$ and separate." The separated identity, and the argument that a function of r equal to a function of phi is constant, are never written.
+  (2) "The angular operator $-\Phi''$ on periodic functions has Fourier modes $e^{im\phi}$, $m\in\mathbf Z$, of eigenvalue $m^2$." This asserts the result to be shown; the angular equation is not solved and periodicity is not applied.
+  (3) "Inside the well the stated $\rho$ change eliminates the constant giving the printed Bessel equation." The change of variable is not carried out.
+  (4) "For $m=0$, multiplication by $\rho^2$ and comparison of coefficients gives $A_1=0$ and $(k+2)^2A_{k+2}=-A_k$." The series is never substituted, so the coefficients being compared do not appear.
+  The boundary conditions, the coefficients A_2 and A_4, the root and the energy estimate are correct and are kept.
+suggested_fix: |
+  Let $\Psi=R(r)\Phi(\phi)$ and let the potential be $V(r)$. The time-independent Schrödinger equation is
+  \[
+  -\frac{\hbar^2}{2\mu}\left(R''\Phi+\frac1rR'\Phi+\frac1{r^2}R\Phi''\right)+V(r)R\Phi=ER\Phi.
+  \]
+  Multiplying by $-2\mu r^2/(\hbar^2R\Phi)$ and rearranging,
+  \[
+  \frac{r^2R''+rR'}{R}+\frac{2\mu r^2}{\hbar^2}\left(E-V(r)\right)=-\frac{\Phi''}{\Phi}.
+  \]
+  The left side depends only on $r$ and the right side only on $\phi$, so both equal a constant, $\nu^2$ say, and the equation separates.
+
+  The angular equation is $\Phi''=-\nu^2\Phi$, and $\Phi(\phi+2\pi)=\Phi(\phi)$ since $\Psi$ is single-valued. If $\nu=0$, then $\Phi$ is linear in $\phi$, and periodicity makes it constant. If $\nu\ne0$, then $\Phi=Ae^{i\nu\phi}+Be^{-i\nu\phi}$ and periodicity requires
+  \[
+  A(e^{2\pi i\nu}-1)e^{i\nu\phi}+B(e^{-2\pi i\nu}-1)e^{-i\nu\phi}=0\quad\text{for all }\phi.
+  \]
+  The two exponentials are linearly independent and $A,B$ are not both zero, so $e^{2\pi i\nu}=1$ and $\nu$ is an integer. Thus the angular solutions are spanned by $\Phi=e^{im\phi}$ with $m$ an integer, and the constant is $m^2$.
+
+  The radial equation is therefore
+  \[
+  R''+\frac1rR'+\left(\frac{2\mu(E-V)}{\hbar^2}-\frac{m^2}{r^2}\right)R=0.
+  \]
+  For $r<a$ we have $V=0$. Put $\rho=\kappa r$ with $\kappa=(2\mu E/\hbar^2)^{1/2}$, so that $d/dr=\kappa\,d/d\rho$ and
+  \[
+  \kappa^2\frac{d^2R}{d\rho^2}+\frac{\kappa^2}{\rho}\frac{dR}{d\rho}+\left(\kappa^2-\frac{\kappa^2m^2}{\rho^2}\right)R=0.
+  \]
+  Dividing by $\kappa^2$ gives the stated equation. Require the regular branch at the origin, behaving as $r^{|m|}$ for $m\ne0$ and finite with zero derivative for $m=0$, and impose $R=0$ at the wall $r=a$.
+
+  For $m=0$ the equation multiplied by $\rho^2$ is $\rho^2R''+\rho R'+\rho^2R=0$. Substituting $R=\sum_{k=0}^\infty A_k\rho^k$ and using $k(k-1)+k=k^2$,
+  \[
+  \sum_{k=0}^\infty k^2A_k\rho^k+\sum_{k=0}^\infty A_k\rho^{k+2}
+  =A_1\rho+\sum_{k=0}^\infty\left((k+2)^2A_{k+2}+A_k\right)\rho^{k+2}=0.
+  \]
+  Every coefficient must vanish, so $A_1=0$ and
+  \[
+  A_{k+2}=-\frac{A_k}{(k+2)^2}\qquad(k\ge0).
+  \]
+  Hence $A_k=0$ for all odd $k$. For the even terms the ratio of successive terms is $-\rho^2/(k+2)^2\to0$, so the series converges for all $\rho$, term-by-term differentiation is valid, and the series is a solution.
+check_note: |
+  Checked in sympy: the separated identity equals the Schroedinger equation multiplied by -2 mu r^2/(hbar^2 R Phi); the change of variable gives the printed equation; the series truncated at rho^12 with the recurrence leaves only the expected O(rho^14) remainder in rho^2 R'' + rho R' + rho^2 R. The recurrence gives A_2 = -A_0/4 and A_4 = A_0/64, as in the retained text, and 1 - rho^2/4 + rho^4/64 = (1 - rho^2/8)^2. The case nu != 0 covers negative and complex separation constants.

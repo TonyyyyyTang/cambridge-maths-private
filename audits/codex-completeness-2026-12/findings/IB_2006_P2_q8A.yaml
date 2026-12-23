@@ -1,0 +1,20 @@
+id: IB/2006/P2/q8A
+kind: requested_step_missing
+request: |
+  Explain what is meant by a material time derivative, D/Dt. Show that if the material velocity is u(x,t) then D/Dt = ∂/∂t + u·∇.
+problem: |
+  The whole answer to this part is: "Along a material trajectory $d\mathbf x/dt=\mathbf u(\mathbf x,t)$ the chain rule gives the time rate of change of any scalar as $D/Dt=\partial_t+\mathbf u\cdot\nabla$."
+  The formula to be shown is only asserted: the chain-rule calculation of d/dt f(x(t),t) is never written. The meaning of D/Dt (rate of change following a fluid particle, as opposed to ∂/∂t at a fixed point) is only implied, although the question asks for it to be explained.
+suggested_fix: |
+  The material derivative $Df/Dt$ of a quantity $f(\mathbf x,t)$ is its rate of change as seen by an observer moving with a fluid particle, whereas $\partial f/\partial t$ is the rate of change at a fixed point.
+
+  Let the particle have position $\mathbf x(t)$, so that $d\mathbf x/dt=\mathbf u(\mathbf x(t),t)$. By the chain rule,
+  \[
+  \frac{Df}{Dt}=\frac{d}{dt}f(\mathbf x(t),t)
+  =\frac{\partial f}{\partial t}+\frac{dx_i}{dt}\frac{\partial f}{\partial x_i}
+  =\frac{\partial f}{\partial t}+u_i\frac{\partial f}{\partial x_i}
+  =\frac{\partial f}{\partial t}+\mathbf u\cdot\nabla f .
+  \]
+  This holds for every $f$, so $D/Dt=\partial/\partial t+\mathbf u\cdot\nabla$.
+check_note: |
+  The passage replaces only the first sentence of solution.tex. The chain rule was derived by hand and checked symbolically with sympy for a sample f and trajectory. The temperature solution was checked by substitution: (1-y^2) θ_x = -θ and θ(0,y) = θ_0, so the rest of the solution is unchanged.

@@ -1,0 +1,29 @@
+id: IB/2019/P4/q6B
+kind: requested_step_missing
+request: |
+  Define the probability density $\rho$ and probability current $j$ for the wavefunction $\Psi(x,t)$ of a particle of mass $m$. Show that
+  \[
+  \frac{\partial\rho}{\partial t}+\frac{\partial j}{\partial x}=0
+  \]
+problem: |
+  The solution says: "Multiply the Schrödinger equation by $\overline\Psi$ and subtract its complex conjugate multiplied by $\Psi$. The potential cancels and the kinetic difference is a spatial derivative, giving $\partial_t\rho+\partial_x j=0$."
+  The requested derivation is only narrated. The Schrödinger equation is never written, there is no expression for $\partial_t\rho$, and the identity $\overline\Psi\Psi''-\Psi\overline\Psi''=(\overline\Psi\Psi'-\Psi\overline\Psi')'$, which fixes the sign and factor of $j$, is not displayed.
+suggested_fix: |
+  The Schrödinger equation and its complex conjugate, with $V$ real, are
+  \[
+  i\hbar\,\partial_t\Psi=-\frac{\hbar^2}{2m}\partial_x^2\Psi+V\Psi,\qquad
+  -i\hbar\,\partial_t\overline\Psi=-\frac{\hbar^2}{2m}\partial_x^2\overline\Psi+V\overline\Psi.
+  \]
+  Multiply the first by $\overline\Psi$, the second by $\Psi$, and subtract. The terms in $V$ cancel, so
+  \[
+  i\hbar\,\partial_t(\overline\Psi\Psi)
+  =-\frac{\hbar^2}{2m}\left(\overline\Psi\,\partial_x^2\Psi-\Psi\,\partial_x^2\overline\Psi\right)
+  =-\frac{\hbar^2}{2m}\partial_x\left(\overline\Psi\,\partial_x\Psi-\Psi\,\partial_x\overline\Psi\right),
+  \]
+  since the terms $\partial_x\overline\Psi\,\partial_x\Psi$ cancel in the last derivative. Dividing by $i\hbar$,
+  \[
+  \partial_t\rho=-\partial_x\left[\frac{\hbar}{2mi}\left(\overline\Psi\,\partial_x\Psi-\Psi\,\partial_x\overline\Psi\right)\right]=-\partial_x j,
+  \]
+  that is, $\partial_t\rho+\partial_x j=0$.
+check_note: |
+  Derived independently by hand. Checked in sympy, with $\Psi$ and $\overline\Psi$ as independent functions and their time derivatives taken from the two displayed equations: $\partial_t(\overline\Psi\Psi)+\partial_x j$ simplifies to 0 for arbitrary real $V(x,t)$, with the stored definition of $j$.

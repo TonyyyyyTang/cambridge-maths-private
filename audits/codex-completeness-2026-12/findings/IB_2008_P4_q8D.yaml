@@ -1,0 +1,17 @@
+id: IB/2008/P4/q8D
+kind: requested_step_missing
+request: |
+  Show that the Chebyshev polynomials ... obey the orthogonality relation
+  \int_{-1}^1 T_n(x)T_m(x)/\sqrt{1-x^2} dx = (\pi/2)\delta_{n,m}(1+\delta_{n,0}).
+problem: |
+  "By product-to-sum every nonconstant integer cosine integrates to zero; the result is zero for distinct degrees, $\pi/2$ for equal positive degrees and $\pi$ for $m=n=0$."
+  The values are printed in the question, so the evaluation is what is being asked for. It is only narrated: the product-to-sum identity, the integral of $\cos k\theta$ over $[0,\pi]$ and the evaluation in the three cases are never written. All stated values are correct.
+suggested_fix: |
+  Substitute $x=\cos\theta$, so $dx=-\sin\theta\,d\theta$ and $\sqrt{1-x^2}=\sin\theta$ on $[0,\pi]$. Then
+  \[
+  \int_{-1}^1\frac{T_n(x)T_m(x)}{\sqrt{1-x^2}}\,dx=\int_0^\pi\cos n\theta\cos m\theta\,d\theta
+  =\frac12\int_0^\pi\bigl(\cos(n+m)\theta+\cos(n-m)\theta\bigr)\,d\theta.
+  \]
+  For a nonzero integer $k$, $\int_0^\pi\cos k\theta\,d\theta=\left[\frac{\sin k\theta}{k}\right]_0^\pi=0$, while for $k=0$ the integral is $\pi$. Hence if $n\ne m$ both terms vanish and the integral is $0$; if $n=m\ge1$ only the second survives and it is $\frac12\pi$; if $n=m=0$ both survive and it is $\frac12(\pi+\pi)=\pi$. This is $\frac\pi2\delta_{n,m}(1+\delta_{n,0})$.
+check_note: |
+  Replaces the whole first paragraph of solution.tex. Derived by hand and the integral evaluated exactly in sympy for 0 <= n,m <= 4, agreeing with the printed formula in every case.

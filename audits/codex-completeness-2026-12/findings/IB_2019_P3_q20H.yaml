@@ -1,0 +1,15 @@
+id: IB/2019/P3/q20H
+kind: requested_step_missing
+request: |
+  Explain how you would use the $F$-test to test the hypothesis $H_1:\sigma^2>\widetilde{\sigma}^2$ against the hypothesis $H_0:\sigma^2=\widetilde{\sigma}^2$.
+problem: |
+  The test statistic is never specified: "Under equal variances, the ratio of the two unbiased sample variances has the $F_{d,d}$ law by the two independent chi-squared variables. Reject equality in favour of the stated alternative when that ratio exceeds its $(1-\alpha)$ quantile."
+  No formula is given and it is not said which variance is the numerator. For this one-sided alternative that choice is essential: the rule is right only with the $X$ sample variance on top, and with the inverse ratio it would test $\sigma^2<\widetilde\sigma^2$. Nor is it explained why large values support $H_1$.
+suggested_fix: |
+  Let $S_{\widetilde X\widetilde X}=\sum_{i=1}^n(\widetilde X_i-\overline{\widetilde X})^2$, where $\overline{\widetilde X}$ is the mean of the second sample, and take
+  \[
+  F=\frac{S_{XX}/(n-1)}{S_{\widetilde X\widetilde X}/(n-1)}=\frac{S_{XX}}{S_{\widetilde X\widetilde X}} .
+  \]
+  By (a), $S_{XX}/\sigma^2$ and $S_{\widetilde X\widetilde X}/\widetilde\sigma^2$ are independent $\chi^2_d$ variables, so $F$ is distributed as $(\sigma^2/\widetilde\sigma^2)$ times an $F_{d,d}$ variable. Under $H_0$ we have $F\sim F_{d,d}$, while under $H_1$ larger values of $F$ are more likely. Hence for a test of size $\alpha$ we reject $H_0$ in favour of $H_1$ when $F$ exceeds the $(1-\alpha)$ quantile of $F_{d,d}$.
+check_note: |
+  Re-derived by hand. A simulation with n=8 and alpha=0.05 gave rejection rate about 0.05 under equal variances and a much larger rate when sigma^2 > sigma-tilde^2; the inverse ratio rejects less often than alpha there, so the orientation matters. The passage replaces the two sentences quoted above; $d=n-1$ is already defined in (b), and the rest of (d) is unchanged.

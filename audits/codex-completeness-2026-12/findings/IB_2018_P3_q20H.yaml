@@ -1,0 +1,33 @@
+id: IB/2018/P3/q20H
+kind: requested_step_missing
+request: |
+  Describe the use of Pearson's $\chi^2$ statistic in testing whether the treatment affects recovery [...]. Show that
+  \[
+  \chi^2=\frac{(ad-bc)^2(a+b+c+d)}{(a+b)(c+d)(a+c)(b+d)}.
+  \]
+problem: |
+  The requested identity is asserted at both of its steps: "The four signed discrepancies are $(ad-bc)/N$ times the pattern $(1,-1,-1,1)$ in row order. Summing the four reciprocals of the fitted counts then gives" the printed formula.
+  Neither the discrepancy $a-(a+b)(a+c)/N=(ad-bc)/N$ (to which the hint points) nor the sum of the reciprocals $1/E_{ij}$ is written out, and these are the whole content of the "show that".
+  In addition the description of the test stops at "Large values favour unequal recovery probabilities." and never gives the rejection rule in terms of the $\chi^2_1$ distribution. All stated results are correct.
+suggested_fix: |
+  Large values favour unequal recovery probabilities, so for a test of approximate size $\alpha$ we reject the null hypothesis that the treatment does not affect recovery when $\chi^2$ exceeds the upper $\alpha$ point of the $\chi^2_1$ distribution ($3.84$ for $\alpha=0.05$).
+
+  For the first cell, by the hint,
+  \[
+   O_{11}-E_{11}=a-\frac{(a+b)(a+c)}{N}=\frac{aN-(a+b)(a+c)}{N}=\frac{ad-bc}{N}.
+  \]
+  The observed and fitted tables have the same row and column totals, so the differences $O_{ij}-E_{ij}$ sum to zero along each row and column. Hence the other three are $-(ad-bc)/N$, $-(ad-bc)/N$ and $(ad-bc)/N$, and all four squares equal $(ad-bc)^2/N^2$. Therefore
+  \[
+  \begin{aligned}
+   \chi^2&=\frac{(ad-bc)^2}{N^2}\sum_{ij}\frac1{E_{ij}}\\
+   &=\frac{(ad-bc)^2}{N}\left(\frac1{(a+b)(a+c)}+\frac1{(a+b)(b+d)}+\frac1{(c+d)(a+c)}+\frac1{(c+d)(b+d)}\right)\\
+   &=\frac{(ad-bc)^2}{N}\left(\frac1{a+b}+\frac1{c+d}\right)\left(\frac1{a+c}+\frac1{b+d}\right)\\
+   &=\frac{(ad-bc)^2}{N}\cdot\frac{N}{(a+b)(c+d)}\cdot\frac{N}{(a+c)(b+d)}.
+  \end{aligned}
+  \]
+  That is,
+  \[
+   \chi^2=\frac{N(ad-bc)^2}{(a+b)(c+d)(a+c)(b+d)}.
+  \]
+check_note: |
+  Re-derived by hand; sympy confirms the four discrepancies and the final identity for symbolic a, b, c, d, and the value 80/117 for (50,10,15,5). The passage replaces the text from "Large values favour unequal recovery probabilities." up to and including the displayed formula for $\chi^2$; the text from "For the given observations" is unchanged.

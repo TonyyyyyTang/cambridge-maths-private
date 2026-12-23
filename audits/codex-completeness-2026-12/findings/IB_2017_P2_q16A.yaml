@@ -1,0 +1,39 @@
+id: IB/2017/P2/q16A
+kind: requested_step_missing
+request: |
+  Use separation of variables to find an expression for the general solution to Laplace's equation in cylindrical coordinates that is $2\pi$-periodic in $\theta$.
+problem: |
+  The first paragraph of solution.tex never writes the requested expression. It says "The separated expansion superposes these angular modes and the following radial and axial products, with coefficients or spectral integrals as required by the domain and boundary data." and then lists the factors for each sign of $\lambda$. No formula for $\phi$ with arbitrary constants appears.
+  The separation itself (dividing by $RTZ$ and arguing that the terms are constant) is also omitted: "Putting $\phi=R(r)T(\theta)Z(z)$ gives $T''+n^2T=0$ by periodicity".
+  The factors listed and the later bounded solution are correct. The suggested fix replaces the whole first paragraph.
+suggested_fix: |
+  Put $\phi=R(r)T(\theta)Z(z)$ in the equation and multiply by $r^2/(RTZ)$:
+  \[
+  \frac{r(rR')'}{R}+\frac{T''}{T}+r^2\frac{Z''}{Z}=0.
+  \]
+  The term $T''/T$ depends only on $\theta$ and the others do not depend on $\theta$, so it is constant. For $T$ to be $2\pi$-periodic the constant must be $-n^2$ with $n=0,1,2,\ldots$, giving $T=\cos n\theta,\sin n\theta$ (only $T=1$ for $n=0$). Dividing by $r^2$,
+  \[
+  \frac{(rR')'}{rR}-\frac{n^2}{r^2}=-\frac{Z''}{Z}.
+  \]
+  The left side depends only on $r$ and the right side only on $z$, so both equal a constant $-\lambda$:
+  \[
+  Z''=\lambda Z,\qquad r^2R''+rR'+(\lambda r^2-n^2)R=0.
+  \]
+
+  If $\lambda=k^2>0$, then $Z=e^{\pm kz}$ and $R=J_n(kr),Y_n(kr)$ (Bessel's equation in $kr$).
+
+  If $\lambda=-k^2<0$, then $Z=\cos kz,\sin kz$ and $R=I_n(kr),K_n(kr)$ (the modified Bessel equation).
+
+  If $\lambda=0$, then $Z=1,z$ and $R=r^{n},r^{-n}$ for $n\geq1$, or $R=1,\log r$ for $n=0$.
+
+  Superposing these, the general $2\pi$-periodic solution is
+  \[
+  \begin{aligned}
+  \phi={}&(a_0+b_0\log r)(c_0+d_0z)+\sum_{n=1}^{\infty}\sum_{T}T(\theta)\,(a_{nT}r^n+b_{nT}r^{-n})(c_{nT}+d_{nT}z)\\
+  &+\sum_{n=0}^{\infty}\sum_{T}\sum_{k>0}T(\theta)\left[J_n(kr)\left(A_{nkT}e^{kz}+B_{nkT}e^{-kz}\right)+Y_n(kr)\left(C_{nkT}e^{kz}+D_{nkT}e^{-kz}\right)\right]\\
+  &+\sum_{n=0}^{\infty}\sum_{T}\sum_{k>0}T(\theta)\left[I_n(kr)\left(E_{nkT}\cos kz+F_{nkT}\sin kz\right)+K_n(kr)\left(G_{nkT}\cos kz+H_{nkT}\sin kz\right)\right],
+  \end{aligned}
+  \]
+  where $T$ runs over $\cos n\theta$ and $\sin n\theta$ (only $T=1$ for $n=0$), and the other coefficients are arbitrary constants. The values of $k$ are fixed by the boundary conditions, and the sums over $k$ become integrals if $k$ takes a continuous range.
+check_note: |
+  Derived independently. The Laplacian of every product in the formula (all three signs of $\lambda$, both angular factors, $n=0,1,2,3$, $k=1.7$) was evaluated numerically at one interior point with mpmath, with largest residual about 4e-20. The bounded solution that follows in solution.tex uses the terms $J_n(kr)e^{-kz}$ with $(n,k)=(1,4),(2,4),(2,1)$, so it is consistent with the new expression. The fix renders with tex_subset.

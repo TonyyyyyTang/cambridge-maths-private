@@ -1,0 +1,22 @@
+id: IB/2009/P4/q16A
+kind: requested_step_missing
+request: |
+  Show that the Green's function G(x,\xi) for the interval 0\leqslant x,\xi\leqslant1 and with G(0,\xi)=G(1,\xi)=0 can be written in the form G=y_1(x)y_2(\xi)/W(\xi) for 0<x<\xi, y_2(x)y_1(\xi)/W(\xi) for \xi<x<1.
+problem: |
+  Passage to replace (the start of solution.tex, up to and including the first display):
+  "For $0<\xi<1$ use a multiple of $y_1$ left of $\xi$ and a multiple of $y_2$ right of it to enforce the endpoint conditions. Continuity excludes a delta derivative and integrating the equation across $\xi$ requires $G_x(\xi+,\xi)-G_x(\xi-,\xi)=1$. With $W=y_1y_2'-y_1'y_2$, the two conditions give
+  \[G(x,\xi)=\frac{y_1(\min(x,\xi))y_2(\max(x,\xi))}{W(\xi)}.\]"
+  The formula is printed in the question, and here it is only asserted. The two multiples are not named, the pair of equations from continuity and the unit jump is not written, and it is not solved. That short calculation is where the Wronskian enters, so it is the decisive step of the "show that".
+  The rest of the solution (W nonzero, uniqueness, the example and the final integral) is correct and stays as it is.
+suggested_fix: |
+  For $0<\xi<1$, $G$ satisfies the homogeneous equation on each side of $\xi$. The conditions $G(0,\xi)=G(1,\xi)=0$ are met by taking
+  \[G(x,\xi)=\begin{cases}A(\xi)y_1(x);&0<x<\xi,\\B(\xi)y_2(x);&\xi<x<1.\end{cases}\]
+  $G$ is continuous at $\xi$, since a jump in $G$ would put a $\delta'$ in $G_{xx}$. Integrating the equation across $\xi$, where $bG_x+cG$ is bounded and so contributes nothing, gives $G_x(\xi+,\xi)-G_x(\xi-,\xi)=1$. Hence
+  \[Ay_1(\xi)=By_2(\xi),\qquad By_2'(\xi)-Ay_1'(\xi)=1.\]
+  Multiply the second equation by $y_1(\xi)$ and use the first to replace $Ay_1$ by $By_2$. Then multiply the second by $y_2(\xi)$ and replace $By_2$ by $Ay_1$. With $W=y_1y_2'-y_1'y_2$ this gives
+  \[B(y_1y_2'-y_1'y_2)(\xi)=y_1(\xi),\qquad A(y_1y_2'-y_1'y_2)(\xi)=y_2(\xi).\]
+  Since $W(\xi)\ne0$ (see below), $A=y_2(\xi)/W(\xi)$ and $B=y_1(\xi)/W(\xi)$, so
+  \[G(x,\xi)=\begin{cases}y_1(x)y_2(\xi)/W(\xi);&0<x<\xi,\\y_2(x)y_1(\xi)/W(\xi);&\xi<x<1.\end{cases}\]
+check_note: |
+  Solved the 2x2 linear system symbolically (sympy): A=y_2/W, B=y_1/W, W=y_1y_2'-y_1'y_2. For the example, sympy confirms W=(e-1)e^{-3x}, both boundary conditions, and that G is continuous with unit jump in G_x.
+  The new passage ends with the formula for G as its last display, so the later phrase "the last displayed formula" still refers to it.

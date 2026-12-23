@@ -1,0 +1,17 @@
+id: IB/2011/P3/q18D
+kind: requested_step_missing
+request: |
+  Show that $u(z)$ satisfies $H=1-v^{-\frac12}+\tfrac14k(1-v^2)$, where $H=\dfrac{h}{r_0}$, $v=\dfrac{u}{V}$ and $k=\dfrac{2b\rho V^2}{r_0}$.
+problem: |
+  After continuity and Bernoulli the solution says
+  "Taking the positive radius from continuity and substituting the pressure-radius law yields"
+  and then writes the printed equation. The substitution is only narrated: neither r-h=r_0 v^{-1/2} nor r=r_0+b\rho V^2(1-v^2)/2 appears, and the definition of k, hence the coefficient k/4, is never used.
+suggested_fix: |
+  Taking the positive root in continuity, $r-h=r_0v^{-1/2}$. The pressure-radius law gives $r=r_0+\frac12b\rho V^2(1-v^2)$. Subtracting and dividing by $r_0$,
+  \[
+  H(v)=\frac{h}{r_0}=1+\frac{b\rho V^2}{2r_0}(1-v^2)-v^{-1/2}
+  =1-v^{-1/2}+\frac{k}{4}(1-v^2),\qquad v>0,
+  \]
+  since $k=2b\rho V^2/r_0$.
+check_note: |
+  The passage replaces "Taking the positive radius ... yields" and the display for H(v). Checked with sympy: (r-r_0 v^{-1/2})/r_0 with r=r_0+b rho(V^2-u^2)/2, u=vV, equals the printed right-hand side with k=2b rho V^2/r_0.

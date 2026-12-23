@@ -1,0 +1,18 @@
+id: IB/2009/P2/q17A
+kind: requested_step_missing
+request: |
+  Starting from Maxwell's equations in vacuo, show that the cartesian components of $\mathbf E$ and $\mathbf B$ each satisfy
+  \[\nabla^2 f=\frac1{c^2}\frac{\partial^2 f}{\partial t^2}.\]
+problem: |
+  The passage to replace is this one sentence of the first paragraph:
+  "Curling each curl equation and using $\nabla\times\nabla\times F=\nabla(\nabla\cdot F)-\nabla^2F$ gives the component wave equations."
+  This only narrates the requested derivation. The substitution of one curl equation into the curl of the other, the use of zero divergence, and the resulting wave equations for E and B are never written.
+  The rest of the solution stands. In particular the separable solutions need no change: the Helmholtz equation, the Neumann condition, the cosine factors and the value of K^2 are all stated, and the separation itself is routine.
+suggested_fix: |
+  Use $\nabla\times(\nabla\times F)=\nabla(\nabla\cdot F)-\nabla^2F$, whose last term acts on each cartesian component separately. Since $\nabla\cdot E=0$,
+  \[-\nabla^2E=\nabla\times(\nabla\times E)=-\frac{\partial}{\partial t}(\nabla\times B)=-\frac1{c^2}\frac{\partial^2E}{\partial t^2},\]
+  and since $\nabla\cdot B=0$,
+  \[-\nabla^2B=\nabla\times(\nabla\times B)=\frac1{c^2}\frac{\partial}{\partial t}(\nabla\times E)=-\frac1{c^2}\frac{\partial^2B}{\partial t^2}.\]
+  Hence each cartesian component $f$ of $E$ and $B$ satisfies $\nabla^2f=c^{-2}\,\partial^2f/\partial t^2$.
+check_note: |
+  Rederived by hand from the four source-free equations stated in the preceding sentence of the solution; the signs follow from curl E = -B_t and curl B = E_t/c^2. The curl-curl identity was confirmed symbolically in sympy for arbitrary smooth components. The passage was rendered with tex_subset.

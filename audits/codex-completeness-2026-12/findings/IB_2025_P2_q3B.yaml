@@ -1,0 +1,38 @@
+id: IB/2025/P2/q3B
+kind: requested_step_missing
+request: |
+  "Use the Green's function approach to determine an explicit solution for the forced oscillator problem $y''+\omega^2y=\sin(\lambda t)$, $t>0$, $y(0)=y'(0)=0$."
+problem: |
+  The Green's function integral is neither written nor evaluated. The passage reads
+  "Integrating it against $\sin(\lambda\tau)$ gives
+  \[
+   y(t)=\frac{\sin(\lambda t)-(\lambda/\omega)\sin(\omega t)}
+   {\omega^2-\lambda^2},\qquad \lambda^2\ne\omega^2 .
+  \]
+  For example this follows by product-to-sum in the convolution; substitution also gives the forcing and both zero initial data. At resonance take the continuous limit $\lambda\to\pm\omega$ in the integral to obtain $[\sin(\lambda t)-\lambda t\cos(\lambda t)]/(2\omega^2)$."
+  The integral, the product-to-sum step, the antiderivative and the limits are all missing, although this is the main calculation asked for. The resonant result is also stated without working.
+  The suggested fix replaces the quoted passage. The stated results are correct and are kept.
+suggested_fix: |
+  Hence
+  \[
+  \begin{aligned}
+   y(t)&=\frac1\omega\int_0^t\sin(\omega(t-\tau))\sin(\lambda\tau)\,d\tau\\
+   &=\frac1{2\omega}\int_0^t\big[\cos(\omega t-(\omega+\lambda)\tau)-\cos(\omega t-(\omega-\lambda)\tau)\big]\,d\tau .
+  \end{aligned}
+  \]
+  For $\lambda^2\ne\omega^2$ this is
+  \[
+  \begin{aligned}
+   y(t)&=\frac1{2\omega}\left[-\frac{\sin(\omega t-(\omega+\lambda)\tau)}{\omega+\lambda}+\frac{\sin(\omega t-(\omega-\lambda)\tau)}{\omega-\lambda}\right]_{\tau=0}^{\tau=t}\\
+   &=\frac1{2\omega}\left[\frac{\sin(\lambda t)+\sin(\omega t)}{\omega+\lambda}+\frac{\sin(\lambda t)-\sin(\omega t)}{\omega-\lambda}\right]\\
+   &=\frac{\sin(\lambda t)-(\lambda/\omega)\sin(\omega t)}{\omega^2-\lambda^2}.
+  \end{aligned}
+  \]
+  At resonance, $\lambda=\omega$, the second cosine is the constant $\cos(\omega t)$, so
+  \[
+   y(t)=\frac1{2\omega}\left[\frac{\sin(\omega t)}{\omega}-t\cos(\omega t)\right]
+   =\frac{\sin(\omega t)-\omega t\cos(\omega t)}{2\omega^2}.
+  \]
+  Since $y$ is odd in $\lambda$, both cases $\lambda=\pm\omega$ are covered by $[\sin(\lambda t)-\lambda t\cos(\lambda t)]/(2\omega^2)$.
+check_note: |
+  Integral evaluated by hand. Sympy confirms that the bracketed antiderivative differentiates to the integrand, that its limits give the stated result, and that the general and both resonant formulae satisfy the equation with y(0)=y'(0)=0. The sentence on omega=0 that follows the passage is unchanged and agrees with direct integration by parts.

@@ -1,0 +1,26 @@
+id: IB/2007/P4/q15F
+kind: requested_step_missing
+request: |
+  (iii) Verify the result in (ii) by using the results in (i) and the convolution theorem.
+problem: |
+  Quoted passage (the last paragraph of the solution):
+  "The factors $1/s^2$ and $1/(s+1)^2$ invert to $t$ and $te^{-t}$. Their convolution $\int_0^t(t-u)ue^{-u}du$ gives the same result by two integrations by parts. Finally transforming the initial-value problem gives $(s^4+2s^3+s^2)F(s)-1=0$, using the three zero initial data and $f'''(0)=1$. This is exactly the rational function already inverted."
+  The agreement with (ii) is only asserted: neither integration by parts nor any endpoint value is written, and this evaluation is the whole content of the verification. In addition, the solution $f(t)$ of the differential equation in (iv) is never written down; the last sentence only refers back to (ii). All stated results are correct.
+suggested_fix: |
+  (iii) By (i) with $n=1$, $L\{t\}=1/s^2$ and, taking $a=-1$, $L\{te^{-t}\}=1/(s+1)^2$. By the convolution theorem the inverse transform of their product is, for $t\ge0$,
+  \[
+  \begin{aligned}
+  \int_0^t(t-u)ue^{-u}\,du&=\bigl[-(t-u)ue^{-u}\bigr]_0^t+\int_0^t(t-2u)e^{-u}\,du\\
+  &=0+\bigl[-(t-2u)e^{-u}\bigr]_0^t-2\int_0^te^{-u}\,du\\
+  &=te^{-t}+t-2(1-e^{-t})=t-2+(t+2)e^{-t},
+  \end{aligned}
+  \]
+  in agreement with (ii).
+
+  (iv) Since $f(0)=f'(0)=f''(0)=0$ and $f'''(0)=1$, integration by parts gives $L\{f''\}=s^2F$, $L\{f'''\}=s^3F$ and $L\{f^{(iv)}\}=s^4F-1$. The equation therefore becomes $(s^4+2s^3+s^2)F(s)-1=0$, so
+  \[
+  F(s)=\frac1{s^2(s+1)^2},
+  \]
+  and by (ii) the solution is $f(t)=t-2+(t+2)e^{-t}$ for $t\ge0$.
+check_note: |
+  Both integrations by parts done by hand and the integral confirmed symbolically with sympy. The stated f was substituted in sympy: f''''+2f'''+f'' = 0, f(0)=f'(0)=f''(0)=0, f'''(0)=1.

@@ -1,0 +1,14 @@
+id: IB/2016/P1/q17C
+kind: requested_step_missing
+request: |
+  (ii) If the flow is not irrotational, show that although an exact first integral of the Euler equations may not be obtained, a similar quantity is constant along the flow streamlines provided the flow is steady.
+problem: |
+  The whole of (ii) in solution.tex is: "In steady flow, dotting the equation with $\mathbf u$ gives $\mathbf u\cdot\nabla B=0$ since the cross product is perpendicular to $\mathbf u$. Thus $B$ is constant along each streamline, with the constant allowed to depend on the streamline."
+  This proves the streamline statement correctly, but nothing is said about why the exact first integral of (i) may not be obtained when the vorticity is non-zero, which the sentence also asks to be shown. Minor gap (about one mark).
+  The reason must be worded with care: in steady flow $\mathbf u\times\boldsymbol\omega=\nabla B$ is itself a gradient, so "$\mathbf u\times\boldsymbol\omega$ is not a gradient" would be wrong there. The point is that there is no potential, and that $\nabla B$ need not vanish.
+suggested_fix: |
+  (ii) If $\boldsymbol\omega\ne\mathbf 0$ there is no potential with $\mathbf u=\nabla\phi$, and the term $\mathbf u\times\boldsymbol\omega$ remains, so the integration in (i) fails. Even in steady flow $\nabla B=\mathbf u\times\boldsymbol\omega$ need not vanish, so $B$ need not be constant throughout the fluid. For example, the steady flow $\mathbf u=\alpha(-y,x,0)$ with $\alpha\ne0$ has $\boldsymbol\omega=(0,0,2\alpha)$ and $\nabla B=2\alpha^2(x,y,0)$, so $B=\alpha^2(x^2+y^2)+\text{const}$.
+
+  However, in steady flow, dotting the equation with $\mathbf u$ gives $\mathbf u\cdot\nabla B=\mathbf u\cdot(\mathbf u\times\boldsymbol\omega)=0$. By (b), $B=p/\rho+\Phi+\frac12|\mathbf u|^2$ is constant along each streamline, with the constant allowed to depend on the streamline.
+check_note: |
+  Checked with sympy for u = alpha(-y,x,0): div u = 0, curl u = (0,0,2 alpha), u x omega = 2 alpha^2 (x,y,0) = grad(alpha^2 (x^2+y^2)). With p/rho + Phi = alpha^2 (x^2+y^2)/2 the steady Euler equation (u.grad)u = -grad(p/rho+Phi) holds, and adding |u|^2/2 gives B = alpha^2 (x^2+y^2), constant on the circular streamlines but not throughout the fluid. The streamline argument is unchanged from the stored solution.

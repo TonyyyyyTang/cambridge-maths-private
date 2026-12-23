@@ -1,0 +1,36 @@
+id: IB/2005/P2/q20D
+kind: requested_step_missing
+request: |
+  Calculate $h_i$ for each $i\geqslant1$.
+problem: |
+  Quoted passage (to be replaced in full):
+  "If $p<q$, boundedness kills the growing term, and the remaining constant must be 1 by the boundary equation. For $p=q$ the second solution is linear and the same argument applies.
+
+  If $p>q$, put $r=q/p$. Substitution shows $u_i=r^{i+1}$ satisfies the first-step equations. The actual hitting probabilities form the minimal nonnegative solution: starting at zero probability of a hit in zero steps for $i>0$, iterating the first-step formula gives probabilities of a hit by successively later times, each bounded by $u_i$. Thus $h_i\to0$, eliminating the constant solution; the boundary relation fixes the remaining coefficient, giving $h_i=r^{i+1}$."
+
+  The answers are correct, but every decisive evaluation is only asserted. The substitution of $u_i=r^{i+1}$ into the first-step equations, on which the bound $h_i\le u_i$ depends, is not written. The boundary equation is never evaluated, neither for $p\le q$ (constant equal to 1) nor for $p>q$ (coefficient equal to $r$). The result $h_i=1$ for $p\le q$ is not stated as the answer.
+suggested_fix: |
+  If $p<q$, the general solution is $h_i=c+d(q/p)^i$, and $0\le h_i\le1$ forces $d=0$. If $p=q$ it is $h_i=c+di$, and again $d=0$. In both cases the boundary equation gives $c(1-pq-p)=q^2$. Since $1-p-pq=q(1-p)=q^2$, we get $c=1$, so
+  \[
+   h_i=1\quad(i\ge1)\qquad\text{if }p\le q.
+  \]
+
+  If $p>q$, put $r=q/p<1$. Then $u_i=r^{i+1}$ satisfies the first-step equations, because
+  \[
+  \begin{aligned}
+   q^{i+1}+\sum_{j=1}^{i+1}pq^{i+1-j}r^{j+1}
+   &=q^{i+1}+q^{i+2}\sum_{j=1}^{i+1}p^{-j}
+    =q^{i+1}+q^{i+2}\,\frac{p^{-(i+1)}-1}{1-p}\\
+   &=q^{i+1}+q^{i+1}\bigl(p^{-(i+1)}-1\bigr)=r^{i+1}.
+  \end{aligned}
+  \]
+  Let $h_i^{(n)}$ be the probability of hitting $0$ by time $n$ from $i\ge1$. Then $h_i^{(0)}=0\le u_i$ and
+  \[
+   h_i^{(n+1)}=q^{i+1}+\sum_{j=1}^{i+1}pq^{i+1-j}h_j^{(n)},
+  \]
+  so $h_i^{(n)}\le u_i$ for all $n$ by induction. Letting $n\to\infty$ gives $h_i\le r^{i+1}\to0$. Hence the constant term in the general solution vanishes and $h_i=Ar^i$. The boundary equation gives $Ar(1-pq)=q^2+pAr^2$. As $pr^2=qr$ and $1-pq-q=p(1-q)=p^2$, this is $Arp^2=q^2$, that is $Apq=q^2$, so $A=q/p=r$ and
+  \[
+   h_i=\left(\frac qp\right)^{i+1}\quad(i\ge1)\qquad\text{if }p>q.
+  \]
+check_note: |
+  Derived by hand and checked symbolically with sympy: 1-p-pq=q^2; the boundary equation has the unique solution A=q/p; u_i=(q/p)^{i+1} satisfies the first-step equations for i=1,...,7. The final values agree with the stored ones, and the later text (which uses h_1) is unaffected.

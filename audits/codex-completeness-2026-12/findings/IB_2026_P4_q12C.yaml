@@ -1,0 +1,56 @@
+id: IB/2026/P4/q12C
+kind: requested_step_missing
+request: |
+  (i) "Find the Laplace transforms of \dot y(t) and \ddot y(t), the first and second derivatives of y(t), in terms of Y(s). Find the Laplace transforms of e^{\lambda t} (where \lambda is a complex constant) and of the Dirac distribution \delta(t)."
+  (iv) "Determine the (manifestly real) forms of g(t) for t>=0 in the three cases \gamma>\omega, \gamma<\omega and \gamma=\omega."
+problem: |
+  All results are correct, but the working for these parts is only named in words.
+  (i) "For ordinary derivatives on $t>0$, integration by parts, with decay after exponential weighting, gives $\mathcal L(\dot y)=sY-y(0)$ and $\mathcal L(\ddot y)=s^2Y-sy(0)-\dot y(0)$. Direct integration gives $\mathcal L(e^{\lambda t})=(s-\lambda)^{-1}$ for $\operatorname{Re}s>\operatorname{Re}\lambda$. With the prescribed convention $\mathcal L(\delta)=1$." No integral is written for any of the four transforms.
+  (iv) "Complete the square in the denominator to get, on $t\ge0$," is followed at once by the three final forms. The completed square is not written, and there is no partial fraction, use of the transform of e^{\lambda t}, or other inversion. The repeated-root form t e^{-\gamma t} does not follow from anything stated earlier.
+suggested_fix: |
+  For causal data $Y(s)=\int_0^\infty e^{-st}y(t)\,\mathrm dt$ wherever the integral converges. Take $\operatorname{Re}s$ large enough that $e^{-st}y$ and $e^{-st}\dot y$ tend to $0$ as $t\to\infty$. Integrating by parts,
+  \[
+  \mathcal L(\dot y)=\int_0^\infty e^{-st}\dot y\,\mathrm dt=\left[e^{-st}y\right]_0^\infty+s\int_0^\infty e^{-st}y\,\mathrm dt=sY(s)-y(0).
+  \]
+  Applying this result to $\dot y$ in place of $y$,
+  \[
+  \mathcal L(\ddot y)=s\mathcal L(\dot y)-\dot y(0)=s^2Y(s)-sy(0)-\dot y(0).
+  \]
+  For $\operatorname{Re}s>\operatorname{Re}\lambda$,
+  \[
+  \mathcal L(e^{\lambda t})=\int_0^\infty e^{-(s-\lambda)t}\,\mathrm dt=\left[-\frac{e^{-(s-\lambda)t}}{s-\lambda}\right]_0^\infty=\frac1{s-\lambda}.
+  \]
+  With the lower limit tending to $0$ from below, the integral includes the whole of the delta function, so
+  \[
+  \mathcal L(\delta)=\int_{0^-}^\infty e^{-st}\delta(t)\,\mathrm dt=e^0=1.
+  \]
+
+  Consequently $(s^2+2\gamma s+\omega^2)Y=F+(s+2\gamma)y(0)+\dot y(0)$, so the right-hand side is $H$. The inverse transform gives the causal convolution $y=g*h$. For ordinary $h$ this is $\int_0^t g(t-\tau)h(\tau)\,\mathrm d\tau$. For a nonzero initial displacement the numerator contains an $s$ term, so one can interpret this convolution with $h=f+y(0)\delta'+(2\gamma y(0)+\dot y(0))\delta$ distributionally, or equivalently use
+  \[
+  y(t)=\int_0^t g(t-\tau)f(\tau)\,\mathrm d\tau+y(0)\dot g(t)+(2\gamma y(0)+\dot y(0))g(t).
+  \]
+  The causal impulse response has $g(0)=0$ and $\dot g(0^+)=1$.
+
+  To find $g$, complete the square: $G(s)=\dfrac1{(s+\gamma)^2+\omega^2-\gamma^2}$.
+
+  If $\gamma>\omega$, let $a=\sqrt{\gamma^2-\omega^2}$. Then
+  \[
+  G(s)=\frac1{(s+\gamma)^2-a^2}=\frac1{2a}\left(\frac1{s+\gamma-a}-\frac1{s+\gamma+a}\right),
+  \]
+  and the transform of $e^{\lambda t}$ with $\lambda=-\gamma\pm a$ gives
+  \[
+  g(t)=\frac{e^{-\gamma t}(e^{at}-e^{-at})}{2a}=\frac{e^{-\gamma t}\sinh(at)}a.
+  \]
+  If $\gamma<\omega$, let $b=\sqrt{\omega^2-\gamma^2}$. The same partial fractions with $a$ replaced by $ib$ have $\lambda=-\gamma\pm ib$, so
+  \[
+  g(t)=\frac{e^{-\gamma t}(e^{ibt}-e^{-ibt})}{2ib}=\frac{e^{-\gamma t}\sin(bt)}b.
+  \]
+  If $\gamma=\omega$, then $G(s)=(s+\gamma)^{-2}$. Integrating by parts, for $\operatorname{Re}s>-\gamma$,
+  \[
+  \int_0^\infty e^{-st}\,te^{-\gamma t}\,\mathrm dt=\left[-\frac{te^{-(s+\gamma)t}}{s+\gamma}\right]_0^\infty+\frac1{s+\gamma}\int_0^\infty e^{-(s+\gamma)t}\,\mathrm dt=\frac1{(s+\gamma)^2},
+  \]
+  so $g(t)=te^{-\gamma t}$.
+
+  These are real and have the indicated right-hand initial data. If $y(0)=0$, then $h=f+\dot y(0)\delta$, whose impulse term contributes exactly $\dot y(0)g(t)$ in each regime.
+check_note: |
+  The suggested_fix replaces the whole of solution.tex; the paragraph beginning "Consequently" and the closing paragraph are unchanged. Only the first paragraph and the derivation of g are expanded; every result is the same as before. Checked with sympy: the partial fractions recombine to 1/(s^2+2 gamma s+omega^2) for both a and ib, and each of the three forms of g satisfies g''+2 gamma g'+omega^2 g=0 with g(0)=0, g'(0)=1, which determines the inverse transform of G. The forward transforms of the three forms were also confirmed by numerical integration at sample parameters.

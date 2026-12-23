@@ -1,0 +1,57 @@
+id: IB/2003/P2/q17G
+kind: requested_step_missing
+request: |
+  (a) "Prove that $b(A,A)=-\det A$"; (b) "Prove that the basis $I,A_1,A_2,A_3$ of $S$ diagonalizes $b$"; (c) "Show that $Q$ is a real $4$-dimensional vector space ... Show that $\Phi$ takes values in $S$ and is a linear isomorphism between $Q$ and $S$"; (d) "Show that $b(\Phi(C),\Phi(D))=c(C,D)$ for all $C,D\in Q$".
+problem: |
+  All stated results are correct, but the requested verifications are asserted rather than carried out.
+  (a) "For any two-by-two matrix the trace-square identity gives $\operatorname{tr}(A^2)-(\operatorname{tr}A)^2=-2\det A$." This is twice the statement to be proved, quoted without proof.
+  (b) "The three traceless matrices satisfy $\operatorname{tr}(A_iA_j)=2\delta_{ij}$ by multiplication." No product is written, although these products are the whole content of the claim.
+  (c) "Then $H$ is traceless Hermitian, and conversely every such $t,H$ gives an element of $Q$." Neither direction is checked. "Substitution gives $\Phi(C)=tI-H$" also omits its one-line calculation.
+  (d) "The orthogonality of $I$ to the traceless matrices yields precisely $b(tI-H,sI-K)$, proving the identity". The value of $b(tI-H,sI-K)$ is never calculated, nor is the product $CD$ behind the formula for $c(C,D)$.
+  Gaps (a) and (b) are the most serious. The suggested fix replaces the whole of solution.tex, since the gaps run through every paragraph.
+suggested_fix: |
+  \textbf{(a)} If $A,B\in S$ and $\lambda,\mu\in\R$, then $(\lambda A+\mu B)^*=\lambda A+\mu B$, so $S$ is a real vector space. A matrix is Hermitian exactly when it has the form
+  \[
+  A=\begin{pmatrix}p&x-iy\\x+iy&q\end{pmatrix}
+  =\tfrac{p+q}{2}I+\tfrac{p-q}{2}A_1+xA_2+yA_3,\qquad p,q,x,y\in\R.
+  \]
+  The four real parameters are uniquely determined by $A$, so $I,A_1,A_2,A_3$ is a basis and $\dim_{\R}S=4$. For this $A$ the diagonal entries of $A^2$ are $p^2+x^2+y^2$ and $q^2+x^2+y^2$, so
+  \[
+  b(A,A)=\tfrac12\left(p^2+q^2+2(x^2+y^2)-(p+q)^2\right)=x^2+y^2-pq=-\det A.
+  \]
+  Since $\operatorname{tr}I=2$,
+  \[
+  b(A,I)=\tfrac12\left(\operatorname{tr}A-2\operatorname{tr}A\right)=-\tfrac12\operatorname{tr}A.
+  \]
+
+  \textbf{(b)} By (a), $b(I,I)=-\det I=-1$ and $b(A_i,I)=-\tfrac12\operatorname{tr}A_i=0$. Also $b(A_i,A_i)=-\det A_i=1$ for each $i$. Finally
+  \[
+  A_1A_2=\begin{pmatrix}0&1\\-1&0\end{pmatrix},\quad
+  A_1A_3=\begin{pmatrix}0&-i\\-i&0\end{pmatrix},\quad
+  A_2A_3=\begin{pmatrix}i&0\\0&-i\end{pmatrix}
+  \]
+  all have trace zero, and $\operatorname{tr}A_i=0$, so $b(A_i,A_j)=\tfrac12\operatorname{tr}(A_iA_j)=0$ for $i\ne j$. Hence the matrix of $b$ in the basis $I,A_1,A_2,A_3$ is $\operatorname{diag}(-1,1,1,1)$. The rank is $4$ and the signature is $3-1=2$ (inertia $(3,1)$).
+
+  \textbf{(c)} The condition $C+C^*=\operatorname{tr}(C)I$ is preserved by real linear combinations, so $Q$ is a real vector space. Let $C\in Q$. Taking traces gives $\operatorname{tr}C+\overline{\operatorname{tr}C}=2\operatorname{tr}C$, so $\operatorname{tr}C$ is real. Put $t=\tfrac12\operatorname{tr}C\in\R$ and $H=-i(C-tI)$, so that $C=tI+iH$. Then $\operatorname{tr}H=0$ and, since $C^*=2tI-C$,
+  \[
+  H^*=i(C^*-tI)=i(tI-C)=-i(C-tI)=H.
+  \]
+  Conversely, if $t\in\R$ and $H$ is traceless Hermitian, then $C=tI+iH$ satisfies $C+C^*=2tI=\operatorname{tr}(C)I$, so $C\in Q$. Thus $C\mapsto(t,H)$ is a real-linear bijection from $Q$ to pairs consisting of a real number and a traceless Hermitian matrix. By (a) the traceless Hermitian matrices are the real span of $A_1,A_2,A_3$, so $\dim_{\R}Q=1+3=4$.
+
+  For $C=tI+iH$ as above,
+  \[
+  \Phi(C)=(1-i)tI+i(tI+iH)=tI-H,
+  \]
+  which is Hermitian, so $\Phi$ takes values in $S$. It is real-linear because the trace is. If $\Phi(C)=0$, taking the trace gives $t=0$, then $H=0$ and $C=0$. So $\Phi$ is injective, and since $\dim_{\R}Q=\dim_{\R}S=4$ it is a linear isomorphism.
+
+  \textbf{(d)} Let $C=tI+iH$ and $D=sI+iK$ be elements of $Q$ written as in (c). Then $CD=tsI+i(tK+sH)-HK$, and $H,K$ are traceless, so
+  \[
+  c(C,D)=-\tfrac12\left(2ts-\operatorname{tr}(HK)\right)=-ts+\tfrac12\operatorname{tr}(HK).
+  \]
+  On the other hand $b(I,I)=-1$, $b(I,H)=b(I,K)=0$ and $b(H,K)=\tfrac12\operatorname{tr}(HK)$, so
+  \[
+  b(\Phi(C),\Phi(D))=b(tI-H,sI-K)=ts\,b(I,I)+b(H,K)=-ts+\tfrac12\operatorname{tr}(HK)=c(C,D).
+  \]
+  Since $\Phi$ is an isomorphism carrying $c$ to $b$, the form $c$ also has rank $4$ and signature $2$.
+check_note: |
+  Rederived every line by hand. A sympy computation with general real parameters confirmed the basis expansion, $b(A,A)=-\det A$, $b(A,I)=-\tfrac12\operatorname{tr}A$, the three products, the Gram matrix $\operatorname{diag}(-1,1,1,1)$, membership of $tI+iH$ in $Q$, $\Phi(C)=tI-H$, and $b(\Phi(C),\Phi(D))=c(C,D)$. The final results agree with the stored solution. The fix renders with tex_subset.

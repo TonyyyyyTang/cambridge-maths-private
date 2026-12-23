@@ -1,0 +1,32 @@
+id: IB/2006/P4/q7G
+kind: requested_step_missing
+request: |
+  Starting from Maxwell’s equations, deduce Faraday’s law of induction [...] for a moving circuit $C$ [...] [Hint: [...] Show that the flux of $\mathbf B$ through $S'$ is $-\oint_C\mathbf B\cdot(\mathbf v\times d\mathbf r)\delta t$.]
+problem: |
+  Quoted passage: "For the latter, $\nabla\cdot\mathbf B=0$ applied to the old surface, its displaced copy and their connecting ribbon gives the added flux $\oint_C\mathbf B\cdot(\mathbf v\times d\mathbf r)\,dt$; the outward ribbon in the closed surface has the opposite sign."
+  The flux through S' is asserted. The solution never says that an element dr of C sweeps out the vector area dr x v dt, so neither the expression nor its sign is shown, although the hint asks for exactly this. The balance of flux over the closed surface and the splitting of Phi(t+dt) - Phi(t) are also only described in words. The final result and its signs are correct.
+  The fix replaces the solution from "In a short time interval" to the end; the first sentence (choice of orientations) stays.
+suggested_fix: |
+  Consider the closed surface made of $S(t)$, $S(t+\delta t)$ and the ribbon $S'$, with outward normal, so that $S(t+\delta t)$ counts with its own orientation and $S(t)$ with the opposite one. In time $\delta t$ the element $d\mathbf r$ of $C$ sweeps out a parallelogram of $S'$ with sides $d\mathbf r$ and $\mathbf v\,\delta t$. Its outward vector area is $d\mathbf r\times\mathbf v\,\delta t=-\mathbf v\times d\mathbf r\,\delta t$. (To check the sign, take $C$ anticlockwise in a horizontal plane and moving upwards: $d\mathbf r\times\mathbf v$ points out of the cylinder swept out.) Hence, to first order in $\delta t$,
+  \[
+  \int_{S'}\mathbf B\cdot d\mathbf S=-\oint_C\mathbf B\cdot(\mathbf v\times d\mathbf r)\,\delta t .
+  \]
+  Since $\nabla\cdot\mathbf B=0$, the divergence theorem for the field at the fixed time $t$ gives
+  \[
+  \int_{S(t+\delta t)}\mathbf B(t)\cdot d\mathbf S-\int_{S(t)}\mathbf B(t)\cdot d\mathbf S-\oint_C\mathbf B\cdot(\mathbf v\times d\mathbf r)\,\delta t=O(\delta t^2).
+  \]
+  Therefore
+  \[
+  \begin{aligned}
+  \Phi(t+\delta t)-\Phi(t)
+  &=\int_{S(t+\delta t)}\bigl[\mathbf B(t+\delta t)-\mathbf B(t)\bigr]\cdot d\mathbf S
+  +\int_{S(t+\delta t)}\mathbf B(t)\cdot d\mathbf S-\int_{S(t)}\mathbf B(t)\cdot d\mathbf S\\
+  &=\delta t\int_{S(t)}\frac{\partial\mathbf B}{\partial t}\cdot d\mathbf S+\delta t\oint_C\mathbf B\cdot(\mathbf v\times d\mathbf r)+O(\delta t^2).
+  \end{aligned}
+  \]
+  Divide by $\delta t$ and let $\delta t\to0$. By Maxwell's equation $\partial\mathbf B/\partial t=-\nabla\times\mathbf E$ and Stokes's theorem, the first term is $-\oint_C\mathbf E\cdot d\mathbf r$. In the second, $\mathbf B\cdot(\mathbf v\times d\mathbf r)=(\mathbf B\times\mathbf v)\cdot d\mathbf r=-(\mathbf v\times\mathbf B)\cdot d\mathbf r$. Hence
+  \[
+  \frac{d\Phi}{dt}=-\oint_C(\mathbf E+\mathbf v\times\mathbf B)\cdot d\mathbf r=-\varepsilon .
+  \]
+check_note: |
+  The derivation agrees with the hint's sign for S'. Numerical check with a time-independent divergence-free field and a loop that moves, stretches and tilts: dPhi/dt by central difference of the surface flux is -0.95665423, and the line integral of B.(v x dr) round C is -0.95665423, which confirms the sign and the expression. For the vertical-motion sign check, phi-hat x z-hat = rho-hat, outward.

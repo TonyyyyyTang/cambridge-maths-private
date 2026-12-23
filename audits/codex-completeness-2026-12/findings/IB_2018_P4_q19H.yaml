@@ -1,0 +1,25 @@
+id: IB/2018/P4/q19H
+kind: requested_step_missing
+request: |
+  Show that if the general manager's loss function is $(\hat p-p)^2$, [...] then her best estimate of $p$ is $\hat p=\frac{s+1}{n+2}$. [...] Find his best estimate of $p$
+problem: |
+  The calculation of the printed answer is only narrated: "The supplied integral, applied to successive powers of $p$, gives $(s+1)/(n+2)$." The ratio of the two integrals is never written, although the answer is given in the question and this evaluation is what has to be shown.
+  The second estimate is likewise obtained only by "The same mean argument gives the production manager's optimum $(s+2)/(n+4)$", again with no integral. Both results are correct.
+suggested_fix: |
+  Under the general manager's uniform prior the posterior density is proportional to $p^s(1-p)^{n-s}$. The expected posterior loss $\mathbb E[(\hat p-p)^2\mid s]=\operatorname{var}(p\mid s)+(\hat p-\mathbb E[p\mid s])^2$ is uniquely minimised by the posterior mean. By the supplied integral this is
+  \[
+   \hat p=\frac{\int_0^1p^{s+1}(1-p)^{n-s}\,dp}{\int_0^1p^s(1-p)^{n-s}\,dp}
+   =\frac{(s+1)!\,(n-s)!}{(n+2)!}\cdot\frac{(n+1)!}{s!\,(n-s)!}=\frac{s+1}{n+2}.
+  \]
+
+  Under the production manager's prior the posterior density is proportional to $p^{s+1}(1-p)^{n-s}$. With his loss function the expected posterior loss is therefore a positive constant times
+  \[
+   \int_0^1(\hat p-p)^2p^{s+1}(1-p)^{n-s+1}\,dp .
+  \]
+  This is a quadratic in $\hat p$ with positive leading coefficient. Setting its derivative to zero gives the unique minimiser
+  \[
+   \hat p=\frac{\int_0^1p^{s+2}(1-p)^{n-s+1}\,dp}{\int_0^1p^{s+1}(1-p)^{n-s+1}\,dp}
+   =\frac{(s+2)!\,(n-s+1)!}{(n+4)!}\cdot\frac{(n+3)!}{(s+1)!\,(n-s+1)!}=\frac{s+2}{n+4}.
+  \]
+check_note: |
+  Re-derived by hand; both integral ratios were confirmed exactly with sympy for all 0 <= s <= n <= 7. The passage replaces the first paragraph and the second paragraph up to and including "$(s+2)/(n+4)$."; the text from "Subtraction gives" is unchanged.

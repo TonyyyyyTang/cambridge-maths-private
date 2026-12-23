@@ -1,0 +1,19 @@
+id: IB/2025/P4/q5B
+kind: requested_step_missing
+request: |
+  Beginning with the Maxwell equations in vacuum, derive a wave equation for the electric field E.
+problem: |
+  Quoted passage: "Taking the curl of Faraday's law and using the divergence condition yields $\nabla^2\mathbf E=c^{-2}\partial_t^2\mathbf E$."
+  The derivation is narrated only. Neither the identity for the curl of a curl nor the substitution for the curl of B is written, and the use of the Ampere-Maxwell law at this step is not mentioned. The result is correct.
+suggested_fix: |
+  Take the curl of Faraday's law. The left side is
+  \[
+   \nabla\times(\nabla\times\mathbf E)=\nabla(\nabla\cdot\mathbf E)-\nabla^2\mathbf E=-\nabla^2\mathbf E ,
+  \]
+  since $\nabla\cdot\mathbf E=0$, and by the Ampère--Maxwell law the right side is
+  \[
+   -\partial_t(\nabla\times\mathbf B)=-c^{-2}\partial_t^2\mathbf E .
+  \]
+  Hence $\nabla^2\mathbf E=c^{-2}\partial_t^2\mathbf E$.
+check_note: |
+  The curl-curl identity was confirmed componentwise in sympy for a general vector field; the signs of the other terms follow from the curl equations stated in the preceding sentence of the solution. The result is the stored wave equation, consistent with the stored dispersion relation omega^2=c^2|k|^2.

@@ -1,0 +1,21 @@
+id: IB/2007/P1/q17D
+kind: requested_step_missing
+request: |
+  Write down the Euler equation for the steady motion of an inviscid, incompressible fluid in a constant gravitational field. From this equation, derive (a) Bernoulli's equation
+problem: |
+  The whole derivation of (a) is: "Dotting with $\mathbf u$ shows that $p/\rho+|\mathbf u|^2/2+gz$ is constant along a streamline."
+  The calculation is missing. Neither u·[(u·∇)u] = u·∇(|u|²/2) nor the resulting equation u·∇(p/ρ+|u|²/2+gz) = 0 is written, nor is it said why this gives constancy along streamlines. Bernoulli's equation is therefore asserted, not derived.
+suggested_fix: |
+  (a) Take the dot product of Euler's equation with $\mathbf u$. Since
+  \[
+  \mathbf u\cdot[(\mathbf u\cdot\nabla)\mathbf u]=u_iu_j\partial_ju_i=u_j\partial_j\left(\tfrac12u_iu_i\right)=\mathbf u\cdot\nabla\left(\tfrac12|\mathbf u|^2\right)
+  \]
+  and $\mathbf e_z=\nabla z$, with $\rho$ and $g$ constant, this gives
+  \[
+  \mathbf u\cdot\nabla\left(\frac p\rho+\frac12|\mathbf u|^2+gz\right)=0 .
+  \]
+  The derivative of the bracket in the direction of $\mathbf u$ is zero, so $p/\rho+|\mathbf u|^2/2+gz$ is constant along each streamline, which is Bernoulli's equation.
+
+  (b)
+check_note: |
+  The passage replaces the quoted sentence; the closing "(b)" labels the existing sentence "Integrating componentwise, ...", which follows unchanged. The identity u·[(u·∇)u] = u·∇(|u|²/2) was derived by hand and checked symbolically with sympy for a general vector field. Part (b) and parts (i)-(iii) were re-derived and are correct.

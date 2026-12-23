@@ -1,0 +1,30 @@
+id: IB/markov-chains/sheet-1/qx01
+kind: requested_step_missing
+request: |
+  Show that, conditioned on $X_m=i$, $Z=(Z_n)_{n\ge0}$ given by $Z_n=X_{n+m}$ is a Markov chain with starting state $i$.
+problem: |
+  The passage to replace runs from "On any history $Z_0=i,Z_1=i_1,\ldots,Z_n=j$ of positive conditional probability, the Markov property at time $m+n$ gives" through the display to "Indeed, conditioning successively on the intervening history from time zero and then averaging over the unobserved states before time $m$ leaves the same last-state probability."
+  The displayed identity is the claim to be shown. The Markov property of $X$ conditions on the whole history $X_0,\ldots,X_{m+n}$, whereas only $X_m,\ldots,X_{m+n}$ are given here. The reduction from one to the other is the entire content of the question, and it is only narrated: the sum over the states before time $m$ is never written, nor is the reason it collapses (the conditional probability is the same for every earlier history).
+suggested_fix: |
+  Fix a history $i_0=i,i_1,\ldots,i_n=j$ for which
+  \[
+  A=\{X_m=i_0,X_{m+1}=i_1,\ldots,X_{m+n}=i_n\}
+  \]
+  has positive probability. For $h=(h_0,\ldots,h_{m-1})$ let $H_h=\{X_0=h_0,\ldots,X_{m-1}=h_{m-1}\}$ (if $m=0$ there is just one, empty, history and $H_h$ is the whole sample space). The events $H_h$ partition the sample space, so, summing over those $h$ with $\mathbb P(H_h\cap A)>0$,
+  \[
+  \begin{aligned}
+  \mathbb P(A,\,X_{m+n+1}=k)
+  &=\sum_h \mathbb P(H_h\cap A)\,\mathbb P(X_{m+n+1}=k\mid H_h\cap A)\\
+  &=\sum_h \mathbb P(H_h\cap A)\,\mathbb P(X_{m+n+1}=k\mid X_{m+n}=j)\\
+  &=\mathbb P(A)\,\mathbb P(X_{m+n+1}=k\mid X_{m+n}=j).
+  \end{aligned}
+  \]
+  The second line is the Markov property of $X$, since $H_h\cap A$ specifies the whole history $X_0,\ldots,X_{m+n}$ and ends at $X_{m+n}=j$; the resulting factor does not depend on $h$. Since $A\subseteq\{X_m=i\}$, dividing by $\mathbb P(A)$ gives
+  \[
+  \mathbb P_i(Z_{n+1}=k\mid Z_0=i,Z_1=i_1,\ldots,Z_n=j)
+   =\mathbb P(X_{m+n+1}=k\mid X_{m+n}=j).
+  \]
+  The right-hand side does not depend on $i_1,\ldots,i_{n-1}$, so averaging over these states shows that it also equals $\mathbb P_i(Z_{n+1}=k\mid Z_n=j)$. This is the Markov property for $Z$ under $\mathbb P_i$.
+check_note: |
+  Rederived by the law of total probability over the states before time m; every conditioning event used has positive probability, and m=0 is covered. The remaining sentences of solution.tex (homogeneous and time-dependent kernels, null events) stay and follow on correctly. Checked in exact rational arithmetic on a random 3-state time-dependent chain with m=2, n=2: for all i, i_1, j, k both the full-history and the last-state conditional probabilities of Z under P_i equal the kernel at time m+n.
+  The fix renders with tex_subset.render.

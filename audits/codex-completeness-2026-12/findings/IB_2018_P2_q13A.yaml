@@ -1,0 +1,21 @@
+id: IB/2018/P2/q13A
+kind: requested_step_missing
+request: |
+  (b) Calculate, by any means, the first 3 terms in the Laurent series about $z=0$ for $f(z)=\frac{1}{e^{2z}-1}$.
+problem: |
+  Quoted step: "Factor $2z$ from $e^{2z}-1$ and invert the remaining Taylor series. Its first terms give $f(z)=1/(2z)-1/2+z/6+O(z^3)$; for example $f(z)+1/2$ is odd, so the quadratic coefficient vanishes."
+  The requested calculation is only described in words. Neither the Taylor series being inverted, 1+z+2z^2/3+..., nor its inverse, 1-z+z^2/3+..., is written, so the coefficients -1/2 and 1/6 appear without working. The coefficient 1/6 is the one that produces the given answer in (d). The stated result is correct; only the working is missing.
+suggested_fix: |
+  (b) As $z\to0$,
+  \[
+  e^{2z}-1=2z+2z^2+\frac{4z^3}{3}+O(z^4)=2z\left(1+z+\frac{2z^2}{3}+O(z^3)\right),
+  \]
+  so, by the geometric series,
+  \[
+  f(z)=\frac1{2z}\left(1-\left(z+\frac{2z^2}{3}\right)+z^2+O(z^3)\right)
+  =\frac1{2z}\left(1-z+\frac{z^2}{3}+O(z^3)\right)
+  =\frac1{2z}-\frac12+\frac z6+O(z^2).
+  \]
+  Moreover $f(z)+\frac12=\frac{e^{2z}+1}{2(e^{2z}-1)}=\frac12\coth z$ is odd, so the quadratic coefficient vanishes and the error is in fact $O(z^3)$.
+check_note: |
+  Derived by hand and confirmed with sympy: series(1/(exp(2z)-1), z, 0, 4) = 1/(2z) - 1/2 + z/6 - z^3/90 + ..., and f + 1/2 - coth(z)/2 simplifies to 0. The passage replaces the first two sentences of (b); the sentence on the other poles and the range 0<|z|<pi stays as it is.

@@ -1,0 +1,31 @@
+id: IB/2019/P1/q14B
+kind: requested_step_missing
+request: |
+  Deduce that $J_n(r)$ satisfies Bessel's equation.
+problem: |
+  The deduction is described but never carried out. The solution says: "To extract the radial equation, project the polar Helmholtz equation onto $\cos(n\theta)$ by integration in $\theta$ over one full period. Differentiation under the integral is valid on compact radial intervals by smoothness. Integrating twice by parts in the periodic angular variable multiplies the projection by $-n^2$. By orthogonality the projection is a nonzero constant times $J_n$. Multiplication by $r^2$ gives" Bessel's equation.
+  The method is correct, but the polar form of the equation, the projection integral with its value $2\pi i^nJ_n(r)$, and the integration by parts are never written. The only displayed line is the equation given in the question.
+suggested_fix: |
+  Write $u=e^{ir\cos\theta}$. In polar coordinates, for $r>0$, the equation $(\nabla^2+1)u=0$ multiplied by $r^2$ is
+  \[
+  r^2u_{rr}+ru_r+u_{\theta\theta}+r^2u=0.
+  \]
+  Fix $n\geq0$. Multiplying $(*)$ by $\cos n\theta$ and integrating over a period, orthogonality of the cosines leaves only the $J_n$ term:
+  \[
+  \int_0^{2\pi}u\cos n\theta\,d\theta=2\pi i^nJ_n(r)
+  \]
+  (for $n\geq1$ this is $2i^nJ_n\cdot\pi$, and for $n=0$ it is $J_0\cdot2\pi$). Since $u$ and $\cos n\theta$ are $2\pi$-periodic in $\theta$, the boundary terms vanish on integrating by parts twice, so
+  \[
+  \int_0^{2\pi}u_{\theta\theta}\cos n\theta\,d\theta=-n^2\int_0^{2\pi}u\cos n\theta\,d\theta=-2\pi i^nn^2J_n(r).
+  \]
+  As $u$ is smooth, we may differentiate with respect to $r$ under the integral. Multiplying the polar equation by $\cos n\theta$ and integrating therefore gives
+  \[
+  2\pi i^n\left(r^2J_n''+rJ_n'-n^2J_n+r^2J_n\right)=0.
+  \]
+  Dividing by $2\pi i^n\neq0$,
+  \[
+  r^2J_n''+rJ_n'-(n^2-r^2)J_n=0
+  \]
+  for $r>0$, and by continuity also at $r=0$.
+check_note: |
+  Re-derived by hand. Sympy confirms that u=exp(i r cos(theta)) satisfies the displayed polar equation. Numerical quadrature confirms both integral identities (values 2 pi i^n J_n and -2 pi i^n n^2 J_n) for n=0,...,4 at r=0.7, 2.3, 5.1. The passage replaces the text from "To extract the radial equation" to "extending to zero by continuity."; the rest of the solution is unchanged. The fix renders with tex_subset.

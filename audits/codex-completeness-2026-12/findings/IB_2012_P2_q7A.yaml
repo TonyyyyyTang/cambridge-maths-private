@@ -1,0 +1,18 @@
+id: IB/2012/P2/q7A
+kind: requested_step_missing
+request: |
+  Starting from Euler's equation for the motion of an inviscid fluid, derive the vorticity equation in the form $\frac{D\boldsymbol\omega}{Dt}=\boldsymbol\omega\cdot\nabla\boldsymbol u$.
+problem: |
+  The last step is only narrated:
+  "Expanding this curl, the divergences of velocity and vorticity vanish by incompressibility and the divergence-of-curl identity, respectively. Thus"
+  followed by the printed equation. The expansion of \nabla\times(\mathbf u\times\boldsymbol\omega) is never written, so the advection and stretching terms and their signs, which are the content of the derivation, do not appear.
+suggested_fix: |
+  Expanding this curl,
+  \[
+   \frac{\partial\boldsymbol\omega}{\partial t}
+   =(\boldsymbol\omega\cdot\nabla)\mathbf u-(\mathbf u\cdot\nabla)\boldsymbol\omega
+   +\mathbf u(\nabla\cdot\boldsymbol\omega)-\boldsymbol\omega(\nabla\cdot\mathbf u).
+  \]
+  Here $\nabla\cdot\mathbf u=0$ by incompressibility and $\nabla\cdot\boldsymbol\omega=\nabla\cdot(\nabla\times\mathbf u)=0$. Moving the advection term to the left gives
+check_note: |
+  The passage replaces the text from "Expanding this curl" up to and including "Thus"; the stored display of the vorticity equation follows unchanged. Checked with sympy for arbitrary smooth fields u and omega: all three components of the curl identity hold.

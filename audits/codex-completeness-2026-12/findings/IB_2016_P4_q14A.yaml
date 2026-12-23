@@ -1,0 +1,37 @@
+id: IB/2016/P4/q14A
+kind: requested_step_missing
+request: |
+  (b) "Derive an expression for the Laplace transform of the second derivative of a function f(t) in terms of the Laplace transform of f(t) and the properties of f(t) at t=0."
+  (c)(ii) "By use of the binomial theorem or otherwise, express y(x,t) as an infinite series."
+problem: |
+  (b) The whole answer is "For piecewise smooth data with the required exponential decay after weighting, integration by parts twice gives $\mathcal L(f'')=p^2\mathcal L(f)-pf(0^+)-f'(0^+)$." The question says derive, but neither integration by parts is written: no integral, no boundary terms and no intermediate transform of f'. The (correct) result is only asserted.
+  (c)(ii), lesser gap: "Divide numerator and denominator by $e^{pL/c}$ in the exponential representation and expand $1/(1-e^{-2pL/c})$." describes the binomial expansion but never displays the resulting series for Y, which is the line that is inverted. The final series for y is correct.
+  The suggested fix replaces the text from "(b) For piecewise smooth data" down to and including the displayed series for y(x,t); the derivation of Y in (c)(i) is kept unchanged inside it.
+suggested_fix: |
+  (b) Let $f$ be twice differentiable for $t>0$, with $f(t)e^{-pt}\to0$ and $f'(t)e^{-pt}\to0$ as $t\to\infty$. Integrating by parts,
+  \[
+  \mathcal L(f')=\int_0^\infty f'(t)e^{-pt}\,dt=\left[f(t)e^{-pt}\right]_0^\infty+p\int_0^\infty f(t)e^{-pt}\,dt=p\mathcal L(f)-f(0^+).
+  \]
+  Applying the same result to $f'$ in place of $f$,
+  \[
+  \mathcal L(f'')=\left[f'(t)e^{-pt}\right]_0^\infty+p\mathcal L(f')=p\mathcal L(f')-f'(0^+)=p^2\mathcal L(f)-pf(0^+)-f'(0^+).
+  \]
+
+  (c) For $0<x<L$, zero initial data give $c^2Y_{xx}=p^2Y$. The fixed end selects $Y=C\sinh(p(L-x)/c)$, and the imposed step at $x=0$ gives $Y(0,p)=a/p$. Thus
+  \[
+  Y(x,p)=\frac{a\sinh(p(L-x)/c)}{p\sinh(pL/c)}.
+  \]
+  Write the hyperbolic sines as exponentials and divide numerator and denominator by $e^{pL/c}$. For $\operatorname{Re}p>0$ we have $|e^{-2pL/c}|<1$, so the binomial expansion of $(1-e^{-2pL/c})^{-1}$ gives
+  \[
+  \begin{aligned}
+  Y(x,p)&=\frac ap\,\frac{e^{-px/c}-e^{-p(2L-x)/c}}{1-e^{-2pL/c}}\\
+  &=\frac ap\sum_{n=0}^\infty\left[e^{-p(x+2nL)/c}-e^{-p(2L-x+2nL)/c}\right].
+  \end{aligned}
+  \]
+  By (a), $e^{-pb}/p$ is the transform of $H(t-b)$ for $b>0$. Inverting term by term,
+  \[
+  y(x,t)=a\sum_{n=0}^\infty\left[H\left(t-\frac{x+2nL}{c}\right)
+  -H\left(t-\frac{2L-x+2nL}{c}\right)\right].
+  \]
+check_note: |
+  Rederived by hand. Numerical checks: the formula for the transform of f'' agrees with quadrature for f=cos(3t)e^{-t/2}+t at p=2; the series for Y agrees with a sinh(p(L-x)/c)/(p sinh(pL/c)) at sample real and complex p with Re p>0; the transform of the step series for y, integrated numerically between its jumps, agrees with Y. The fix renders with scripts/tex_subset.py.

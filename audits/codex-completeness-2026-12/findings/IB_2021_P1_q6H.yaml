@@ -1,0 +1,31 @@
+id: IB/2021/P1/q6H
+kind: requested_step_missing
+request: |
+  (b) State and prove the Rao–Blackwell theorem.
+problem: |
+  The only statement given is "In its variance form, Rao–Blackwell says that a finite-second-moment estimator $U$ can be replaced by $V=\mathbb E[U\mid T]$ for a sufficient statistic $T$."
+  "Can be replaced by" is not a conclusion: the inequality between the mean squared errors of $V$ and $U$ for every parameter value, and the condition for equality, are never stated as the theorem. The question asks for the statement explicitly. The argument that follows is correct but proves a claim that has not been formulated.
+  The suggested fix replaces the whole of part (b).
+suggested_fix: |
+  (b) \textbf{Theorem.} Let $T$ be a sufficient statistic for $\theta$, and let $U$ be an estimator of $g(\theta)$ with $\mathbb E_\theta U^2<\infty$ for all $\theta$. Put $V=\mathbb E[U\mid T]$. Then $V$ is an estimator with $\mathbb E_\theta V=\mathbb E_\theta U$, and for all $\theta$
+  \[
+   \mathbb E_\theta\big[(V-g(\theta))^2\big]\le\mathbb E_\theta\big[(U-g(\theta))^2\big].
+  \]
+  The inequality is strict unless $\mathbb P_\theta(U=V)=1$, that is, unless $U$ is almost surely a function of $T$.
+
+  \textbf{Proof.} Since $T$ is sufficient, the conditional distribution of the data given $T$ does not depend on $\theta$. Hence $V$ is a function of $T$ which does not involve $\theta$, so it is an estimator. The tower property gives $\mathbb E_\theta V=\mathbb E_\theta\big[\mathbb E[U\mid T]\big]=\mathbb E_\theta U$, so $U$ and $V$ have the same bias. By the conditional variance formula,
+  \[
+   \operatorname{Var}_\theta U=\operatorname{Var}_\theta\big(\mathbb E[U\mid T]\big)+\mathbb E_\theta\big[\operatorname{Var}(U\mid T)\big]
+   =\operatorname{Var}_\theta V+\mathbb E_\theta\big[(U-V)^2\big]\ge\operatorname{Var}_\theta V .
+  \]
+  To see this formula directly, write $U-\mathbb E_\theta U=(U-V)+(V-\mathbb E_\theta V)$. The cross term vanishes, because $V-\mathbb E_\theta V$ is a function of $T$ and so
+  \[
+   \mathbb E_\theta\big[(U-V)(V-\mathbb E_\theta V)\big]
+   =\mathbb E_\theta\big[(V-\mathbb E_\theta V)\,\mathbb E[U-V\mid T]\big]=0 .
+  \]
+  Mean squared error is variance plus squared bias, and the biases are equal, so the stated inequality follows. Equality holds if and only if $\mathbb E_\theta[(U-V)^2]=0$, that is, $U=V$ almost surely.
+
+  More generally, for convex loss in the reported estimate, conditional Jensen's inequality gives risk no larger whenever the expectations exist.
+check_note: |
+  Rederived the decomposition by hand. Conditional Jensen gives $\mathbb E V^2\le\mathbb E U^2<\infty$, so by Cauchy–Schwarz the cross term is integrable and the tower step is legitimate.
+  Checked exactly in rational arithmetic for $U=X_1X_2$, $T=\sum X_i$, for n = 3, 4, 5 and p = 1/5, 1/2, 2/3: equal means, Var U = Var V + E[(U-V)^2], and strict decrease. This agrees with part (c), whose use of the strict case (positive conditional variance on T = 2) is still supported by the new wording.

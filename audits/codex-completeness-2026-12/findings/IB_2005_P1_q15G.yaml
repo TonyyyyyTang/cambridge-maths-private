@@ -1,0 +1,31 @@
+id: IB/2005/P1/q15G
+kind: requested_step_missing
+request: |
+  Determine the complete set of normalised energy eigenfunctions for the particle and show that the energy eigenvalues are E = hbar^2 pi^2 n^2/(8ma^2), where n is a positive integer.
+problem: |
+  Quoted passage: "The infinite walls impose zero at $x=\pm a$, with zero extension outside. Separating the stationary equation gives the Dirichlet sine basis $\varphi_n=a^{-1/2}\sin(n\pi(x+a)/(2a))$, $n=1,2,\ldots$, complete by the Fourier sine theorem. The spectrum is $E_n=\hbar^2\pi^2 n^2/(8ma^2)$."
+  The eigenfunctions and the printed energy levels are only stated. The equation inside the well is not written or solved, the conditions at x = -a and x = a are not applied to obtain 2ka = n pi, E <= 0 is not excluded, and the normalisation is not computed. The results, and the later parts, are correct.
+suggested_fix: |
+  The wave function vanishes for $|x|>a$, so by continuity $\varphi(\pm a)=0$. For $|x|<a$,
+  \[
+  -\frac{\hbar^2}{2m}\varphi''=E\varphi.
+  \]
+  If $E=0$, then $\varphi$ is linear and the boundary conditions give $\varphi\equiv0$. If $E=-\hbar^2\kappa^2/(2m)$ with $\kappa>0$, then $\varphi(-a)=0$ gives $\varphi=A\sinh\kappa(x+a)$, and $\varphi(a)=A\sinh2\kappa a=0$ gives $A=0$. So $E>0$, and with $k=\sqrt{2mE}/\hbar>0$,
+  \[
+  \varphi''+k^2\varphi=0,\qquad \varphi=A\sin k(x+a)+B\cos k(x+a).
+  \]
+  The condition $\varphi(-a)=0$ gives $B=0$, and $\varphi(a)=0$ with $A\ne0$ gives $\sin2ka=0$, that is $k=n\pi/(2a)$ with $n=1,2,\ldots$. Hence
+  \[
+  E_n=\frac{\hbar^2k^2}{2m}=\frac{\hbar^2\pi^2n^2}{8ma^2}.
+  \]
+  For the normalisation,
+  \[
+  1=|A|^2\int_{-a}^a\sin^2\frac{n\pi(x+a)}{2a}\,dx=\frac{|A|^2}2\int_{-a}^a\left(1-\cos\frac{n\pi(x+a)}a\right)dx=a|A|^2,
+  \]
+  so we may take
+  \[
+  \varphi_n(x)=\frac1{\sqrt a}\sin\frac{n\pi(x+a)}{2a}\quad(|x|\le a),\qquad n=1,2,\ldots,
+  \]
+  and $\varphi_n=0$ for $|x|>a$. Up to sign these are $a^{-1/2}\cos(n\pi x/(2a))$ for $n$ odd and $a^{-1/2}\sin(n\pi x/(2a))$ for $n$ even. They form a complete set by the Fourier sine theorem on an interval of length $2a$.
+check_note: |
+  Checked in sympy: the functions vanish at x = -a and x = a, satisfy the equation with E_n, and have norm 1 for symbolic positive integer n. phi_1 = a^{-1/2}cos(pi x/(2a)) and phi_2 = -a^{-1/2}sin(pi x/a), so the retained expansion (phi_1 - 2 phi_2)/sqrt5 is consistent with the fix.

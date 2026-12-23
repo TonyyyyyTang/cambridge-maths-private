@@ -1,0 +1,28 @@
+id: IB/2005/P4/q6G
+kind: requested_step_missing
+request: |
+  Show that this is an eigenstate of $\mathbf L^2$ with eigenvalue equal to $2\hbar^2$.
+problem: |
+  "Each $L_i=-i\hbar(\mathbf x\times\nabla)_i$ kills radial factors. Direct differentiation gives $L_x^2(x+y+z)=\hbar^2(y+z)$ and cyclic permutations, so $\mathbf L^2(x+y+z)=2\hbar^2(x+y+z)$. Multiplication by $e^{-r}$ therefore gives the claimed eigenfunction and eigenvalue."
+  The results are correct, but the calculation the question asks for is only asserted: neither L_x(x+y+z) nor the second application of L_x is written, and no reason is given for L_i annihilating radial functions or for the factor e^{-r} passing through L_i.
+suggested_fix: |
+  Write $r=\sqrt{x^2+y^2+z^2}$. Since $\partial r/\partial x_i=x_i/r$, for any radial function $f(r)$
+  \[
+  L_xf(r)=-i\hbar\left(y\frac{\partial}{\partial z}-z\frac{\partial}{\partial y}\right)f(r)=-i\hbar f'(r)\frac{yz-zy}{r}=0,
+  \]
+  and similarly for $L_y$ and $L_z$. Each $L_i$ is a first-order differential operator, so by the product rule $L_i(gf(r))=(L_ig)f(r)$ for any function $g$, and hence $\mathbf L^2(gf(r))=(\mathbf L^2g)f(r)$.
+
+  Now take $g=x+y+z$. Then
+  \[
+  L_xg=-i\hbar\left(y\frac{\partial}{\partial z}-z\frac{\partial}{\partial y}\right)(x+y+z)=-i\hbar(y-z),
+  \]
+  \[
+  L_x^2g=(-i\hbar)^2\left(y\frac{\partial}{\partial z}-z\frac{\partial}{\partial y}\right)(y-z)=-\hbar^2(-y-z)=\hbar^2(y+z).
+  \]
+  By cyclic permutation $L_y^2g=\hbar^2(z+x)$ and $L_z^2g=\hbar^2(x+y)$. Adding,
+  \[
+  \mathbf L^2g=\hbar^2\left[(y+z)+(z+x)+(x+y)\right]=2\hbar^2g.
+  \]
+  With $f(r)=e^{-r}$ this gives $\mathbf L^2\psi=(\mathbf L^2g)e^{-r}=2\hbar^2\psi$, so $\psi$ is an eigenstate of $\mathbf L^2$ with eigenvalue $2\hbar^2$.
+check_note: |
+  Rederived by hand. SymPy confirms L_x g = -i hbar (y-z), L_x^2 g = hbar^2 (y+z) and its cyclic versions, L_i f(r) = 0 for a general f, and L^2 psi - 2 hbar^2 psi = 0 for the full psi.

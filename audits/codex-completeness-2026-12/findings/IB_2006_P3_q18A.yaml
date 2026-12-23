@@ -1,0 +1,29 @@
+id: IB/2006/P3/q18A
+kind: requested_step_missing
+request: |
+  State and prove Bernoulli's theorem for a time-dependent irrotational flow of an inviscid fluid.
+problem: |
+  The proof is only: "For constant density and conservative body force $-\nabla\Phi$, Euler's equation with $\mathbf u=\nabla\phi$ gives $\nabla(\partial_t\phi+|\mathbf u|^2/2+p/\rho+\Phi)=0$."
+  Euler's equation is never written down, and the decisive step, (u·∇)u = ∇(|u|²/2) because ∇×u = 0, is neither stated nor shown. The gradient form, which is the content of the proof, is therefore asserted.
+suggested_fix: |
+  \textbf{Theorem.} Let an inviscid fluid of constant density $\rho$ move irrotationally, $\mathbf u=\nabla\phi$, under a conservative body force $-\nabla\Phi$ per unit mass. Then
+  \[
+  \frac{\partial\phi}{\partial t}+\frac12|\mathbf u|^2+\frac p\rho+\Phi=F(t),
+  \]
+  where $F$ depends on time only, throughout each connected fluid region.
+
+  \textbf{Proof.} Euler's equation is
+  \[
+  \frac{\partial\mathbf u}{\partial t}+(\mathbf u\cdot\nabla)\mathbf u=-\frac1\rho\nabla p-\nabla\Phi .
+  \]
+  Since $\nabla\times\mathbf u=\mathbf 0$, we have $\partial_ju_i=\partial_iu_j$, so
+  \[
+  [(\mathbf u\cdot\nabla)\mathbf u]_i=u_j\partial_ju_i=u_j\partial_iu_j=\partial_i\left(\tfrac12|\mathbf u|^2\right).
+  \]
+  Also $\partial\mathbf u/\partial t=\nabla(\partial\phi/\partial t)$, and $\rho$ is constant. Hence Euler's equation becomes
+  \[
+  \nabla\left(\frac{\partial\phi}{\partial t}+\frac12|\mathbf u|^2+\frac p\rho+\Phi\right)=\mathbf 0 .
+  \]
+  Thus the bracket is spatially constant on each connected fluid region, though it can depend on time.
+check_note: |
+  The passage replaces the first paragraph of solution.tex. The identity (∇φ·∇)∇φ = ∇(|∇φ|²/2) was derived by hand and checked symbolically with sympy for a general φ(x,y,z,t). The tube solution U = c tanh(ct/2L), c² = 2P/ρ, was checked in L dU/dt + U²/2 = P/ρ with U(0) = 0, so the rest of the solution is unchanged.

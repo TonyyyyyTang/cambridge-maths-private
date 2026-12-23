@@ -1,0 +1,19 @@
+id: IB/2025/P2/q15C
+kind: requested_step_missing
+request: |
+  Show that $[f(x),p]=i\hbar f'(x)$. Taking the upper sign show that $V_+(x)=\frac1{2m}\left(f(x)^2-\hbar f'(x)\right)$ and find $V_-$.
+problem: |
+  Quoted passage: "Acting on a smooth test function, $fp-pf=i\hbar f'$ by the product rule. Expansion gives $V_+=(f^2-\hbar f')/(2m)$ and $V_-=(f^2+\hbar f')/(2m)$."
+  Both results that the question prints are restated, not shown. The commutator is never applied to a test function in writing, and the product $(p\pm if)(p\mp if)$ is never expanded, so the place where the commutator enters and fixes the sign of $\hbar f'$ is missing. The results are correct.
+suggested_fix: |
+  For any smooth $\psi$,
+  \[
+  [f,p]\psi=-i\hbar f\psi'+i\hbar(f\psi)'=i\hbar f'\psi,
+  \]
+  so $[f,p]=i\hbar f'$. Keeping the order of the operators,
+  \[
+  (p\pm if)(p\mp if)=p^2\pm i(fp-pf)+f^2=p^2+f^2\pm i[f,p]=p^2+f^2\mp\hbar f'.
+  \]
+  Comparing with $2mH_\pm=p^2+2mV_\pm$, the upper sign gives $V_+=(f^2-\hbar f')/(2m)$ and the lower sign gives $V_-=(f^2+\hbar f')/(2m)$.
+check_note: |
+  Both displayed identities were expanded by hand and checked in sympy by applying each operator to a generic psi(x) with generic f(x), for both signs; all differences simplify to zero. The passage replaces the first two sentences of the solution; the text from "To obtain the constant" follows unchanged.

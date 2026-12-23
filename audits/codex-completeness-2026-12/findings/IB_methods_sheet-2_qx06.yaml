@@ -1,0 +1,23 @@
+id: IB/methods/sheet-2/qx06
+kind: requested_step_missing
+request: |
+  Derive the equation of motion \[\frac1{c^2}\frac{\partial^2y}{\partial t^2}=\frac{\partial^2y}{\partial x^2}-\frac{2k}{c^2}\frac{\partial y}{\partial t}.\]
+problem: |
+  The solution says: "On a short element the vertical tension resultant per unit length is $\tau y_{xx}$ to first order in slope. Newton's law with drag therefore gives $\mu y_{tt}=\tau y_{xx}-2k\mu y_t$, or $y_{tt}+2ky_t=c^2y_{xx}$."
+  The tension term is the only part of the requested derivation that is not already given in the question, and it is asserted. The transverse components of the tension at the two ends of an element are never written down, nor is their difference, so the step that produces $y_{xx}$ is missing. The rest of the solution is correct.
+suggested_fix: |
+  Consider the element of string between $x$ and $x+\delta x$, and let $\theta(x,t)$ be the angle the string makes with the $x$-axis. For small slopes $\sin\theta\approx\tan\theta=y_x$, and the tension is $\tau$ throughout, with errors of second order in the slope. The transverse force on the element due to the tension at its two ends is therefore
+  \[
+  \tau\sin\theta(x+\delta x,t)-\tau\sin\theta(x,t)\approx\tau\left[y_x(x+\delta x,t)-y_x(x,t)\right]=\tau y_{xx}\,\delta x+O(\delta x^2).
+  \]
+  The element has mass $\mu\,\delta x$ and the resistive force on it is $-2k\mu y_t\,\delta x$, so Newton's second law gives
+  \[
+  \mu\,\delta x\,y_{tt}=\tau y_{xx}\,\delta x-2k\mu y_t\,\delta x+O(\delta x^2).
+  \]
+  Dividing by $\tau\,\delta x=\mu c^2\,\delta x$ and letting $\delta x\to0$,
+  \[
+  \frac1{c^2}y_{tt}=y_{xx}-\frac{2k}{c^2}y_t,
+  \]
+  that is, $y_{tt}+2ky_t=c^2y_{xx}$.
+check_note: |
+  Rederived by hand: the difference of end forces is $\tau y_{xx}\delta x$ to leading order, and division by $\mu c^2\delta x$ gives exactly the printed equation, with the drag term $-(2k/c^2)y_t$. The final line is the form used by the rest of the stored solution, so nothing after the replaced passage changes. Also checked by hand that $A(1+kt)e^{-kt}$ and $D\sin kt$ with $D=F/(2\mu k^2)$ satisfy the amplitude equations and that the full solution meets $u(0)=A$, $u'(0)=0$.

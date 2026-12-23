@@ -1,0 +1,20 @@
+id: IB/2007/P1/q19C
+kind: requested_step_missing
+request: |
+  calculate the expected number of transitions until the chain is first in the state $0$.
+problem: |
+  Quoted passage (to be replaced):
+  "A cubic fit gives $g_i=i(r-i)(2r-i)/(3r)$, as checked by substitution. The homogeneous second difference and zero endpoints have only the zero solution."
+
+  The formula is correct, but solving the recurrence $g_{i+1}-2g_i+g_{i-1}=-2h_i$ is the calculation requested, and neither the fit nor the substitution is written. The solution of the difference equation is only asserted.
+suggested_fix: |
+  The right-hand side is $-2+2i/r$. The second differences $a_{i+1}-2a_i+a_{i-1}$ of $a_i=i^2$ and $a_i=i^3$ are $2$ and $6i$, so $-i^2+i^3/(3r)$ is a particular solution. The homogeneous solutions are $\alpha+\beta i$, so
+  \[
+   g_i=\alpha+\beta i-i^2+\frac{i^3}{3r}.
+  \]
+  Now $g_0=0$ gives $\alpha=0$, and $g_r=0$ gives $\beta r=r^2-r^2/3$, so $\beta=2r/3$. Hence
+  \[
+   g_i=\frac{2r^2i-3ri^2+i^3}{3r}=\frac{i(r-i)(2r-i)}{3r}.
+  \]
+check_note: |
+  Derived by hand and checked symbolically with sympy: the second difference of g_i equals -2(r-i)/r, g_0=g_r=0, the factorisation holds, and g_i/h_i=i(2r-i)/3 as in the stored answer. Solving the linear system for r=2,...,8 exactly gives the same values.

@@ -1,0 +1,15 @@
+id: IB/2005/P1/q17E
+kind: requested_step_missing
+request: |
+  Calculate the kinetic energy K(t) in the flow outside the bubble, and hence show that \dot K=(p_b-p_\infty)\dot V, where V(t) is the volume of the bubble.
+problem: |
+  Quoted passage: "Its derivative equals $4\pi R^2\dot R(p_b-p_\infty)=(p_b-p_\infty)\dot V$."
+  This is the printed result restated. The differentiation of 2πρR^3\dot R^2 is not written, the use of the bubble equation is not mentioned, and V=4πR^3/3 is not stated, so the calculation asked for by "hence show" is missing. The result is correct.
+suggested_fix: |
+  Differentiating, and using the bubble equation above,
+  \[
+  \dot K=2\pi\rho\left(3R^2\dot R^3+2R^3\dot R\ddot R\right)=4\pi R^2\dot R\,\rho\left(\tfrac32\dot R^2+R\ddot R\right)=4\pi R^2\dot R\,(p_b-p_\infty).
+  \]
+  Since $V=\tfrac43\pi R^3$, $\dot V=4\pi R^2\dot R$, and so $\dot K=(p_b-p_\infty)\dot V$.
+check_note: |
+  Differentiated by hand and with sympy: d/dt(2πρR^3\dot R^2) - 4πR^2\dot R ρ(3\dot R^2/2 + R\ddot R) = 0 identically for arbitrary R(t).

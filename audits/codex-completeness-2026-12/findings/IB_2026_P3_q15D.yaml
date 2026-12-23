@@ -1,0 +1,22 @@
+id: IB/2026/P3/q15D
+kind: requested_step_missing
+request: |
+  Define all the quantities in this expression and show that it implies both dp/dt = q(E + u x B), and d/dt(gamma(u) m c^2) = q E.u.
+problem: |
+  Quoted passage: "The spatial components of $qF^{\mu\nu}U_\nu$ are $q\gamma(\mathbf E+\boldsymbol u\times\mathbf B)$, and the temporal component is $q\gamma\mathbf E\cdot\boldsymbol u/c$. Dividing the proper-time derivatives by $\gamma$ gives both stated laws with $\mathcal E=\gamma mc^2$."
+  The contraction over nu is the decisive step of this "show", and only its result, which is the given target times gamma, is stated. The components of F and U_nu listed before it are correct, and so is the result.
+suggested_fix: |
+  Since $\mathrm d/\mathrm d\tau=\gamma\,\mathrm d/\mathrm dt$, the spatial components of the force law are
+  \[
+  \gamma\frac{\mathrm dp_i}{\mathrm dt}=q\left(F^{i0}U_0+F^{ij}U_j\right)
+  =q\left(\frac{E_i}{c}\,\gamma c+(-\epsilon_{ijk}B_k)(-\gamma u_j)\right)
+  =q\gamma\left(\mathbf E+\boldsymbol u\times\mathbf B\right)_i,
+  \]
+  where $p_i$ and $u_i$ denote the components of the vectors $\boldsymbol p$ and $\boldsymbol u$. The temporal component, with $\mathcal E=\gamma mc^2$, is
+  \[
+  \frac{\gamma}{c}\frac{\mathrm d\mathcal E}{\mathrm dt}=qF^{0i}U_i
+  =q\left(-\frac{E_i}{c}\right)(-\gamma u_i)=\frac{q\gamma}{c}\,\mathbf E\cdot\boldsymbol u .
+  \]
+  Cancelling $\gamma$ and $\gamma/c$ respectively gives both stated laws.
+check_note: |
+  The contraction F^{mu nu}U_nu was evaluated in sympy with the solution's F^{0i}=-E_i/c, F^{ij}=-epsilon_{ijk}B_k and U_nu=gamma(c,-u): the components are gamma E.u/c and gamma(E+u x B)_i, as written.

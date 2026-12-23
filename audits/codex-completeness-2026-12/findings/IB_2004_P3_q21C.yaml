@@ -1,0 +1,31 @@
+id: IB/2004/P3/q21C
+kind: requested_step_missing
+request: |
+  Use separation of variables to determine the irrotational, incompressible flow u = U (a^3/r^3)(cos θ e_r + ½ sin θ e_θ) around a solid sphere of radius a translating at velocity U along the direction θ=0.
+problem: |
+  Quoted passage: "Axial symmetry and separation give exterior decaying modes $B_n r^{-n-1}P_n(\cos\theta)$, apart from an irrelevant constant. Orthogonality of the Legendre modes in the radial boundary condition selects only $n=1$, with $B_1=-Ua^3/2$. Thus $\phi=-Ua^3\cos\theta/(2r^2)$. Its radial and polar derivatives $\phi_r$ and $r^{-1}\phi_\theta$ give precisely the stated components."
+  The question names the method, but the separation is never carried out: Laplace's equation in spherical polars, the product substitution, and the radial and angular equations are all absent, and the modes are quoted. The final check against the printed velocity is also only asserted; neither derivative is written. The result is correct.
+suggested_fix: |
+  For an axisymmetric potential Laplace's equation is
+  \[
+  \frac1{r^2}\frac{\partial}{\partial r}\left(r^2\frac{\partial\phi}{\partial r}\right)+\frac1{r^2\sin\theta}\frac{\partial}{\partial\theta}\left(\sin\theta\frac{\partial\phi}{\partial\theta}\right)=0.
+  \]
+  Substituting $\phi=R(r)\Theta(\theta)$ and multiplying by $r^2/(R\Theta)$ gives
+  \[
+  \frac{(r^2R')'}{R}=-\frac{(\sin\theta\,\Theta')'}{\sin\theta\,\Theta}=\lambda,
+  \]
+  where $\lambda$ is constant, since the first expression depends only on $r$ and the second only on $\theta$. The angular equation is Legendre's equation in $\cos\theta$. Its solutions regular at $\theta=0$ and $\theta=\pi$ are $\Theta=P_n(\cos\theta)$ with $\lambda=n(n+1)$, $n=0,1,2,\ldots$. The radial equation $r^2R''+2rR'-n(n+1)R=0$ has solutions $R=r^k$ with $k(k+1)=n(n+1)$, so $k=n$ or $k=-n-1$. Since the velocity decays at infinity, the terms $r^n$ with $n\ge1$ are absent, and the constant term may be dropped. Hence
+  \[
+  \phi=\sum_{n=0}^\infty B_nr^{-n-1}P_n(\cos\theta).
+  \]
+  The boundary condition at $r=a$ is
+  \[
+  -\sum_{n=0}^\infty(n+1)B_na^{-n-2}P_n(\cos\theta)=U\cos\theta=UP_1(\cos\theta).
+  \]
+  By orthogonality of the Legendre polynomials $B_n=0$ for $n\ne1$, and $-2B_1/a^3=U$ gives $B_1=-Ua^3/2$. Thus
+  \[
+  \phi=-\frac{Ua^3\cos\theta}{2r^2},\qquad u_r=\frac{\partial\phi}{\partial r}=\frac{Ua^3}{r^3}\cos\theta,\qquad u_\theta=\frac1r\frac{\partial\phi}{\partial\theta}=\frac{Ua^3}{2r^3}\sin\theta,
+  \]
+  which is the stated flow.
+check_note: |
+  Derived independently; sympy confirms that r^n P_n and r^(-n-1) P_n satisfy the written equation for n = 0,...,4, that the final potential is harmonic with radial derivative U cos θ at r=a, and that its gradient is the printed velocity.

@@ -1,0 +1,22 @@
+id: IB/2010/P4/q5A
+kind: requested_step_missing
+request: |
+  By considering strictly monotonic differentiable functions $\varphi(x)$, such that the zeros satisfy $\varphi(c)=0$ but $\varphi'(c)\ne0$, establish the formula $\int_{-\infty}^\infty f(x)\delta(\varphi(x))dx=\frac{f(c)}{|\varphi'(c)|}$.
+problem: |
+  Quoted passage (first three sentences of solution.tex):
+  "For a test function $f$ and a simple root $c$ of a strictly monotone change $y=\varphi(x)$, change variables around zero. The delta samples $y=0$ and the absolute Jacobian gives $f(c)/|\varphi'(c)|$, for either orientation. Equivalently approximate $\delta$ with a unit-mass bump concentrated in $|y|<\epsilon$; near a differentiable simple root $\varphi(c+h)=\varphi'(c)h+o(|h|)$ gives the same limit upon scaling $h$ by $\epsilon$."
+  The formula is printed in the question, but the substitution that establishes it is only described. The integral in y is never written, and the decreasing case, where the limits reverse and produce the modulus, is not worked. The bump-function alternative also has no integral or limit. The rest (several roots, and I=1/2) is correct and stays.
+suggested_fix: |
+  Let $\varphi$ be strictly monotonic with $\varphi(c)=0$, $\varphi'(c)\ne0$ (and $\varphi'$ continuous near $c$). Since $\delta(\varphi(x))=0$ for $x\ne c$, only an interval $c-\eta<x<c+\eta$ contributes, and we choose $\eta$ so small that $\varphi'\ne0$ on it. Substitute $y=\varphi(x)$, so that $x=\varphi^{-1}(y)$ and $dx=dy/\varphi'(\varphi^{-1}(y))$.
+
+  If $\varphi$ is increasing, then $\varphi'(c)>0$ and $\varphi(c-\eta)<0<\varphi(c+\eta)$, so
+  \[
+  \int_{-\infty}^\infty f(x)\delta(\varphi(x))\,dx=\int_{\varphi(c-\eta)}^{\varphi(c+\eta)}\frac{f(\varphi^{-1}(y))}{\varphi'(\varphi^{-1}(y))}\,\delta(y)\,dy=\frac{f(c)}{\varphi'(c)}.
+  \]
+  If $\varphi$ is decreasing, then $\varphi'(c)<0$ and $\varphi(c+\eta)<0<\varphi(c-\eta)$, so the limits are in the reverse order:
+  \[
+  \int_{-\infty}^\infty f(x)\delta(\varphi(x))\,dx=\int_{\varphi(c-\eta)}^{\varphi(c+\eta)}\frac{f(\varphi^{-1}(y))}{\varphi'(\varphi^{-1}(y))}\,\delta(y)\,dy=-\int_{\varphi(c+\eta)}^{\varphi(c-\eta)}\frac{f(\varphi^{-1}(y))}{\varphi'(\varphi^{-1}(y))}\,\delta(y)\,dy=-\frac{f(c)}{\varphi'(c)}.
+  \]
+  In both cases the value is $f(c)/|\varphi'(c)|$.
+check_note: |
+  Rederived by hand. Checked numerically with delta replaced by a Gaussian of width 1e-3: for f=exp(-x^2)(2+x) and phi=x^3+x-1 (increasing) and phi=1-x-x^3 (decreasing), the integral agrees with f(c)/|phi'(c)| to about 1e-6 in both cases. The passage replaces only the first three sentences; the following sentences on several simple roots then read on from it.

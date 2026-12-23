@@ -1,0 +1,22 @@
+id: IB/2004/P4/q6C
+kind: requested_step_missing
+request: |
+  By writing $x=\cos\theta$, or otherwise, show that the polynomial solutions of $(\dagger)$ are proportional to $\cos\left(n\cos^{-1}x\right)$.
+problem: |
+  The substitution is asserted, not carried out: "Set $Y(\theta)=y(\cos\theta)$ on $0<\theta<\pi$. Its equation is $Y''+n^2Y=0$." No derivative is computed.
+  The next step, "For a polynomial $Y'(0)=0$, so the sine coefficient vanishes when $n\ne0$", gives no reason for $Y'(0)=0$ (it is $Y'=-\sin\theta\,y'(\cos\theta)$ with $y'$ bounded), and the general solution whose sine coefficient is meant is never written.
+suggested_fix: |
+  Set $Y(\theta)=y(\cos\theta)$ for $0<\theta<\pi$. With $x=\cos\theta$, the chain rule gives
+  \[
+  Y'=-\sin\theta\,y'(x),\qquad Y''=\sin^2\theta\,y''(x)-\cos\theta\,y'(x)=(1-x^2)y''-xy',
+  \]
+  so $(\dagger)$ becomes $Y''+n^2Y=0$. Hence
+  \[
+  Y=A\cos n\theta+B\sin n\theta\quad(n\neq0),\qquad Y=A+B\theta\quad(n=0).
+  \]
+  If $y$ is a polynomial then $y'$ is bounded on $[-1,1]$, so $Y'=-\sin\theta\,y'(\cos\theta)\to0$ as $\theta\to0$. But $Y'\to nB$ when $n\neq0$, and $Y'=B$ when $n=0$. So $B=0$ in both cases, and
+  \[
+  y(x)=A\cos\left(n\cos^{-1}x\right).
+  \]
+check_note: |
+  Chain rule re-derived by hand and confirmed with sympy for sample functions y (exp, sine, a quintic); cos(n arccos x) satisfies the equation for n=0,...,5. The passage replaces the text from "Set $Y(\theta)=y(\cos\theta)$" to "removes the linear term."; the converse by the recurrence and the final sentence are unchanged. The fix renders with tex_subset.

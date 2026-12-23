@@ -1,0 +1,32 @@
+id: IB/quantum-mechanics/sheet-3/q07
+kind: requested_step_missing
+request: |
+  Show, using Cartesian coordinates, that $\hat L_3\phi=0$. [...] [Recall that $\partial r/\partial x_i=x_i/r$.]
+  Now calculate the results obtained by applying $\hat L_3$ and $\hat L_3^2$ to each of the wavefunctions $\psi_i(\mathbf x)=x_i\,\phi(r)$ with $i=1,2,3$.
+problem: |
+  All stated results are correct, but both requested calculations are narrated rather than done.
+  (1) "On the angular-operator domain, $L_3=-i\hbar(x\partial_y-y\partial_x)$ annihilates $\phi(r)$ because its gradient is proportional to $\mathbf x$ for $r>0$."
+  The Cartesian derivative $\partial\phi/\partial x_i=(x_i/r)\phi'(r)$, to which the question's hint points, and the cancellation $xy-yx=0$ are never written.
+  (2) "The product rule gives" is followed at once by all six values of $L_3\psi_i$ and $L_3^2\psi_i$; neither the product rule for $L_3$ nor $L_3x$, $L_3y$, $L_3z$ appears.
+  The passage to replace runs from "On the angular-operator domain" to the end of the display. The opening sentence and everything after the display stay.
+suggested_fix: |
+  On the angular-operator domain, $L_3=-i\hbar(x\partial_y-y\partial_x)$. For $r>0$ the chain rule gives $\partial\phi/\partial x_i=(x_i/r)\phi'(r)$, so
+  \[
+  L_3\phi=-i\hbar\left(x\,\frac{y}{r}-y\,\frac{x}{r}\right)\phi'(r)=0.
+  \]
+  Cyclic permutation gives $L_j\phi=0$ for all $j$, so $L^2\phi=\sum_jL_j^2\phi=0$: $\phi$ is an eigenstate of $L^2$ with eigenvalue $0$. The angular identity persists at the origin in the Hilbert-space sense; all products used as states are assumed normalisable.
+
+  Since $L_3$ is a first-order differential operator, the product rule gives
+  \[
+  L_3(x_i\phi)=(L_3x_i)\phi+x_iL_3\phi=(L_3x_i)\phi,
+  \]
+  where $L_3x=i\hbar y$, $L_3y=-i\hbar x$ and $L_3z=0$. Hence
+  \[
+  L_3\psi_1=i\hbar\psi_2,\qquad L_3\psi_2=-i\hbar\psi_1,\qquad L_3\psi_3=0,
+  \]
+  and applying $L_3$ again,
+  \[
+  L_3^2\psi_1=i\hbar L_3\psi_2=\hbar^2\psi_1,\qquad L_3^2\psi_2=-i\hbar L_3\psi_1=\hbar^2\psi_2,\qquad L_3^2\psi_3=0.
+  \]
+check_note: |
+  Derived by hand and checked with sympy for an arbitrary function phi(sqrt(x^2+y^2+z^2)): L_3 phi = 0, the three values of L_3 psi_i, the three values of L_3^2 psi_i and L^2 psi_i = 2 hbar^2 psi_i all hold identically. The results agree with those already in solution.tex. The passage renders with tex_subset.

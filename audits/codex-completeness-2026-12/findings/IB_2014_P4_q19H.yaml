@@ -1,0 +1,19 @@
+id: IB/2014/P4/q19H
+kind: requested_step_missing
+request: |
+  Find the least squares estimator $\hat{\boldsymbol\beta}$ of $\boldsymbol\beta$ and derive its distribution.
+problem: |
+  The distribution is stated and the derivation is only described: "Indeed this linear transform of the Gaussian errors has zero mean after centering and covariance $\sigma^2(X^TX)^{-1}$."
+  The two lines that constitute the derivation are not written: $\hat{\boldsymbol\beta}=\boldsymbol\beta+(X^TX)^{-1}X^T\boldsymbol\varepsilon$, and the covariance calculation $(X^TX)^{-1}X^T(\sigma^2I)X(X^TX)^{-1}=\sigma^2(X^TX)^{-1}$. The stated result is correct.
+suggested_fix: |
+  Indeed, substituting $\mathbf Y=X\boldsymbol\beta+\boldsymbol\varepsilon$,
+  \[
+   \hat{\boldsymbol\beta}=(X^TX)^{-1}X^T(X\boldsymbol\beta+\boldsymbol\varepsilon)
+   =\boldsymbol\beta+(X^TX)^{-1}X^T\boldsymbol\varepsilon .
+  \]
+  Since $\boldsymbol\varepsilon\sim N_n(0,\sigma^2I)$, this is a constant vector plus a linear transformation of a multivariate normal vector, so $\hat{\boldsymbol\beta}$ is multivariate normal. Its mean is $\boldsymbol\beta$, and since $(X^TX)^{-1}$ is symmetric its covariance matrix is
+  \[
+   (X^TX)^{-1}X^T(\sigma^2I)X(X^TX)^{-1}=\sigma^2(X^TX)^{-1}.
+  \]
+check_note: |
+  Re-derived by hand; the matrix identity was also confirmed symbolically with sympy for a general 3 by 2 matrix X. The passage replaces the single sentence "Indeed this linear transform ... covariance $\sigma^2(X^TX)^{-1}$."; the rest of the paragraph, from "Write $RSS=$", is unchanged.

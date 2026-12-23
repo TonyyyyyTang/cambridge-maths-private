@@ -1,0 +1,16 @@
+id: IB/2012/P4/q18A
+kind: requested_step_missing
+request: |
+  find the final free surface elevation that is finite at large $|x|$ and which is continuous and has continuous slope at $x=0$, and show that it is negative for all $x$.
+problem: |
+  The solution ends the calculation with
+  "\eta(x)=\tfrac13 e^{-2|x|}-\tfrac23 e^{-|x|}<0 ."
+  The sign is only asserted. The expression is a positive term minus a positive term, and no line shows that the second is the larger for every x.
+suggested_fix: |
+  \[
+   \eta(x)=\tfrac13 e^{-2|x|}-\tfrac23 e^{-|x|}
+   =-\tfrac13e^{-|x|}\left(2-e^{-|x|}\right).
+  \]
+  Since $0<e^{-|x|}\le1$, the bracket is at least $1$, so $\eta(x)<0$ for all $x$.
+check_note: |
+  The passage replaces the displayed formula for eta. Checked with sympy: eta satisfies eta''-eta=e^{-2x} for x>0, has zero slope at x=0+ (so by evenness the slope is continuous), and equals the factorised form. The bracket lies in [1,2).

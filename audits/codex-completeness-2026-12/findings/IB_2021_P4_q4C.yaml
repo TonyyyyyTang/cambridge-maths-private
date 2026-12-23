@@ -1,0 +1,33 @@
+id: IB/2021/P4/q4C
+kind: requested_step_missing
+request: |
+  Show that, with suitable boundary conditions as $x\to\pm\infty$,
+  \[
+  \frac d{dt}\int_{-\infty}^\infty|\Psi(x,t)|^2\,dx=0.
+  \]
+problem: |
+  Quoted passage: "For a real potential, multiply the time-dependent Schrödinger equation by $\Psi^*$ and its conjugate by $\Psi$, and subtract. The potential terms cancel and the kinetic terms form a spatial derivative. Thus
+  \[
+   \partial_t|\Psi|^2=-\partial_x j,\qquad
+   j=\frac{\hbar}{2mi}(\Psi^*\Psi_x-\Psi\Psi_x^*).
+  \]"
+  This derivation is the main content of the "show that", but it is only narrated. The Schrödinger equation, its conjugate, the subtracted identity and the step writing Psi* Psi_xx - Psi Psi*_xx as an x-derivative are never written. The stated result and the rest of the solution are correct.
+suggested_fix: |
+  The Schrödinger equation and its complex conjugate, for a real potential $U$, are
+  \[
+   i\hbar\Psi_t=-\frac{\hbar^2}{2m}\Psi_{xx}+U\Psi,\qquad
+   -i\hbar\Psi^*_t=-\frac{\hbar^2}{2m}\Psi^*_{xx}+U\Psi^*.
+  \]
+  Multiply the first by $\Psi^*$ and the second by $\Psi$, and subtract. The potential terms cancel, leaving
+  \[
+   i\hbar(\Psi^*\Psi_t+\Psi\Psi^*_t)
+   =-\frac{\hbar^2}{2m}(\Psi^*\Psi_{xx}-\Psi\Psi^*_{xx})
+   =-\frac{\hbar^2}{2m}\frac{\partial}{\partial x}(\Psi^*\Psi_x-\Psi\Psi^*_x),
+  \]
+  since the terms $\Psi^*_x\Psi_x$ cancel in the last derivative. The left-hand side is $i\hbar\,\partial_t|\Psi|^2$, so
+  \[
+   \partial_t|\Psi|^2=-\partial_x j,\qquad
+   j=\frac{\hbar}{2mi}(\Psi^*\Psi_x-\Psi\Psi_x^*).
+  \]
+check_note: |
+  Derived by hand; sympy confirms, with Psi and Psi* as independent functions and Psi_t, Psi*_t eliminated by the two equations, that Psi* Psi_t + Psi Psi*_t + d/dx j = 0 identically. The final line is the one already in solution.tex, so the text after it is unchanged.

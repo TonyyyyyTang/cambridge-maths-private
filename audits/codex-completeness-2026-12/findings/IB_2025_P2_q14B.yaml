@@ -1,0 +1,30 @@
+id: IB/2025/P2/q14B
+kind: requested_step_missing
+request: |
+  "The string is fixed at both ends, $x=0$ and $x=L$. Determine the general solution for the oscillatory motion of the string using the method of separation of variables."
+problem: |
+  The separation is named but not carried out. The passage reads
+  "Separation and the two fixed ends give $k_n=n\pi/L$, $\omega_n=ck_n$ and
+  \[
+   y(x,t)=\sum_{n=1}^\infty [a_n\cos(\omega_n t)+b_n\sin(\omega_n t)]\sin(k_n x).
+  \]
+  These are all the nonzero separated modes: the Dirichlet second-derivative operator has no zero or negative eigenvalue for $-d^2/dx^2$."
+  Missing: the ansatz $y=X(x)T(t)$, the two separated equations, the use of $X(0)=X(L)=0$ to obtain $\sin(kL)=0$, and the reason that the other signs of the separation constant give nothing.
+  The suggested fix replaces the quoted passage.
+suggested_fix: |
+  Try $y=X(x)T(t)$ with $X(0)=X(L)=0$. Dividing $XT''=c^2X''T$ by $c^2XT$ gives
+  \[
+   \frac{X''}{X}=\frac{T''}{c^2T}=-\mu,
+  \]
+  where $\mu$ is constant, since the left side depends only on $x$ and the middle only on $t$.
+  \begin{itemize}
+  \item If $\mu=-\kappa^2<0$, then $X=A\cosh(\kappa x)+B\sinh(\kappa x)$. The end conditions give $A=0$ and $B\sinh(\kappa L)=0$, so $X=0$.
+  \item If $\mu=0$, then $X=A+Bx$, and the end conditions give $A=B=0$.
+  \item If $\mu=k^2$ with $k>0$, then $X=A\cos(kx)+B\sin(kx)$. The end conditions give $A=0$ and $B\sin(kL)=0$, so a nonzero $X$ requires $k=k_n=n\pi/L$ with $n=1,2,\ldots$
+  \end{itemize}
+  For $k=k_n$ the time equation is $T''+\omega_n^2T=0$ with $\omega_n=ck_n=n\pi c/L$, so $T=a_n\cos(\omega_nt)+b_n\sin(\omega_nt)$. By linearity we superpose the modes, and the general solution is
+  \[
+   y(x,t)=\sum_{n=1}^\infty [a_n\cos(\omega_n t)+b_n\sin(\omega_n t)]\sin(k_n x).
+  \]
+check_note: |
+  The three cases were rederived by hand. Sympy confirms that each mode satisfies y_tt=c^2 y_xx and vanishes at x=0 and x=L. The final series, k_n and omega_n are unchanged, so the later parts are unaffected.

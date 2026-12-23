@@ -1,0 +1,27 @@
+id: IB/2016/P2/q18D
+kind: requested_step_missing
+request: |
+  (b) "Show that $\mathbf{E}\cdot\mathbf{B}$ is a Lorentz scalar (invariant under Lorentz transformations) and find another Lorentz scalar involving $\mathbf{E}$ and $\mathbf{B}$."
+problem: |
+  Quoted step: "Substitution of the displayed components gives $F_{\mu\nu}F^{\mu\nu}=2(B^2-E^2/c^2)$ and $F_{\mu\nu}\widetilde F^{\mu\nu}=-4\mathbf E\cdot\mathbf B/c$."
+  Both values are correct, but the evaluation that proves the claim is only asserted. The lowered components $F_{0i}$, $F_{ij}$ and the components of $\widetilde F^{\mu\nu}$ appear nowhere in the solution, and neither contraction is expanded. Identifying the contraction with a multiple of $\mathbf E\cdot\mathbf B$ is the decisive line of this "show that".
+suggested_fix: |
+  Complete contractions are invariant under proper Lorentz transformations: $F^{\mu\nu}$ is a tensor, and so is $\widetilde F^{\mu\nu}$, since $\epsilon^{\mu\nu\alpha\beta}$ is invariant when $\det\Lambda=1$. Lowering indices gives $F_{0i}=E_i/c$ and $F_{ij}=-\epsilon_{ijk}B_k$, so
+  \[
+  \begin{aligned}
+  \widetilde F^{0i}&=\tfrac12\epsilon_{ijk}F_{jk}=-\tfrac12\epsilon_{ijk}\epsilon_{jkl}B_l=-B_i,\\
+  \widetilde F^{ij}&=\epsilon^{ij0k}F_{0k}=\epsilon_{ijk}E_k/c .
+  \end{aligned}
+  \]
+  Using $\epsilon_{ijk}\epsilon_{ijl}=2\delta_{kl}$,
+  \[
+  \begin{aligned}
+  F_{\mu\nu}\widetilde F^{\mu\nu}&=2F_{0i}\widetilde F^{0i}+F_{ij}\widetilde F^{ij}
+  =-\frac{2}{c}\mathbf E\cdot\mathbf B-\frac{2}{c}\mathbf B\cdot\mathbf E=-\frac{4}{c}\mathbf E\cdot\mathbf B,\\
+  F_{\mu\nu}F^{\mu\nu}&=2F_{0i}F^{0i}+F_{ij}F^{ij}
+  =-\frac{2E^2}{c^2}+2B^2 .
+  \end{aligned}
+  \]
+  Since $c$ is invariant, $\mathbf E\cdot\mathbf B$ is a Lorentz scalar, and another is $B^2-E^2/c^2$.
+check_note: |
+  The fix replaces the first two sentences of part (b); the following sentences can stay. Derived by hand and checked symbolically in sympy with metric diag(1,-1,-1,-1), epsilon^{0123}=1 and the solution's F^{0i}=-E_i/c, F^{ij}=-epsilon_{ijk}B_k: the lowered and dual components and both contractions agree identically with those stated.

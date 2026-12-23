@@ -1,0 +1,20 @@
+id: IB/2026/P1/q13B
+kind: requested_step_missing
+request: |
+  Show explicitly that the $\psi_n$ are orthonormal.
+problem: |
+  Quoted passage: "The product-to-sum identity reduces the integral over $0<s<2a$ to cosine integrals at integer half-well frequencies. For distinct indices both integrate to zero. For equal indices the constant term integrates to $a$ and the double-frequency term vanishes. Multiplication by $A^2$ gives $\delta_{mn}$."
+  The question asks for an explicit demonstration, but the calculation is only described in words: no overlap integral is written down or evaluated, for $n\ne k$ or for $n=k$. The same calculation is what fixes $A=1/\sqrt a$. The result is correct.
+suggested_fix: |
+  By the given identity, for $n,k\ge1$,
+  \[
+  \int_{-a}^a\psi_k\psi_n\,\mathrm{d}x=A^2\int_0^{2a}\sin\frac{k\pi s}{2a}\sin\frac{n\pi s}{2a}\,\mathrm{d}s
+  =\frac{A^2}2\int_0^{2a}\left[\cos\frac{(k-n)\pi s}{2a}-\cos\frac{(k+n)\pi s}{2a}\right]\mathrm{d}s.
+  \]
+  If $k\ne n$ this equals
+  \[
+  \frac{A^2}2\left[\frac{2a}{(k-n)\pi}\sin\frac{(k-n)\pi s}{2a}-\frac{2a}{(k+n)\pi}\sin\frac{(k+n)\pi s}{2a}\right]_0^{2a}=0,
+  \]
+  because $\sin((k\pm n)\pi)=0$. If $k=n$ the first cosine is $1$ and the second again integrates to zero, so the integral is $\frac{A^2}2\cdot2a=A^2a$. This equals $1$ exactly when $A=1/\sqrt a$ (up to phase), as stated. Hence $\int_{-a}^a\psi_k\psi_n\,\mathrm{d}x=\delta_{kn}$.
+check_note: |
+  Integrals evaluated by hand and in sympy: with A^2 = 1/a the overlap on (-a,a) is exactly delta_kn for all k,n = 1,...,5. The passage replaces the quoted sentences, after "To check normalization and orthogonality set $s=x+a$." The index k avoids a clash with the mass m.

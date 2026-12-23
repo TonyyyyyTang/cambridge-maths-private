@@ -1,0 +1,24 @@
+id: IB/2023/P4/q17H
+kind: requested_step_missing
+request: |
+  (a) Write down a linear model relating the $y_i$ to the $x_i$. Derive a formula for the least squares estimator $\hat\theta_{LS}$. Is the estimator biased?
+problem: |
+  The solution says "Minimising $\sum_i(Y_i-bx_i)^2$ gives $\hat\theta_{LS}=\sum_i x_iY_i/S_2$. Its mean is $\theta$."
+  The question says "derive", but the minimisation is only asserted: there is no derivative, normal equation or completed square. The mean is also stated without the one-line calculation, and the question "Is the estimator biased?" is not answered in words. The results are correct.
+  The suggested fix replaces the two quoted sentences; the preceding sentence stating the model stays.
+suggested_fix: |
+  The least squares estimator minimises $R(b)=\sum_i(Y_i-bx_i)^2$. Here
+  \[
+  R'(b)=-2\sum_i x_i(Y_i-bx_i)=-2\Big(\sum_i x_iY_i-bS_2\Big),\qquad R''(b)=2S_2>0,
+  \]
+  so the unique minimum is where $R'(b)=0$, which gives
+  \[
+  \hat\theta_{LS}=\frac{\sum_i x_iY_i}{S_2}.
+  \]
+  Since $\mathbb E Y_i=\theta x_i$,
+  \[
+  \mathbb E\,\hat\theta_{LS}=\frac{\sum_i x_i(\theta x_i)}{S_2}=\theta,
+  \]
+  so the estimator is unbiased.
+check_note: |
+  Differentiated by hand; S_2 > 0 follows from the solution's standing assumption S_1 > 0. Confirmed symbolically with sympy (three data points) that R' vanishes at the stated estimator and that R'' = 2 S_2, and that substituting Y_i = theta x_i gives theta. The notation S_j and the later parts are unchanged.

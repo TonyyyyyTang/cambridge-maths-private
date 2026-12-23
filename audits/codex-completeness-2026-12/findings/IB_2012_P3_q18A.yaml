@@ -1,0 +1,20 @@
+id: IB/2012/P3/q18A
+kind: requested_step_missing
+request: |
+  show that the difference in pressures on the surfaces of the two cylinders has magnitude $\rho\frac{\mathrm dU}{\mathrm dt}\frac{a(b-a)}{b+a}\cos\theta$
+problem: |
+  The printed result is reached by
+  "Subtracting values on the same ray yields p(a,\theta)-p(b,\theta)=\rho\dot U\,\frac{a(b-a)}{b+a}\cos\theta."
+  Neither surface value of the potential or pressure is written, and the algebra that produces the factor a(b-a)/(b+a) is absent, although the target is given in the question.
+suggested_fix: |
+  Subtracting values on the same ray, with $r+b^2/r$ equal to $(a^2+b^2)/a$ at $r=a$ and to $2b$ at $r=b$, yields
+  \[
+  \begin{aligned}
+   p(a,\theta)-p(b,\theta)
+   &=\frac{\rho\dot U a^2}{b^2-a^2}\left(\frac{a^2+b^2}{a}-2b\right)\cos\theta\\
+   &=\frac{\rho\dot U a^2}{b^2-a^2}\,\frac{(b-a)^2}{a}\cos\theta
+   =\rho\dot U\,\frac{a(b-a)}{b+a}\cos\theta.
+  \end{aligned}
+  \]
+check_note: |
+  The passage replaces the sentence "Subtracting values ... yields" and its display. Checked with sympy from the stored potential and p=p_0-rho phi_t: the difference minus the printed expression simplifies to zero, and a+b^2/a-2b=(b-a)^2/a.

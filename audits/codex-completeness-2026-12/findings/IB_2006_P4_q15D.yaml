@@ -1,0 +1,23 @@
+id: IB/2006/P4/q15D
+kind: requested_step_missing
+request: |
+  (a) Show that, for suitable functions $f$ and $g$, the Fourier transform $\widehat F$ of the convolution $F=f*g$ is given by $\widehat F=\widehat f\cdot\widehat g$.
+problem: |
+  Quoted passage (the whole of the answer to (a)):
+  "For example if $f,g$ are integrable, Fubini applies by absolute integrability of $f(t)g(x-t)$ on the plane. Put $u=x-t$ in the Fourier integral of the convolution and separate the factors $e^{-i\lambda t},e^{-i\lambda u}$. This gives $\widehat F=\widehat f\,\widehat g$."
+  The calculation is only described. The double integral for $\widehat F$, the interchange of the order of integration and the factorised form are never written, although they are all that part (a) asks for. Part (b) is correct and needs no change.
+suggested_fix: |
+  (a) Suppose that $f$ and $g$ are absolutely integrable. Then
+  \[
+  \int_{-\infty}^\infty\int_{-\infty}^\infty|f(t)g(x-t)|\,dx\,dt=\int_{-\infty}^\infty|f(t)|\,dt\int_{-\infty}^\infty|g(u)|\,du<\infty,
+  \]
+  so by Fubini's theorem we may interchange the order of integration below. Substituting $u=x-t$ in the inner integral at fixed $t$,
+  \[
+  \begin{aligned}
+  \widehat F(\lambda)&=\int_{-\infty}^\infty e^{-i\lambda x}\int_{-\infty}^\infty f(t)g(x-t)\,dt\,dx\\
+  &=\int_{-\infty}^\infty f(t)\int_{-\infty}^\infty g(x-t)e^{-i\lambda x}\,dx\,dt\\
+  &=\int_{-\infty}^\infty f(t)e^{-i\lambda t}\left(\int_{-\infty}^\infty g(u)e^{-i\lambda u}\,du\right)dt=\widehat f(\lambda)\,\widehat g(\lambda).
+  \end{aligned}
+  \]
+check_note: |
+  Derived independently from the definitions in the question; the second step is Fubini and the third uses e^{-i lambda x} = e^{-i lambda t} e^{-i lambda u}. Checked numerically with f = e^{-x^2} and g = e^{-|x|}: the transform of the computed convolution agrees with the product of the transforms.

@@ -1,0 +1,39 @@
+id: IB/2025/P1/q13B
+kind: requested_step_missing
+request: |
+  "Consider a series solution $y(x)=\sum_{n=0}^\infty a_nx^n$ of Legendre's equation and show that the coefficients $a_n$ satisfy the recurrence relation"; "Find expressions for $P_1(x)$ and $P_3(x)$, adopting the convention that $P_n(1)=1$."
+problem: |
+  (1) The recurrence is restated, not shown. The passage reads
+  "Equate coefficients of $x^n$:
+  \[
+   (n+2)(n+1)a_{n+2}=[n(n+1)-\lambda]a_n .
+  \]
+  This gives the ratio when $a_n\ne0$."
+  The series is never substituted and the contribution of each term of the equation is not written.
+  (2) "With the printed normalization $P_1=x$ and $P_3=(5x^3-3x)/2$." is only asserted: the recurrence is not applied and the normalising constant is not found.
+  The suggested fix replaces the whole passage from "Equate coefficients of $x^n$:" to "$P_3=(5x^3-3x)/2$." (the end of part (a)).
+suggested_fix: |
+  Substitute $y=\sum_{n\ge0}a_nx^n$:
+  \[
+   \sum_{n\ge2}n(n-1)a_nx^{n-2}-\sum_{n\ge0}n(n-1)a_nx^n-\sum_{n\ge0}2na_nx^n+\lambda\sum_{n\ge0}a_nx^n=0 .
+  \]
+  Replacing $n$ by $n+2$ in the first sum turns it into $\sum_{n\ge0}(n+2)(n+1)a_{n+2}x^n$. The coefficient of $x^n$ must vanish for each $n\ge0$, so
+  \[
+   (n+2)(n+1)a_{n+2}-[n(n-1)+2n-\lambda]a_n=0,
+   \qquad\text{that is}\qquad
+   (n+2)(n+1)a_{n+2}=[n(n+1)-\lambda]a_n .
+  \]
+  This gives the ratio when $a_n\ne0$. Even and odd indices run separately. For $\lambda=\ell(\ell+1)$ take a nonzero initial coefficient of the same parity as $\ell$, and set the other initial coefficient to zero. Exactly the chosen sequence terminates after $x^\ell$ because $n(n+1)$ increases strictly for $n\ge0$.
+
+  For $\ell=1$, $\lambda=2$ and $a_3=0$, so $y=a_1x$. The condition $P_1(1)=1$ gives $a_1=1$ and $P_1(x)=x$.
+
+  For $\ell=3$, $\lambda=12$, so
+  \[
+   a_3=\frac{2-12}{2\cdot3}a_1=-\frac53a_1,\qquad a_5=\frac{12-12}{4\cdot5}a_3=0,
+  \]
+  and $y=a_1(x-\tfrac53x^3)$. The condition $P_3(1)=1$ gives $-\tfrac23a_1=1$, so $a_1=-\tfrac32$ and
+  \[
+   P_3(x)=\tfrac12(5x^3-3x).
+  \]
+check_note: |
+  Coefficients rederived by hand. Sympy confirms that the coefficient of x^n in the substituted series is (n+2)(n+1)a_{n+2}-[n(n+1)-lambda]a_n for n=0,...,6, that x and (5x^3-3x)/2 satisfy Legendre's equation with lambda=2 and 12, and that both equal 1 at x=1.

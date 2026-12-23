@@ -1,0 +1,24 @@
+id: IB/2019/P2/q17B
+kind: requested_step_missing
+request: |
+  Show that a function of the form $(x+iy)^m z^n f(r)$, where $r^2=x^2+y^2+z^2$, is an eigenfunction of $L_z$ and find the eigenvalue.
+problem: |
+  The solution says: "It annihilates $r$ and $z$ and has eigenvalues $\pm\hbar$ on $x\pm iy$. The product rule therefore gives eigenvalue $\pm m\hbar$ on $(x\pm iy)^m z^n f(r)$."
+  The eigenvalues are correct, but no derivative is computed. The action of $L_z$ on $x\pm iy$, on $z$ and on $f(r)$ is the content of the "show that" and is only asserted.
+suggested_fix: |
+  It is a first-order differential operator, so it obeys the product and chain rules. Now $L_z z=0$ and
+  \[
+  L_z f(r)=-i\hbar f'(r)\left(x\frac{y}{r}-y\frac{x}{r}\right)=0,\qquad
+  L_z(x\pm iy)=-i\hbar(\pm ix-y)=\pm\hbar(x\pm iy).
+  \]
+  Hence
+  \[
+  \begin{aligned}
+  L_z\left[(x\pm iy)^m z^n f(r)\right]
+  &=m(x\pm iy)^{m-1}\left[L_z(x\pm iy)\right]z^n f(r)\\
+  &=\pm m\hbar\,(x\pm iy)^m z^n f(r).
+  \end{aligned}
+  \]
+  So $(x+iy)^m z^n f(r)$ is an eigenfunction of $L_z$ with eigenvalue $m\hbar$, and $(x-iy)^m z^n f(r)$ is one with eigenvalue $-m\hbar$.
+check_note: |
+  Derived independently by hand. Checked in sympy with $L_z=-i\hbar(x\partial_y-y\partial_x)$, symbolic $m,n$ and an arbitrary function $f$: $L_z\psi\mp m\hbar\psi$ simplifies to 0 for both signs, as do the displayed values of $L_z(x\pm iy)$ and $L_z f(r)$.

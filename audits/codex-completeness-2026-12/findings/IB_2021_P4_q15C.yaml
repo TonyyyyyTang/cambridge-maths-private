@@ -1,0 +1,18 @@
+id: IB/2021/P4/q15C
+kind: requested_step_missing
+request: |
+  Deduce that if $\varphi$ is a joint eigenstate of $\hat L_z$ and $\hat{\mathbf L}^2$ with angular momentum quantum numbers $m$ and $\ell$ respectively, then $\hat L_\pm\varphi$ are also joint eigenstates, provided they are non-zero, with quantum numbers $m\pm1$ and $\ell$.
+problem: |
+  Quoted passage: "Applying these identities to the joint eigenvector shows $L_z L_\pm\varphi=\hbar(m\pm1)L_\pm\varphi$ and $\mathbf L^2 L_\pm\varphi=\hbar^2\ell(\ell+1)L_\pm\varphi$."
+  This only asserts the results to be deduced. The eigenvalue equations for phi are not stated, and the decisive line L_z L_pm phi = L_pm L_z phi + [L_z, L_pm] phi (and its analogue for L^2) is not written. The gap is small; the results are correct.
+suggested_fix: |
+  Let $L_z\varphi=\hbar m\varphi$ and $\mathbf L^2\varphi=\hbar^2\ell(\ell+1)\varphi$. Then
+  \[
+   L_zL_\pm\varphi=L_\pm L_z\varphi+[L_z,L_\pm]\varphi
+   =\hbar mL_\pm\varphi\pm\hbar L_\pm\varphi=\hbar(m\pm1)L_\pm\varphi,
+  \]
+  \[
+   \mathbf L^2L_\pm\varphi=L_\pm\mathbf L^2\varphi=\hbar^2\ell(\ell+1)L_\pm\varphi.
+  \]
+check_note: |
+  Follows directly from the two commutators proved just before it in solution.tex. Checked numerically with the (2l+1)-dimensional angular momentum matrices for l = 1, 2, 3: both commutators and both eigenvalue equations hold for every m, both signs. The following sentence, "These are eigenvectors whenever the resulting vector is nonzero.", still fits.
