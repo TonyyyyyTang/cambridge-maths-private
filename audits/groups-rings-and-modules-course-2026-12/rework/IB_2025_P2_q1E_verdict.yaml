@@ -1,0 +1,18 @@
+id: IB/2025/P2/q1E
+verdict: agree
+transcription: ok
+details: >-
+  All parts match the rework: the three definitions (non-zero ring condition included), the
+  subring check (contains (1,1), closed under subtraction and multiplication),
+  ker p = {(0,g) : g(0) = 0} = R(0,y) with both inclusions shown, (x,0)(0,y) = (0,0) so R is
+  not an integral domain, and hence R is not a PID by definition. The multiplier (h(0), h)
+  used in the stored solution does lie in R. No gap found.
+suggested_fix: none
+style_observations: >-
+  Within the schedule and in standard notation. The solution does not say that p is a ring
+  homomorphism (it is a restricted coordinate projection); this is immediate and the question
+  presupposes it, so nothing would be lost in marking.
+independence: >-
+  none. The session's starting context listed git file names and recent commit titles for other
+  units, with no solution content. The rework .md was saved before any unit folder was opened
+  and was not changed afterwards.

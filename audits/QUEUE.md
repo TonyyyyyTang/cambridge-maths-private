@@ -10,6 +10,7 @@ Whole-course cross-model audits of the IB courses the user has taken, then (item
 2. `private/audits/complex-analysis-claude-xmodel-2026-12/TASK.md`: Complex Analysis, Claude-written units only, 12 questions
 3. `private/audits/topology-claude-xmodel-2026-12/TASK.md`: Metric and Topological Spaces, Claude-written units only, 17 questions
 4. `private/audits/geometry-claude-xmodel-2026-12/TASK.md`: Geometry (all solutions by Claude Opus 5.5 and 5.6), 25 questions
+5. `private/audits/groups-rings-and-modules-claude-xmodel-2026-12/TASK.md`: Groups, Rings and Modules (all solutions by Claude Opus 5.6), 31 questions
 
 ## Reports finished
 

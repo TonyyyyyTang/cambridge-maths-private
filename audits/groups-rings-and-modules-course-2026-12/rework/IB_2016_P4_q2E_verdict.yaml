@@ -1,0 +1,16 @@
+id: IB/2016/P4/q2E
+verdict: agree
+transcription: ok
+details: >-
+  Same conclusions as the rework. The criterion is stated correctly for a primitive polynomial over a UFD, and the
+  least-index proof is complete: constant factors are excluded by primitivity, q is prime, and 1 <= j < n. The
+  rework instead reduces mod p over Z. The step from R[x] to F[x] cites Gauss's lemma with its hypotheses met
+  (primitive, positive degree); this is a separate named theorem, so the citation is acceptable. The expansion of
+  f(x+1), the divisibility of the binomial coefficients, the case p = 2 and the return from f(x+1) to f are correct.
+suggested_fix: none
+style_observations: >-
+  All within the IB schedule. Optional: a one-line proof of Gauss's lemma (over Z) would make the irreducibility in
+  Q[x] self-contained, since that is the form used in the application. The general UFD version is more than the
+  application needs but is the usual lectured form.
+independence: >-
+  none. Before the freeze only the packet, the rendered source page and the file names in the rework folder were seen.

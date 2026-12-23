@@ -1,0 +1,16 @@
+id: IB/2005/P2/q2C
+verdict: agree
+transcription: ok
+details: >-
+  Same definitions and results as the rework. Composition is stated explicitly as
+  (alpha beta)(g) = alpha(beta(g)), and closure, associativity, identity and inverses are all
+  proved, including that the inverse map is a homomorphism. psi(h) is shown to be a homomorphism.
+  The formula psi(h)psi(k) = psi(hk) is first proved as an identity of maps, then used with
+  psi(e) = id_G to give the two-sided inverse psi(h^{-1}), so there is no circularity. That
+  psi(h) lies in Aut(G) is settled before psi is called a homomorphism into Aut(G).
+suggested_fix: none
+style_observations: >-
+  All methods are in the IB Groups, Rings and Modules schedule. No expected step is skipped and
+  the notation is standard. The rework verifies the inverse directly instead of through the
+  product formula; both are acceptable.
+independence: none

@@ -1,0 +1,16 @@
+id: IB/2011/P3/q1F
+verdict: agree
+transcription: ok
+details: >-
+  Complete and correct. The stored proof shows 1_K = 1_A from 1_K(1_K - 1_A) = 0 and 1_K != 0,
+  checks that mu_a(x) = ax is K-linear (using commutativity), gets injectivity from the domain
+  hypothesis and surjectivity from rank-nullity in finite dimension, and so finds b with ab = 1.
+  Commutativity and 1 != 0 are stated. Same result and same main argument as the rework, which
+  also cross-checks by a linear dependence of 1, a, ..., a^n.
+suggested_fix: none
+style_observations: >-
+  Only rank-nullity (IB Linear Algebra) is used beyond the ring definitions, which is expected
+  here. No skipped steps and no non-standard notation.
+independence: >-
+  none. solution.tex, comparison.md and check.py were opened only after the rework was written
+  (rework sha256 ff2a6463c8cc1f6c8092d2610a98d9f879f2e5ea9f9ce5b1eebc7b390d911b53).

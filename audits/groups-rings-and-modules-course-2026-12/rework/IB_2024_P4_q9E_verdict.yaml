@@ -1,0 +1,15 @@
+id: IB/2024/P4/q9E
+verdict: agree
+transcription: ok
+details: >-
+  Same results and essentially the same argument as the rework. (a) Definition of free; invariance of rank by
+  reduction modulo a maximal ideal, with IR^n computed by both inclusions; P need not be free (Z/6 = Z/2 + Z/3,
+  with R-linearity and the cardinality argument given). (b)(i) lifts the images of basis elements, with no finiteness
+  assumption on the basis. (b)(ii) proves the basis of a finitely-generated free module is finite, then inducts on n,
+  covering n = 0, a = 0 and a != 0 and using that R is a domain; the deduction applies projectivity to id_P.
+  The stored check.py was run and passes.
+suggested_fix: none
+style_observations: >-
+  Existence of a maximal ideal is quoted from Zorn's lemma, which is the usual argument for this bookwork and is
+  acceptable here. Notation is standard and no expected step is skipped.
+independence: none

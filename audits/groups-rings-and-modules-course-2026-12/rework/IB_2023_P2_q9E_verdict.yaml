@@ -1,0 +1,18 @@
+id: IB/2023/P2/q9E
+verdict: agree
+transcription: ok
+details: >-
+  Same results as the blind rework: |G|=168, n_2=21, n_3=28, n_7=8, and G simple. Part (a) is
+  the same coset-action argument, and the counts use the same argument (unique fixed point,
+  hint for p=7). The normal subgroup part takes a different, valid route: observation (*),
+  n_p divides |N| when N contains a Sylow p-subgroup of G, was checked and is correct; it
+  gives 8 and 21 dividing |N| when 7 divides |N|, and 28 dividing |N| when 3 divides |N|. The
+  rework counted elements of orders 3 and 7 instead. The final step (a normal 2-subgroup fixes
+  one point, hence every point by transitivity and normality, hence is trivial by
+  faithfulness) is also valid. Finiteness of G is stated.
+suggested_fix: none
+style_observations: >-
+  All methods are in the IB schedule. Conjugacy of Sylow subgroups is derived from (a) before
+  the list of remaining theorems rather than being an item in it; it is clearly stated, so
+  nothing is missing. No non-standard notation.
+independence: none

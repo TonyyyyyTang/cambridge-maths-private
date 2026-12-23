@@ -1,0 +1,21 @@
+id: IB/2022/P3/q10E
+verdict: agree
+transcription: ok
+details: >-
+  All parts match the rework: equivalence by invertible matrices over R; diagonalisation by a
+  nonzero entry of least Euclidean value among all equivalent matrices, clearing its row and
+  column and inducting on min(m,n), with A = 0 and the one-row/one-column case covered; Smith
+  normal form as a divisibility chain with zeros last; G = sum of Z/d_i Z, finite iff all d_i
+  are nonzero iff det A != 0, with |G| = |det D| = |det A|. det A_1 = -8 and det A_2 = 8 are
+  correct. Every relation used for G_1 and G_2 was rechecked by hand; G_1 = Z/8 and
+  G_2 = Z/2 + Z/4, so they are not isomorphic. No gap found.
+suggested_fix: none
+style_observations: >-
+  Within the schedule and in standard notation. The two groups are identified from the
+  relations and the known order 8, without displaying the Smith forms diag(1,1,8) and
+  diag(1,2,4); this is valid, though a supervisor might expect to see them after the first
+  two parts of the question.
+independence: >-
+  none. The session's starting context listed git file names and recent commit titles for
+  other units, with no solution content. The rework .md was saved before any unit folder was
+  opened and was not changed afterwards.

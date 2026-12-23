@@ -1,0 +1,19 @@
+id: IB/2025/P2/q9E
+verdict: agree
+transcription: ok
+details: >-
+  All parts match the blind rework: (a) minimal-norm argument with the zero ideal treated; (b) unit iff phi(a) != 0,
+  nilpotent iff phi(a) = 0, both directions proved, with prime => irreducible shown before use; (c) r+I is a unit iff
+  no p_i divides r, with the equivalent product of unit groups; (d) well-definedness, units to units, and surjectivity
+  by applying (c) to (d) and to I. The lemma (*) and its uses (including irreducible => prime and pairwise coprimality)
+  were checked line by line; no gap found.
+suggested_fix: none required
+style_observations: >-
+  Within the schedule. In (c) the Chinese Remainder Theorem is quoted for general R without remarking that the
+  intersection of the pairwise coprime ideals (p_i^{e_i}) equals I; this only supports the supplementary product form,
+  since the main description of the units and part (d) are proved without it. Notation standard; phi is reserved for the
+  homomorphism, and N for the Euclidean function.
+independence: >-
+  No unit folder, site, or other audit file was opened before the rework was frozen. The automatically supplied git log
+  showed the commit subject "IB 2025 P2 q9E and P3 q10E (first + blind solve agreed; no changes needed at comparison;
+  checks pass)": this reveals status only, no mathematical content.
