@@ -1,0 +1,13 @@
+id: IB/2023/P2/q8F
+verdict: agree
+details: |
+  Definition, Cayley-Hamilton (adjugate with left evaluation t^j M -> A^j M), product rule,
+  derivative formula, induction (left multiplication by C^r, using only that C commutes with A)
+  and the conclusion C^(2^n-1) = 0 are all correct and justified.
+suggested_fix: ""
+rework_error: ""
+transcription: same
+how_checked: |
+  Page 5 of the original rendered and compared. Every displayed identity re-expanded by hand,
+  including the telescoping A^(j+1)C_j - A^j A C_j = 0, the base case k = 0 and the exponent
+  2(2^k-1)+1 = 2^(k+1)-1.

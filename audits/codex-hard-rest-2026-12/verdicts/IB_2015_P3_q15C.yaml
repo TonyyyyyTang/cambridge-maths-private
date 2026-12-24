@@ -1,0 +1,9 @@
+id: IB/2015/P3/q15C
+verdict: agree
+details: |
+  All four parts are correct and agree with the rework; the needed outgoing-wave condition is stated, and the final integral is verified against the equation and the boundary data, including the rim.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Original page rendered at 130 dpi and compared with the packet by eye. Signs and flux identities redone by hand. Numerically, for k=1.7, A=1.3, a=1: Helmholtz residual 4e-5 (finite differences, h=1e-2); stored z-derivative kernel agrees with finite differences; flux at z=1e-4 is 1.29997 inside, 4e-5 outside, 0.6498 on the rim.

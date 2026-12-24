@@ -1,0 +1,10 @@
+id: IB/2026/P4/q10F
+verdict: agree
+details: |
+  All parts proved correctly, and the parity-of-first-ternary-2 counterexample and the warning about the hinted g at 1/4 are both right.
+suggested_fix: ''
+rework_error: ''
+transcription: |
+  Emphasis only: in (iii) the packet has \emph{if} X is sequentially compact \emph{and}; the page prints "if" in roman and only "and" in italics. All words, formulas and conditions are the same.
+how_checked: |
+  Read line by line against the page (300 dpi crop for (i)-(iii)). Exact rational arithmetic: g=1 at Cantor points just below 1/4 and g=0 at 1/4 and just above; 2/3^j and 2/3^(j+1) share N zero binary digits for N=5,20,60. Clopen argument for the cylinder sets checked by hand.

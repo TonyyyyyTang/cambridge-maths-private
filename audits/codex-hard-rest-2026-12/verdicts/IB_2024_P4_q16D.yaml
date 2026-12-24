@@ -1,0 +1,9 @@
+id: IB/2024/P4/q16D
+verdict: agree
+details: |
+  Potential vorticity, evolution equation, eta_infinity with L=sqrt(g h0)/|f|, geostrophic velocity, its directions and the figure are all correct and agree with the rework; the extra remark on f=0 is also right.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Page 11 image compared with the packet. Curl and divergence of the momentum equation recomputed by hand; ODE and matching of value and slope at x=a verified in sympy; figure inspected (directions, zero at x=0, maxima at x=+-a, decay).

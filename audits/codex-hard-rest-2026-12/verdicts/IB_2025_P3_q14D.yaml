@@ -1,0 +1,16 @@
+id: IB/2025/P3/q14D
+verdict: minor
+details: |
+  All results (identity, psi, the surface integral, 1-Z/sqrt(1+Z^2)) are correct. The use of the identity on the half-space has two unjustified steps.
+  1. Stored: "The large hemisphere term vanishes for the decaying Dirichlet solution; the image pair is $O(r^{-2})$ with gradient $O(r^{-3})$." These bounds settle only the phi d(psi)/dn term. The psi d(phi)/dn term over area O(r^2) also needs grad(phi) -> 0 up to z=0, which is neither stated nor proved.
+  2. The identity was stated for sufficiently smooth fields, but phi jumps at the rim x^2+y^2=1, where grad(phi) is unbounded. Stored: "The circular rim has zero area and its pointwise boundary value does not affect this integral." This does not show that the rim contributes nothing through psi d(phi)/dn; one must assume phi bounded and cut out a thin tube.
+suggested_fix: |
+  Use the identity with this Green function and the harmonic $\phi$, taken to be bounded, on the half-space with three pieces removed: a small ball about $\mathbf x_0$, the region $|\mathbf x|>R$, and a tube of radius $\rho$ about the rim $x^2+y^2=1$, $z=0$, where the boundary data jump. The ball contributes $\phi(\mathbf x_0)$ as its radius tends to zero. On $z=0$ only $\int\phi\,\partial_n\psi\,dS$ remains, because $\psi=0$ there.
+
+  On the hemisphere, $\psi=O(R^{-2})$ and $\nabla\psi=O(R^{-3})$. For $|\mathbf x|>1$ the function $\phi$ vanishes on $z=0$, so its odd reflection in $z$ is harmonic there. The gradient estimate for harmonic functions on balls of radius $R/2$ then gives $|\nabla\phi|=O(R^{-1})$ on $|\mathbf x|=R$. Hence both hemisphere terms tend to zero over an area $O(R^2)$.
+
+  On the tube, $\phi$ and $\nabla\psi$ are bounded and $\psi=O(\rho)$. Reflection (of $\phi$ outside the disc, of $\phi-1$ inside it) and the same gradient estimate give $\nabla\phi=O(\rho^{-1})$. The integrand is bounded and the tube has area $O(\rho)$, so it contributes nothing as $\rho\to0$.
+rework_error: ''
+transcription: same
+how_checked: |
+  Page 7 image compared with the packet. psi, the normal derivative and its sign verified in sympy; the integral evaluated numerically on the axis (Z=0.7) and near the plane inside and outside the disc (0.975 at radius 0.5, 0.006 at radius 1.5, height 0.02). Orders of every discarded boundary term worked out by hand.

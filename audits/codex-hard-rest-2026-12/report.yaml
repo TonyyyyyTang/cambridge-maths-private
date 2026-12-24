@@ -1,0 +1,308 @@
+date: '2026-12-24'
+scope: blind rework of the 62 hard Codex-written IB Tripos answers that the pilot did not sample; with the pilot
+  all 102 are covered; not a whole-course audit
+population: 62
+sample_size: 62
+units_audited: 62
+solver_model: Codex (GPT)
+auditor: 13 blind solvers and 13 separate comparers, fresh subagents
+auditor_model: Claude Opus 5.6
+substantive_errors: 0
+unsure: 0
+minor: 7
+agree: 55
+controls:
+  planted: 5
+  found: 5
+  note: one error planted in scratch copies of 5 stored answers; all 5 were reported as substantive, and no other
+    answer was. Project files were never altered.
+  ids:
+  - IB/2011/P3/q18D
+  - IB/2025/P1/q14C
+  - IB/2022/P1/q19H
+  - IB/2009/P2/q17A
+  - IB/2022/P4/q8F
+transcription:
+  method: each packet compared with an image of the original page, formulas included
+  errors: 0
+  typographic_differences:
+  - id: IB/2026/P4/q10F
+    note: 'Emphasis only: in (iii) the packet has \emph{if} X is sequentially compact \emph{and}; the page prints
+      "if" in roman and only "and" in italics. All words, formulas and conditions are the same.'
+  - id: IB/2024/P2/q14B
+    note: 'Punctuation only: the page prints "F_1, F_2, F_3 ..." with no comma before the dots; the packet has "F_1,F_2,F_3,\ldots".
+      All formulas, signs and conditions are the same.'
+check_scripts:
+  written: 62
+  passed_on_main_agent_rerun: 62
+rework_errors: 0
+full_course_review_triggered: false
+process_note: one comparer opened one existing verdict file (IB/2009/P1/q13D, another question) to copy the YAML
+  format; it had no bearing on its own four verdicts
+minor_findings:
+- id: IB/2026/P3/q17C
+  finding: 'Parts (i) and (ii) and the root estimate in (iii) are correct. Stored step in (iii): "At $z=0$ the previously
+    found simple unit root is allowed. The entire closed left half-plane belongs to the stability domain." The linear
+    stability domain and A-stability are never defined, and the requested conclusion that BDF2 is A-stable is never
+    stated. With the usual Numerical Analysis definition D = {z : y_n -> 0 for all starting values}, the last sentence
+    is false at z=0, where the roots are 1 and 1/3 and constant solutions do not decay; it holds only if D is defined
+    by bounded solutions, which is not said. Correct version: both roots satisfy |w|<1 whenever Re z<=0 and z is
+    not 0, so {Re z<0} is contained in D, which is A-stability; z=0 is not in D. The stored estimate already proves
+    this, so the result stands.'
+  status: repaired 2026-12-24
+- id: IB/2024/P4/q10F
+  finding: 'All results are right. One finding, in the counterexample: "Then $u''(0)=0$, but away from zero $u''(t)=2t\sin(1/t^2)-2\cos(1/t^2)/t$"
+    asserts differentiability of u at 0 with no reason, although this is the critical point of the counterexample.
+    Correct version: add "since $|u(t)/t|=|t\sin(1/t^2)|\le|t|\to0$, $u$ is differentiable at zero with $u''(0)=0$".'
+  status: repaired 2026-12-24
+- id: IB/2009/P1/q13D
+  finding: 'All results and stated formulas are correct, but two requested items are thin. (1) The question asks
+    for justification over all parts of the contour. The stored text only asserts "On a semicircle of radius $R$
+    centred at $\gamma$ the integral is $O(R^{-3/2})$", "The same power estimate holds since $\Re s\le\gamma$, and
+    the small circular integral is $O(\epsilon^{1/2})$", with no bound on the algebraic factor and no arc length.
+    Correct version: $|s|\ge R-\gamma$ on the large arc, so the factor is $O(R^{-5/2})$ over length at most $\pi
+    R$; on $|s|=\epsilon$ the integrand is at most $e^{\epsilon t}/[(1-\epsilon^2)\epsilon^{1/2}]$ over length $2\pi\epsilon$.
+    (2) "Rescaling the leading integral gives" skips the one computation of the last part. Correct version: with
+    $x=rt$, $\frac1\pi\int_0^\infty r^{-1/2}e^{-rt}dr=\frac1{\pi t^{1/2}}\int_0^\infty x^{-1/2}e^{-x}dx=(\pi t)^{-1/2}$.'
+  status: repaired 2026-12-24
+- id: IB/2025/P3/q14D
+  finding: 'All results are correct; the use of Green''s identity on the half-space has two unjustified steps. (1)
+    Stored: "The large hemisphere term vanishes for the decaying Dirichlet solution; the image pair is $O(r^{-2})$
+    with gradient $O(r^{-3})$." These bounds settle only the phi d(psi)/dn term; the psi d(phi)/dn term over area
+    O(r^2) also needs grad(phi)->0 up to z=0, which is neither stated nor proved. Correct version: for |x|>1 the
+    odd reflection of phi in z is harmonic, so the gradient estimate gives |grad phi|=O(1/R) and both terms vanish.
+    (2) The identity was stated for sufficiently smooth fields, but phi jumps at the rim, where grad(phi) is unbounded.
+    Stored: "The circular rim has zero area and its pointwise boundary value does not affect this integral." This
+    does not show that psi d(phi)/dn contributes nothing there. Correct version: take phi bounded and cut out a
+    tube of radius rho about the rim; psi=O(rho), grad phi=O(1/rho), area O(rho), so its contribution tends to 0.
+    Corrected LaTeX is in the verdict file.'
+  status: repaired 2026-12-24
+- id: IB/2023/P4/q12B
+  finding: 'All results are right (n = 3 only, limit (-1/9,-1/9)^T). Part (b): "In a right half-plane of convergence
+    with vanishing $e^{-st}y(t)$ at infinity, integration by parts gives $\mathcal L\{y''\}=sY-y_0$." For general
+    g, neither the convergence of the integral for Y nor e^{-st}y(t) -> 0 is shown; both are assumed, and the decay
+    is proved only for g = 0. Correct version: for Re s above the real parts of all eigenvalues and G(s) convergent,
+    use y = e^{tA}y_0 + int_0^t e^{(t-u)A}g(u)du. With K(t) = e^{t(A-sI)} and H(t) = int_0^t e^{-su}g(u)du, e^{-sT}y(T)
+    = K(T)y_0 + H(T) + int_0^T K''(T-u)H(u)du -> 0 + G - G = 0. Then let T -> infinity in the integrated equation.
+    The full passage is in the verdict file.'
+  status: repaired 2026-12-24
+- id: IB/2003/P3/q12D
+  finding: All formulas are correct, including the corrected prefactor 2/l and the denominator inside the sum. Two
+    items are thin. (1) In the 'show that' of (a), "The mode equation is $b_n''+2kb_n'+\alpha_n^2 b_n=0$. Its solution
+    gives" jumps straight to the final series. The roots -k ± i beta_n, the fixing of B_n = 2 sin(n pi a/l)/(l beta_n)
+    from the initial data, and the orthogonality integral giving 2/l are not shown. (2) In (b), "For large $k/\alpha_n$
+    they approach $-2k$ and $-\alpha_n^2/(2k)$ to leading order" lists rates but does not describe the motion. It
+    should say that for k > pi c/l the modes with n < kl/(pi c) return to rest without oscillating, slowly like
+    exp(-alpha_n^2 t/(2k)) when k is large. The critical value pi c/l is given correctly. Corrected passages are
+    in the verdict file.
+  status: repaired 2026-12-24
+- id: IB/2026/P1/q16C
+  finding: 'All results are right, as are the remarks on the hint and on equality at n=0. Two proof steps are only
+    asserted. (1) In (i), "The function $g(t)=f(t)-p(t)-C\Pi(t)$ has $n+2$ distinct zeros. Repeated applications
+    of Rolle''s theorem place a zero $\xi$ of $g^{(n+1)}$ between the extreme zeros." The zeros are not identified
+    (the n+1 nodes, plus x by the choice of C). The count (g^{(j)} has at least n+2-j distinct zeros) and Pi^{(n+1)}
+    = (n+1)! are also not stated. (2) In (iv), "Strict concavity of $\log$ gives $\int_j^{j+1}\log t\,\mathrm dt<\log(j+1/2)$"
+    is the inequality the question asks to be shown, but the argument is missing: log lies below its tangent at
+    the midpoint m = j+1/2, and the linear term integrates to zero over [j,j+1]. Corrected passages are in the verdict
+    file. Process note: to copy the YAML format I opened one existing verdict file, IB_2009_P1_q13D.yaml, although
+    other audit files were off limits. It concerns a different question and did not bear on these four verdicts.'
+  status: repaired 2026-12-24
+statement_problems:
+- id: IB/2025/P3/q15B
+  note: Conventions are not stated. The printed dual tensor is reproduced with signature (+,-,-,-), A^mu=(phi/c,A)
+    and epsilon^{0123}=+1. The aligning velocity c tan(theta/2) is unique only among boosts along x, and no such
+    frame exists at theta=pi/2.
+- id: IB/2005/P3/q15H
+  note: '''Regular'' is not defined; I took it to mean bounded at both t=1 and t=-1. The normalisation P_n(1)=1
+    needs P_n(1) to be non-zero, which the write-up proves.'
+- id: IB/2026/P1/q14D
+  note: 'No misprint. Unstated point only: for wires reaching infinity the integral for A diverges logarithmically,
+    so a constant vector must be subtracted; div A and curl A are unaffected.'
+- id: IB/2015/P3/q15C
+  note: 'Unstated assumption in (iv): for k nonzero, psi -> 0 at infinity does not give uniqueness (sin(kr)/r decays
+    and has zero normal derivative on z=0). The intended answer needs the outgoing-wave (radiation) condition implied
+    by U=e^{ikr}. The original page agrees with the transcription.'
+- id: IB/2016/P1/q15B
+  note: 'The strict upper bound in (b) is not literally implied: at U_0 = 9 pi^2 hbar^2/(8 m a^2) there is still
+    exactly one normalisable bound state (the second is a non-normalisable threshold state), so the exact condition
+    is pi^2 hbar^2/(8ma^2) < U_0 <= 9 pi^2 hbar^2/(8ma^2). The original page prints strict inequalities on both
+    sides, so this is not a transcription error.'
+- id: IB/2026/P4/q10F
+  note: 'The hint is faulty if read literally. With true base-2 expansions of the real number x, the hinted g is
+    not continuous on C\{0}: 1/4 = 0.0202..._3 lies in C, g(1/4)=0, and g=1 at points of C just below 1/4. The same
+    happens at 3/4. The hinted g works only if ''binary expansion'' means the ternary-to-binary coding x = sum 2
+    b_i 3^{-i}. The conclusion (false for C\{0}) still holds in the literal reading, using the parity of the position
+    of the first nonzero ternary digit. The printed page matches the transcription.'
+- id: IB/2026/P3/q15D
+  note: 'Minor: the frame with E''=0 is not unique, because any velocity component along B may be added. The minimal
+    choice is v = E x B/B^2. The drift is exactly E x B/B^2 as a period average; only the circular shape is approximate.'
+- id: IB/2017/P2/q16A
+  note: '''The bounded solution'' is not unique as stated, because no condition is given on z=0. One may add J_n(j_{n,s}
+    r) e^{-j_{n,s} z} times cos or sin n theta, with j_{n,s} a zero of J_n. The intended answer has only the z-dependence
+    of the boundary data. The printed page matches the transcription.'
+- id: IB/2016/P3/q16B
+  note: 'Unstated assumption: psi must be finite at r=0. Otherwise the solution behaving like 1/r at the origin
+    and decaying at infinity is square-integrable for every E<0, so normalisability alone does not quantise E.'
+- id: IB/2025/P2/q8F
+  note: 'Minor: ''the'' Jordan normal form is unique only up to the order of the blocks; read in that sense.'
+- id: IB/2018/P4/q17C
+  note: 'Minor: Green''s identity assumes u smooth up to the boundary, so delta boundary data must be read as a
+    limit (distributional boundary value). The write-up verifies the result directly in that sense.'
+- id: IB/2022/P2/q15B
+  note: (b)(ii) The claim that T is the earliest time is false for some f that are not energy eigenstates. For f=(chi_1+chi_2)/sqrt2
+    the equivalence already holds at T/3, and for chi_1+chi_3 it holds at t=0 and T/4. It needs generic f (e.g.
+    c_1, c_2, c_3 all nonzero, which is true for the f in (iii)), or the reading 'earliest time that works for every
+    f'. The original page has the same wording, so this is not a transcription error.
+- id: IB/2009/P1/q13D
+  note: No error. The branch of s^{1/2} (principal, cut along the negative real axis) is not stated, but it is standard.
+- id: IB/2022/P3/q16C
+  note: Original page 9 agrees with the packet. u(r) must be allowed to depend on t. In (d), omega=|omega| satisfies
+    the equation only where the z-component does not change sign. In (e), the reduction to an ODE in xi is valid,
+    but the pure form omega(xi) with no t^{-1} prefactor has only constant solutions with finite vorticity on the
+    axis; the non-constant ones have a log singularity, and Lamb-Oseen is t^{-1}F(xi).
+- id: IB/2024/P2/q14B
+  note: The range of n in the last integral is not stated (taken as n>=0). For n=0 the transform 1/(1+ik) is not
+    integrable, so the stated Parseval assumptions do not strictly apply; the formula still gives pi, confirmed
+    directly.
+- id: IB/2024/P4/q15A
+  note: Part (iv) needs Re B>0 (normalisability), which is not stated. The signs of (xi, alpha) are fixed only up
+    to a joint reversal, equivalent to phi -> -phi.
+- id: IB/2023/P4/q16C
+  note: 'Minor unstated assumptions: p is the variation about constant atmospheric pressure, surface tension is
+    neglected, and no initial condition is given, so H and F contain an arbitrary free oscillation in addition to
+    the forced response.'
+- id: IB/2024/P3/q14B
+  note: 'Tacit assumption only: the coefficients decay fast enough (sum n^2 a_n^2 finite) for the energy to be finite;
+    strict decrease requires y not identically zero.'
+- id: IB/2017/P4/q14A
+  note: 'No misprint. Unstated assumption: if f(±2π) is non-zero (as for sin(x/4)) the data jump at the corners,
+    so the solution meant is the bounded one.'
+- id: IB/2025/P2/q14B
+  note: 'Mild ambiguity: ''power law fall-off as ε→0'' does not say whether n is fixed (no fall-off, E_n/E ~ (2ε/L)
+    sin²(nπl/L)) or n >> L/ε (n^-2 envelope); both are given. It is assumed that the struck interval lies inside
+    [0,L].'
+- id: IB/2025/P2/q15C
+  note: No misprint. Units with c=1 are implicit (2m is used both as an energy and as a momentum), and f is taken
+    to be real.
+- id: IB/2023/P2/q12B
+  note: 'No misprint. Unstated convention: in (b)(iii) the bound is infinite (no condition) on Re z = 0. The hypothesis
+    |z1-z2|<c in (a) is not needed.'
+- id: IB/2024/P4/q16D
+  note: 'Slightly loose wording: ''eta=eta_0 when u=0'' must mean that at some instant (t=0) the fluid is at rest
+    with eta=eta_0(x,y).'
+- id: IB/2025/P3/q14D
+  note: 'No misprint. Unstated assumptions: x_0 lies in z>0, and phi is bounded near the rim x^2+y^2=1, z=0, where
+    the boundary data jump (needed for uniqueness and for using Green''s identity).'
+- id: IB/2023/P4/q12B
+  note: Printed wording 'G(s) exists for all but one s in C' cannot mean literal convergence of the Laplace integral
+    (convergence holds on half-planes); it must mean the analytically continued transform. The same applies to Y
+    and L{e^{tA}} for general non-eigenvalue s. Y(s) also needs G defined at s. The packet matches the original
+    page.
+- id: IB/2026/P1/q12D
+  note: 'Minor: f(0)=1, so a strictly odd extension needs the value at 0 redefined as 0 (and the value at x=-1 is
+    a convention); this has no effect on the coefficients. The packet matches the original page.'
+- id: IB/2025/P3/q18H
+  note: 'Unstated assumption q>0: at q=0 both estimators are identically 0, so the variance inequality is not strict.'
+- id: IB/2026/P1/q11.2C
+  note: 'Unstated assumption only: the question fixes the cut [-c,c] but not the branch of the root; sqrt(z^2-c^2)
+    ~ z at infinity is needed for (iii). Strictly, the finite region |zeta|>R maps to the half-plane minus w=1 (the
+    image of infinity).'
+- id: IB/2026/P3/q14A
+  note: 'The formula printed in (c) is wrong by a factor of 2. The prefactor should be z/(4 pi sigma^2), not z/(2
+    pi sigma^2). The original page 10 was viewed and does print 2 pi sigma^2. The printed formula tends to 2h(0,0)
+    as z->0+, contradicting the boundary condition, and an independent Fourier solution matches the 4 pi version
+    numerically. Also unstated in (b)(ii): G must decay at infinity, phi must be regular up to the boundary, and
+    n is the outward normal (-z direction).'
+- id: IB/2022/P4/q8F
+  note: 'The field is not stated. Attaining the upper bound min{r(alpha)+r(beta),n} for all n and all ranks needs
+    a field with more than 2 elements (R or C is tacitly assumed): over F_2 with n=1 and both ranks 1, alpha+beta=0.
+    The answer to the last part (yes, both upper bounds can always be attained simultaneously) carries the same
+    assumption.'
+- id: IB/2026/P1/q18H
+  note: Part (c) does not restate X_0=bark or say whether the dog's initial sound counts in N_b or in the length.
+    I took X_0=bark and counted only chatbot sounds X_1,X_2,..., giving 10m. Starting from growl gives 10m-19/4
+    and from whine 10m-29/4. In (b)(ii), 39/4 is the time of the completing whine.
+- id: IB/2009/P2/q17A
+  note: 'The original page really prints B = B_0(x,y) z-hat e^{i(kz-wt)}. Taken literally, B is purely longitudinal,
+    so div B = 0 forces kB_0 = 0, and this contradicts the non-zero B_x the question asks for. The intended reading
+    is B_z = B_0(x,y)e^{i(kz-wt)}, with every component of E and B proportional to e^{i(kz-wt)}. Also unstated:
+    perfectly conducting walls, and (w/c)^2 != k^2.'
+- id: IB/2001/P1/q16E
+  note: 'Missing hypothesis; the packet matches the original page. Integrability of F and uniform convergence only
+    show that F^(n)/2pi are the Fourier coefficients of f. Pointwise equality also needs the Fourier series of f
+    to converge to f, for example f continuous with sum |F^(n)| finite, or f continuous and piecewise C^1. Counterexample:
+    F(0)=1 and F=0 elsewhere gives f(0)=1 but a right-hand side of 0. Continuity of F alone is not enough either:
+    take F equal to one period of a continuous periodic function that vanishes at 0 and has a divergent Fourier
+    series. The final sum, pi coth pi, is unaffected.'
+- id: IB/2003/P3/q12D
+  note: 'Printed formula in (a) is misprinted on the original page 5 (the packet transcribes it faithfully). The
+    n-dependent factor 1/sqrt(alpha_n^2-k^2) stands outside the sum, there is a stray ''/'' after the last sin,
+    and a factor 1/l is missing: the correct prefactor is 2/l, confirmed by a finite-difference solve with l=2.
+    The formula also needs a sinh reading for alpha_n<k and a limit for alpha_n=k.'
+- id: IB/2026/P1/q16C
+  note: The hint in (ii) asks for the coefficient of x^n in T_{n+1}, which is 0 by parity; the coefficient of x^{n+1}
+    (equal to 2^n) is what is needed. This is on the original page 13. The strict inequality in (iv) needs n>=1,
+    since n=0 gives equality.
+verdicts:
+  IB/2024/P1/q10F: agree
+  IB/2025/P3/q15B: agree
+  IB/2024/P2/q8G: agree
+  IB/2005/P3/q15H: agree
+  IB/2026/P3/q17C: minor
+  IB/2024/P4/q10F: minor
+  IB/2026/P1/q14D: agree
+  IB/2024/P3/q9G: agree
+  IB/2015/P3/q15C: agree
+  IB/2016/P1/q15B: agree
+  IB/2026/P4/q10F: agree
+  IB/2026/P3/q15D: agree
+  IB/2024/P4/q8G: agree
+  IB/2017/P2/q16A: agree
+  IB/2016/P3/q16B: agree
+  IB/2008/P2/q14C: agree
+  IB/2011/P3/q18D: agree
+  IB/2025/P2/q8F: agree
+  IB/2018/P4/q17C: agree
+  IB/2022/P2/q15B: agree
+  IB/2009/P1/q13D: minor
+  IB/2022/P3/q16C: agree
+  IB/2026/P2/q8E: agree
+  IB/2024/P2/q14B: agree
+  IB/2024/P4/q15A: agree
+  IB/2015/P1/q13B: agree
+  IB/2023/P4/q16C: agree
+  IB/2004/P2/q22H: agree
+  IB/2024/P3/q14B: agree
+  IB/2025/P1/q14C: agree
+  IB/2017/P4/q14A: agree
+  IB/2024/P3/q16D: agree
+  IB/2005/P2/q20D: agree
+  IB/2025/P2/q14B: agree
+  IB/2025/P2/q15C: agree
+  IB/2023/P2/q12B: agree
+  IB/2024/P4/q16D: agree
+  IB/2007/P2/q20C: agree
+  IB/2025/P3/q14D: minor
+  IB/2024/P3/q18H: agree
+  IB/2023/P4/q12B: minor
+  IB/2025/P4/q16D: agree
+  IB/2022/P1/q19H: agree
+  IB/2026/P1/q12D: agree
+  IB/2025/P3/q18H: agree
+  IB/2026/P1/q11.2C: agree
+  IB/2008/P3/q10E: agree
+  IB/2025/P1/q19H: agree
+  IB/2026/P3/q14A: agree
+  IB/2025/P4/q17H: agree
+  IB/2026/P2/q12.2C: agree
+  IB/2022/P4/q8F: agree
+  IB/2026/P1/q18H: agree
+  IB/2014/P2/q19C: agree
+  IB/2009/P2/q17A: agree
+  IB/2023/P2/q8F: agree
+  IB/2001/P1/q16E: agree
+  IB/2025/P1/q17A: agree
+  IB/2025/P1/q15B: agree
+  IB/2023/P4/q8F: agree
+  IB/2003/P3/q12D: minor
+  IB/2026/P1/q16C: minor

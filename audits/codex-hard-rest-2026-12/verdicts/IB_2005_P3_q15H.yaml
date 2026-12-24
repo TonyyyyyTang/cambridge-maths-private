@@ -1,0 +1,9 @@
+id: IB/2005/P3/q15H
+verdict: agree
+details: |-
+  Recurrence, both series, the endpoint divergence argument, parity, orthogonality, the generating function and k_n=2/(2n+1) are correct; identifying the Taylor coefficients B_j with P_j avoids assuming completeness of the P_n.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |-
+  Original page rendered and compared by eye with the packet; stored answer read line by line and re-derived by hand. A sympy script checked the series coefficients to t^5, the ratio (j+2)c_{j+2}/(j c_j), the supplied identity, and the generating function and k_n for n=0,...,5.

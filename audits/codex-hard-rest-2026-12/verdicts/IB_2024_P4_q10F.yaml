@@ -1,0 +1,11 @@
+id: IB/2024/P4/q10F
+verdict: minor
+details: |
+  All results are right and agree with the rework: definitions, mean value argument, gradient, both partials 0 at the origin and discontinuous there, differentiability at 0, and the counterexample F(x,y)=u(x)+u(y).
+  One finding. Stored: "Then $u'(0)=0$, but away from zero ..." is asserted with no reason. Differentiability of u at 0 is the critical point of the counterexample, since F must be differentiable on the lines x=0 and y=0. The missing reason is one clause: |u(t)/t| = |t sin(1/t^2)| <= |t| -> 0.
+suggested_fix: |
+  For the last assertion let $u(t)=t^2\sin(1/t^2)$ off zero and $u(0)=0$. Since $|u(t)/t|=|t\sin(1/t^2)|\le|t|\to0$, $u$ is differentiable at zero with $u'(0)=0$. Away from zero $u'(t)=2t\sin(1/t^2)-2\cos(1/t^2)/t$.
+rework_error: ''
+transcription: same
+how_checked: |
+  Original page rendered at 130 dpi and compared with the packet by eye. Gradient and u' confirmed symbolically (sympy); values at 1/(2 pi j) and (2 pi j)^(-1/2) and the mean value step checked by hand.

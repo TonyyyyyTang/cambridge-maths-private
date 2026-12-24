@@ -1,0 +1,9 @@
+id: IB/2016/P3/q16B
+verdict: agree
+details: |
+  The equation for f, the recurrence, the growth estimate, the termination condition, the energies, the remark on the singular branch and the Bohr comparison are all correct.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Recurrence and growth bound rederived by hand. sympy: terminating series solve the equation for N=1..5. mpmath: the integral in the remark equals sqrt(pi) U(1/2,2,z), solves the stated equation and satisfies the stated bounds at z=0.3 and 2.

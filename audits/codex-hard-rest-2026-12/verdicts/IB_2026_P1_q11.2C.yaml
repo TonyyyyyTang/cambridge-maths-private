@@ -1,0 +1,10 @@
+id: IB/2026/P1/q11.2C
+verdict: agree
+details: |
+  Every part is right and the argument is valid: f'=f/S, z=(c/2)(zeta+1/zeta), a=c(R+1/R)/2, b=c(R-1/R)/2, Re w=(|zeta|^2-R^2)/|zeta+R|^2, U=(2/pi) Im log((f-R)/(f+R)).
+  Remark, not a finding: that z(zeta) avoids the cut for |zeta|>1 is used without a separate sentence, but it is immediate from the displayed parametrisation (b>0, a>c).
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Read pages 8 and 9. Rederived all formulas and the arg w boundary values. Numerically: 20000 random points for the inverse, |f|>1 and the exterior equivalence (0 failures); the derivative identity; Laplacian of U about 0; boundary values +1 and -1; decay at infinity.

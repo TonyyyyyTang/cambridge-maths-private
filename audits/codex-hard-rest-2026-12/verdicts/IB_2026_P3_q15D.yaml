@@ -1,0 +1,9 @@
+id: IB/2026/P3/q15D
+verdict: agree
+details: |
+  Tensor components, both force equations, v = E x B/B^2, B' = B/gamma(v), the frequency, radius and drift are all correct, as is the bound on the neglected phase term.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Every sign and component recomputed by hand. Numerical integration of the lab-frame Lorentz force (c=1, q=1 and -1.5, E/B=0.03 and 0.6) agrees with the stored boosted circle to 3e-10.

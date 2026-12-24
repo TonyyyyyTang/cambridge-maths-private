@@ -1,0 +1,20 @@
+id: IB/2023/P4/q12B
+verdict: minor
+details: |
+  Results are right: (a), both formulas in (b), and n = 3 only, with limit (-1/9,-1/9)^T.
+  Finding, part (b): "In a right half-plane of convergence with vanishing $e^{-st}y(t)$ at infinity, integration by parts gives $\mathcal L\{y'\}=sY-y_0$." For general g, neither the convergence of the integral for Y nor e^{-st}y(t) -> 0 is shown; both are assumed. The decay is proved only for g = 0 (the Jordan block remark). It does follow from the existence of G: see the fix.
+  The remark that the literal integral need not converge at every non-eigenvalue is correct (A = 0, s = -1).
+suggested_fix: |
+  Let $\operatorname{Re}s$ exceed the real part of every eigenvalue of $A$, and let the integral for $G(s)$ converge. Put $K(t)=e^{t(A-sI)}$ and $H(t)=\int_0^t e^{-su}g(u)\,\mathrm du$, so $H(t)\to G(s)$ and $H$ is bounded. Each Jordan block supplies only a polynomial times its exponential, so $K$ and $K'$ decay exponentially, and $\int_0^\infty K'(t)\,\mathrm dt=-I$. The solution is $y(t)=e^{tA}y_0+\int_0^t e^{(t-u)A}g(u)\,\mathrm du$, and integration by parts gives
+  \[
+  e^{-sT}y(T)=K(T)y_0+H(T)+\int_0^T K'(T-u)H(u)\,\mathrm du\to 0+G(s)-G(s)=0
+  \]
+  by dominated convergence. Integrating $e^{-st}y'$ by parts on $[0,T]$ and using (a),
+  \[
+  (sI-A)\int_0^T e^{-st}y(t)\,\mathrm dt=y_0+\int_0^T e^{-st}g(t)\,\mathrm dt-e^{-sT}y(T).
+  \]
+  Let $T\to\infty$. Since $sI-A$ is invertible, $Y(s)$ exists and equals $(sI-A)^{-1}(y_0+G(s))$.
+rework_error: ''
+transcription: same
+how_checked: |
+  Page 8 read against the packet. Boundary term derived independently by variation of constants and integration by parts. Part (c): u, v formulas checked in sympy against the ODE and initial data; limit of e^{-3t}y is (-1/9,-1/9).

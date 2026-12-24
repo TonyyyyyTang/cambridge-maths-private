@@ -1,0 +1,9 @@
+id: IB/2025/P2/q15C
+verdict: agree
+details: |
+  The commutator, V_+ and V_-, f=2m tanh(2mx/hbar), V_+=2m-4m sech^2(2mx/hbar), the intertwining relation and r=0, t=(hbar k+2im)/(hbar k-2im), |t|^2=1 are correct and agree with the rework.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Page 10 image compared with the packet. Operator products expanded by hand with both signs; the wavefunction substituted in the Schroedinger equation for the sech^2 potential and f^2+hbar f'=4m^2 checked with sympy at numerical points; asymptotic amplitudes recomputed.

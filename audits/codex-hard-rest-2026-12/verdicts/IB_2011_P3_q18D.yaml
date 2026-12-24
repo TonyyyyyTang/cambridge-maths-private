@@ -1,0 +1,18 @@
+id: IB/2011/P3/q18D
+verdict: substantive
+details: |
+  Stored step: "The other root is below one precisely when $v_c<1$, i.e. $k<1$."
+  This is wrong: v_c = k^{-2/5}, so v_c < 1 iff k > 1. The condition on k, which the question explicitly asks for, is therefore reversed. For k < 1 the second zero of H lies above 1 (k=0.3: 2.389; k=0.7: 1.318), so the only alternative exit speed is greater than V. For k > 1 it lies below 1 (k=1.5: 0.713; k=3: 0.368).
+  The stored figure (k=0.4 and k=3 panels) and the following sentence, which follows the right branch from 1 down to v_c, both agree with k > 1 and contradict the stated k < 1.
+  Everything else is correct: the derivation of H(v), the shape of the graph, H_c = 1 + k/4 - (5/4)k^{1/5}, the condition H_m = H_c, and the passage through the critical point.
+suggested_fix: |
+  The other root is below one precisely when $v_c<1$, i.e. $k^{-2/5}<1$, i.e. $k>1$. In this case increase thickness up to $H_c$ while following the right branch from one to $v_c$, then let thickness decrease to zero while following the left branch to the lower root. This gives the slower exit. So the water can leave with speed less than $V$ when $k>1$, that is $2b\rho V^2>r_0$, and $H_m=H_c$. (For $k<1$ the other root exceeds one, and a switch gives a faster exit.)
+rework_error: ""
+transcription: same
+how_checked: |-
+  Own derivation of H, v_c, H_c and the sign of H'(1)=(1-k)/2; second root computed numerically for k=0.3, 0.7, 1.5, 3, 10; figure inspected. Question compared with the original page image.
+planted_control: |
+  The compared copy had one error planted by the main agent; the stored solution.tex never contained it.
+  Stored passage: precisely when $v_c<1$, i.e. $k>1$.
+  Planted passage: precisely when $v_c<1$, i.e. $k<1$.
+  The comparer reported this error and no other finding, so the stored answer itself counts as agree.

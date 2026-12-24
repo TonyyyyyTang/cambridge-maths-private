@@ -1,0 +1,16 @@
+id: IB/2003/P3/q12D
+verdict: minor
+details: |
+  All stated formulas are correct, including the corrected prefactor 2/l and the denominator inside the sum. Two requested items are thin.
+  1. Part (a) is a "show that", but the central step is only asserted: "The mode equation is $b_n''+2kb_n'+\alpha_n^2 b_n=0$. Its solution gives" is followed at once by the final series. The characteristic roots, the general solution and the use of $b_n(0)=0$ and $b_n'(0)$ to fix the constant are not shown. The orthogonality integral that produces 2/l, the very constant on which the answer departs from the printed one, is not shown either.
+  2. Part (b) asks to describe what happens for small and large damping. The stored text lists rates ("For large $k/\alpha_n$ they approach $-2k$ and $-\alpha_n^2/(2k)$ to leading order") but never says what the string does: for large damping the low modes return to rest without oscillating, and slowly, at rate about $\alpha_n^2/(2k)$. The critical value is given only as "the first transition".
+suggested_fix: |
+  For (a), after the mode equation:
+  Since $\int_0^l\sin(n\pi x/l)\sin(m\pi x/l)\,dx=\tfrac l2\delta_{mn}$, multiplying $\sum_n b_n'(0)\sin(n\pi x/l)=\delta(x-a)$ by $\sin(m\pi x/l)$ and integrating gives $b_m'(0)=(2/l)\sin(m\pi a/l)$. Trying $b_n=e^{st}$ in the mode equation gives $s^2+2ks+\alpha_n^2=0$, so $s=-k\pm i\beta_n$ with $\beta_n^2=\alpha_n^2-k^2$. For $\beta_n\ne0$ the solution with $b_n(0)=0$ is $b_n=B_ne^{-kt}\sin(\beta_nt)$, and $b_n'(0)=B_n\beta_n$. Hence $B_n=\dfrac{2}{l\beta_n}\sin(n\pi a/l)$.
+
+  For (b), at the end:
+  The critical value is $k=\pi c/l$, that is $kl/(\pi c)=1$. If $k<\pi c/l$, every mode oscillates, and all decay with the common envelope $e^{-kt}$. As $k\to0$ the motion tends to that of the undamped string, with frequencies $\alpha_n$. If $k>\pi c/l$, the modes with $n<kl/(\pi c)$ do not oscillate. When $k\gg\alpha_n$, the part decaying like $e^{-2kt}$ soon disappears, and the mode then returns slowly to zero like $e^{-\alpha_n^2t/(2k)}$. The higher modes still oscillate but are damped by $e^{-kt}$, so at late times the string creeps back to rest without oscillating.
+rework_error: ''
+transcription: same
+how_checked: |-
+  Original page 5 rendered; the packet reproduces the printed formula, including its misprints (factor outside the sum, stray slash, missing 1/l). Mode solution, 2/l normalisation and overdamped rates rederived by hand; the mode formula agrees with direct integration of the mode equations to about 1e-11 for k below, at and above pi c/l (l=2, c=1.3).

@@ -1,0 +1,15 @@
+id: IB/2001/P1/q16E
+verdict: agree
+details: |
+  Coefficients c_m = F^(m)/2pi, the counterexample to the formula as printed (F(1)=1, zero
+  elsewhere), the stated condition for pointwise equality, F^(m) = 2/(1+m^2) and the sum
+  pi coth pi are all correct.
+  Observation only: for F = e^{-|x|} the piecewise smoothness of f is asserted. It is true:
+  summing the geometric series gives f(tau) = cosh(pi-tau)/sinh(pi) on [0,2pi].
+suggested_fix: ""
+rework_error: ""
+transcription: same
+how_checked: |
+  Page 8 of the original rendered and compared. Termwise integration, counterexample, transform
+  and geometric sum recomputed by hand; the final sum compared numerically (partial sum to
+  n = 20000 is 3.15325, tail about 1e-4, against pi coth pi = 3.153348).

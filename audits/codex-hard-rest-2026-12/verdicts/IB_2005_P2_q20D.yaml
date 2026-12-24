@@ -1,0 +1,9 @@
+id: IB/2005/P2/q20D
+verdict: agree
+details: |
+  The first-step equations with the separate boundary equation, h_i=1 for p<=q and (q/p)^(i+1) for p>q (minimality proved by the time-n induction), the classification and the stationary distribution (1-p/q)(p/q)^i are correct and agree with the rework.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Page 10 image compared with the packet. All identities rederived by hand, including the geometric sum, the entrance probability q^(i-k+2) and the cut balances. Numerically: hitting probabilities of the chain truncated at level 600 for p=0.3, 0.5, 0.7; stationarity of the law for p=0.3; the entrance probabilities for k=4.

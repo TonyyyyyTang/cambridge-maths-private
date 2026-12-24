@@ -1,0 +1,16 @@
+id: IB/2026/P3/q17C
+verdict: minor
+details: |-
+  Parts (i) and (ii) are correct, and the root estimate in (iii) is correct.
+
+  Finding (part (iii), definitions and last sentence). Stored: "At $z=0$ the previously found simple unit root is allowed. The entire closed left half-plane belongs to the stability domain."
+  The answer never defines the linear stability domain or A-stability, and never states the requested conclusion that the method is A-stable. With the usual Numerical Analysis definition, D = {z : y_n -> 0 for all starting values}, the last sentence is false at z=0: the roots there are 1 and 1/3, so constant solutions do not decay and z=0 is not in D. The sentence is true only if D is defined by bounded solutions (the root condition), which the answer does not say.
+  Under either definition the stored estimate proves A-stability, since both roots satisfy |w|<1 whenever Re z<0. The result therefore stands and the gap is one of definition and conclusion.
+suggested_fix: |-
+  Replace the last four sentences of part (iii), from "Equality requires", by:
+
+  Equality requires $u=1$ and hence $z=0$. The leading coefficient $3-2z$ does not vanish when $\operatorname{Re}z\le0$. Thus when $\operatorname{Re}z\le0$ and $z\ne0$ both roots are strictly inside the unit disk, so $y_n\to0$ for all starting values. The linear stability domain is $\mathcal D=\{z=h\lambda:y_n\to0\text{ for all starting values}\}$, and a method is A-stable if $\{\operatorname{Re}z<0\}\subseteq\mathcal D$. This inclusion has just been shown, so BDF2 is A-stable. (At $z=0$ the roots are $1$ and $1/3$, so solutions stay bounded but need not decay, and $0\notin\mathcal D$.)
+rework_error: ''
+transcription: same
+how_checked: |-
+  Original page rendered and compared by eye with the packet; stored answer read line by line and re-derived by hand. A sympy script recomputed rho and sigma_s for s=2,3, the order conditions (errors -2z^3/9 and -3z^4/22) and the identity for Re z; 20000 random z with Re z<0 all gave roots of modulus below 1, and z=0 gave roots 1 and 1/3.

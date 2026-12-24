@@ -1,0 +1,8 @@
+id: IB/2024/P2/q14B
+verdict: agree
+details: |
+  F_n, its transform, the convolution theorem, Parseval with g(x)=conj(f(-x)) and the value pi(2n)!/(2^{2n}(n!)^2) are all correct; the n=0 case is covered by the stated extension to L^1 and L^2.
+rework_error: ''
+transcription: 'Punctuation only: the page prints F_1, F_2, F_3 ... with no comma before the dots; the packet has F_1,F_2,F_3,\ldots. All formulas, signs and conditions are the same.'
+how_checked: |
+  Rendered the original page at 130 dpi and compared it with the packet. Read the stored answer line by line and rederived each formula. Sympy confirmed F_n by direct convolution for n=2 to 5; quadrature confirmed the final integral for n=0 to 5.

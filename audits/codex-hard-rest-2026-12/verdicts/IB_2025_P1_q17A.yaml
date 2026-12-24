@@ -1,0 +1,14 @@
+id: IB/2025/P1/q17A
+verdict: agree
+details: |
+  All four parts are correct. In (c) the zero tail and the last 1x1 step are covered, so exactly n
+  genuine reflections are used. In (d) the reflector acts on coordinates j+1..n, so the right
+  multiplication does not disturb columns 1..j, and earlier zeros survive; n <= 2 is covered.
+  Observation only: the orthogonality of Q is left implicit (product of reflectors proved
+  orthogonal in (a)).
+suggested_fix: ""
+rework_error: ""
+transcription: same
+how_checked: |
+  Page 10 of the original rendered and compared. u^T u = 2 u^T x, Hx = -s|x|e_1, the multiplicities
+  and the zero patterns in (c) and (d) rechecked by hand.

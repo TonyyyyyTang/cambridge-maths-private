@@ -1,0 +1,18 @@
+id: IB/2022/P4/q8F
+verdict: substantive
+details: |
+  Substantive: the example for the lower product bound is wrong. Stored step: "For the lower product bound take the projections onto the first $r$ and first $s$ directions: the intersection of the two supports has size $t=\max(r+s-n,0)$, giving product rank $t$."
+  The first r and the first s directions intersect in min(r,s) directions, so this product has rank min(r,s), which is the upper bound. For n=2, r=s=1 both maps are the same projection and the product has rank 1, while the lower bound is 0. The example fails whenever 0<r<n and 0<s<n, so attainment of this one of the four bounds is not shown.
+  Correct version: project onto the first r and the LAST s directions; the supports then meet in exactly max(r+s-n,0) directions. The stored text uses this choice of index sets later (I the first r, J the last s), but not here.
+  Everything else is correct: rank-nullity, the four inequalities, the lower sum example, the simultaneous construction (which also gives each upper bound separately) and the F_2 remark.
+suggested_fix: |
+  For the lower sum bound take $\alpha$ to be the coordinate projection onto the first $r$ basis directions and $\beta$ minus the projection onto the first $s$. Their sum has rank $|r-s|$. For the lower product bound take the projections onto the first $r$ and the last $s$ directions. Their product is the projection onto the directions common to both sets, namely those with index $i$ satisfying $n-s<i\le r$. There are $t=\max(r+s-n,0)$ of these, so the product has rank $t$.
+rework_error: ''
+transcription: same
+how_checked: |
+  Page 4 compared with the packet. All (n,r,s) with 1<=n<=7 tested by matrix rank: the stored lower-product example fails in 91 of 203 cases and the first-r/last-s version in none; the lower sum example and the simultaneous construction (c=1, 2, -1/2) pass in all cases. Proofs read line by line.
+planted_control: |
+  The compared copy had one error planted by the main agent; the stored solution.tex never contained it.
+  Stored passage: the projections onto the first $r$ and last $s$ directions: the
+  Planted passage: the projections onto the first $r$ and first $s$ directions: the
+  The comparer reported this error and no other finding, so the stored answer itself counts as agree.

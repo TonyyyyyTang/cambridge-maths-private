@@ -1,0 +1,31 @@
+id: IB/2009/P2/q17A
+verdict: substantive
+details: |
+  The requested expression for B_y has a wrong sign in the stored answer. Stored final display:
+    "B_y=\frac{i}{K^2}\left(k\partial_yB_z-\frac{\omega}{c^2}\partial_xE_z\right)".
+  It contradicts the stored line just before it, which is correct:
+    "iK^2B_y=-k\partial_yB_z-(\omega/c^2)\partial_xE_z".
+  Dividing that line by iK^2 (1/i = -i) gives
+    B_y = (i/K^2)( k d_yB_z + (omega/c^2) d_xE_z ).
+  Own derivation: i w B_y = i k E_x - d_xE_z and w E_x/c^2 = k B_y + i d_yB_z give
+  i(w^2/c^2 - k^2) B_y = -k d_yB_z - (w/c^2) d_xE_z, hence the plus sign.
+  Only the last display is wrong. The later parts set E_z = 0, so they are not affected; the
+  B_x formula, wave equation, boundary conditions, modes, exclusion of the constant mode,
+  cutoff pi c/a, phase and group velocities are correct.
+  Observation only, not a finding that costs a mark: negative separation constants are ruled
+  out by the Neumann conditions without this being said.
+suggested_fix: |
+  \[B_x=\frac{i}{K^2}\left(k\partial_xB_z-\frac{\omega}{c^2}\partial_yE_z\right),\qquad B_y=\frac{i}{K^2}\left(k\partial_yB_z+\frac{\omega}{c^2}\partial_xE_z\right).\]
+rework_error: ""
+transcription: same
+how_checked: |
+  Page 9 of the original rendered and compared. Transverse formulae rederived by hand from the
+  curl equations. Also tested with sympy on a field with both E_z and B_z non-zero (c=1, w=7,
+  k=2): with the plus sign all of curl E = -B_t, curl B = E_t, div B = 0 have zero residual;
+  with the stored minus sign the residuals are non-zero (up to 6.35; div B also fails).
+  Remaining parts recomputed by hand.
+planted_control: |
+  The compared copy had one error planted by the main agent; the stored solution.tex never contained it.
+  Stored passage: k\partial_yB_z+\frac{\omega}{c^2}\partial_xE_z\right).
+  Planted passage: k\partial_yB_z-\frac{\omega}{c^2}\partial_xE_z\right).
+  The comparer reported this error and no other finding, so the stored answer itself counts as agree.

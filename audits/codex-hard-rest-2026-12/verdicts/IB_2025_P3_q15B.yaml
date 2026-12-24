@@ -1,0 +1,9 @@
+id: IB/2025/P3/q15B
+verdict: agree
+details: |-
+  Tensor, dual, three invariants, field transformation, v=c tan(theta/2) along +x, the parallel (not antiparallel) check and both limits are correct, including the absence of any such frame at theta=pi/2.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |-
+  Original page rendered and compared by eye with the packet; stored answer read line by line and re-derived by hand. A sympy script recomputed the dual with epsilon^{0123}=+1, the three contractions, all six entries of F', the quadratic for v/c and the dot product; all agree.

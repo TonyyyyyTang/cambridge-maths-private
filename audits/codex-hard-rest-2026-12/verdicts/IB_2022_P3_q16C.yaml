@@ -1,0 +1,8 @@
+id: IB/2022/P3/q16C
+verdict: agree
+details: |
+  All five parts are correct and argued validly, including the sign qualification for |omega| in (d) (its example and velocity field satisfy the equations) and the reduced ODE and its integral in (e).
+rework_error: ''
+transcription: same
+how_checked: |
+  Rendered the original page at 130 dpi and compared it with the packet. Read the stored answer line by line and rederived each formula. Sympy: the example q in (d) satisfies the diffusion equation, its velocity has vorticity q and satisfies the azimuthal momentum equation; F'=C exp(-xi^2/4)/xi satisfies the ODE and the resulting solution satisfies the PDE. The vector identity in (c) was checked by hand.

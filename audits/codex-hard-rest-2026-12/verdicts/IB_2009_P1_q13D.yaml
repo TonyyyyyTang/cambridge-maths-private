@@ -1,0 +1,20 @@
+id: IB/2009/P1/q13D
+verdict: minor
+details: |
+  All results and every stated formula are correct: residues, lip contribution -2iJ, final formula, zero for t<0, and the O(t^{-5/2}) remainder. Two requested items are thin.
+  1. The question says "You should justify your evaluation of the inversion integral over all parts of the contour". The stored text only asserts the arc and small-circle estimates: "On a semicircle of radius $R$ centred at $\gamma$ the integral is $O(R^{-3/2})$", "The same power estimate holds since $\Re s\le\gamma$, and the small circular integral is $O(\epsilon^{1/2})$". The bound on the algebraic factor and the length of each arc are not given. The orders are right.
+  2. "Rescaling the leading integral gives" replaces the one computation of the last part: the substitution x=rt and the use of the integral supplied in the question are not shown, although the question says "show that".
+suggested_fix: |
+  For the arcs (insert before the case $t<0$):
+  On a circular arc of radius $R$ centred at $\gamma$ we have $|s|\ge R-\gamma$, so for large $R$ the algebraic factor is at most $1/\{[(R-\gamma)^2-1](R-\gamma)^{1/2}\}=O(R^{-5/2})$. The arc has length at most $\pi R$, so if $|e^{st}|\le e^{\gamma t}$ on it, its contribution is $O(R^{-3/2})\to0$.
+
+  For the small circle:
+  On $|s|=\epsilon<1$ the integrand is at most $e^{\epsilon t}/[(1-\epsilon^2)\epsilon^{1/2}]$ and the length is $2\pi\epsilon$, so the contribution is $O(\epsilon^{1/2})\to0$.
+
+  For the leading term:
+  With $x=rt$,
+  \[\frac1\pi\int_0^\infty r^{-1/2}e^{-rt}\,dr=\frac1{\pi t^{1/2}}\int_0^\infty x^{-1/2}e^{-x}\,dx=\frac{\pi^{1/2}}{\pi t^{1/2}}=\frac1{(\pi t)^{1/2}}.\]
+rework_error: ''
+transcription: same
+how_checked: |
+  Rendered the original page at 130 dpi and compared it with the packet. Read the stored answer line by line and rederived each formula. Direct quadrature of the inversion integral agrees with the formula at t=0.7 and 3 and gives about 1e-8 at t=-1; the remainder times t^{5/2} stays within the stated bound Gamma(5/2)/pi at t=20 and 200.

@@ -1,0 +1,9 @@
+id: IB/2017/P4/q14A
+verdict: agree
+details: |
+  The map with a=4*pi, the bijection onto the upper half-plane, the Poisson formula with F(s)=f(4 arcsin s), F(s)=s for sin(x/4), the decay and the corner/uniqueness remarks are all correct and agree with the rework.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Page 6 image compared with the packet. Every displayed formula recomputed by hand, including the inverse transform and Im(-1/(w-1)). Numerically: finite-difference Laplacian of the formula in (x,y), base values, wall values and decay for f=sin(x/4) and for a generic f.

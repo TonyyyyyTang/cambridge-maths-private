@@ -1,0 +1,8 @@
+id: IB/2026/P1/q12D
+verdict: agree
+details: |
+  Both sets of Fourier coefficients, the 1/n against 1/n^3 comparison with its smoothness reason, the eigenvalues and eigenfunctions (with lambda <= 1 excluded), the weight e^{2x}, norm 1/2 and a_n = 2(1+(-1)^n)/(n pi (1+n^2 pi^2)) are right and justified.
+rework_error: ''
+transcription: same
+how_checked: |
+  Page 9 read against the packet. Coefficients and eigen-equation checked in sympy for n = 1..5; jumps of the periodic extensions, Sturm-Liouville form and a_n rederived by hand.

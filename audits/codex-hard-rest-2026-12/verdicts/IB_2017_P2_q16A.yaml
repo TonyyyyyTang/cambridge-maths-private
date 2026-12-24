@@ -1,0 +1,9 @@
+id: IB/2017/P2/q16A
+verdict: agree
+details: |
+  The separation, all three cases of the constant, the bounded solution, the sign bounds for J_1(4), J_2(4), J_2(1) and the non-uniqueness remark are correct.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Separated equations rederived by hand. mpmath at 30 digits: Laplacian and boundary residual vanish at a test point. Partial sums -0.0444, 0.3111, 0.1146 confirm the stated signs with the stated stopping indices.

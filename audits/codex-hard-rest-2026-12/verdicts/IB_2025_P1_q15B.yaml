@@ -1,0 +1,9 @@
+id: IB/2025/P1/q15B
+verdict: agree
+details: |-
+  U = (eps0/2) int |E|^2, the field and the continuous potential in all four regions, and U = q^2/(12 pi eps0 R) from both formulas are correct, and the argument is valid, including the shells and the choice of V.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |-
+  Original page 9 rendered and read against the packet. Every formula recomputed by hand; continuity of phi at R, 2R, 3R, E = -phi' and both energy sums confirmed with sympy.

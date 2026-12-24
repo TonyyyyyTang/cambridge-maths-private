@@ -1,0 +1,9 @@
+id: IB/2024/P3/q16D
+verdict: agree
+details: |
+  The potential, velocity components, fluid energy pi rho a^3 U^2/3, potential-energy rate -(rho_s-rho)VgU and the acceleration are correct and agree with the rework; division by U is restricted to U>0, with U=0 treated by continuity.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Page 10 image compared with the packet. Laplace's equation, the boundary condition, the energy integral and the energy balance recomputed symbolically with sympy; the uniqueness argument and the remark on sphere-fixed axes read line by line.

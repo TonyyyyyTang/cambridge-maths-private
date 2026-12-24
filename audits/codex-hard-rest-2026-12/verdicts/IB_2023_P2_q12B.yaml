@@ -1,0 +1,9 @@
+id: IB/2023/P2/q12B
+verdict: agree
+details: |
+  All parts are proved correctly: Cauchy estimate with radius c/2 gives |f'|<=2B/c, density follows from Liouville applied to 1/(g-a), and the mean value formula on circles centred on the imaginary axis plus the identity theorem gives h=0.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Page 6 image compared with the packet. Each estimate rederived by hand, including Re(iy+Re^{it})=R cos t and the integrability of |cos t|^{-1/2}; the rework reaches h=0 by a different route (Taylor coefficients).

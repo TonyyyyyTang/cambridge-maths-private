@@ -1,0 +1,21 @@
+id: IB/2025/P1/q14C
+verdict: substantive
+details: |
+  Stored: "its derivative jumps by $-\kappa_0\psi_0(0)$. Integrating the singular Schrödinger equation across zero requires precisely this jump, so the distributional equation holds."
+  Both statements are false: a factor 2 is missing. For psi_0 = sqrt(kappa_0) e^{-kappa_0|x|}, psi_0'(0+) = -kappa_0 psi_0(0) and psi_0'(0-) = +kappa_0 psi_0(0), so the jump is -2 kappa_0 psi_0(0). Integrating -(hbar^2/2m)psi'' - delta psi = E psi across 0 requires the jump -(2m/hbar^2)psi_0(0) = -2 kappa_0 psi_0(0). With the stored jump the equation would need kappa_0 = 2m/hbar^2, contradicting the stated E_0. This is the key step of the requested "show that this is the energy of a solution".
+  Everything else is right: the equation k tan(ka)=kappa, existence for all a>0, uniqueness for small a, E_0=-m/(2 hbar^2), V_0=-delta(x) and psi_0 itself.
+suggested_fix: |
+  The normalized wavefunction $\psi_0(x)=\sqrt{\kappa_0}e^{-\kappa_0|x|}$ with $\kappa_0=m/\hbar^2$ is even and satisfies $-\frac{\hbar^2}{2m}\psi_0''=E_0\psi_0$ for $x\ne0$. At zero it is continuous, and its derivative jumps by
+  \[
+  \psi_0'(0+)-\psi_0'(0-)=-\kappa_0\psi_0(0)-\kappa_0\psi_0(0)=-2\kappa_0\psi_0(0).
+  \]
+  Integrating the singular Schrödinger equation across zero requires the jump $-\frac{2m}{\hbar^2}\psi_0(0)$, which is the same since $\kappa_0=m/\hbar^2$. So the distributional equation $-\frac{\hbar^2}{2m}\psi_0''-\delta(x)\psi_0=E_0\psi_0$ holds.
+rework_error: ''
+transcription: same
+how_checked: |
+  Page 9 image compared with the packet. Matching, existence, uniqueness and limit rederived by hand. Jump derived by hand from psi_0 and from the integrated equation; numerically (m=hbar=1) the change of psi' across the well divided by psi(0) tends to -2 (=-2 kappa_0), not -1, as a -> 0.
+planted_control: |
+  The compared copy had one error planted by the main agent; the stored solution.tex never contained it.
+  Stored passage: derivative jumps by $-2\kappa_0\psi_0(0)$
+  Planted passage: derivative jumps by $-\kappa_0\psi_0(0)$
+  The comparer reported this error and no other finding, so the stored answer itself counts as agree.

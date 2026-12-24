@@ -1,0 +1,9 @@
+id: IB/2025/P2/q8F
+verdict: agree
+details: |-
+  Definitions, the kernel criterion, the similarity of B and its transpose by the reversal matrix, and the factorisation C=THT^T, D=T^{-T}HBT^{-1} are all correct and justified.
+suggested_fix: ""
+rework_error: ""
+transcription: same
+how_checked: |-
+  Read line by line; symmetry of C and D and CD=A checked exactly in sympy for a singular 5x5 matrix with blocks J_3(2), J_2(0). Question compared with the original page image.

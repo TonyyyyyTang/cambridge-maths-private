@@ -1,0 +1,22 @@
+id: IB/2022/P1/q19H
+verdict: substantive
+details: |
+  All results (5, 25, 5^n) are right, and the displayed sum is right. One sentence in (b) is false.
+  Stored step: "If $D_j$ is the duration of its $j$-th step, the event $N=j$ is known at the start of that step and its conditional mean duration is five."
+  The event N=j is not known at the start of step j: it depends on where that step ends. For example, from the midpoint of AB the next coarse step reaches B with probability 1/4, so at its start N=j is undecided. The event needed is N>=j (neither B nor C reached in the first j-1 coarse steps), which is known at the start of step j and is the one used in the display, sum 5 P(N>=j). Part (c) relies on "the same conditional-sum argument".
+  The repair is local (replace N=j by N>=j); the result and structure stand. Classed substantive only because it is a false statement at the key conditioning step.
+suggested_fix: |
+  Let $D_j$ be the duration of its $j$-th step. The event $N\ge j$ says that the first $j-1$ steps have not reached $B$ or $C$, so it is known at the start of the $j$-th step, and given the past up to that time the mean of $D_j$ is five. Since $B$ and $C$ are old vertices, $T_{BC}=\sum_{j=1}^N D_j$. Tonelli's theorem and conditioning give
+  \[
+   \mathbb E[T_{BC}]=\sum_{j\ge1}\mathbb E\bigl[D_j\mathbf 1_{\{N\ge j\}}\bigr]
+   =\sum_{j\ge1}5\,\mathbb P(N\ge j)=5\,\mathbb E N=25.
+  \]
+rework_error: ''
+transcription: same
+how_checked: |
+  Page 11 and its figure read against the packet. First-step equations solved by hand; exact linear solve on constructed G_1, G_2, G_3 (6, 15, 42 vertices) gives 5, 25, 125. Projection, symmetry and measurability steps checked by hand.
+planted_control: |
+  The compared copy had one error planted by the main agent; the stored solution.tex never contained it.
+  Stored passage: the event $N\ge j$ is known
+  Planted passage: the event $N=j$ is known
+  The comparer reported this error and no other finding, so the stored answer itself counts as agree.

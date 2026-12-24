@@ -1,0 +1,8 @@
+id: IB/2024/P4/q15A
+verdict: agree
+details: |
+  The ODEs, xi=1/(2 hbar) with alpha=-i, A=A_0[cos(phi-it)]^{-1/2}, <x^2>=1/(4 Re B) and <p^2>=hbar^2|B|^2/Re B are correct, with the condition Re B>0 stated.
+rework_error: ''
+transcription: same
+how_checked: |
+  Rendered the original page at 130 dpi and compared it with the packet. Read the stored answer line by line and rederived each formula. Sympy: psi satisfies the Schrodinger equation and A, B satisfy their ODEs; quadrature confirmed both expectation values for a complex B.

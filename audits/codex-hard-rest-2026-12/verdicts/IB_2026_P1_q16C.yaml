@@ -1,0 +1,16 @@
+id: IB/2026/P1/q16C
+verdict: minor
+details: |
+  All results are right, and the remarks on the hint (the coefficient of x^n in T_{n+1} is zero) and on equality at n=0 are correct. Two proof steps are only asserted.
+  1. Part (i): "The function $g(t)=f(t)-p(t)-C\Pi(t)$ has $n+2$ distinct zeros. Repeated applications of Rolle's theorem place a zero $\xi$ of $g^{(n+1)}$ between the extreme zeros." The zeros are not identified (the nodes, and x by the choice of C), and the count n+2, n+1, ..., 1 for successive derivatives, which is the content of the proof, is not given. Neither is $\Pi^{(n+1)}=(n+1)!$ stated.
+  2. Part (iv): "Strict concavity of $\log$ gives $\int_j^{j+1}\log t\,\mathrm dt<\log(j+1/2)$" is the inequality the question asks to be shown by a graphical or similar argument. The tangent at the midpoint, which is the argument, is not mentioned.
+suggested_fix: |
+  For (i):
+  The function $g(t)=f(t)-p(t)-C\Pi(t)$ lies in $C^{n+1}[-1,1]$. It vanishes at the $n+1$ nodes, where $f-p$ and $\Pi$ both vanish, and at $x$ by the choice of $C$, so it has at least $n+2$ distinct zeros. By Rolle's theorem $g'$ has a zero strictly between each consecutive pair, so at least $n+1$ distinct zeros. Repeating, $g^{(j)}$ has at least $n+2-j$ distinct zeros, so $g^{(n+1)}(\xi)=0$ for some $\xi\in[-1,1]$. As $p^{(n+1)}=0$ and $\Pi$ is monic of degree $n+1$, so that $\Pi^{(n+1)}=(n+1)!$, this gives $C=f^{(n+1)}(\xi)/(n+1)!$.
+
+  For (iv):
+  Put $m=j+\tfrac12$ with $j\ge1$. Since $\log$ is strictly concave, its graph lies below its tangent at $m$, so $\log t<\log m+(t-m)/m$ for $t\ne m$. The linear term integrates to zero over $[j,j+1]$, whose midpoint is $m$, so $\int_j^{j+1}\log t\,\mathrm dt<\log(j+\tfrac12)$.
+rework_error: ''
+transcription: same
+how_checked: |-
+  Original page 13 rendered and read against the packet. All four parts rederived by hand; leading coefficients of T_{n+1} for n=0..5, max|Pi| = 2^{-n}, the product formula for Pi(1) and Pi(1) > (2/e)^n checked numerically for several n up to 100.

@@ -1,0 +1,9 @@
+id: IB/2026/P3/q14A
+verdict: agree
+details: |
+  All parts correct. The stored answer rightly shows that the coefficient printed in (c) is twice the true one: the prefactor is z/(4 pi sigma^2), and its z->0+ argument against the printed formula is valid. The cutoff estimates in (b)(ii), the image function and the sign of the outward normal derivative are right.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Read page 10, which does print 2 pi sigma^2. Rederived the kernel, normal sign, cutoff orders and polar integral by hand. An independent Fourier (Hankel) solution agrees with the 4 pi version for (sigma,z)=(1,0.5),(2,3),(1,0.01).

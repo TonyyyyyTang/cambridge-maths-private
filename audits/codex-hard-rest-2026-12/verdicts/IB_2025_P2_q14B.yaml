@@ -1,0 +1,9 @@
+id: IB/2025/P2/q14B
+verdict: agree
+details: |
+  The wave equation, the separated solution, E=rho v^2/2, the coefficients b_n, the fractions E_n/E, the strike points jL/7 and both regimes of the narrow-hammer comment (fixed n: (2 eps/L) sin^2(k_n l); n beyond L/eps: n^-2 envelope) are correct and agree with the rework.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Page 9 image compared with the packet. All formulas recomputed by hand; b_n and E_n/E compared with direct quadrature for n=1, 4, and the fractions summed to 1 numerically with 200000 modes; the width condition eps=2Lm/7 checked.

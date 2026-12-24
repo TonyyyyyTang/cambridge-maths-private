@@ -1,0 +1,9 @@
+id: IB/2008/P2/q14C
+verdict: agree
+details: |-
+  All coefficients, the removability argument, the uniform bound on |z|=(2n+1)pi (distance at least pi from every pole, then compactness) and the limit are correct.
+suggested_fix: ""
+rework_error: ""
+transcription: same
+how_checked: |-
+  Read line by line. Laurent coefficients at 0 by sympy; annulus coefficients for n=1,2,3 by numerical contour integration match 2n+1, -1/2, 1/12-sum 1/(2 pi^2 r^2); max|f| on the circles stays near 1. Question compared with the original page image.

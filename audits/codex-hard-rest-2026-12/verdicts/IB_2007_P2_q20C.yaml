@@ -1,0 +1,9 @@
+id: IB/2007/P2/q20C
+verdict: agree
+details: |
+  Classification (positive recurrent p<1/2, null recurrent p=1/2, transient p>1/2) and pi_i=(1-p/q)(p/q)^i are correct, with a valid branching and generating-function argument.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Page 9 image compared with the packet. Transition rows, extinction recursion and generating-function rearrangement recomputed (the last also in sympy); balance equations checked numerically at p=0.4 (error 3e-17).
