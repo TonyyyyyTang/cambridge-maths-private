@@ -1,0 +1,15 @@
+id: IB/electromagnetism/sheet-3/qx07
+verdict: agree
+transcription: ok
+details: >-
+  Same boosts and residual fields as the rework: v = c^2 B_z/E_y gives B' = 0 when E^2 > c^2 B^2, and
+  v = E_y/B_z gives E' = 0 when E^2 < c^2 B^2, with |v| < c verified in each case. The axis choice covers
+  the case of one field already zero, all six transformed components are computed, and "not both" is
+  proved in every inertial frame from the invariant. The stored signs (signature (+,-,-,-), F^{0i} = -E_i/c)
+  are self-consistent. The stored check.py was run and passes.
+suggested_fix: none
+style_observations: >-
+  Within the schedule. Optional only: F_{mu nu}F^{mu nu} = 2(B^2 - E^2/c^2) is quoted without the one-line
+  component computation. The signature here is (+,-,-,-) while qx09 uses (-,+,+,+); each unit states its own,
+  so nothing is wrong, but one convention across the sheet would read better.
+independence: none

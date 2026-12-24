@@ -1,0 +1,838 @@
+@course IB/numerical-analysis base=2026-27 unverified
+#! No 2024-25 or 2025-26 sheets are archived: the current questions are those of 2023-24.
+#! ================= SHEET 1, current questions =================
+@unit sheet-1/qx01 2023-24 Q1 p1
+Suppose that the function values $f(0)$, $f(1)$, $f(2)$ and $f(3)$ are given and that we wish to estimate
+\[
+f(6),\quad f'(0)\quad\text{and}\quad\int_0^3f(x)\,dx.
+\]
+One method is to let $p$ be the cubic polynomial that interpolates these function values, and then to employ the approximants
+\[
+p(6),\quad p'(0)\quad\text{and}\quad\int_0^3p(x)\,dx
+\]
+respectively. Deduce from the Lagrange formula for $p$ that each approximant is a linear combination of the four data with constant coefficients. Calculate the numerical values of these constants. Verify your work by showing that the approximants are exact when $f$ is an arbitrary cubic polynomial.
+@unit sheet-1/qx02 2023-24 Q2 p1
+Let $f$ be a function in $C^4[0,1]$ and let $p$ be a cubic polynomial that interpolates $f(0)$, $f'(0)$, $f(1)$ and $f'(1)$. Deduce from the Rolle theorem that for every $x\in[0,1]$ there exists $\xi\in[0,1]$ such that the equation
+\[
+f(x)-p(x)=\tfrac1{24}x^2(x-1)^2f^{(4)}(\xi)
+\]
+is satisfied.
+@unit sheet-1/qx03 2023-24 Q3 p1
+Let $a,b$ and $c$ be distinct real numbers (not necessarily in ascending order), and let $f(a)$, $f(b)$, $f'(a)$, $f'(b)$ and $f'(c)$ be given. Because there are five data, one might try to approximate $f$ by a polynomial of degree at most four that interpolates the data. Prove by a general argument that this interpolation problem has a solution and the solution is unique if and only if there is no nonzero polynomial $p\in\mathcal P_4$ that satisfies $p(a)=p(b)=p'(a)=p'(b)=p'(c)=0$. Hence, given $a$ and $b$, show that there exists a unique value of $c\ne a,b$ such that there is no unique solution.
+@note sheet-1/qx03 2009-10,2013-14,2015-16,2017-18,2018-19,2019-20,2020-21 Adds a note: this form of interpolation, when both function values and derivatives are fitted, perhaps at different points, is known as Birkhoff-Hermite interpolation.
+@unit sheet-1/qx04 2023-24 Q4 p1
+Let $f:\R\to\R$ be a given function and let $p$ be the polynomial of degree at most $n$ that interpolates $f$ at the pairwise distinct points $x_0,x_1,\ldots,x_n$. Further, let $x$ be any real number that is not an interpolation point. Deduce the identity
+\[
+f(x)-p(x)=f[x_0,x_1,\ldots,x_n,x]\prod_{i=0}^n(x-x_i)
+\]
+from the definition of the divided difference $f[x_0,x_1,\ldots,x_n,x]$.
+@unit sheet-1/qx05 2023-24 Q5 p1
+Simulating a computer that works to only four decimal places, form the table of divided differences of the values $f(0)=0$, $f(0.1)=0.0998$, $f(0.4)=0.3894$ and $f(0.7)=0.6442$ of $\sin x$. Hence identify the polynomial that is given by Newton's interpolation method. Due to rounding errors, this polynomial should differ from the one that would be given by exact arithmetic. Take the view, however, that the \emph{computed} values of $f[0.0,0.1]$, $f[0.0,0.1,0.4]$ and $f[0.0,0.1,0.4,0.7]$ and the function value $f(0)$ are correct. Then, by working backwards through the difference table, identify the values of $f(0)$, $f(0.1)$, $f(0.4)$ and $f(0.7)$ that would give these divided differences in exact arithmetic.
+@unit sheet-1/qx06 2023-24 Q6 p2
+Set $f(x)=2x-1$, $x\in[0,1]$. We require a function of form
+\[
+p(x)=\sum_{k=0}^na_k\cos(k\pi x),\quad0\leq x\leq1,
+\]
+that satisfies the condition
+\[
+\int_0^1[f(x)-p(x)]^2\,dx<10^{-4}.
+\]
+Explain why it is sufficient if the value of $a_0^2+\frac12\sum_{k=1}^na_k^2$ exceeds $\frac13-10^{-4}$, where the coefficients $\{a_k\}_{k=0}^n$ are calculated to minimize this integral. Hence find the smallest acceptable value of $n$.
+@unit sheet-1/qx07 2023-24 Q7 p2
+The polynomials $\{p_n\}_{n\in\Z^+}$ are defined by the three-term recurrence formula
+\[
+\begin{aligned}
+p_0(x)&\equiv1,\\
+p_1(x)&=2x,\\
+p_{n+1}(x)&=2xp_n(x)-p_{n-1}(x),\qquad n=1,2,\ldots.
+\end{aligned}
+\]
+Prove that they are orthogonal with respect to the inner product
+\[
+(f,g)=\int_{-1}^1f(x)g(x)\sqrt{1-x^2}\,dx
+\]
+and evaluate $(p_n,p_n)$ for $n\in\Z^+$. [\emph{Hint}: Prove that $p_n(x)=\frac{\sin(n+1)\theta}{\sin\theta}$, where $x=\cos\theta$.]
+@note sheet-1/qx07 2009-10,2013-14,2015-16,2017-18,2018-19,2019-20,2020-21 Adds a note: these polynomials are known as Chebyshev polynomials of the second kind and denoted by U with index n.
+@unit sheet-1/qx08 2023-24 Q8 p2
+Calculate the weights $a_1,a_2$ and nodes $x_1,x_2$ so that the approximant
+\[
+\int_0^1f(x)\,dx\approx a_1f(x_1)+a_2f(x_2)
+\]
+is exact when $f$ is a cubic polynomial. You may exploit the fact that $x_1$ and $x_2$ are the zeros of a quadratic polynomial that is orthogonal to all linear polynomials. Verify your calculation by testing the formula when $f(x)=1,x,x^2$ and $x^3$.
+@note sheet-1/qx08 2000-01,2005-06,2008-09,2009-10,2013-14,2015-16,2017-18,2018-19,2019-20,2020-21,unresolved-1999-2004 Notation only: the weights are called b and the nodes c, and all four are called coefficients.
+@unit sheet-1/qx09 2023-24 Q9 p2
+The functions $p_0,p_1,p_2,\ldots$ are generated by the Rodrigues formula
+\[
+p_n(x)=\mathrm e^x\frac{\mathrm d^n}{\mathrm dx^n}(x^n\mathrm e^{-x}),\qquad0\leq x<\infty.
+\]
+Show that these functions are polynomials and prove by integration by parts that for every $p\in\mathcal P_{n-1}$ we have the orthogonality condition $(p_n,p)=0$ with respect to the scalar product
+\[
+(f,g):=\int_0^\infty f(x)g(x)\,\mathrm e^{-x}dx.
+\]
+Derive the coefficients of $p_3,p_4$ and $p_5$ from the Rodrigues formula. Verify that these coefficients are compatible with a three term recurrence relation of the form
+\[
+p_5(x)=(\gamma x-\alpha)p_4(x)-\beta p_3(x),\qquad x\in\R,
+\]
+where $\alpha,\beta$ and $\gamma$ are constants.
+@note sheet-1/qx09 2009-10 Adds a note that these polynomials are known as Laguerre polynomials and denoted by L with index n (without the factor 1/n! that later sheets supply).
+@note sheet-1/qx09 2013-14,2015-16,2017-18,2018-19,2019-20,2020-21 Adds a note: the polynomials divided by n! are known as Laguerre polynomials.
+@unit sheet-1/qx10 2023-24 Q10 p2
+Let $p(\frac12)=\frac12(f(0)+f(1))$, where $f$ is a function in $C^2[0,1]$. Find the least constants $c_0,c_1$ and $c_2$ such that the error bounds
+\[
+\left|f(\tfrac12)-p(\tfrac12)\right|\leq c_k\|f^{(k)}\|_\infty,\qquad k=0,1,2,
+\]
+are valid. [\emph{Note}: The cases $k=0$ and $k=1$ are easy if one works from first principles, and the Peano kernel theorem is suitable when $k=2$. Also try the Peano kernel theorem when $k=1$.]
+@unit sheet-1/qx11 2023-24 Q11 p3
+Express the divided difference $f[0,1,2,4]$ in the form
+\[
+f[0,1,2,4]=\frac12\int_0^4K(t)f'''(t)\,dt,
+\]
+assuming that $f'''$ exists and is continuous. Sketch the kernel function $K(t)$ for $0\leq t\leq4$. By integrating $K(t)$ analytically and using the integral mean value theorem prove that
+\[
+f[0,1,2,4]=\tfrac16f'''(\xi)
+\]
+for some point $\xi\in[0,4]$. Note that another proof of this result was given in the lecture on divided differences. (The integral mean value theorem: if $f(t)\geq0$ on $[a,b]$ and $g\in C[a,b]$, then $\int_a^bf(t)g(t)\,dt=g(\xi)\int_a^bf(t)\,dt$ for some $\xi\in[a,b]$.)
+@variant sheet-1/qx11 2021-22,2022-23
+Express the divided difference $f[0,1,2,4]$ in the form
+\[
+f[0,1,2,4]=\int_0^4K(t)f'''(t)\,dt,
+\]
+assuming that $f'''$ exists and is continuous. Sketch the kernel function $K(t)$ for $0\leq t\leq4$. By integrating $K(t)$ analytically and using the mean value theorem prove that
+\[
+f[0,1,2,4]=\tfrac16f'''(\xi)
+\]
+for some point $\xi\in[0,4]$. Note that another proof of this result was given in the lecture on divided differences.
+@variant sheet-1/qx11 2000-01,2005-06,2008-09,2009-10,2017-18,2018-19,2019-20,unresolved-1999-2004
+Express the divided difference $f[0,1,2,4]$ in the form
+\[
+f[0,1,2,4]=\int_0^4K(\theta)f'''(\theta)\,\mathrm d\theta,
+\]
+assuming that $f'''$ exists and is continuous. Sketch the kernel function $K(\theta)$ for $0\leq\theta\leq4$. By integrating $K(\theta)$ analytically and using the mean value theorem prove that
+\[
+f[0,1,2,4]=\tfrac16f'''(\xi)
+\]
+for some point $\xi\in[0,4]$. Note that another proof of this result was given in the lecture on divided differences.
+@note sheet-1/qx11 2000-01,2005-06,2008-09,2009-10,2017-18,2018-19,2019-20,2021-22,2022-23,unresolved-1999-2004 The integral has no factor 1/2, so the kernel is half the kernel of the later wording.
+@note sheet-1/qx11 2013-14,2015-16 Printed with a star. Does not state the integral mean value theorem. The variable is called θ.
+@note sheet-1/qx11 2020-21 Does not state the integral mean value theorem. The variable is called θ.
+@unit sheet-1/qx12 2023-24 Q12 p3 star
+Let $f$ be a function in $C^4[0,1]$ and let $\xi$ be any fixed point in $[0,1]$. Calculate the coefficients $\alpha,\beta,\gamma$ and $\delta$ such that the approximant
+\[
+f'''(\xi)\approx\alpha f(0)+\beta f(1)+\gamma f'(0)+\delta f'(1)
+\]
+is exact for all cubic polynomials. Prove that the inequality
+\[
+\left|f'''(\xi)-\alpha f(0)-\beta f(1)-\gamma f'(0)-\delta f'(1)\right|\leq\left\{\tfrac12-\xi+2\xi^3-\xi^4\right\}\|f^{(4)}\|_\infty
+\]
+is satisfied. Show that this inequality holds as an equation if we allow $f$ to be the function
+\[
+f(x)=\begin{cases}-(x-\xi)^4,&0\leq x\leq\xi,\\(x-\xi)^4,&\xi\leq x\leq1.\end{cases}
+\]
+@note sheet-1/qx12 2000-01,2005-06,2008-09,2009-10,2013-14,2015-16,2017-18,2018-19,2019-20,2020-21,unresolved-1999-2004 Printed without a star.
+@unit sheet-1/qx13 2023-24 Q13 p3 star
+Given $f$ and $g$ in $C[a,b]$, let $h:=fg$. Prove by induction that the divided differences of $h$ satisfy the equation
+\[
+h[x_0,x_1,\ldots,x_n]=\sum_{k=0}^nf[x_0,x_1,\ldots,x_k]\,g[x_k,x_{k+1},\ldots,x_n].
+\]
+By expressing the differences in terms of derivatives and by letting the points $x_0,x_1,\ldots,x_n$ become coincident, deduce the Leibnitz formula for the $n$th derivative of a product of two functions.
+@note sheet-1/qx13 2000-01,2005-06,2008-09,2009-10,2017-18,2018-19,2019-20,2020-21,unresolved-1999-2004 Printed without a star, with the remark that it is not easy.
+#! ================= SHEET 1, older questions =================
+@unit sheet-1/qx14 2005-06 Q6 p1
+The iteration $\boldsymbol x^{k+1}=H\boldsymbol x^k+b$ is applied for $k=0,1,\ldots$, where $H$ is the real $2\times2$ matrix
+\[
+H=\begin{bmatrix}\alpha&\gamma\\0&\beta\end{bmatrix},
+\]
+with $\gamma$ large and $|\alpha|<1$, $|\beta|<1$. Calculate the elements of $H^k$ and show that they tend to zero as $k\to\infty$. Further, establish the equation $\boldsymbol x^k-\boldsymbol x^*=H^k(\boldsymbol x^0-\boldsymbol x^*)$, where $\boldsymbol x^*$ is defined by $\boldsymbol x^*=H\boldsymbol x^*+\boldsymbol b$. Thus deduce that the sequence $(\boldsymbol x^k)_{k=0}^\infty$ converges to $\boldsymbol x^*$.
+@note sheet-1/qx14 2000-01,unresolved-1999-2004 Notation only: the iterates carry a lower index.
+@unit sheet-1/qx15 2005-06 Q7 p2
+For some choice of $\boldsymbol x^0$ the iterative method
+\[
+\begin{bmatrix}1&1&1\\0&1&1\\0&0&1\end{bmatrix}\boldsymbol x^{k+1}+\begin{bmatrix}0&0&0\\\xi&0&0\\\eta&\zeta&0\end{bmatrix}\boldsymbol x^k=\boldsymbol b
+\]
+is applied for $k=0,1,\ldots$, in order to solve the linear system
+\[
+\begin{bmatrix}1&1&1\\\xi&1&1\\\eta&\zeta&1\end{bmatrix}\boldsymbol x=\boldsymbol b,
+\]
+where $\xi$, $\eta$ and $\zeta$ are constants. Find all values of the constants such that the sequence $(x^k)_{k=0}^\infty$ converges for every $x^0$ and $b$. Give an example of nonconvergence when $\xi=\eta=\zeta=-1$. Is the solution always found in at most two iterations when $\xi=\zeta=0$?
+@note sheet-1/qx15 2000-01,unresolved-1999-2004 Notation only: the iterates carry a lower index.
+#! ================= SHEET 2, current questions =================
+@unit sheet-2/qx01 2023-24 Q1 p1
+Given $h>0$, let Euler's method be applied to calculate the estimates $\{y_n\}$ of $y(nh)$ for each of the differential equations
+\[
+y'=-\frac y{1+t}\quad\text{and}\quad y'=\frac{2y}{1+t},\qquad0\leq t\leq1,
+\]
+starting with $y_0=y(0)=1$ in both cases. By using induction and by cancelling as many terms as possible in the resultant products, deduce simple explicit expressions for $y_n$, which should be free from summations and products of $n$ terms. Hence deduce the exact solutions of the equations from the limit $h\to0$ and $nh\to t$. Verify that, for $nh\in[0,1]$, the magnitude of the errors $y_n-y(nh)$ is at most $\mathcal O(h)$.
+@variant sheet-2/qx01 2009-10,2017-18,2018-19,2019-20,2020-21
+Let $h=1/M$, where $M\geq1$ is an integer, and let Euler's method be applied to calculate the estimates $\{\boldsymbol y_n\}_{n=1,2,\ldots,M}$ of $\boldsymbol y(nh)$ for each of the differential equations
+\[
+y'=-\frac y{1+t}\quad\text{and}\quad y'=\frac{2y}{1+t},\qquad0\leq t\leq1,
+\]
+starting with $y_0=y(0)=1$ in both cases. By using induction and by cancelling as many terms as possible in the resultant products, deduce simple explicit expressions for $y_n$, $n=1,2,\ldots,M$, which should be free from summations and products of $n$ terms. Hence deduce the exact solutions of the equations from the limit $h\to0$. Verify that the magnitude of the errors $y_n-y(nh)$, $n=1,2,\ldots,M$, is at most $\mathcal O(h)$.
+@variant sheet-2/qx01 2012-13,2015-16
+Let $h=1/M$, where $M\geqslant1$ is an integer. Consider the differential equations
+\[
+y'=-\frac y{1+t}\quad\text{and}\quad y'=\frac{2y}{1+t},\qquad0\leqslant t\leqslant1,\qquad(*)
+\]
+with initial condition $y(0)=1$ in both cases. In each case find the exact solution of the differential equation.
+
+Define Euler's method, and apply it to calculate the estimates $\{\boldsymbol y_n\}_{n=1,2,\ldots,M}$ of $\boldsymbol y(nh)$ for each of the equations letting $y_0=y(0)=1$. By using induction and by cancelling as many terms as possible in the resultant products, deduce simple explicit expressions for $y_n$, $n=1,2,\ldots,M$, which should be free from summations and products of $n$ terms. Deduce the exact solutions of the equations from the limit $h\to0$. Verify that the magnitude of the errors $y_n-y(nh)$, $n=1,2,\ldots,M$, is at most $\mathcal O(h)$.
+@unit sheet-2/qx02 2023-24 Q2 p1
+Assuming that $\boldsymbol f$ satisfies the Lipschitz condition and possesses a bounded third derivative in $[0,T]$, apply the method of analysis of the Euler method, given in the lectures, to prove that the trapezoidal rule
+\[
+\boldsymbol y_{n+1}=\boldsymbol y_n+\tfrac12h[\boldsymbol f(t_n,\boldsymbol y_n)+\boldsymbol f(t_{n+1},\boldsymbol y_{n+1})]
+\]
+converges and that $\|\boldsymbol y_n-\boldsymbol y(t_n)\|\leq ch^2$ for some $c>0$ and all $n$ such that $0\leq nh\leq T$.
+@note sheet-2/qx02 2012-13,2015-16 The bounded third derivative is required of the true solution, not of f.
+@unit sheet-2/qx03 2023-24 Q3 p1 dup=sheet-2/qx13
+The $s$-step Adams--Bashforth method is of order $s$ and has the form
+\[
+\boldsymbol y_{n+s}=\boldsymbol y_{n+s-1}+h\sum_{m=0}^{s-1}\boldsymbol b_m\boldsymbol f(t_{n+m},\boldsymbol y_{n+m}).
+\]
+Calculate the actual values of the coefficients in the case $s=3$.
+@note sheet-2/qx03 2012-13,2015-16,2017-18,2018-19,2019-20,2020-21 Notation only: the coefficients are called σ.
+@unit sheet-2/qx04 2023-24 Q4 p1
+By solving a three-term recurrence relation, calculate analytically the sequence of values $\{\boldsymbol y_n\}_{n\geq2}$ that is generated by the \emph{explicit midpoint rule}
+\[
+\boldsymbol y_{n+2}=\boldsymbol y_n+2h\boldsymbol f(t_{n+1},\boldsymbol y_{n+1}),
+\]
+when it is applied to the ODE $y'=-y$, $t\geq0$. Starting from the values $y_0=1$ and $y_1=1-h$, show that the sequence diverges as $n\to\infty$ for \emph{any} $h>0$. Recall, however, that order $\geq1$, the root condition and suitable starting conditions imply convergence in a \emph{finite} interval. Prove that the above implementation of the explicit midpoint rule is consistent with this theorem.
+
+[\emph{Hint}. In the last part, relate the roots of the recurrence relation to $\pm e^{\mp h}+\mathcal O(h^3)$.]
+@unit sheet-2/qx05 2023-24 Q5 p1
+Show that the multistep method (with $a_3=1$)
+\[
+\sum_{m=0}^3a_m\boldsymbol y_{n+m}=h\sum_{m=0}^2b_m\boldsymbol f(t_{n+m},\boldsymbol y_{n+m})
+\]
+is fourth order only if the conditions $a_0+a_2=8$ and $a_1=-9$ are satisfied. Hence deduce that this method cannot be both fourth order and satisfy the root condition. (Compare this conclusion with Theorem 8.9.)
+@note sheet-2/qx05 2012-13,2015-16,2017-18,2018-19,2019-20,2020-21 Notation only: the coefficients are called ρ and σ. Does not mention the theorem of the lectures.
+@note sheet-2/qx05 2009-10 The coefficients are called ρ and σ, and the normalisation of the leading coefficient is not stated. Does not mention the theorem of the lectures.
+@unit sheet-2/qx06 2023-24 Q6 p1
+An $s$-stage explicit Runge--Kutta method with constant step size $h>0$ is applied to the differential equation $y'=\lambda y$, $t\geq0$. Prove that, with some polynomial $p_s$ of degree $s$, we have
+\[
+y_{n+1}=p_s(\lambda h)y_n,\qquad p_s\in\mathcal P_s.
+\]
+Hence derive that no explicit Runge-Kutta method can be A-stable (or even A$_0$-stable). Further, prove that if an $s$-stage RK method is of order $s$, then
+\[
+p_s(\lambda h)=\sum_{m=0}^s\frac1{m!}(\lambda h)^m.
+\]
+@variant sheet-2/qx06 2009-10,2017-18,2018-19,2019-20,2020-21
+An $s$-stage explicit Runge--Kutta method of order $s$ with constant step size $h>0$ is applied to the differential equation $y'=\lambda y$, $t\geq0$. Prove the identity
+\[
+y_n=\left[\sum_{l=0}^s\frac1{l!}(h\lambda)^l\right]^ny_0,\qquad n=0,1,2,\ldots.
+\]
+@variant sheet-2/qx06 2012-13,2015-16
+An $s$-stage explicit Runge--Kutta method of order $s$ with constant step size $h>0$ is applied to the differential equation $y'=\lambda y$, $t\geqslant0$. Prove the identity
+\[
+y_n=\left[\sum_{\ell=0}^s\frac1{\ell!}(h\lambda)^\ell\right]^ny_0,\qquad n=0,1,2,\ldots,
+\]
+by showing by induction that $k_i=\lambda y_np_{i-1}(\lambda h)$ where the $p_{i-1}$ are polynomials of degree $i-1$, deducing that $y_{n+1}=p_s(\lambda h)y_n$, and using the order condition to determine $p_s$; or otherwise.
+@note sheet-2/qx06 2012-13,2015-16 Printed with a star.
+@unit sheet-2/qx07 2023-24 Q7 p2 dup=sheet-2/qx14
+The following four-stage Runge--Kutta method has order four,
+\[
+\begin{aligned}
+\boldsymbol k_1&=\boldsymbol f(t_n,\boldsymbol y_n)\\
+\boldsymbol k_2&=\boldsymbol f(t_n+\tfrac13h,\boldsymbol y_n+\tfrac13h\boldsymbol k_1)\\
+\boldsymbol k_3&=\boldsymbol f(t_n+\tfrac23h,\boldsymbol y_n-\tfrac13h\boldsymbol k_1+h\boldsymbol k_2)\\
+\boldsymbol k_4&=\boldsymbol f(t_n+h,\boldsymbol y_n+h\boldsymbol k_1-h\boldsymbol k_2+h\boldsymbol k_3)\\
+\boldsymbol y_{n+1}&=\boldsymbol y_n+h\left(\tfrac18\boldsymbol k_1+\tfrac38\boldsymbol k_2+\tfrac38\boldsymbol k_3+\tfrac18\boldsymbol k_4\right).
+\end{aligned}
+\]
+By considering the equation $y'=y$, show that the order is at most four. Then, for scalar $f$, prove that the order is at least four in the case when $f$ is independent of $y$. (In the last case, you may relate the scheme to a quadrature formula.)
+@unit sheet-2/qx08 2023-24 Q8 p2
+Find $\mathcal D\cap\R$, the intersection of the linear stability domain $\mathcal D$ with the real axis, for the following methods:
+\begin{enumerate}
+\item[(1)] $\boldsymbol y_{n+1}=\boldsymbol y_n+h\boldsymbol f(t_n,\boldsymbol y_n)$
+\item[(2)] $\boldsymbol y_{n+1}=\boldsymbol y_n+\frac12h[\boldsymbol f(t_n,\boldsymbol y_n)+\boldsymbol f(t_{n+1},\boldsymbol y_{n+1})]$
+\item[(3)] $\boldsymbol y_{n+2}=\boldsymbol y_n+2h\boldsymbol f(t_{n+1},\boldsymbol y_{n+1})$
+\item[(4)] $\boldsymbol y_{n+2}=\boldsymbol y_{n+1}+\frac12h[3\boldsymbol f(t_{n+1},\boldsymbol y_{n+1})-\boldsymbol f(t_n,\boldsymbol y_n)]$
+\item[(5)] The RK method: $\boldsymbol k_1=\boldsymbol f(t_n,\boldsymbol y_n)$, $\boldsymbol k_2=\boldsymbol f(t_n+h,\boldsymbol y_n+h\boldsymbol k_1)$, $\boldsymbol y_{n+1}=\boldsymbol y_n+\frac12h(\boldsymbol k_1+\boldsymbol k_2)$.
+\end{enumerate}
+@note sheet-2/qx08 2012-13,2015-16 Adds a hint: to solve a < X < b it can be easier to solve X = a and X = b and then to decide which region is required by considering one interior point.
+@unit sheet-2/qx09 2023-24 Q9 p2
+Show that, if $z$ is a nonzero complex number that is on the boundary of the linear stability domain of the two-step BDF method
+\[
+\boldsymbol y_{n+2}-\tfrac43\boldsymbol y_{n+1}+\tfrac13\boldsymbol y_n=\tfrac23hf(t_{n+2},\boldsymbol y_{n+2}),
+\]
+then the real part of $z$ is positive. Thus deduce that this method is A-stable.
+@note sheet-2/qx09 2012-13,2015-16 Adds a hint: on the boundary of the linear stability domain the iterates are exp(inθ) for some real θ.
+@unit sheet-2/qx10 2023-24 Q10 p2
+The (stiff) differential equation
+\[
+y'(t)=-10^4(y-t^{-1})-t^{-2},\qquad t\geq1,\qquad y(1)=1,
+\]
+has the analytic solution $y(t)=t^{-1}$, $t\geq1$. Let it be solved numerically by Euler's method $y_{n+1}=y_n+h_nf(t_n,y_n)$ and the backward Euler method $y_{n+1}=y_n+h_nf(t_{n+1},y_{n+1})$, where $h_n=t_{n+1}-t_n$ is allowed to depend on $n$ and to be different in the two cases. Suppose that, for any $t_n\geq1$, we have $|y_n-y(t_n)|\leq10^{-6}$, and that we require $|y_{n+1}-y(t_{n+1})|\leq10^{-6}$. Show that Euler's method can fail if $h_n=2\times10^{-4}$, but that the backward Euler method always succeeds if $h_n\leq10^{-2}t_nt_{n+1}^2$.
+
+\emph{Hint}: Find relations between $y_{n+1}-y(t_{n+1})$ and $y_n-y(t_n)$ for general $y_n$ and $t_n$.
+@unit sheet-2/qx11 2023-24 Q11 p2
+This question concerns the predictor-corrector pair
+\[
+\begin{aligned}
+\boldsymbol y_{n+3}^{\mathrm P}&=-\tfrac12\boldsymbol y_n+3\boldsymbol y_{n+1}-\tfrac32\boldsymbol y_{n+2}+3h\boldsymbol f(t_{n+2},\boldsymbol y_{n+2}),\\
+\boldsymbol y_{n+3}^{\mathrm C}&=\tfrac1{11}[2\boldsymbol y_n-9\boldsymbol y_{n+1}+18\boldsymbol y_{n+2}+6h\boldsymbol f(t_{n+3},\boldsymbol y_{n+3})].
+\end{aligned}
+\]
+Show that both methods are third order, and that the estimate of the error of the corrector formula by Milne's device has the value $\frac6{17}|\boldsymbol y_{n+3}^{\mathrm P}-\boldsymbol y_{n+3}^{\mathrm C}|$.
+@unit sheet-2/qx12 2023-24 Q12 p2 dup=sheet-2/qx16
+Let $u(x)$, $0\leq x\leq1$, be a six-times differentiable function that satisfies the ODE $u''(x)=f(x)$, $0\leq x\leq1$, $u(0)$ and $u(1)$ being given. Further, we let $x_m=mh=m/M$, $m=0,1,\ldots,M$, for some positive integer $M$, and calculate the estimates $u_m\approx u(x_m)$, $m=1,2,\ldots,M-1$, by solving the difference equation
+\[
+u_{m-1}-2u_m+u_{m+1}=h^2f(x_m)+\alpha h^2[f(x_{m-1})-2f(x_m)+f(x_{m+1})],\qquad m=1,2,\ldots,M-1,
+\]
+where $u_0=u(0)$, $u_M=u(1)$, and $\alpha$ is a positive parameter. Show that there exists a choice of $\alpha$ such that the local truncation error of the difference equation is $\mathcal O(h^6)$.
+#! ================= SHEET 2, older questions =================
+@unit sheet-2/qx13 2009-10 Q20 p1 dup=sheet-2/qx03
+The $s$-step Adams--Bashforth method is of order $s$ and has the form
+\[
+\boldsymbol y_{n+s}=\boldsymbol y_{n+s-1}+h\sum_{j=0}^{s-1}\sigma_j\boldsymbol f(t_{n+j},\boldsymbol y_{n+j}).
+\]
+Calculate the actual values of the coefficients in the case $s=3$
+
+Denoting the polynomials generating the $s$-step Adams--Bashforth by $\{\rho_s,\sigma_s\}$, prove that
+\[
+\sigma_s(z)=z\sigma_{s-1}(z)+\alpha_{s-1}(z-1)^{s-1},
+\]
+where $\alpha_s\neq0$ is a constant s.t. $\rho_s(z)-\sigma_s(z)\log z=\alpha_s(z-1)^{s+1}+\mathcal O\!\left(|z-1|^{s+2}\right)$, $z\to1$.
+[\emph{Hint: Use induction, the order conditions and the fact that the degree of each} $\sigma_s$ \emph{is} $s-1$.]
+@unit sheet-2/qx14 2017-18 Q7 p2 dup=sheet-2/qx07
+The following four-stage Runge--Kutta method has order four,
+\[
+\begin{aligned}
+\boldsymbol k_1&=\boldsymbol f(t_n,\boldsymbol y_n)\\
+\boldsymbol k_2&=\boldsymbol f(t_n+\tfrac13h,\boldsymbol y_n+\tfrac13h\boldsymbol k_1)\\
+\boldsymbol k_3&=\boldsymbol f(t_n+\tfrac23h,\boldsymbol y_n-\tfrac13h\boldsymbol k_1+h\boldsymbol k_2)\\
+\boldsymbol k_4&=\boldsymbol f(t_n+h,\boldsymbol y_n+h\boldsymbol k_1-h\boldsymbol k_2+h\boldsymbol k_3)\\
+\boldsymbol y_{n+1}&=\boldsymbol y_n+h(\tfrac18\boldsymbol k_1+\tfrac38\boldsymbol k_2+\tfrac38\boldsymbol k_3+\tfrac18\boldsymbol k_4).
+\end{aligned}
+\]
+By considering the equation $y'=y$, show that the order is at most four. Then, \emph{for scalar functions}, prove that the order is at least four in the easy case when $f$ is independent of $y$, and that the order is at least three in the relatively easy case when $f$ is independent of $t$.
+
+[\emph{Comment: do not derive all of the (gory) details when} $f(t,y)$ \emph{depends on both} $t$ \emph{and} $\boldsymbol y$.]
+@unit sheet-2/qx15 2009-10 Q29 p3
+Let $\boldsymbol p$ be the cubic polynomial that is defined by $\boldsymbol p(t_j)=\boldsymbol y_j$, $j=n,n+1,n+2$, and by $\boldsymbol p'(t_{n+2})=\boldsymbol f(t_{n+2},\boldsymbol y_{n+2})$. Show that the predictor formula of the previous exercise is $\boldsymbol y_{n+3}^{\mathrm P}=\boldsymbol p(t_{n+2}+h)$. Further, show that the corrector formula is equivalent to the equation
+\[
+\boldsymbol y_{n+3}^{\mathrm C}=\boldsymbol p(t_{n+2})+\tfrac5{11}h\boldsymbol p'(t_{n+2})-\tfrac1{22}h^2\boldsymbol p''(t_{n+2})-\tfrac7{66}h^3\boldsymbol p'''(t_{n+2})+\tfrac6{11}h\boldsymbol f(t_{n+2}+h,\boldsymbol y_{n+3}).
+\]
+The point of these remarks is that $\boldsymbol p$ can be derived from available data, and then the above forms of the predictor and corrector can be applied for any choice of $h=t_{n+3}-t_{n+2}$.
+@unit sheet-2/qx16 2009-10 Q30 p3 dup=sheet-2/qx12
+Let $u(x)$, $0\leq x\leq1$, be a six-times differentiable function that satisfies the ODE $u''(x)=f(x)$, $0\leq x\leq1$, $u(0)$ and $u(1)$ being given. Further, we let $x_m=mh=m/M$, $m=0,1,\ldots,M$, for some positive integer $M$, and calculate the estimates $u_m\approx u(x_m)$, $m=1,2,\ldots,M-1$, by solving the difference equation
+\[
+u_{m-1}-2u_m+u_{m+1}=h^2f(x_m)+\alpha h^2[f(x_{m-1})-2f(x_m)+f(x_{m+1})],\qquad m=1,2,\ldots,M-1,
+\]
+where $u_0=u(0)$, $u_M=u(1)$, and $\alpha$ is a positive parameter. Show that there exists a choice of $\alpha$ such that the local truncation error of the difference equation is $\mathcal O(h^6)$. In this case, deduce that the Euclidean norm of the vector of errors $u(x_m)-u_m$, $m=0,1,\ldots,M$, is bounded above by a constant multiple of $\|u^{(6)}\|_\infty h^{7/2}$, and provide an upper bound on this constant.
+#! ================= SHEET 3, current questions =================
+@unit sheet-3/qx01 2023-24 Q1 p1
+Calculate \emph{all} LU factorizations of the matrix
+\[
+A=\begin{bmatrix}10&6&-2&1\\10&10&-5&0\\-2&2&-2&1\\1&3&-2&3\end{bmatrix},
+\]
+where all diagonal elements of $L$ are one. By using one of these factorizations, find \emph{all} solutions of the equation $A\boldsymbol x=\boldsymbol b$ where $\boldsymbol b^T=[-2,0,2,1]$.
+@unit sheet-3/qx02 2023-24 Q2 p1
+By using column pivoting if necessary to exchange rows of $A$, an LU factorization of a real $n\times n$ matrix $A$ is calculated, where $L$ has ones on its diagonal, and where the moduli of the off-diagonal elements of $L$ do not exceed one. Let $\alpha$ be the largest of the moduli of the elements of $A$. Prove by induction on $i$ that elements of $U$ satisfy the condition $|u_{ij}|\leq2^{i-1}\alpha$. Then construct $2\times2$ and $3\times3$ nonzero matrices $A$ that yield $|u_{22}|=2\alpha$ and $|u_{33}|=4\alpha$ respectively.
+@note sheet-3/qx02 2018-19,2019-20 Says pivoting instead of column pivoting.
+@unit sheet-3/qx03 2023-24 Q3 p1 dup=sheet-3/qx11
+Let $A$ be a real $n\times n$ matrix that has the factorization $A=LU$, where $L$ is lower triangular with ones on its diagonal and $U$ is upper triangular. Prove that, for every integer $k\in\{1,2,\ldots,n\}$, the first $k$ rows of $U$ span the same space as the first $k$ rows of $A$. Prove also that the first $k$ columns of $A$ are in the $k$-dimensional subspace that is spanned by the first $k$ columns of $L$. Hence deduce that no LU factorization of the given form exists if we have $\operatorname{rank}H_k<\operatorname{rank}B_k$, where $H_k$ is the leading $k\times k$ submatrix of $A$ and where $B_k$ is the $n\times k$ matrix whose columns are the first $k$ columns of $A$.
+@unit sheet-3/qx04 2023-24 Q4 p1
+Calculate the Cholesky factorization of the matrix
+\[
+\begin{bmatrix}1&1&&&&\\1&2&1&&&\\&1&3&1&&\\&&1&4&1&\\&&&1&5&1\\&&&&1&\lambda\end{bmatrix}.
+\]
+Deduce from the factorization the value of $\lambda$ that makes the matrix singular. Also find this value of $\lambda$ by seeking the vector in the null-space of the matrix whose first component is one.
+@note sheet-3/qx04 2000-01,unresolved-1999-2004 The zero elements of the matrix are printed.
+@unit sheet-3/qx05 2023-24 Q5 p1
+Let $A$ be an $n\times n$ nonsingular band matrix that satisfies the condition $a_{ij}=0$ if $|i-j|>r$, where $r$ is small, and let Gaussian elimination \emph{with column pivoting} be used to solve $A\boldsymbol x=\boldsymbol b$. Identify all the coefficients of the intermediate equations that can become nonzero. Hence deduce that the total number of additions and multiplications of the complete calculation can be bounded by a constant multiple of $nr^2$.
+@note sheet-3/qx05 2018-19,2019-20 Says pivoting instead of column pivoting.
+@unit sheet-3/qx06 2023-24 Q6 p2
+Let $a_1$, $a_2$ and $a_3$ denote the columns of the matrix
+\[
+A=\begin{bmatrix}6&6&1\\3&6&1\\2&1&1\end{bmatrix}.
+\]
+Apply the Gram--Schmidt procedure to $A$, which generates orthonormal vectors $\boldsymbol q_1,\boldsymbol q_2$ and $\boldsymbol q_3$. Note that this calculation provides real numbers $r_{jk}$ such that $\boldsymbol a_k=\sum_{j=1}^kr_{jk}\boldsymbol q_j$, $k=1,2,3$. Hence express $A$ as the product $A=QR$, where $Q$ and $R$ are orthogonal and upper-triangular matrices respectively.
+@note sheet-3/qx06 2000-01,unresolved-1999-2004 Notation only: the coefficients are printed with the row index of R second.
+@unit sheet-3/qx07 2023-24 Q7 p2
+Calculate the QR factorization of the matrix of Exercise 6 by using three Givens rotations. Explain why the initial rotation can be any one of the three types $\Omega^{(1,2)}$, $\Omega^{(1,3)}$ and $\Omega^{(2,3)}$. Prove that the final factorization is independent of this initial choice in exact arithmetic, provided that we satisfy the condition that in each row of $R$ the leading nonzero element is positive.
+@unit sheet-3/qx08 2023-24 Q8 p2
+Let $A$ be an $n\times n$ matrix, and for $i=1,2,\ldots,n$ let $k(i)$ be the number of zero elements in the $i$-th row of $A$ that come before all nonzero elements in this row and before the diagonal element $a_{ii}$. Show that the QR factorization of $A$ can be calculated by using at most $\frac12n(n-1)-\sum k(i)$ Givens rotations. Hence show that, if $A$ is an upper triangular matrix except that there are nonzero elements in its first column, i.e. $a_{ij}=0$ when $2\leq j<i\leq n$, then its QR factorization can be calculated by using only $2n-3$ Givens rotations. [\emph{Hint}: Your should find the order of the first $(n-2)$ rotations that brings your matrix to the form considered above.]
+@note sheet-3/qx08 2000-01,unresolved-1999-2004 Printed without the hint.
+@unit sheet-3/qx09 2023-24 Q9 p2
+Calculate the QR factorization of the matrix of Exercise 6 by using two Householder reflections. Show that, if this technique is used to generate the QR factorization of a general $n\times n$ matrix $A$, then the computation can be organised so that the total number of additions and multiplications is bounded above by a constant multiple of $n^3$.
+@unit sheet-3/qx10 2023-24 Q10 p2
+Let
+\[
+A=\begin{bmatrix}3&4&7&-2\\5&4&9&3\\1&-1&0&3\\1&-1&0&0\end{bmatrix},\qquad\boldsymbol b=\begin{bmatrix}11\\29\\16\\10\end{bmatrix}.
+\]
+Calculate the QR factorization of $A$ by using Householder reflections. In this case $A$ is singular and you should choose $Q$ so that the last row of $R$ is zero. Hence identify all the least squares solutions of the inconsistent system $A\boldsymbol x=\boldsymbol b$, where we require $\boldsymbol x$ to minimize $\|A\boldsymbol x-\boldsymbol b\|_2$. Verify that all the solutions give the same vector of residuals $A\boldsymbol x-\boldsymbol b$, and that this vector is orthogonal to the columns of $A$. There is no need to calculate the elements of $Q$ explicitly.
+#! ================= SHEET 3, older questions =================
+@unit sheet-3/qx11 2015-16 Q3 p1 dup=sheet-3/qx03
+Let $A$ be a real $n\times n$ matrix that has the factorization $A=LU$, where $L$ is lower triangular with ones on its diagonal and $U$ is upper triangular. Prove that, for every integer $k\in\{1,2,\ldots,n\}$, the first $k$ rows of $U$ span the same space as the first $k$ rows of $A$. Prove also that the first $k$ columns of $A$ are in the $k$-dimensional subspace that is spanned by the first $k$ columns of $L$.
+
+Hence deduce that no $LU$ factorization of the given form exists if we have $\operatorname{rank}H_k<\operatorname{rank}B_k$, where $H_k$ is the leading $k\times k$ submatrix of $A$ and where $B_k$ is the $n\times k$ matrix whose columns are the first $k$ columns of $A$.
+
+Further, deduce that if $A$ is non-singular and the $LU$ factorisation exists, then all leading zeros to the left of the diagonal in the rows of $A$ are inherited by $L$, and all leading zeros above the diagonal in the columns of $A$ are inherited by $U$.
+@variant sheet-3/qx11 2012-13
+Let $A$ be a real $n\times n$ matrix that has the factorization $A=LU$, where $L$ is lower triangular with ones on its diagonal and $U$ is upper triangular. Prove that, for every integer $k\in\{1,2,\ldots,n\}$, the first $k$ rows of $U$ span the same space as the first $k$ rows of $A$. Prove also that the first $k$ columns of $A$ are in the $k$-dimensional subspace that is spanned by the first $k$ columns of $L$.
+
+Hence deduce that no LU factorization of the given form exists if we have $\operatorname{rank}H_k<\operatorname{rank}B_k$, where $H_k$ is the leading $k\times k$ submatrix of $A$ and where $B_k$ is the $n\times k$ matrix whose columns are the first $k$ columns of $A$.
+
+Further, deduce that if the $LU$ factorisation does exist, then all leading zeros to the left of the diagonal in the rows of $A$ are inherited by $L$, and all leading zeros above the diagonal in the columns of $A$ are inherited by $U$.
+@note sheet-3/qx11 2012-13 Does not require A to be non-singular in the last part, which is needed for the statement about L.
+#! ================= EDITIONS =================
+@edition sheet-1 2023-24 raw/sheets/IB/numerical-analysis/2023-24/sheet-1.pdf lecturer="A. Shadrin" term="Lent Term 2024"
+1 p1 sheet-1/qx01
+2 p1 sheet-1/qx02
+3 p1 sheet-1/qx03
+4 p1 sheet-1/qx04
+5 p1 sheet-1/qx05
+6 p2 sheet-1/qx06
+7 p2 sheet-1/qx07
+8 p2 sheet-1/qx08
+9 p2 sheet-1/qx09
+10 p2 sheet-1/qx10
+11 p3 sheet-1/qx11
+12 p3 sheet-1/qx12
+13 p3 sheet-1/qx13
+@edition sheet-2 2023-24 raw/sheets/IB/numerical-analysis/2023-24/sheet-2.pdf lecturer="A. Shadrin" term="Lent Term 2024"
+1 p1 sheet-2/qx01
+2 p1 sheet-2/qx02
+3 p1 sheet-2/qx03
+4 p1 sheet-2/qx04
+5 p1 sheet-2/qx05
+6 p1 sheet-2/qx06
+7 p2 sheet-2/qx07
+8 p2 sheet-2/qx08
+9 p2 sheet-2/qx09
+10 p2 sheet-2/qx10
+11 p2 sheet-2/qx11
+12 p2 sheet-2/qx12
+@edition sheet-3 2023-24 raw/sheets/IB/numerical-analysis/2023-24/sheet-3.pdf lecturer="A. Shadrin" term="Lent Term 2024"
+1 p1 sheet-3/qx01
+2 p1 sheet-3/qx02
+3 p1 sheet-3/qx03
+4 p1 sheet-3/qx04
+5 p1 sheet-3/qx05
+6 p2 sheet-3/qx06
+7 p2 sheet-3/qx07 | ref=Exercise 6>sheet-3/qx06
+8 p2 sheet-3/qx08
+9 p2 sheet-3/qx09 | ref=Exercise 6>sheet-3/qx06
+10 p2 sheet-3/qx10
+@edition sheet-1 2022-23 raw/sheets/IB/numerical-analysis/2022-23/sheet-1.pdf lecturer="Dr A. Shadrin" term="Lent Term 2023"
+1 p1 sheet-1/qx01
+2 p1 sheet-1/qx02
+3 p1 sheet-1/qx03
+4 p1 sheet-1/qx04
+5 p1 sheet-1/qx05
+6 p2 sheet-1/qx06
+7 p2 sheet-1/qx07
+8 p2 sheet-1/qx08
+9 p2 sheet-1/qx09
+10 p2 sheet-1/qx10
+11 p3 sheet-1/qx11
+12 p3 sheet-1/qx12
+13 p3 sheet-1/qx13
+@edition sheet-2 2022-23 raw/sheets/IB/numerical-analysis/2022-23/sheet-2.pdf lecturer="Dr A. Shadrin" term="Lent Term 2023"
+1 p1 sheet-2/qx01
+2 p1 sheet-2/qx02
+3 p1 sheet-2/qx03
+4 p1 sheet-2/qx04
+5 p1 sheet-2/qx05
+6 p1 sheet-2/qx06
+7 p2 sheet-2/qx07
+8 p2 sheet-2/qx08
+9 p2 sheet-2/qx09
+10 p2 sheet-2/qx10
+11 p2 sheet-2/qx11
+12 p2 sheet-2/qx12
+@edition sheet-1 2021-22 raw/sheets/IB/numerical-analysis/2021-22/sheet-1.pdf lecturer="Dr A. Shadrin" term="Lent Term 2022"
+1 p1 sheet-1/qx01
+2 p1 sheet-1/qx02
+3 p1 sheet-1/qx03
+4 p1 sheet-1/qx04
+5 p1 sheet-1/qx05
+6 p2 sheet-1/qx06
+7 p2 sheet-1/qx07
+8 p2 sheet-1/qx08
+9 p2 sheet-1/qx09
+10 p2 sheet-1/qx10
+11 p3 sheet-1/qx11
+12 p3 sheet-1/qx12
+13 p3 sheet-1/qx13
+@edition sheet-2 2021-22 raw/sheets/IB/numerical-analysis/2021-22/sheet-2.pdf lecturer="Dr A. Shadrin" term="Lent Term 2022"
+1 p1 sheet-2/qx01
+2 p1 sheet-2/qx02
+3 p1 sheet-2/qx03
+4 p1 sheet-2/qx04
+5 p1 sheet-2/qx05
+6 p1 sheet-2/qx06
+7 p2 sheet-2/qx07
+8 p2 sheet-2/qx08
+9 p2 sheet-2/qx09
+10 p2 sheet-2/qx10
+11 p2 sheet-2/qx11
+12 p2 sheet-2/qx12
+@edition sheet-3 2021-22 raw/sheets/IB/numerical-analysis/2021-22/sheet-3.pdf lecturer="Dr A. Shadrin" term="Lent Term 2022"
+1 p1 sheet-3/qx01
+2 p1 sheet-3/qx02
+3 p1 sheet-3/qx03
+4 p1 sheet-3/qx04
+5 p1 sheet-3/qx05
+6 p2 sheet-3/qx06
+7 p2 sheet-3/qx07 | ref=Exercise 6>sheet-3/qx06
+8 p2 sheet-3/qx08
+9 p2 sheet-3/qx09 | ref=Exercise 6>sheet-3/qx06
+10 p2 sheet-3/qx10
+@edition sheet-1 2020-21 raw/sheets/IB/numerical-analysis/2020-21/sheet-1.pdf lecturer="C.-B. Schönlieb" term="Lent 2021" evidence="The name comes from the contact address printed on the sheet."
+1 p1 sheet-1/qx01
+2 p1 sheet-1/qx02
+3 p1 sheet-1/qx03
+4 p1 sheet-1/qx04
+5 p1,2 sheet-1/qx05
+6 p2 sheet-1/qx06
+7 p2 sheet-1/qx07
+8 p2 sheet-1/qx08
+9 p2,3 sheet-1/qx09
+10 p3 sheet-1/qx10
+11 p3 sheet-1/qx11
+12 p3 sheet-1/qx12
+13 p3 sheet-1/qx13
+@edition sheet-2 2020-21 raw/sheets/IB/numerical-analysis/2020-21/sheet-2.pdf lecturer="C.-B. Schönlieb" term="Lent 2021" alt="unresolved-lent-2021-copyright-2025/sheet-2.pdf" evidence="The name comes from the contact address printed on the sheet. The other copy carries the same header, Lent 2021, with a copyright line of 2025."
+1 p1 sheet-2/qx01
+2 p1 sheet-2/qx02
+3 p1 sheet-2/qx03
+4 p1 sheet-2/qx04
+5 p1,2 sheet-2/qx05
+6 p2 sheet-2/qx06
+7 p2 sheet-2/qx14
+8 p2 sheet-2/qx08
+9 p2 sheet-2/qx09
+10 p2,3 sheet-2/qx10
+11 p3 sheet-2/qx11
+12 p3 sheet-2/qx12
+@edition sheet-1 2019-20 raw/sheets/IB/numerical-analysis/2019-20/sheet-1.pdf lecturer="H. Fawzi" term="Lent 2020" evidence="The name comes from the contact address printed on the sheet."
+1 p1 sheet-1/qx01
+2 p1 sheet-1/qx02
+3 p1 sheet-1/qx03
+4 p1 sheet-1/qx04
+5 p1,2 sheet-1/qx05
+6 p2 sheet-1/qx06
+7 p2 sheet-1/qx07
+8 p2 sheet-1/qx08
+9 p2,3 sheet-1/qx09
+10 p3 sheet-1/qx10
+11 p3 sheet-1/qx11
+12 p3 sheet-1/qx12
+13 p3 sheet-1/qx13
+@edition sheet-2 2019-20 raw/sheets/IB/numerical-analysis/2019-20/sheet-2.pdf lecturer="H. Fawzi" term="Lent 2020" evidence="The name comes from the contact address printed on the sheet."
+1 p1 sheet-2/qx01
+2 p1 sheet-2/qx02
+3 p1 sheet-2/qx03
+4 p1 sheet-2/qx04
+5 p1,2 sheet-2/qx05
+6 p2 sheet-2/qx06
+7 p2 sheet-2/qx14
+8 p2 sheet-2/qx08
+9 p2 sheet-2/qx09
+10 p2,3 sheet-2/qx10
+11 p3 sheet-2/qx11
+12 p3 sheet-2/qx12
+@edition sheet-3 2019-20 raw/sheets/IB/numerical-analysis/2019-20/sheet-3.pdf lecturer="H. Fawzi" term="Lent 2020" evidence="The name comes from the contact address printed on the sheet."
+1 p1 sheet-3/qx01
+2 p1 sheet-3/qx02
+3 p1 sheet-3/qx03
+4 p1 sheet-3/qx04
+5 p1 sheet-3/qx05
+6 p2 sheet-3/qx06
+7 p2 sheet-3/qx07 | ref=question 6>sheet-3/qx06
+8 p2 sheet-3/qx08
+9 p2 sheet-3/qx09 | ref=question 6>sheet-3/qx06
+10 p2 sheet-3/qx10
+@edition sheet-1 2018-19 raw/sheets/IB/numerical-analysis/2018-19/sheet-1.pdf lecturer="H. Fawzi" term="Lent 2019" evidence="The name comes from the contact address printed on the sheet."
+1 p1 sheet-1/qx01
+2 p1 sheet-1/qx02
+3 p1 sheet-1/qx03
+4 p1 sheet-1/qx04
+5 p1,2 sheet-1/qx05
+6 p2 sheet-1/qx06
+7 p2 sheet-1/qx07
+8 p2 sheet-1/qx08
+9 p2,3 sheet-1/qx09
+10 p3 sheet-1/qx10
+11 p3 sheet-1/qx11
+12 p3 sheet-1/qx12
+13 p3 sheet-1/qx13
+@edition sheet-2 2018-19 raw/sheets/IB/numerical-analysis/2018-19/sheet-2.pdf lecturer="H. Fawzi" term="Lent 2019" evidence="The name comes from the contact address printed on the sheet."
+1 p1 sheet-2/qx01
+2 p1 sheet-2/qx02
+3 p1 sheet-2/qx03
+4 p1 sheet-2/qx04
+5 p1,2 sheet-2/qx05
+6 p2 sheet-2/qx06
+7 p2 sheet-2/qx14
+8 p2 sheet-2/qx08
+9 p2 sheet-2/qx09
+10 p2,3 sheet-2/qx10
+11 p3 sheet-2/qx11
+12 p3 sheet-2/qx12
+@edition sheet-3 2018-19 raw/sheets/IB/numerical-analysis/2018-19/sheet-3.pdf lecturer="H. Fawzi" term="Lent 2019" evidence="The name comes from the contact address printed on the sheet."
+1 p1 sheet-3/qx01
+2 p1 sheet-3/qx02
+3 p1 sheet-3/qx03
+4 p1 sheet-3/qx04
+5 p1 sheet-3/qx05
+6 p2 sheet-3/qx06
+7 p2 sheet-3/qx07 | ref=question 6>sheet-3/qx06
+8 p2 sheet-3/qx08
+9 p2 sheet-3/qx09 | ref=question 6>sheet-3/qx06
+10 p2 sheet-3/qx10
+@edition sheet-1 2017-18 raw/sheets/IB/numerical-analysis/2017-18/sheet-1.pdf lecturer="H. Fawzi" term="Lent 2018" evidence="The name comes from the contact address printed on the sheet."
+1 p1 sheet-1/qx01
+2 p1 sheet-1/qx02
+3 p1 sheet-1/qx03
+4 p1 sheet-1/qx04
+5 p1,2 sheet-1/qx05
+6 p2 sheet-1/qx06
+7 p2 sheet-1/qx07
+8 p2 sheet-1/qx08
+9 p2,3 sheet-1/qx09
+10 p3 sheet-1/qx10
+11 p3 sheet-1/qx11
+12 p3 sheet-1/qx12
+13 p3 sheet-1/qx13
+@edition sheet-2 2017-18 raw/sheets/IB/numerical-analysis/2017-18/sheet-2.pdf lecturer="H. Fawzi" term="Lent 2018" evidence="The name comes from the contact address printed on the sheet."
+1 p1 sheet-2/qx01
+2 p1 sheet-2/qx02
+3 p1 sheet-2/qx03
+4 p1 sheet-2/qx04
+5 p1,2 sheet-2/qx05
+6 p2 sheet-2/qx06
+7 p2 sheet-2/qx14
+8 p2 sheet-2/qx08
+9 p2 sheet-2/qx09
+10 p2,3 sheet-2/qx10
+11 p3 sheet-2/qx11
+12 p3 sheet-2/qx12
+@edition sheet-3 2017-18 raw/sheets/IB/numerical-analysis/2017-18/sheet-3.pdf lecturer="H. Fawzi" term="Lent 2018" evidence="The name comes from the contact address printed on the sheet."
+1 p1 sheet-3/qx01
+2 p1 sheet-3/qx02
+3 p1 sheet-3/qx03
+4 p1 sheet-3/qx04
+5 p1 sheet-3/qx05
+6 p2 sheet-3/qx06
+7 p2 sheet-3/qx07 | ref=question 6>sheet-3/qx06
+8 p2 sheet-3/qx08
+9 p2 sheet-3/qx09 | ref=question 6>sheet-3/qx06
+10 p2 sheet-3/qx10
+@edition sheet-1 2015-16 raw/sheets/IB/numerical-analysis/2015-16/sheets-1-2-3.pdf lecturer="G. Moore" term="Lent 2016" evidence="The name comes from the contact address printed on the sheet. The archived file holds sheets 1, 2 and 3."
+preamble: \emph{A $*$ denotes a question, or part of a question, that should not be done at the expense of questions on later sheets. Starred questions are \textbf{not} necessarily harder than unstarred questions.}
+1 p1 sheet-1/qx01
+2 p1 sheet-1/qx02
+3 p1 sheet-1/qx03
+4 p1 sheet-1/qx04
+5 p1 sheet-1/qx05
+6 p2 sheet-1/qx06
+7 p2 sheet-1/qx07
+8 p2 sheet-1/qx08
+9 p2 sheet-1/qx09
+10 p3 sheet-1/qx10
+11 p3 sheet-1/qx11
+12 p3 sheet-1/qx12
+13 p3 sheet-1/qx13
+@edition sheet-2 2015-16 raw/sheets/IB/numerical-analysis/2015-16/sheets-1-2-3.pdf lecturer="G. Moore" term="Lent 2016" evidence="The name comes from the contact address printed on the sheet. The archived file holds sheets 1, 2 and 3; the page numbers are those of the file."
+preamble: \emph{A $*$ denotes a question, or part of a question, that should not be done at the expense of questions on later sheets. Starred questions are \textbf{not} necessarily harder than unstarred questions.}
+1 p4 sheet-2/qx01
+2 p4 sheet-2/qx02
+3 p4 sheet-2/qx03
+4 p4 sheet-2/qx04
+5 p4 sheet-2/qx05
+6 p4 sheet-2/qx06
+7 p5 sheet-2/qx14
+8 p5 sheet-2/qx08
+9 p5 sheet-2/qx09
+10 p5 sheet-2/qx10
+11 p5 sheet-2/qx11
+12 p5 sheet-2/qx12
+@edition sheet-3 2015-16 raw/sheets/IB/numerical-analysis/2015-16/sheet-3.pdf lecturer="G. Moore" term="Lent 2016" alt="sheets-1-2-3.pdf" evidence="The name comes from the contact address printed on the sheet."
+preamble: \emph{A $*$ denotes a question, or part of a question, that should not be done at the expense of questions on later sheets. Starred questions are \textbf{not} necessarily harder than unstarred questions.}
+1 p1 sheet-3/qx01
+2 p1 sheet-3/qx02
+3 p1 sheet-3/qx11
+4 p1 sheet-3/qx04
+5 p2 sheet-3/qx05
+6 p2 sheet-3/qx06
+7 p2 sheet-3/qx07 | ref=question 6>sheet-3/qx06
+8 p2 sheet-3/qx08
+9 p2 sheet-3/qx09 | ref=question 6>sheet-3/qx06
+10 p2 sheet-3/qx10
+@edition sheet-1 2013-14 raw/sheets/IB/numerical-analysis/2013-14/sheet-1.pdf lecturer="S. J. Cowley" term="Lent 2014" evidence="The name comes from the contact address printed on the sheet."
+preamble: \emph{A $*$ denotes a question, or part of a question, that should not be done at the expense of questions on later sheets. Starred questions are \textbf{not} necessarily harder than unstarred questions.}
+1 p1 sheet-1/qx01
+2 p1 sheet-1/qx02
+3 p1 sheet-1/qx03
+4 p1 sheet-1/qx04
+5 p1 sheet-1/qx05
+6 p2 sheet-1/qx06
+7 p2 sheet-1/qx07
+8 p2 sheet-1/qx08
+9 p2 sheet-1/qx09
+10 p3 sheet-1/qx10
+11 p3 sheet-1/qx11
+12 p3 sheet-1/qx12
+13 p3 sheet-1/qx13
+@edition sheet-2 2012-13 raw/sheets/IB/numerical-analysis/2012-13/sheet-2.pdf lecturer="S. J. Cowley" term="Lent 2013" evidence="The name comes from the contact address printed on the sheet."
+preamble: \emph{A $*$ denotes a question, or part of a question, that should not be done at the expense of questions on later sheets. Starred questions are \textbf{not} necessarily harder than unstarred questions.}
+1 p1 sheet-2/qx01
+2 p1 sheet-2/qx02
+3 p1 sheet-2/qx03
+4 p1 sheet-2/qx04
+5 p1 sheet-2/qx05
+6 p1 sheet-2/qx06
+7 p2 sheet-2/qx14
+8 p2 sheet-2/qx08
+9 p2 sheet-2/qx09
+10 p2 sheet-2/qx10
+11 p2 sheet-2/qx11
+12 p2 sheet-2/qx12
+@edition sheet-3 2012-13 raw/sheets/IB/numerical-analysis/2012-13/sheet-3.pdf lecturer="S. J. Cowley" term="Lent 2013" evidence="The name comes from the contact address printed on the sheet."
+preamble: \emph{A $*$ denotes a question, or part of a question, that should not be done at the expense of questions on later sheets. Starred questions are \textbf{not} necessarily harder than unstarred questions.}
+1 p1 sheet-3/qx01
+2 p1 sheet-3/qx02
+3 p1 sheet-3/qx11
+4 p1 sheet-3/qx04
+5 p2 sheet-3/qx05
+6 p2 sheet-3/qx06
+7 p2 sheet-3/qx07 | ref=question 6>sheet-3/qx06
+8 p2 sheet-3/qx08
+9 p2 sheet-3/qx09 | ref=question 6>sheet-3/qx06
+10 p2 sheet-3/qx10
+@edition sheet-1 2009-10 raw/sheets/IB/numerical-analysis/2009-10/sheet-1.pdf lecturer="A. Iserles" term="Lent 2010" evidence="The name comes from the contact address printed on the sheet."
+1 p1 sheet-1/qx01
+2 p1 sheet-1/qx02
+3 p1 sheet-1/qx03
+4 p1,2 sheet-1/qx04
+5 p2 sheet-1/qx05
+6 p2 sheet-1/qx06
+7 p2 sheet-1/qx07
+8 p2,3 sheet-1/qx08
+9 p3 sheet-1/qx09
+10 p3 sheet-1/qx10
+11 p3 sheet-1/qx11
+12 p3,4 sheet-1/qx12
+13 p4 sheet-1/qx13
+@edition sheet-2 2009-10 raw/sheets/IB/numerical-analysis/2009-10/sheet-2.pdf lecturer="A. Iserles" term="Lent 2010" evidence="The name comes from the contact address printed on the sheet. The questions are numbered 14 and 19 to 30." numbering=printed
+14 p1 sheet-2/qx01
+19 p1 sheet-2/qx02
+20 p1 sheet-2/qx13
+21 p1,2 sheet-2/qx04
+22 p2 sheet-2/qx05
+23 p2 sheet-2/qx06
+24 p2 sheet-2/qx14
+25 p2 sheet-2/qx08
+26 p2 sheet-2/qx09
+27 p3 sheet-2/qx10
+28 p3 sheet-2/qx11
+29 p3 sheet-2/qx15 | ref=the previous exercise>sheet-2/qx11
+30 p3 sheet-2/qx16
+@edition sheet-3 2009-10 raw/sheets/IB/numerical-analysis/2009-10/sheet-3.pdf lecturer="A. Iserles" term="Lent 2010" evidence="The name comes from the contact address printed on the sheet. The questions are numbered 31 to 40." numbering=printed
+31 p1 sheet-3/qx01
+32 p1 sheet-3/qx02
+33 p1 sheet-3/qx03
+34 p1 sheet-3/qx04
+35 p1,2 sheet-3/qx05
+36 p2 sheet-3/qx06
+37 p2 sheet-3/qx07 | ref=Exercise 36>sheet-3/qx06
+38 p2 sheet-3/qx08
+39 p2 sheet-3/qx09 | ref=Exercise 36>sheet-3/qx06
+40 p2 sheet-3/qx10
+@edition sheet-2 2008-09 raw/sheets/IB/numerical-analysis/2008-09/sheet-2.pdf lecturer="A. Iserles" term="Easter 2009" evidence="The name comes from the contact address printed on the sheet. The questions are numbered 13 to 25." numbering=printed
+13 p1 sheet-1/qx01
+14 p1 sheet-1/qx02
+15 p1 sheet-1/qx03
+16 p1 sheet-1/qx04
+17 p2 sheet-1/qx05
+18 p2 sheet-1/qx06
+19 p2 sheet-1/qx07
+20 p2 sheet-1/qx08
+21 p3 sheet-1/qx09
+22 p3 sheet-1/qx10
+23 p3 sheet-1/qx11
+24 p3,4 sheet-1/qx12
+25 p4 sheet-1/qx13
+@edition sheet-1 2005-06 raw/sheets/IB/numerical-analysis/2005-06/sheet-1.pdf lecturer="A. Iserles" term="Easter 2006" evidence="The name is that of the contact on sheet 2 of the same year."
+1 p1 sheet-3/qx01
+2 p1 sheet-3/qx02
+3 p1 sheet-3/qx03
+4 p1 sheet-3/qx04
+5 p1 sheet-3/qx05
+6 p1 sheet-1/qx14
+7 p2 sheet-1/qx15
+8 p2 sheet-3/qx06
+9 p2 sheet-3/qx07 | ref=Exercise 8>sheet-3/qx06
+10 p2 sheet-3/qx08
+11 p2 sheet-3/qx09 | ref=Exercise 8>sheet-3/qx06
+12 p2 sheet-3/qx10
+@edition sheet-2 2005-06 raw/sheets/IB/numerical-analysis/2005-06/sheet-2.pdf lecturer="A. Iserles" term="Easter 2006" evidence="The name comes from the contact address printed on the sheet. The questions are numbered 13 to 25." numbering=printed
+13 p1 sheet-1/qx01
+14 p1 sheet-1/qx02
+15 p1 sheet-1/qx03
+16 p1 sheet-1/qx04
+17 p2 sheet-1/qx05
+18 p2 sheet-1/qx06
+19 p2 sheet-1/qx07
+20 p2 sheet-1/qx08
+21 p3 sheet-1/qx09
+22 p3 sheet-1/qx10
+23 p3 sheet-1/qx11
+24 p3,4 sheet-1/qx12
+25 p4 sheet-1/qx13
+@edition sheet-1 2000-01 raw/sheets/IB/numerical-analysis/2000-01/sheet-1.ps lecturer="A. Shadrin" term="Easter 2001" evidence="The name comes from the contact address printed on the sheet."
+1 p1 sheet-3/qx01
+2 p1 sheet-3/qx03
+3 p1 sheet-3/qx02
+4 p1 sheet-3/qx04
+5 p1 sheet-3/qx05
+6 p1 sheet-1/qx14
+7 p2 sheet-1/qx15
+8 p2 sheet-3/qx06
+9 p2 sheet-3/qx07 | ref=Exercise 8>sheet-3/qx06
+10 p2 sheet-3/qx08
+11 p2 sheet-3/qx09 | ref=Exercise 8>sheet-3/qx06
+12 p2 sheet-3/qx10
+@edition sheet-2 2000-01 raw/sheets/IB/numerical-analysis/2000-01/sheet-2.ps lecturer="A. Shadrin" term="Easter 2001" evidence="The name comes from the contact address printed on the sheet. The questions are numbered 13 to 25." numbering=printed
+13 p1 sheet-1/qx01
+14 p1 sheet-1/qx02
+15 p1 sheet-1/qx03
+16 p1 sheet-1/qx04
+17 p1 sheet-1/qx05
+18 p2 sheet-1/qx06
+19 p2 sheet-1/qx07
+20 p2 sheet-1/qx08
+21 p2 sheet-1/qx09
+22 p2,3 sheet-1/qx10
+23 p3 sheet-1/qx11
+24 p3 sheet-1/qx12
+25 p3 sheet-1/qx13
+@edition sheet-1 unresolved-1999-2004 raw/sheets/IB/numerical-analysis/unresolved-easter-1999-copyright-2004/sheet-1-capture-2007.pdf lecturer="A. Iserles" term="Easter 1999" alt="sheet-1-capture-2005.pdf" evidence="The name comes from the contact address printed on the sheet. The header reads Easter 1999, but the copyright line is 2004 and the copies were online in January 2005 and February 2007, so the academic year is not settled."
+1 p1 sheet-3/qx01
+2 p1 sheet-3/qx03
+3 p1 sheet-3/qx02
+4 p1 sheet-3/qx04
+5 p2 sheet-3/qx05
+6 p2 sheet-1/qx14
+7 p2 sheet-1/qx15
+8 p2 sheet-3/qx06
+9 p2,3 sheet-3/qx07 | ref=Exercise 8>sheet-3/qx06
+10 p3 sheet-3/qx08
+11 p3 sheet-3/qx09 | ref=Exercise 8>sheet-3/qx06
+12 p3 sheet-3/qx10
+@edition sheet-2 unresolved-1999-2004 raw/sheets/IB/numerical-analysis/unresolved-easter-1999-copyright-2004/sheet-2-capture-2007.pdf lecturer="A. Iserles" term="Easter 1999" alt="sheet-2-capture-2005.pdf" evidence="The name comes from the contact address printed on the sheet. The header reads Easter 1999, but the copyright line is 2004 and the copies were online in January 2005 and February 2007, so the academic year is not settled. The questions are numbered 13 to 25." numbering=printed
+13 p1 sheet-1/qx01
+14 p1 sheet-1/qx02
+15 p1 sheet-1/qx03
+16 p1 sheet-1/qx04
+17 p2 sheet-1/qx05
+18 p2 sheet-1/qx06
+19 p2 sheet-1/qx07
+20 p2 sheet-1/qx08
+21 p3 sheet-1/qx09
+22 p3 sheet-1/qx10
+23 p3 sheet-1/qx11
+24 p3,4 sheet-1/qx12
+25 p4 sheet-1/qx13

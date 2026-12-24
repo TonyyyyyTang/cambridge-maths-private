@@ -1,0 +1,815 @@
+@course IB/electromagnetism base=2026-27 unverified
+#! ================= SHEET 1, current questions =================
+@unit sheet-1/qx01 2025-26 Q1 p1
+Suppose that the current density is $\mathbf J(\mathbf x,t)=C\,\mathbf x\,e^{-at\mathbf x^2}$, where $C$ and $a$ are constants. Show that the charge conservation equation can be satisfied by writing the charge density in the form $\rho=[f(\mathbf x)+t\,g(\mathbf x)]\,e^{-at\mathbf x^2}$, where $f$ and $g$ are to be determined.
+@note sheet-1/qx01 2003-04,2007-08,2014-15,2015-16,2017-18 Notation only: the position vector is r, and f and g are called functions of position.
+@unit sheet-1/qx02 2025-26 Q2 p1
+In a fluid environment, charge undergoes \emph{diffusion}. This is described empirically by \emph{Fick's law} $\mathbf J=-D\,\nabla\rho$, where $D$ is called the diffusion coefficient. Show that $\rho$ obeys the heat equation. Show that this is solved by a spreading Gaussian of the form
+\[
+\rho(\mathbf x,t)=\frac{\rho_0a^3}{(4D(t-t_0)+a^2)^{3/2}}\exp\left(-\frac{\mathbf x^2}{4D(t-t_0)+a^2}\right),
+\]
+where $\rho_0$, $a$ and $t_0$ are constants.
+@unit sheet-1/qx03 2025-26 Q3 p1
+Show that the motion of a particle of charge $q$ and mass $m$ in a uniform magnetic field $(0,0,B)$ consists of motion with constant velocity in the $z$-direction combined with circular motion with angular frequency $qB/m$ in the $xy$-plane. Thus the trajectory of a charged particle in a uniform magnetic field is a helix. How is the geometry of the helix related to the initial velocity of the particle?
+@unit sheet-1/qx04 2025-26 Q4 p1
+Roughly sketch the electric field lines (including arrows to show direction) and equipotentials (surfaces of constant $\Phi$) for the following systems of point charges: (i) A single charge $+q$; (ii) two charges $+q$ separated by a distance $2a$; (iii) two charges $\pm q$ separated by a distance $2a$.
+@unit sheet-1/qx05 2025-26 Q5 p1
+A charge density is given by $\rho=\rho_0\,e^{-k|z|}$, where $\rho_0$ and $k$ are positive constants. This is invariant under translations in the $xy$-plane, rotations about the $z$-axis and reflections in the $xy$-plane, so we assume the electric field has the same symmetries. Show that this implies $\mathbf E=(0,0,E(z))$ with $E(z)=-E(-z)$. Use Gauss's law to show that, for $z>0$,
+\[
+E(z)=\frac{\rho_0}{\epsilon_0k}\left(1-e^{-kz}\right).
+\]
+@note sheet-1/qx05 2003-04,2007-08,2014-15,2015-16,2017-18 States the form of the field to be shown without describing the symmetries.
+@unit sheet-1/qx06 2025-26 Q6 p1
+(a) Use Gauss's law to obtain the electric field due to a uniform charge density $\rho$ occupying the region $a<r<b$, where $r$ is the radial distance from the origin. (b) Show that in the limit $b\to a$, $\rho\to\infty$ with $(b-a)\rho$ fixed, the electric field suffers the expected discontinuity due to surface charge.
+@note sheet-1/qx06 2003-04,2007-08 States the size of the discontinuity, σ/ε₀ with σ = (b − a)ρ.
+@unit sheet-1/qx07 2025-26 Q7 p1
+A circular disc of radius $a$ has uniform surface charge density $\sigma$. Compute the potential at a point on the axis of symmetry at distance $z$ from the centre. Compute the electric field at this point. Find the discontinuity in the normal electric field at the centre of the disc. Show that, far along the axis of symmetry, the electric field looks approximately like that of a charged point particle.
+@note sheet-1/qx07 2003-04,2007-08 Omits the last sentence, on the field far along the axis.
+@unit sheet-1/qx08 2025-26 Q8 p1
+A capacitor consists of two conductors occupying the regions $a<r<b$ and $c<r<d$ in spherical polar coordinates, where $b<c$. Calculate its capacitance.
+@unit sheet-1/qx09 2025-26 Q9 p2
+\begin{enumerate}
+\item[(a)] A uniqueness theorem for Poisson's equation. Let $V$ be a connected region with boundary $S$. Consider two solutions $\Phi_1$ and $\Phi_2$ for Poisson's equation (with the same RHS) in $V$. Define $\Psi=\Phi_1-\Phi_2$. Show that
+\[
+\int_V|\nabla\Psi|^2\,dV=\int_S\Psi\nabla\Psi\cdot d\mathbf S.
+\]
+Now assume that $\Phi_1$ and $\Phi_2$ are each constant (but possibly different) on $S$. Use Gauss's law to deduce that $\Psi$ is constant throughout $V$ (so the two solutions give the same electric field).
+\item[(b)] Consider a conductor with a cavity $V$ inside it. Assume that the charge density vanishes in $V$. Use the result of part (a) to prove that $\mathbf E=\mathbf0$ in $V$. Thus the conductor \emph{screens} the cavity from the effects of any electric field outside the conductor.
+\item[(c)] Consider a conductor occupying a finite region $V'$, possibly containing cavities. Let $S'$ be a surface lying infinitesimally outside $V'$. Show that the electric field outside $S'$ depends only on the total charge enclosed by $S'$, i.e. any surface charge on the conductor plus charge inside any cavities. [\emph{Hint}: Apply the method of (a) to the infinite region outside the conductor. Consider two potentials generated by two different charge distributions.]
+\item[(d)] Consider a generalization of question 8 where we now allow the two conductors to have arbitrary shape, but still with spherical topology. Explain why parts (b) and (c) imply that $\mathbf E$ vanishes inside the inner conductor and outside the outer conductor. What does this imply about the surface charges?
+\end{enumerate}
+@note sheet-1/qx09 2019-20,2020-21,2021-22,2022-23,2023-24 Omits the clarification that the two constants may differ and the second sentence of the hint.
+@unit sheet-1/qx10 2025-26 Q10 p2 star
+A spherical conducting shell has radius $R$. The shell is grounded (i.e. has zero potential). A charge $q$ is placed inside the shell at a point $\mathbf x_0=(0,0,d)$ from the centre, with $d<R$. Show that the potential inside the shell can be determined by placing an appropriate image charge outside the shell at $\mathbf x_0'=(0,0,R^2/d)$. Show that the induced surface charge on the shell is
+\[
+\sigma=-\frac{q}{4\pi}\frac{R^2-d^2}{R(R^2-2dR\cos\theta+d^2)^{3/2}},
+\]
+where $\theta$ is the angle between the point on the shell and the $z$-axis.
+@unit sheet-1/qx11 2025-26 Q11 p2
+\begin{enumerate}
+\item[(a)] Show that, far from a charge distribution $\rho(\mathbf x)$ localized in a region $V$, the potential takes the form
+\[
+\Phi(\mathbf x)=\frac{1}{4\pi\epsilon_0}\left(\frac Qr+\frac{\mathbf p\cdot\mathbf x}{r^3}+\frac12\frac{Q_{ij}x_ix_j}{r^5}+\ldots\right),
+\]
+where $Q$ is the total charge, $\mathbf p$ is the dipole moment, $Q_{ij}$ is the quadrupole moment tensor and $r=|\mathbf x|$.
+\item[(b)] Compute $Q$, $\mathbf p$ and $Q_{ij}$ for: (i) two charges, $+q$ and $-q$, at points $(0,0,0)$ and $(d,0,0)$ respectively; (ii) two charges $+q$ and two charges $-q$ placed on the corners of a square, with sides of length $d$, such that every charge has an opposite charge to each of its neighbours; (iii) four charges $+q$ and four charges $-q$ placed on the corners of a cube, with sides of length $d$, such that every charge has an opposite charge to each of its neighbours.
+\end{enumerate}
+@note sheet-1/qx11 2014-15,2015-16,2017-18 Writes out the integrals that define the charge, the dipole moment and the quadrupole moment.
+@unit sheet-1/qx12 2025-26 Q12 p2
+Show that the force and torque on a point electric dipole at position $\mathbf x$ in an electrostatic field are $\mathbf F=\mathbf p\cdot\nabla\mathbf E$ and $\boldsymbol\tau=\mathbf p\times\mathbf E+\mathbf x\times\mathbf F$. Deduce that the potential energy of the dipole is $-\mathbf p\cdot\mathbf E$. Hence show that the electrostatic energy of a pair of dipoles is
+\[
+U=\frac{1}{4\pi\epsilon_0}\left[\frac{\mathbf p_1\cdot\mathbf p_2}{|\mathbf x_1-\mathbf x_2|^3}-\frac{3\mathbf p_1\cdot(\mathbf x_1-\mathbf x_2)\,\mathbf p_2\cdot(\mathbf x_1-\mathbf x_2)}{|\mathbf x_1-\mathbf x_2|^5}\right].
+\]
+#! ================= SHEET 1, older questions =================
+@unit sheet-1/qx13 2015-16 Q6 p1
+Compute the electric field due to an infinite line charge by integrating the expression obtained from the inverse square law.
+@unit sheet-1/qx14 2015-16 Q9 p2
+For a charge density $\rho(\mathbf x,t)$ and current $\mathbf J(\mathbf x,t)$, both localised within a region $V$, show that
+\[
+\int_Vd^3x\ \mathbf J=\frac{d\mathbf p}{dt},
+\]
+where $\mathbf p$ is the electric dipole moment. [\emph{Hint}: You may wish to first show that $\partial_j(x_iJ_j)=J_i+x_i\nabla\cdot\mathbf J$.]
+@unit sheet-1/qx15 2015-16 Q10 p2
+A charge density $\rho(\mathbf r)$ gives rise to a potential $\phi(\mathbf r)$. In the lectures we derived the expression for the energy stored in the field,
+\[
+U=\frac12\int_{\R^3}d^3r\ \rho\phi.
+\]
+Show that this is equivalent to the formula
+\[
+U=\frac{\epsilon_0}{2}\int_{\R^3}d^3r\ \mathbf E\cdot\mathbf E.
+\]
+Consider a total charge $Q$, distributed uniformly inside a sphere of radius $R$. Find $\phi$ and $\mathbf E$ both inside and outside the sphere. Calculate the two expressions for the energy and show they agree.
+@variant sheet-1/qx15 2003-04
+An electrostatic charge density $\rho(\mathbf r)$, which does not extend to infinity in space, has an associated potential $\phi(\mathbf r)$; there are no point- line- or surface-charges. The energy may be assumed to be given by
+\[
+W=\tfrac12\int_V\rho\ \phi\ d\tau\,.
+\]
+Derive the alternative formula
+\[
+W=\tfrac12\,\epsilon_0\int_V|\mathbf E|^2d\tau\,.
+\]
+As a model of the atomic nucleus, a total charge $Q$ is assumed to be uniformly distributed inside a sphere of radius $R$. Find both $\phi$ and $\mathbf E$ both inside and outside the charge distribution, and show from the results obtained that the two expressions for $W$ agree. (Recall (22) of the Vector Calculus Revision sheet).
+@variant sheet-1/qx15 2007-08
+An electrostatic charge density $\rho(\mathbf r)$, which does not extend to infinity in space, has an associated potential $\phi(\mathbf r)$; there are no point- line- or surface-charges. The energy may be assumed to be given by
+\[
+W=\tfrac12\int_V\rho\ \phi\ d\tau\,.
+\]
+Derive the alternative formula
+\[
+W=\tfrac12\,\epsilon_0\int_V|\mathbf E|^2d\tau\,.
+\]
+As a model of the atomic nucleus, a total charge $Q$ is assumed to be uniformly distributed inside a sphere of radius $R$. Find both $\phi$ and $\mathbf E$ both inside and outside the charge distribution, and show from the results obtained that the two expressions for $W$ agree.
+@note sheet-1/qx15 2003-04,2007-08 Same problem in other words, with W for the energy.
+@unit sheet-1/qx16 2003-04 Q7 p2 dup=sheet-1/qx11
+Calculate the potential at a point $\mathbf r$ due to an electric dipole of moment $\mathbf p$ at the origin.
+
+Calculate (see Sec. 2.1 of the lecture notes) the potential at a point P with a spherical polar coordinates $(r,\theta,\phi)$ due to charges $-e$, $2e$ and $-e$ at points with cartesian coordinates $(0,0,-a)$, $(0,0,0)$ and $(0,0,a)$ respectively, where $a\ll r$.
+@unit sheet-1/qx17 2003-04 Q9 p2
+The potentials of three concentric spherical conductors of radii $r=a,b,c$, $\quad a<b<c$, are held at the values $\phi=0,V,0$. Solve the potential problem by using solutions of the type $\phi=A+B/r$ and $\phi=C+D/r$ for $a<r<b$ and $b<r<c$, and continuity at $r=b$. What is the total charge on the conductor of radius $b$, and the capacitance of the system?
+#! ================= SHEET 2, current questions =================
+@unit sheet-2/qx01 2025-26 Q1 p1
+A uniform magnetic field points along the $z$-axis: $\mathbf B=B\,\mathbf e_z$. Verify that each of the following vector potentials satisfies $\mathbf B=\nabla\times\mathbf A$: (a) $\mathbf A=xB\,\mathbf e_y$, (b) $\mathbf A=\frac B2(x\,\mathbf e_y-y\,\mathbf e_x)$, (c) in cylindrical polar coordinates, $\mathbf A=\tfrac12rB\,\mathbf e_\phi$, (d) in spherical polar coordinates, $\mathbf A=\tfrac12r\sin\theta\,B\,\mathbf e_\phi$.
+@note sheet-2/qx01 2003-04,unresolved-2008-2011 Omits potential (b) and gives a hint for the last one: express k in the spherical polar basis from a diagram.
+@unit sheet-2/qx02 2025-26 Q2 p1
+\begin{enumerate}
+\item[(a)] A cylindrical conductor of radius $a$, with axis along the $z$-axis, carries a uniform current density $\mathbf J=J\,\mathbf e_z$. Show that the magnetic field within the conductor is given, in cylindrical polar coordinates, by $\mathbf B=\tfrac12\mu_0Jr\,\mathbf e_\phi$.
+\item[(b)] A steady current $I$ flows in the $z$-direction uniformly in the the region between the cylinders $x^2+y^2=a^2$ and $(x+d)^2+y^2=b^2$, where $0<d<(b-a)$. Use the superposition principle to show that the associated magnetic field $\mathbf B$ throughout the region $x^2+y^2<a^2$ is given by
+\[
+\mathbf B=\frac{\mu_0Id}{2\pi(b^2-a^2)}\,\mathbf e_y.
+\]
+\end{enumerate}
+@unit sheet-2/qx03 2025-26 Q3 p1
+Use the Biot--Savart law to determine the magnetic field:
+\begin{enumerate}
+\item[(a)] around an infinite, straight wire carrying current $I$;
+\item[(b)] at the centre of a square loop of wire, with sides of length $a$, carrying current $I$;
+\item[(c)] at the point $(0,0,z)$ above a circular loop of wire of radius $a$, lying in the $(x,y)$ plane, with centre at the origin, carrying current $I$.
+\end{enumerate}
+@variant sheet-2/qx03 2003-04,unresolved-2008-2011
+State the Biot-Savart Law for the magnetic field due to a current loop, and use it to obtain the magnetic field at the centre of a square loop of wire, with sides of length $a$, which carries a current $I$.
+@note sheet-2/qx03 2003-04,unresolved-2008-2011 Only the statement of the law and part (b).
+@unit sheet-2/qx04 2025-26 Q4 p1
+\begin{enumerate}
+\item[(a)] A steady current $I_1$ flows around a closed loop $C_1$. Use the Biot--Savart law to show that the force exerted on this loop by the magnetic field produced by a second loop $C_2$ carrying current $I_2$ is
+\[
+\mathbf F_{12}=\frac{\mu_0}{4\pi}I_1I_2\int_{C_1}\int_{C_2}d\mathbf x_1\times\left(d\mathbf x_2\times\frac{(\mathbf x_1-\mathbf x_2)}{|\mathbf x_1-\mathbf x_2|^3}\right).
+\]
+\item[(b)] Show how to write this in a form that clearly satisfies Newton's third law $\mathbf F_{21}=-\mathbf F_{12}$.
+\end{enumerate}
+@variant sheet-2/qx04 2014-15,2015-16,2016-17,2017-18
+A steady current $I_1$ flows around a closed loop $C_1$. Use the Biot-Savart law to show that this exerts a force on a second loop $C_2$ carrying current $I_2$, given by
+\[
+\mathbf F_{12}=\frac{\mu_0}{4\pi}I_1I_2\oint_{C_2}\oint_{C_1}d\mathbf r_2\times\left(d\mathbf r_1\times\frac{\mathbf r_2-\mathbf r_1}{|\mathbf r_2-\mathbf r_1|^3}\right)
+\]
+Write this in a form which exhibits anti-symmetry, $\mathbf F_{12}=-\mathbf F_{21}$ (i.e. Newton's third law).
+@variant sheet-2/qx04 2003-04,unresolved-2008-2011
+A steady current $I_1$ flows around a closed loop $C_1$. Write down the Biot-Savart expression for the magnetic field at a point $\mathbf r$ due to this current. Write down an expression for the force exerted on a second loop $I_2$, $C_2$. Transform this (with the aid of Stokes's theorem) to a form which exhibits its antisymmetry with respect to $(1,2)$, in agreement with Newton's Third Law.
+@note sheet-2/qx04 2014-15,2015-16,2016-17,2017-18 Here the first index is the loop that produces the field, so F₁₂ is the force on the second loop. The 2014-15 printing ends “in agreement with Newton's third law”. These editions print this question with a star.
+@unit sheet-2/qx05 2025-26 Q5 p1 dup=sheet-2/qx14
+A surface current experiences a Lorentz force from the \emph{average} magnetic field on either side of the surface. A wire carrying current $I$ winds $N$ times per unit length to form an infinite cylindrical solenoid. Show that the force per unit area on the cylinder is $\tfrac12\mu_0I^2N^2\,\mathbf n$, where $\mathbf n$ is the outward unit normal.
+@unit sheet-2/qx06 2025-26 Q6 p1
+\begin{enumerate}
+\item[(a)] An atom has magnetic dipole moment $\mathbf m$. It is arranged experimentally that $\mathbf m$ is anti-parallel to the local magnetic field. Show that the potential energy $V_{\text{dipole}}$ of the atom is minimized when $|\mathbf B|$ is minimized.
+\item[(b)] Two infinite straight wires lie at $x=\pm a$ and $y=0$ and carry current $I$ in the $z$-direction. There is also an external magnetic field $\mathbf B=B_0\,\mathbf e_z$. By expanding in $x$ and $y$, show that the potential energy of the atom has a local minimum at $x=y=0$ and determine the frequency of small oscillations about this minimum when $B_0\gg(\mu_0I)/(\pi a)$. (The result will depend on the mass $M$ of the atom. This is an example of \emph{magnetic trapping}.)
+\end{enumerate}
+@unit sheet-2/qx07 2025-26 Q7 p2
+\begin{enumerate}
+\item[(a)] A current creates time-dependent electric and magnetic fields, which in cylindrical polar coordinates are given by $\mathbf E=e^{-t}\,\mathbf e_\phi$ and $\mathbf B=r^{-1}e^{-t}\,\mathbf e_z$. Verify that these satisfy Maxwell's equations for vanishing charge density and determine the current density.
+\item[(b)] Let $S(t)$ be a disc in the plane $z=0$ with radius $R(t)=1+t$ and centred on the origin. Let $C(t)$ be the circular boundary of $S(t)$. Evaluate the magnetic flux through $S(t)$ and the emf around $C(t)$. Verify that your results satisfy Faraday's law of induction.
+\end{enumerate}
+@variant sheet-2/qx07 2014-15,2015-16,2016-17,2017-18
+A current creates a time-dependent electric and magnetic field given, in cylindrical polar coordinates, by
+\[
+\mathbf E=e^{-t}\hat{\boldsymbol\phi}\quad,\quad\mathbf B=\frac{e^{-t}}{r}\hat{\mathbf z}
+\]
+(Here $r^2=x^2+y^2$). Verify that these are consistent with the remaining Maxwell equations $\nabla\cdot\mathbf E=\nabla\cdot\mathbf B=0$ and $\nabla\times\mathbf E+\partial\mathbf B/\partial t=0$.
+
+The emf around a moving circuit $C(t)$ is given by
+\[
+\oint_{C(t)}(\mathbf E+\mathbf v\times\mathbf B)\cdot d\mathbf r=-\frac{d}{dt}\int_{S(t)}\mathbf B\cdot d\mathbf S
+\]
+where $S(t)$ is the surface spanning $C(t)$ and $\mathbf v$ is the velocity of a point on the circuit. Verify this equation by explicitly evaluating the integrals for a circle $C(t)$ lying in the plane $z=0$ with radius $R(t)=1+t$ in the electric and magnetic fields given above.
+@variant sheet-2/qx07 2003-04,unresolved-2008-2011
+It is given, as a consequence of the Maxwell equation $\nabla\land \mathbf E=-\partial\mathbf B/\partial t$, that
+\[
+\oint_{C(t)}(\mathbf E+\mathbf v\land \mathbf B)\,.\,d\mathbf r=-\frac{d}{dt}\int_{S(t)}\mathbf B\,.\,d\mathbf S,
+\]
+where $C(t)$ is a simple closed curve deforming in time, $\mathbf v$ is the velocity of a point on $C$ moving with the curve, and $S(t)$ is a surface spanning $C$.
+
+Verify this by evaluating the two integrals in the particular case in which $\mathbf E$ and $\mathbf B$ are given in cylindrical polar coordinates $(r,\theta,z)$ by
+\[
+\mathbf E=(0,1,0)e^{-t}\ \text{ and }\ \mathbf B=(0,0,1)r^{-1}e^{-t}
+\]
+and $C(t)$ is the circle in the plane $z=0$ with centre at 0 and radius $1+t$.
+@note sheet-2/qx07 2003-04,unresolved-2008-2011 Only the verification of the law for the moving circuit; the fields are printed on sheet 3.
+@note sheet-2/qx07 2014-15,2015-16,2016-17,2017-18 Does not ask for the current density. The 2017-18 printing corrects the first sentence to “field, which in cylindrical polar coordinates is given by”.
+@unit sheet-2/qx08 2025-26 Q8 p2 dup=sheet-2/qx15
+A horizontal, rectangular circuit, shown in the figure, has a sliding bar of mass $m$ and length $L$ which moves, without friction, in the $x$-direction. The sides of the rectangle have lengths $L$ and $x(t)$. The bar has resistance $R$ and the other edges of the circuit have negligible resistance. A uniform vertical magnetic field $\mathbf B=B(t)\,\mathbf e_z$ is applied for time $t>0$.
+
+\diagram{circuit}{Horizontal rectangular circuit with a sliding bar moving in the x-direction; the magnetic field B points vertically upwards.}
+
+Obtain an expression for the current $I(t)$ that flows around the circuit. Also obtain an expression for the Lorentz force $\mathbf F$ on the bar in terms of $B(t)$ and $I(t)$. Hence show that $x(t)$ must satisfy the differential equation
+\[
+\frac{d^2x}{dt^2}=-\frac{BL^2}{MR}\frac{d}{dt}(Bx).
+\]
+Solve this equation for the case of constant $B(t)$. Sketch the solution $x(t)$ for $\dot x(0)>0$.
+
+[In this question, and the following question, you may assume that the effect on the magnetic field due to any current flow is negligible compared to the background $\mathbf B$.]
+@unit sheet-2/qx09 2025-26 Q9 p2
+A vector potential is given by $\mathbf A=\tfrac12Brz\,\mathbf e_\phi$ in cylindrical polar coordinates, where $B$ is a constant.
+\begin{enumerate}
+\item[(a)] Compute the magnetic field $\mathbf B$.
+\item[(b)] A thin conducting wire of resistance $R$ is formed into a circular loop of radius $a$. The loop lies in the plane $z=z(t)$ with its centre on the $z$-axis. Find the induced current in the loop.
+\item[(c)] Compute the force exerted on the loop by the magnetic field. To overcome this, an equal and opposite force is applied to the loop. Show that the work done per unit time by this force is equal to the rate of dissipation of energy due to the resistance in the loop.
+\end{enumerate}
+@note sheet-2/qx09 2014-15,2015-16,2016-17,2017-18 Wording only.
+@note sheet-2/qx09 2003-04,unresolved-2008-2011 Printed on sheet 3. Asks for the flux to be found with Stokes's theorem and takes the loop to have negligible mass, neglecting self inductance; the height is h(t).
+@unit sheet-2/qx10 2025-26 Q10 p2
+A steady current $I$ flows along a cylindrical conductor of constant circular cross-section and uniform conductivity $\sigma$. Show, using the relevant equations for $\mathbf E$ and $\mathbf J$, that the current is distributed uniformly across the cross-section of the cylinder, and calculate the electric and magnetic fields just outside the surface of the cylinder.
+
+Verify that the integral of the Poynting vector over unit length of the surface is equal to the rate per unit length of dissipation of electrical energy as heat.
+#! ================= SHEET 2, older questions =================
+@unit sheet-2/qx11 2015-16 Q2 p1 dup=sheet-2/qx02
+A cylindrical conductor of radius $a$, with axis along the $z$-axis, carries a uniform current density $\mathbf J=J\hat{\mathbf z}$. Use Ampère's law to show that the magnetic field within the conductor is given, in cylindrical polar coordinates, by
+\[
+\mathbf B=\frac12\mu_0Jr\hat{\boldsymbol\phi}
+\]
+with $r^2=x^2+y^2$. [In this question, and the following question, you may assume that the magnetic field inside a conductor is the same as in a vacuum.]
+@unit sheet-2/qx12 2015-16 Q3 p1 dup=sheet-2/qx02
+A steady current $I$ flows in the $z$-direction uniformly in the the region between the cylinders $x^2+y^2=a^2$ and $(x+d)^2+y^2=b^2$, where $0<d<(b-a)$. Show that the associated magnetic field $\mathbf B$ throughout the region $x^2+y^2<a^2$ is given by
+\[
+\mathbf B=\frac{\mu_0Id}{2\pi(b^2-a^2)}\hat{\mathbf y}
+\]
+@note sheet-2/qx12 2003-04,unresolved-2008-2011 States the same result in words, with a hint: superpose the field of the complete large cylinder and that of the opposite current in the smaller cylinder.
+@unit sheet-2/qx13 2015-16 Q5 p1
+Explain why the force $\mathbf F$ and torque $\boldsymbol\tau$ experienced by a loop of wire $C$ carrying current $I$ are given by
+\[
+\mathbf F=I\oint_Cd\mathbf r\times\mathbf B\quad\text{and}\quad\boldsymbol\tau=I\oint_C\mathbf r\times(d\mathbf r\times\mathbf B)
+\]
+A loop of wire lies in a plane whose normal makes an angle $\theta$ with a uniform magnetic field. The loop of wire encloses a planar area $A$ and carries current $I$. Compute the torque.
+@variant sheet-2/qx13 2003-04,unresolved-2008-2011
+State the expression for the force on a current element in a magnetic field. A rigid wire, in the form of a plane closed loop of area $A$, carries a current $I$. Use the stated expression to find the couple required to keep the wire stationary in a uniform magnetic field $\mathbf B$, which makes an angle $\theta$ with the normal to the plane of the loop.
+@note sheet-2/qx13 2003-04,unresolved-2008-2011 The couple asked for is equal and opposite to the torque of the magnetic field.
+@unit sheet-2/qx14 2015-16 Q6 p1 dup=sheet-2/qx05,sheet-2/qx19
+What boundary conditions apply on either side of a surface current $\mathbf K$?
+
+A surface current experiences a Lorentz force from the \emph{average} magnetic field on either side of the surface. A wire carrying current $I$ winds $N$ times per unit length to form a cylindrical solenoid. Show that there is a force per unit area on the cylinder (outward normal $\hat{\mathbf n}$) given by
+\[
+\mathbf f=\frac{\mu_0I^2N^2}{2}\hat{\mathbf n}
+\]
+@unit sheet-2/qx15 2015-16 Q9 p2 dup=sheet-2/qx08
+A horizontal, rectangular circuit, shown in the figure, has a sliding bar of mass $m$ and length $L$ which moves, without friction, in the $x$-direction. The bar and all the wires in the circuit have resistance $R$ per unit length.
+
+\diagram{circuit}{Horizontal rectangular circuit with a sliding bar moving in the x-direction; the magnetic field B points vertically upwards.}
+
+A uniform vertical magnetic field $\mathbf B=(\alpha/t)\hat{\mathbf z}$ is applied for time $t>0$, with $\alpha$ constant. Derive the differential equation satisfied by the position $x$ for $t>0$. Find a solution.
+
+[In this question, and the following question, you may assume that the effect on the magnetic field due to any current flow is negligible compared to the background $\mathbf B$.]
+@variant sheet-2/qx15 2003-04,unresolved-2008-2011
+A wire of resistance $R$ per unit length is bent so as to form three sides AB, BC, CD of a rectangle ABCD which is held stationary in a horizontal plane. Another wire EF, of mass $m$, has length equal to BC, and resistance $R$ per unit length; its ends E and F are constrained to lie on the wires AB and CD respectively, and slide without friction along them. A uniform vertical magnetic field $\mathbf B$ is applied to the system; for time $t>0$, $|\mathbf B|$ varies as $\alpha/t$ where $\alpha$ is constant. Denoting by $x$ the perpendicular distance between BC and EF, deduce the differential equation satisfied by $x$ for $t>0$, $0<x<$ AB, and write down one solution.
+
+[You may assume that the effect of the magnetic field due to any current flow in the wires is negligible compared to the effect of the applied field $\mathbf B$.]
+@note sheet-2/qx15 2003-04,unresolved-2008-2011 Printed on sheet 3, without a figure.
+@unit sheet-2/qx16 2003-04 Q1 p1
+A potential difference $V$ is maintained between two coaxial cylinders of radii $r=a,b$, $\quad b>a$ and the gap $a<r<b$ is filled with material of uniform conductivity $\sigma$. Find the potential in $a<r<b$ as a function of $r$. Hence find the total current $I$ per unit length that flows from $r=a$ to $r=b$, and deduce the effective resistance $R$ per unit length as given by $V=IR$.
+
+Repeat the calculation in spherical geometry, \emph{i.e.} for concentric spheres of radii $r=a,b$, $\quad b>a$.
+@unit sheet-2/qx17 2003-04 Q6 p1,2 dup=sheet-2/qx03
+A circular loop of wire of radius $a$ carries current $I$. Take cartesian coordinates with O at the centre of the loop and the $z$-axis normal to the loop at O. Use the Biot-Savart law to show that the magnetic field at $(0,0,z)$ is $(0,0,B)$ where
+\[
+B=\frac{\mu_0Ia^2}{2(z^2+a^2)^{3/2}}.
+\]
+Show that, for $z\gg a$, this agrees with the result of calculating $B=-\dfrac{\partial\Omega}{\partial z}$ for the magnetic scalar potential $\Omega$ of the current loop viewed as magnetic dipole of moment $\mathbf m$.
+@unit sheet-2/qx18 2003-04 Q7 p2 dup=sheet-2/qx11
+A cylindrical conductor of radius $a$, with axis along the $z$-axis, carrying a current density $I$ of uniform density $J$, $\quad I=\pi a^2J$, is situated in empty space. Use Ampére's law to show that the magnetic field within the conductor is given by
+\[
+\mathbf B=B\mathbf e_\phi,\quad B=\frac12\mu_0Js,
+\]
+in terms of cylindical polars. Calculate the force $\mathbf F$ per unit volume acting on the conducting material.
+
+Suppose the conducting medium is a plasma (a gaseous conductor) held in hydrostatic equilibrium by the magnetic forces. Using the equation
+\[
+-\nabla p+\mathbf F=0
+\]
+of hydrostatic equilibrium, and the boundary condition $p(a)=0$, show that the pressure $p(s)$ is given by
+\[
+p(s)=\frac14\mu_0J^2(a^2-s^2).
+\]
+@unit sheet-2/qx19 2003-04 Q8 p2 dup=sheet-2/qx14
+State the boundary conditions that apply at a surface current, and the expression for the force per unit area acting on such a surface.
+
+A uniform steady surface current $J$ flows azimuthally around the surface of a long conducting hollow cylinder of radius $a$. Find the magnetic field $\mathbf B(\mathbf r)$ at all $\mathbf r$. Show that there is an outward force $\tfrac12\mu_0J^2$ per unit area on the cylinder.
+#! ================= SHEET 3, current questions =================
+@unit sheet-3/qx01 2025-26 Q1 p1
+A monochromatic plane wave propagates in empty space $z<0$ with fields
+\[
+\mathbf E_{\text{inc}}=\operatorname{Re}\left(\alpha\,e^{i(kz-\omega t)}\right)\mathbf e_x,\qquad\mathbf B_{\text{inc}}=\frac1c\operatorname{Re}\left(\alpha\,e^{i(kz-\omega t)}\right)\mathbf e_y.
+\]
+A perfect conductor fills the region $z\geq0$. Show that, if the reflected fields are given by
+\[
+\mathbf E_{\text{ref}}=-\operatorname{Re}\left(\alpha\,e^{i(-kz-\omega t)}\right)\mathbf e_x,\qquad\mathbf B_{\text{ref}}=\frac1c\operatorname{Re}\left(\alpha\,e^{i(-kz-\omega t)}\right)\mathbf e_y,
+\]
+then the total fields $\mathbf E=\mathbf E_{\text{inc}}+\mathbf E_{\text{ref}}$ and $\mathbf B=\mathbf B_{\text{inc}}+\mathbf B_{\text{ref}}$ satisfy the Maxwell equations and the relevant boundary conditions at $z=0$.
+
+What surface current flows in the plane $z=0$? Compute the Poynting vector in the region $z<0$ and determine its value averaged over a period $T=2\pi/\omega$.
+
+Recall from Q5 of sheet 2 that a surface current experiences a Lorentz force from the average magnetic field on either side of the surface. Use this to show that the time-averaged force per unit area on the conductor is $\langle f\rangle=\epsilon_0|\alpha|^2$.
+@note sheet-3/qx01 2014-15,2015-16,2017-18,2018-19 Notation only: complex fields with amplitude E₀ are used, their real parts being understood, and the averaged force is ε₀E₀².
+@note sheet-3/qx01 2003-04,unresolved-2008-2011 Complex fields with amplitude E₀; asks to show that the averaged Poynting vector is zero and does not recall the formula for the force on a surface current.
+@unit sheet-3/qx02 2025-26 Q2 p1 dup=sheet-3/qx14
+Perfectly conducting plates are positioned at $y=0$ and $y=a$. Show that a monochromatic plane wave can propagate between the plates in the $y$-direction only if the frequency is given by $\omega=n\pi c/a$ with $n\in\Z$.
+@unit sheet-3/qx03 2025-26 Q3 p1 dup=sheet-3/qx15
+Perfectly conducting plates are positioned at $y=0$ and $y=a$. Show that a monochromatic wave can propagate between the plates in the $z$-direction if the field components are
+\[
+E_x=\omega A\sin\left(\frac{n\pi y}{a}\right)\sin(kz-\omega t)
+\]
+and
+\[
+B_y=kA\sin\left(\frac{n\pi y}{a}\right)\sin(kz-\omega t),\qquad B_z=\frac{n\pi A}{a}\cos\left(\frac{n\pi y}{a}\right)\cos(kz-\omega t),
+\]
+with $A=$ constant and $n\in\Z$. Show that the wavelength $\lambda$ is given by $1/\lambda^2=1/\lambda_\infty^2-n^2/4a^2$, where $\lambda_\infty$ is the wavelength of waves of the same frequency in the absence of conducting plates.
+@unit sheet-3/qx04 2025-26 Q4 p1
+Consider a plane-polarized electromagnetic wave described by the vector and scalar potentials $\mathbf A(\mathbf x,t)=\operatorname{Re}\left(\mathbf A_0\,e^{i(\mathbf k\cdot\mathbf x-\omega t)}\right)$ and $\Phi(\mathbf x,t)=\operatorname{Re}\left(\Phi_0\,e^{i(\mathbf k\cdot\mathbf x-\omega t)}\right)$ with constants $\mathbf A_0$ and $\Phi_0$. Use Maxwell's equations to find a relationship between $\mathbf A_0$ and $\Phi_0$.
+
+Find a gauge transformation such that the new vector potential is `transversely polarized', i.e. $\mathbf A_0\cdot\mathbf k=0$. What is the scalar potential $\Phi$ in this gauge?
+@unit sheet-3/qx05 2025-26 Q5 p2 dup=sheet-3/qx11
+\begin{enumerate}
+\item[(a)] A tensor of type $(0,2)$ has components $T_{\mu\nu}$. View these components as a $4\times4$ matrix. Show that if this matrix is invertible in one inertial frame then it is invertible in any inertial frame, and that the components of the inverse matrix $(T^{-1})^{\mu\nu}$ define a tensor of type $(2,0)$.
+\item[(b)] For any antisymmetric tensor $T^{\mu\nu}$ of type $(2,0)$ we can define the dual tensor ${}^*T_{\mu\nu}=\tfrac12\epsilon_{\mu\nu\rho\sigma}T^{\rho\sigma}$. Show that ${}^*T_{\mu\nu}$ is also antisymmetric and determine explicitly how its 16 components are a permutation of those of
+\[
+T^{\mu\nu}=\begin{pmatrix}0&T^{01}&T^{02}&T^{03}\\-T^{01}&0&T^{12}&T^{13}\\-T^{02}&-T^{12}&0&T^{23}\\-T^{03}&-T^{13}&-T^{23}&0\end{pmatrix}.
+\]
+Using raising and lowering operations, deduce that the dual of ${}^*T^{\mu\nu}$ is $-T_{\mu\nu}$.
+\end{enumerate}
+@unit sheet-3/qx06 2025-26 Q6 p2
+A particle of rest mass $m$ and charge $q$ moves in a constant, uniform electric field $\mathbf E=(E,0,0)$. It starts from the origin with initial 3-momentum $\mathbf p=(0,p_0,0)$. Show that the particle traces out a path in the $(x,y)$ plane given by
+\[
+x=\frac{\mathcal E_0}{qE}\left(\cosh\left(\frac{qEy}{p_0c}\right)-1\right),
+\]
+where $\mathcal E_0=\sqrt{p_0^2c^2+m^2c^4}$ is the initial kinematic energy of the particle.
+@unit sheet-3/qx07 2025-26 Q7 p2
+For constant electric and magnetic fields $\mathbf E$ and $\mathbf B$, show that if $\mathbf E\cdot\mathbf B=0$ and $\mathbf E^2-c^2\mathbf B^2\neq0$ then there exist inertial frames where either $\mathbf E$ or $\mathbf B$ is zero, but not both. [\emph{Hint:} Show that you can choose axes so that only $E_y$ and $B_z$ are non-zero and then consider a Lorentz transformation in the $x$-direction.]
+@unit sheet-3/qx08 2025-26 Q8 p2
+An electromagnetic wave is reflected by a perfect conductor at $x=0$. The electric field is $\mathbf E(\mathbf x,t)=[f(t_-)-f(t_+)]\,\mathbf e_y$, where $f$ is an arbitrary function and $ct_\pm=ct\pm x$. Show that this satisfies the relevant boundary condition at the conductor. Find the corresponding magnetic field $\mathbf B$.
+
+Show that under a Lorentz transformation to an inertial frame moving with speed $v$ in the $x$-direction the electric field is transformed to
+\[
+\mathbf E'(\mathbf x',t')=\left[\rho f(\rho t'_-)-\frac1\rho f\left(\frac{t'_+}{\rho}\right)\right]\mathbf e_y,\quad\text{where}\quad\rho=\sqrt{\frac{c-v}{c+v}}.
+\]
+Hence, for an incident wave $\mathbf E(\mathbf x,t)=F(t_-)\,\mathbf e_y$, find the wave that is reflected after it hits a perfectly conducting mirror moving with speed $v$ in the $x$-direction.
+@unit sheet-3/qx09 2025-26 Q9 p2
+\begin{enumerate}
+\item[(a)] A scalar field $\Phi$ obeys the wave equation $\partial^\mu\partial_\mu\Phi=0$. Its \emph{energy-momentum tensor} is $T_{\mu\nu}=\partial_\mu\Phi\,\partial_\nu\Phi-\tfrac12\eta_{\mu\nu}\eta^{\rho\sigma}\partial_\rho\Phi\,\partial_\sigma\Phi$. Show that $T_{\mu\nu}$ is \emph{conserved}: $\partial_\nu T^{\mu\nu}=0$.
+\item[(b)] The energy-momentum tensor of the Maxwell field is $T_{\mu\nu}=\mu_0^{-1}\left(F_{\mu\rho}F_\nu{}^\rho-\tfrac14\eta_{\mu\nu}F_{\rho\sigma}F^{\rho\sigma}\right)$. Explain how $T_{00}$ and $T_{0i}$ are related to the energy density and Poynting vector of the electromagnetic field. Show that Maxwell's equations imply that $\partial_\nu T^{\mu\nu}=-F^\mu{}_\nu j^\nu$ and that the time component of this equation is the energy conservation equation for Maxwell's theory.
+\end{enumerate}
+@unit sheet-3/qx10 2025-26 Q10 p3 star
+For a general 4-velocity, written as $U^\mu=\gamma(c,\mathbf v)$, show that
+\[
+F^{\mu\nu}U_\nu=\gamma\begin{pmatrix}\mathbf E\cdot\mathbf v/c\\\mathbf E+\mathbf v\times\mathbf B\end{pmatrix}.
+\]
+In the rest frame of a conducting medium, Ohm's law states that $\mathbf J=\sigma\mathbf E$, where $\sigma$ is the conductivity and $\mathbf J$ is the 3-current. Assuming that $\sigma$ is a Lorentz scalar, show that Ohm's law can be written covariantly as
+\[
+j^\mu+\frac1{c^2}(j^\nu U_\nu)U^\mu=\sigma F^{\mu\nu}U_\nu,
+\]
+where $j^\mu$ is the charge-current density and $U^\mu$ is the (uniform) 4-velocity of the medium. If the medium moves with 3-velocity $\mathbf v$ in some inertial frame, show that the current in that frame is
+\[
+\mathbf J=\rho\mathbf v+\sigma\gamma\left(\mathbf E+\mathbf v\times\mathbf B-\frac1{c^2}(\mathbf v\cdot\mathbf E)\mathbf v\right),
+\]
+where $\rho$ is the charge density. Simplify this formula, given that the charge density vanishes in the rest frame of the medium.
+@variant sheet-3/qx10 2014-15,2015-16,2017-18,2018-19
+For a general 4-velocity, written as $U_\mu=\gamma(c,-\mathbf v)$, show that
+\[
+F^{\mu\nu}U_\nu=\gamma\begin{pmatrix}\mathbf E\cdot\mathbf v/c\\\mathbf E+\mathbf v\times\mathbf B\end{pmatrix}
+\]
+In the rest-frame of a conducting medium, Ohm's law states that $\mathbf J=\sigma\mathbf E$ where $\sigma$ is the conductivity and $\mathbf J$ is the 3-current. Assuming that $\sigma$ is a Lorentz scalar, show that Ohm's law can be written covariantly as
+\[
+J^\mu-\frac1{c^2}(J^\nu U_\nu)U^\mu=\sigma F^{\mu\nu}U_\nu
+\]
+where $J^\mu$ is the 4-current and $U^\mu$ is the (uniform) 4-velocity of the medium. If the medium moves with 3-velocity $\mathbf v$ in some inertial frame, show that the current in that frame is
+\[
+\mathbf J=\rho\mathbf v+\sigma\gamma\left(\mathbf E+\mathbf v\times\mathbf B-\frac1{c^2}(\mathbf v\cdot\mathbf E)\mathbf v\right)
+\]
+where $\rho$ is the charge density. Simplify this formula, given that the charge density vanishes in the rest-frame of the medium.
+@note sheet-3/qx10 2014-15,2015-16,2017-18,2018-19 Uses the metric of signature (+,−,−,−), so the sign of the second term in the covariant Ohm's law is reversed.
+#! ================= SHEET 3, older questions =================
+@unit sheet-3/qx11 2022-23 Q5 p1 dup=sheet-3/qx05
+\begin{enumerate}
+\item[(a)] A tensor of type $(0,2)$ has components $T_{\mu\nu}$. View these components as a $4\times4$ matrix. Show that if this matrix is invertible in one inertial frame then it is invertible in any inertial frame, and that the components of the inverse matrix $(T^{-1})^{\mu\nu}$ define a tensor of type $(2,0)$.
+\item[(b)] Show that the object with components $\epsilon_{\mu\nu\rho\sigma}$ with respect to any inertial frame is an isotropic pseudo-tensor of type $(0,4)$.
+\end{enumerate}
+@unit sheet-3/qx12 2015-16 Q8 p2
+In $d+1$ space-time dimensions, the equations of electromagnetism are given by
+\[
+\partial_\mu F^{\mu\nu}=\mu_0J^\nu\quad\text{with}\quad F_{\mu\nu}=\partial_\mu A_\nu-\partial_\nu A_\mu\quad\text{where}\quad\mu,\nu=0,1,\ldots d
+\]
+How many components does the electric field have? How many components does the magnetic field have? What is the potential energy between two electric charges $q_1$ and $q_2$? How many independent, linear polarisations does an electromagnetic wave have?
+
+[Note: Pay particular attention to the special cases $d=1$ and $d=2$, partly because they can actually be realised in experiment. For $d\geq4$, you may denote the area of a $(d-1)$-dim sphere as $S_{d-1}$.]
+@unit sheet-3/qx13 2003-04 Q4 p1,2
+Starting from Maxwell's equations and Ohm's Law, show that any charge distribution within a stationary conductor of uniform conductivity $\sigma$ will decay exponentially in time with a decay constant $\sigma/\epsilon_0$ independently of any magnetic field that may be present. Can Ohm's law be trusted in this context.
+
+A uniform conducting sphere of radius $R$ is set up with a uniform volume charge density $\rho_0$ throughout its interior. Obtain the distributions of charge density $\rho$, current density $\mathbf j$ and electric field $\mathbf E$ within the sphere as functions of time. What is the electric field outside the sphere?
+
+Show that the rate of ohmic heat generation in the sphere equals the rate of dissipation of electrostatic field energy.
+@unit sheet-3/qx14 2003-04 Q7 p2 dup=sheet-3/qx02
+Perfectly conducting planes are positioned at $z=0$ and $z=a$. Show that a monochromatic field, consisting of plane waves independent of $x$ and $y$, can exist between the planes if and only if the angular frequency takes one of the values $n\pi c/a$, $\quad n=1,2,3,\ldots.$
+@unit sheet-3/qx15 2003-04 Q8 p2 dup=sheet-3/qx03
+Write down Maxwell's equations for the electric and magnetic fields in a vacuum, and show that each cartesian component of $\mathbf E$ and $\mathbf B$ satisfies the wave equation
+\[
+\nabla^2f=\frac1{c^2}\frac{\partial^2f}{\partial t^2}\,.
+\]
+State the boundary conditions that must be satisfied by $\mathbf E$ and $\mathbf B$ just outside the surface of a perfect conductor. Verify that a wave may propagate in the direction $0z$ between two perfectly conducting planes $y=0$ and $y=b$, if the wave has field components
+\[
+E_x=\omega A\sin\left[\frac{n\pi y}{b}\right]\sin(kz-\omega t),
+\]
+\[
+B_y=kA\sin\left[\frac{n\pi y}{b}\right]\sin(kz-\omega t),\quad B_z=\frac{n\pi A}{b}\cos\left[\frac{n\pi y}{b}\right]\cos(kz-\omega t),
+\]
+where $n$ is an integer and $A$ is constant. If $\lambda$ is the wavelength of such waves, and $\lambda_\infty$ is that of waves of the same frequency in the absence of the conducting plates, show that
+\[
+\frac1{\lambda^2}=\frac1{\lambda_\infty^2}-\frac{n^2}{4b^2}.
+\]
+#! ================= EDITIONS =================
+@edition sheet-1 2025-26 raw/sheets/IB/electromagnetism/2025-26/sheet-1.pdf lecturer="Gordon Ogilvie" term="Lent Term 2026"
+1 p1 sheet-1/qx01
+2 p1 sheet-1/qx02
+3 p1 sheet-1/qx03
+4 p1 sheet-1/qx04
+5 p1 sheet-1/qx05
+6 p1 sheet-1/qx06
+7 p1 sheet-1/qx07
+8 p1 sheet-1/qx08
+9 p2 sheet-1/qx09 | ref=question 8>sheet-1/qx08
+10 p2 sheet-1/qx10
+11 p2 sheet-1/qx11
+12 p2 sheet-1/qx12
+@edition sheet-2 2025-26 raw/sheets/IB/electromagnetism/2025-26/sheet-2.pdf lecturer="Gordon Ogilvie" term="Lent Term 2026"
+1 p1 sheet-2/qx01
+2 p1 sheet-2/qx02
+3 p1 sheet-2/qx03
+4 p1 sheet-2/qx04
+5 p1 sheet-2/qx05
+6 p1 sheet-2/qx06
+7 p2 sheet-2/qx07
+8 p2 sheet-2/qx08
+9 p2 sheet-2/qx09
+10 p2 sheet-2/qx10
+@edition sheet-3 2025-26 raw/sheets/IB/electromagnetism/2025-26/sheet-3.pdf lecturer="Gordon Ogilvie" term="Lent Term 2026"
+1 p1 sheet-3/qx01 | ref=Q5 of sheet 2>sheet-2/qx05
+2 p1 sheet-3/qx02
+3 p1 sheet-3/qx03
+4 p1 sheet-3/qx04
+5 p2 sheet-3/qx05
+6 p2 sheet-3/qx06
+7 p2 sheet-3/qx07
+8 p2 sheet-3/qx08
+9 p2 sheet-3/qx09
+10 p3 sheet-3/qx10
+@edition sheet-3 2024-25 raw/sheets/IB/electromagnetism/unresolved-header-2025-copyright-2023/sheet-3.pdf lecturer="Gordon Ogilvie" term="Lent Term 2025" evidence="Header Lent Term 2025, archived on 24 July 2025; the 2023 copyright line was left unchanged. Sheet 2 of this year is not archived. The printed reference to Q5 of sheet 2 means IB/electromagnetism/sheet-2/qx05 in the neighbouring years."
+1 p1 sheet-3/qx01
+2 p1 sheet-3/qx02
+3 p1 sheet-3/qx03
+4 p1 sheet-3/qx04
+5 p1 sheet-3/qx11
+6 p2 sheet-3/qx06
+7 p2 sheet-3/qx07
+8 p2 sheet-3/qx08
+9 p2 sheet-3/qx09
+10 p2 sheet-3/qx10
+@edition sheet-1 2023-24 raw/sheets/IB/electromagnetism/unresolved-header-2024-copyright-2023/sheet-1.pdf lecturer="H. S. Reall" term="Lent 2024" evidence="The archive folder name records that the copyright line is a year earlier than the term in the header. That is normal for a Lent sheet posted before January (the Lent Term 2026 sheets carry 2025). Header Lent 2024, archived in August 2024."
+1 p1 sheet-1/qx01
+2 p1 sheet-1/qx02
+3 p1 sheet-1/qx03
+4 p1 sheet-1/qx04
+5 p1 sheet-1/qx05
+6 p1 sheet-1/qx06
+7 p1 sheet-1/qx07
+8 p1 sheet-1/qx08
+9 p2 sheet-1/qx09 | ref=question 8>sheet-1/qx08
+10 p2 sheet-1/qx10
+11 p2 sheet-1/qx11
+12 p2 sheet-1/qx12
+@edition sheet-1 2022-23 raw/sheets/IB/electromagnetism/2022-23/sheet-1.pdf lecturer="Gordon Ogilvie" term="Lent Term 2023"
+1 p1 sheet-1/qx01
+2 p1 sheet-1/qx02
+3 p1 sheet-1/qx03
+4 p1 sheet-1/qx04
+5 p1 sheet-1/qx05
+6 p1 sheet-1/qx06
+7 p1 sheet-1/qx07
+8 p1 sheet-1/qx08
+9 p2 sheet-1/qx09 | ref=question 8>sheet-1/qx08
+10 p2 sheet-1/qx10
+11 p2 sheet-1/qx11
+12 p2 sheet-1/qx12
+@edition sheet-1 2021-22 raw/sheets/IB/electromagnetism/2021-22/sheet-1.pdf lecturer="H. S. Reall" term="Lent 2022"
+1 p1 sheet-1/qx01
+2 p1 sheet-1/qx02
+3 p1 sheet-1/qx03
+4 p1 sheet-1/qx04
+5 p1 sheet-1/qx05
+6 p1 sheet-1/qx06
+7 p1 sheet-1/qx07
+8 p1 sheet-1/qx08
+9 p2 sheet-1/qx09 | ref=question 8>sheet-1/qx08
+10 p2 sheet-1/qx10
+11 p2 sheet-1/qx11
+12 p2 sheet-1/qx12
+@edition sheet-1 2020-21 raw/sheets/IB/electromagnetism/unresolved-header-2021-copyright-2020/sheet-1.pdf lecturer="H. S. Reall" term="Lent 2021" evidence="The archive folder name records that the copyright line is a year earlier than the term in the header. That is normal for a Lent sheet posted before January (the Lent Term 2026 sheets carry 2025). Header Lent 2021, archived on 22 April 2021."
+1 p1 sheet-1/qx01
+2 p1 sheet-1/qx02
+3 p1 sheet-1/qx03
+4 p1 sheet-1/qx04
+5 p1 sheet-1/qx05
+6 p1 sheet-1/qx06
+7 p1 sheet-1/qx07
+8 p1 sheet-1/qx08
+9 p2 sheet-1/qx09 | ref=question 8>sheet-1/qx08
+10 p2 sheet-1/qx10
+11 p2 sheet-1/qx11
+12 p2 sheet-1/qx12
+@edition sheet-1 2019-20 raw/sheets/IB/electromagnetism/2019-20/sheet-1.pdf lecturer="H. S. Reall" term="Lent 2020" alt="sheet-1-variant-B.pdf"
+1 p1 sheet-1/qx01
+2 p1 sheet-1/qx02
+3 p1 sheet-1/qx03
+4 p1 sheet-1/qx04
+5 p1 sheet-1/qx05
+6 p1 sheet-1/qx06
+7 p1 sheet-1/qx07
+8 p1 sheet-1/qx08
+9 p2 sheet-1/qx09 | ref=question 8>sheet-1/qx08
+10 p2 sheet-1/qx10
+11 p2 sheet-1/qx11
+12 p2 sheet-1/qx12
+@edition sheet-2 2023-24 raw/sheets/IB/electromagnetism/unresolved-header-2024-copyright-2023/sheet-2.pdf lecturer="H. S. Reall" term="Lent 2024" evidence="The archive folder name records that the copyright line is a year earlier than the term in the header. That is normal for a Lent sheet posted before January (the Lent Term 2026 sheets carry 2025). Header Lent 2024, archived in August 2024."
+1 p1 sheet-2/qx01
+2 p1 sheet-2/qx02
+3 p1 sheet-2/qx03
+4 p1 sheet-2/qx04
+5 p1 sheet-2/qx05
+6 p1 sheet-2/qx06
+7 p2 sheet-2/qx07
+8 p2 sheet-2/qx08
+9 p2 sheet-2/qx09
+10 p2 sheet-2/qx10
+@edition sheet-2 2022-23 raw/sheets/IB/electromagnetism/2022-23/sheet-2.pdf lecturer="Gordon Ogilvie" term="Lent 2023"
+1 p1 sheet-2/qx01
+2 p1 sheet-2/qx02
+3 p1 sheet-2/qx03
+4 p1 sheet-2/qx04
+5 p1 sheet-2/qx05
+6 p1 sheet-2/qx06
+7 p2 sheet-2/qx07
+8 p2 sheet-2/qx08
+9 p2 sheet-2/qx09
+10 p2 sheet-2/qx10
+@edition sheet-2 2021-22 raw/sheets/IB/electromagnetism/2021-22/sheet-2.pdf lecturer="H. S. Reall" term="Lent 2022"
+1 p1 sheet-2/qx01
+2 p1 sheet-2/qx02
+3 p1 sheet-2/qx03
+4 p1 sheet-2/qx04
+5 p1 sheet-2/qx05
+6 p1 sheet-2/qx06
+7 p2 sheet-2/qx07
+8 p2 sheet-2/qx08
+9 p2 sheet-2/qx09
+10 p2 sheet-2/qx10
+@edition sheet-2 2020-21 raw/sheets/IB/electromagnetism/unresolved-header-2021-copyright-2020/sheet-2.pdf lecturer="H. S. Reall" term="Lent 2021" evidence="The archive folder name records that the copyright line is a year earlier than the term in the header. That is normal for a Lent sheet posted before January (the Lent Term 2026 sheets carry 2025). Header Lent 2021, archived on 22 April 2021."
+1 p1 sheet-2/qx01
+2 p1 sheet-2/qx02
+3 p1 sheet-2/qx03
+4 p1 sheet-2/qx04
+5 p1 sheet-2/qx05
+6 p1 sheet-2/qx06
+7 p2 sheet-2/qx07
+8 p2 sheet-2/qx08
+9 p2 sheet-2/qx09
+10 p2 sheet-2/qx10
+@edition sheet-2 2019-20 raw/sheets/IB/electromagnetism/2019-20/sheet-2.pdf lecturer="H. S. Reall" term="Lent 2020"
+1 p1 sheet-2/qx01
+2 p1 sheet-2/qx02
+3 p1 sheet-2/qx03
+4 p1 sheet-2/qx04
+5 p1 sheet-2/qx05
+6 p1 sheet-2/qx06
+7 p2 sheet-2/qx07
+8 p2 sheet-2/qx08
+9 p2 sheet-2/qx09
+10 p2 sheet-2/qx10
+@edition sheet-3 2023-24 raw/sheets/IB/electromagnetism/unresolved-header-2024-copyright-2023/sheet-3.pdf lecturer="H. S. Reall" term="Lent 2024" evidence="The archive folder name records that the copyright line is a year earlier than the term in the header. That is normal for a Lent sheet posted before January (the Lent Term 2026 sheets carry 2025). Header Lent 2024, archived in August 2024."
+1 p1 sheet-3/qx01 | ref=Q5 of sheet 2>sheet-2/qx05
+2 p1 sheet-3/qx02
+3 p1 sheet-3/qx03
+4 p1 sheet-3/qx04
+5 p1 sheet-3/qx11
+6 p2 sheet-3/qx06
+7 p2 sheet-3/qx07
+8 p2 sheet-3/qx08
+9 p2 sheet-3/qx09
+10 p2 sheet-3/qx10
+@edition sheet-3 2022-23 raw/sheets/IB/electromagnetism/2022-23/sheet-3.pdf lecturer="Gordon Ogilvie" term="Lent 2023"
+1 p1 sheet-3/qx01 | ref=Q5 of sheet 2>sheet-2/qx05
+2 p1 sheet-3/qx02
+3 p1 sheet-3/qx03
+4 p1 sheet-3/qx04
+5 p1 sheet-3/qx11
+6 p2 sheet-3/qx06
+7 p2 sheet-3/qx07
+8 p2 sheet-3/qx08
+9 p2 sheet-3/qx09
+10 p2 sheet-3/qx10
+@edition sheet-3 2021-22 raw/sheets/IB/electromagnetism/2021-22/sheet-3.pdf lecturer="H. S. Reall" term="Lent 2022"
+1 p1 sheet-3/qx01 | ref=Q5 of sheet 2>sheet-2/qx05
+2 p1 sheet-3/qx02
+3 p1 sheet-3/qx03
+4 p1 sheet-3/qx04
+5 p1 sheet-3/qx11
+6 p2 sheet-3/qx06
+7 p2 sheet-3/qx07
+8 p2 sheet-3/qx08
+9 p2 sheet-3/qx09
+10 p2 sheet-3/qx10
+@edition sheet-3 2020-21 raw/sheets/IB/electromagnetism/unresolved-header-2021-copyright-2020/sheet-3.pdf lecturer="H. S. Reall" term="Lent 2021" evidence="The archive folder name records that the copyright line is a year earlier than the term in the header. That is normal for a Lent sheet posted before January (the Lent Term 2026 sheets carry 2025). Header Lent 2021, archived on 22 April 2021."
+1 p1 sheet-3/qx01 | ref=Q5 of sheet 2>sheet-2/qx05
+2 p1 sheet-3/qx02
+3 p1 sheet-3/qx03
+4 p1 sheet-3/qx04
+5 p1 sheet-3/qx11
+6 p2 sheet-3/qx06
+7 p2 sheet-3/qx07
+8 p2 sheet-3/qx08
+9 p2 sheet-3/qx09
+10 p2 sheet-3/qx10
+@edition sheet-3 2019-20 raw/sheets/IB/electromagnetism/2019-20/sheet-3.pdf lecturer="H. S. Reall" term="Lent 2020" alt="sheet-3-variant-B.pdf"
+1 p1 sheet-3/qx01 | ref=Q5 of sheet 2>sheet-2/qx05
+2 p1 sheet-3/qx02
+3 p1 sheet-3/qx03
+4 p1 sheet-3/qx04
+5 p1 sheet-3/qx11
+6 p2 sheet-3/qx06
+7 p2 sheet-3/qx07
+8 p2 sheet-3/qx08
+9 p2 sheet-3/qx09
+10 p2 sheet-3/qx10
+@edition sheet-3 2018-19 raw/sheets/IB/electromagnetism/2018-19/sheet-3.pdf lecturer="Professor M. J. Perry" term="Lent Term 2019" evidence="Sheet 2 of this year is not archived. The printed reference to Q6, Sheet 2 means IB/electromagnetism/sheet-2/qx14 in the neighbouring years."
+1 p1 sheet-2/qx10
+2 p1 sheet-3/qx01
+3 p1 sheet-3/qx02
+4 p1 sheet-3/qx03
+5 p1 sheet-3/qx04
+6 p1 sheet-3/qx07
+7 p2 sheet-3/qx08
+8 p2 sheet-3/qx12
+9 p2 sheet-3/qx06
+10 p2 sheet-3/qx10
+@edition sheet-1 2017-18 raw/sheets/IB/electromagnetism/2017-18/sheet-1.pdf lecturer="Professor E. P. S. Shellard" term="Lent Term 2018"
+1 p1 sheet-1/qx01
+2 p1 sheet-1/qx02
+3 p1 sheet-1/qx05
+4 p1 sheet-1/qx06
+5 p1 sheet-1/qx04
+6 p1 sheet-1/qx13
+7 p1,2 sheet-1/qx07
+8 p2 sheet-1/qx11
+9 p2 sheet-1/qx14
+10 p2 sheet-1/qx15
+11 p2 sheet-1/qx10
+@edition sheet-2 2017-18 raw/sheets/IB/electromagnetism/2017-18/sheet-2.pdf lecturer="Professor E. P. S. Shellard" term="Lent Term 2018"
+1 p1 sheet-2/qx01
+2 p1 sheet-2/qx11
+3 p1 sheet-2/qx12
+4 p1 sheet-2/qx03
+5 p1 sheet-2/qx13
+6 p1 sheet-2/qx14
+7 p2 sheet-2/qx04
+8 p2 sheet-2/qx07
+9 p2 sheet-2/qx15
+10 p2 sheet-2/qx09
+@edition sheet-3 2017-18 raw/sheets/IB/electromagnetism/2017-18/sheet-3.pdf lecturer="Professor E. P. S. Shellard" term="Lent Term 2018"
+1 p1 sheet-2/qx10
+2 p1 sheet-3/qx01 | ref=Q6, Sheet 2>sheet-2/qx14
+3 p1 sheet-3/qx02
+4 p1 sheet-3/qx03
+5 p1 sheet-3/qx04
+6 p1 sheet-3/qx07
+7 p2 sheet-3/qx08
+8 p2 sheet-3/qx12
+9 p2 sheet-3/qx06
+10 p2 sheet-3/qx10
+@edition sheet-2 2016-17 raw/sheets/IB/electromagnetism/2016-17/sheet-2.pdf lecturer="Professor E. P. S. Shellard" term="Lent Term 2017"
+1 p1 sheet-2/qx01
+2 p1 sheet-2/qx11
+3 p1 sheet-2/qx12
+4 p1 sheet-2/qx03
+5 p1 sheet-2/qx13
+6 p1 sheet-2/qx14
+7 p2 sheet-2/qx04
+8 p2 sheet-2/qx07
+9 p2 sheet-2/qx15
+10 p2 sheet-2/qx09
+@edition sheet-1 2015-16 raw/sheets/IB/electromagnetism/2015-16/sheet-1.pdf lecturer="Professor E. P. S. Shellard" term="Lent Term 2016"
+1 p1 sheet-1/qx01
+2 p1 sheet-1/qx02
+3 p1 sheet-1/qx05
+4 p1 sheet-1/qx06
+5 p1 sheet-1/qx04
+6 p1 sheet-1/qx13
+7 p1,2 sheet-1/qx07
+8 p2 sheet-1/qx11
+9 p2 sheet-1/qx14
+10 p2 sheet-1/qx15
+11 p2 sheet-1/qx10
+@edition sheet-2 2015-16 raw/sheets/IB/electromagnetism/2015-16/sheet-2.pdf lecturer="Professor E. P. S. Shellard" term="Lent Term 2016"
+1 p1 sheet-2/qx01
+2 p1 sheet-2/qx11
+3 p1 sheet-2/qx12
+4 p1 sheet-2/qx03
+5 p1 sheet-2/qx13
+6 p1 sheet-2/qx14
+7 p2 sheet-2/qx04
+8 p2 sheet-2/qx07
+9 p2 sheet-2/qx15
+10 p2 sheet-2/qx09
+@edition sheet-3 2015-16 raw/sheets/IB/electromagnetism/2015-16/sheet-3.pdf lecturer="Professor E. P. S. Shellard" term="Lent Term 2016"
+1 p1 sheet-2/qx10
+2 p1 sheet-3/qx01 | ref=Q6, Sheet 2>sheet-2/qx14
+3 p1 sheet-3/qx02
+4 p1 sheet-3/qx03
+5 p1 sheet-3/qx04
+6 p1 sheet-3/qx07
+7 p2 sheet-3/qx08
+8 p2 sheet-3/qx12
+9 p2 sheet-3/qx06
+10 p2 sheet-3/qx10
+@edition sheet-1 2014-15 raw/sheets/IB/electromagnetism/2014-15/sheet-1.pdf lecturer="Professor David Tong" term="January 2015" alt="sheets-1-3-mirror.pdf"
+1 p1 sheet-1/qx01
+2 p1 sheet-1/qx02
+3 p1 sheet-1/qx05
+4 p1 sheet-1/qx06
+5 p2 sheet-1/qx04
+6 p2 sheet-1/qx13
+7 p2 sheet-1/qx07
+8 p2 sheet-1/qx11
+9 p3 sheet-1/qx14
+10 p3 sheet-1/qx15
+11 p3 sheet-1/qx10
+@edition sheet-2 2014-15 raw/sheets/IB/electromagnetism/2014-15/sheet-2.pdf lecturer="Professor David Tong" term="February 2015" alt="sheets-1-3-mirror.pdf"
+1 p1 sheet-2/qx01
+2 p1 sheet-2/qx11
+3 p1 sheet-2/qx12
+4 p1 sheet-2/qx03
+5 p2 sheet-2/qx13
+6 p2 sheet-2/qx14
+7 p2 sheet-2/qx04
+8 p2 sheet-2/qx07
+9 p3 sheet-2/qx15
+10 p3 sheet-2/qx09
+@edition sheet-3 2014-15 raw/sheets/IB/electromagnetism/2014-15/sheet-3.pdf lecturer="Professor David Tong" term="February 2015" alt="sheet-3-variant-B.pdf;sheets-1-3-mirror.pdf"
+1 p1 sheet-2/qx10
+2 p1 sheet-3/qx01 | ref=Q6, Sheet 2>sheet-2/qx14
+3 p1 sheet-3/qx02
+4 p1,2 sheet-3/qx03
+5 p2 sheet-3/qx04
+6 p2 sheet-3/qx07
+7 p2 sheet-3/qx08
+8 p3 sheet-3/qx12
+9 p3 sheet-3/qx06
+10 p3 sheet-3/qx10
+@edition sheet-1 2007-08 raw/sheets/IB/electromagnetism/unresolved-header-2008-coursepage-2011/sheet-1.pdf lecturer="N. G. Berloff" term="Lent 2008" evidence="Header Lent 2008; the file was still on the lecturer’s course page in later years, so sheets 2 and 3 from the same page stay undated."
+1 p1 sheet-1/qx01
+2 p1 sheet-1/qx04
+3 p1 sheet-1/qx05
+4 p1 sheet-1/qx06
+5 p1 sheet-1/qx13
+6 p1 sheet-1/qx07
+7 p2 sheet-1/qx16
+8 p2 sheet-1/qx15
+9 p2 sheet-1/qx17
+@edition sheet-2 unresolved-2008-2011 raw/sheets/IB/electromagnetism/unresolved-berloff-undated/sheet-2.pdf lecturer="N. G. Berloff" term="undated" evidence="The sheet carries no date. It comes from the same lecturer’s course page as the Lent 2008 sheet 1, which was in use from 2008 to about 2011."
+1 p1 sheet-2/qx16
+2 p1 sheet-2/qx01
+3 p1 sheet-2/qx12
+4 p1 sheet-2/qx03
+5 p1 sheet-2/qx13
+6 p1,2 sheet-2/qx17
+7 p2 sheet-2/qx18
+8 p2 sheet-2/qx19
+9 p2 sheet-2/qx04
+@edition sheet-3 unresolved-2008-2011 raw/sheets/IB/electromagnetism/unresolved-berloff-undated/sheet-3.pdf lecturer="N. G. Berloff" term="undated" evidence="The sheet carries no date. It comes from the same lecturer’s course page as the Lent 2008 sheet 1, which was in use from 2008 to about 2011."
+1 p1 sheet-2/qx07
+2 p1 sheet-2/qx15
+3 p1 sheet-2/qx09
+4 p1,2 sheet-3/qx13
+5 p2 sheet-2/qx10
+6 p2 sheet-3/qx01
+7 p2 sheet-3/qx14
+8 p2 sheet-3/qx15
+@edition sheet-1 2003-04 raw/sheets/IB/electromagnetism/2003-04/sheet-1.pdf lecturer="A. J. Macfarlane" term="Lent 2004" alt="sheet-1-variant-B.pdf"
+1 p1 sheet-1/qx01
+2 p1 sheet-1/qx04
+3 p1 sheet-1/qx05
+4 p1 sheet-1/qx06
+5 p1 sheet-1/qx13
+6 p1 sheet-1/qx07
+7 p2 sheet-1/qx16
+8 p2 sheet-1/qx15
+9 p2 sheet-1/qx17
+@edition sheet-2 2003-04 raw/sheets/IB/electromagnetism/2003-04/sheet-2.pdf lecturer="A. J. Macfarlane" term="Lent 2004" alt="sheet-2-variant-B.pdf"
+1 p1 sheet-2/qx16
+2 p1 sheet-2/qx01
+3 p1 sheet-2/qx12
+4 p1 sheet-2/qx03
+5 p1 sheet-2/qx13
+6 p1,2 sheet-2/qx17
+7 p2 sheet-2/qx18
+8 p2 sheet-2/qx19
+9 p2 sheet-2/qx04
+@edition sheet-3 2003-04 raw/sheets/IB/electromagnetism/2003-04/sheet-3.pdf lecturer="A. J. Macfarlane" term="Lent 2004" alt="sheet-3-variant-B.pdf"
+1 p1 sheet-2/qx07
+2 p1 sheet-2/qx15
+3 p1 sheet-2/qx09
+4 p1,2 sheet-3/qx13
+5 p2 sheet-2/qx10
+6 p2 sheet-3/qx01
+7 p2 sheet-3/qx14
+8 p2 sheet-3/qx15

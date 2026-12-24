@@ -1,0 +1,20 @@
+id: IB/complex-methods/sheet-2/qx01
+verdict: agree
+transcription: ok
+details: >-
+  Same coefficients, open discs of convergence and other-branch answers as the rework.
+  The stored solution also proves the upper bound on each radius and settles the boundary circles
+  ((i) |z|<=1, (ii) |z|<=pi/2, (iii) |z|<=pi except +-i pi); the bound (*), the term-by-term
+  integration, the factorisation of cos z, the residues of h' and the Dirichlet test were re-checked
+  and are valid. The other-branch part is answered for all four functions, including the constant
+  term becoming zero in (i). The stored check.py was run and passes.
+suggested_fix: none
+style_observations: >-
+  Everything needed is within the IB Complex Methods schedule. The boundary-circle analysis (integral
+  of the binomial series, Cauchy product, Dirichlet's test) goes well beyond what a supervisor would
+  expect; the open discs are stated before it in each part, so the expected answer is easy to find.
+  Notation is standard.
+independence: >-
+  none. Before the reworks of both units were written, only the prompt, the two packets, the archive
+  page image and file listings of the audit folder (names only) were seen, plus the automatic git
+  status and recent commit titles, which say nothing about this unit.

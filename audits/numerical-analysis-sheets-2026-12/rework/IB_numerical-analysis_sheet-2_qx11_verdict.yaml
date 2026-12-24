@@ -1,0 +1,17 @@
+id: IB/numerical-analysis/sheet-2/qx11
+verdict: agree
+transcription: ok
+details: >-
+  Same results as the rework: defects (1/4)h^4 y'''' for the predictor and -(3/22)h^4 y'''' for
+  the corrector, order exactly three for both, and the estimate (6/17)|y^P - y^C|. The stored
+  solution expands the corrector about t_{n+3} and the rework about t_{n+2}; all ten stored
+  coefficients were rechecked by hand. It shows the order is not higher (y = t^4), states the
+  exact-back-values assumption, and bounds the implicit term by the Lipschitz condition, both when
+  the corrector is solved exactly and when it is applied once to y^P. The sign of the final
+  relation is correct.
+suggested_fix: none
+style_observations: >-
+  Within the IB Numerical Analysis schedule; standard notation; no expected step is skipped.
+  The contraction remark is slightly more than a supervisor would require, but it is correct.
+independence: >-
+  none. Only the packet and the printed pages were read before both reworks were saved.

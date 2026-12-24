@@ -1,0 +1,20 @@
+id: IB/fluid-dynamics/sheet-2/qx10
+verdict: agree
+transcription: ok
+details: >-
+  Every result matches the blind rework: phi = Ux + (q/2 pi) ln r, the single stagnation
+  point (-a, 0), psi = Uy + Ua theta, the dividing streamline y = a(pi - theta), and
+  width 2 pi a. The branch of theta is fixed and the jump in psi is shown to lie inside
+  the body. The curve is shown to be a single one open downstream (dx/dchi > 0), stream
+  and source fluid are shown to stay on their own sides of it, and the conditions for flow
+  past a body are checked: phi harmonic outside, uniform flow at infinity, no normal
+  velocity on C. The figure was opened: it is a real streamline sketch with the correct
+  dividing streamline, stagnation point, source, arrows and asymptotes. The stored check.py
+  was run and passes.
+suggested_fix: none needed
+style_observations: >-
+  Methods are within the IB Fluid Dynamics schedule and the notation is standard. The
+  substitution chi = pi - theta is defined where it is used. The separate treatment of the
+  streamlines on each side of C is fuller than a supervisor would require. No expected step
+  is skipped.
+independence: none

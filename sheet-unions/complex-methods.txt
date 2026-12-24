@@ -1,0 +1,1490 @@
+@course IB/complex-methods base=2026-27 unverified
+#! ================= SHEET 1, current questions =================
+@unit sheet-1/qx01 2025-26 Q1 p1
+\begin{enumerate}
+\item[(i)] Where, if anywhere, in the complex plane are the following functions differentiable, and where are they analytic?
+\[
+f(z)=\operatorname{Im}(z);\qquad f(z)=|z|^2;\qquad f(z)=\operatorname{sech}z:=\frac{1}{\cosh z}.
+\]
+\item[(ii)] Let $f(z)=z^5/|z|^4$, $z\neq0$, $f(0)=0$. Show that the real and imaginary parts of $f$ satisfy the Cauchy--Riemann equations at $z=0$, but that $f$ is not differentiable at $z=0$.
+\item[(iii)] Given smooth functions $u(x,y)$, $v(x,y)$ we may define formally a function $g(z,\bar z)$ by
+\[
+g(z,\bar z)=u\bigl(\tfrac12(z+\bar z),-\tfrac12i(z-\bar z)\bigr)+iv\bigl(\tfrac12(z+\bar z),-\tfrac12i(z-\bar z)\bigr).
+\]
+Using the chain rule and the Cauchy--Riemann equations, show that $g$ is differentiable as a function of $z$ if and only if $\partial g/\partial\bar z=0$, and discuss how a dependence on $\bar z$ results in the nondifferentiability of $f$.
+\end{enumerate}
+@note sheet-1/qx01 2017-18,2018-19,2019-20 Part (iii) ends “and explain the significance of this result” instead of the discussion of nondifferentiability.
+@note sheet-1/qx01 2015-16,2016-17 Parts (i) and (ii) only.
+@note sheet-1/qx01 1999-00,2000-01,2003-04,2006-07,2007-08 Part (iii) is printed first: assuming the Cauchy–Riemann equations, show that the derivative with respect to the conjugate variable vanishes and explain the significance for analytic functions. A hint says to set y = 0 before differentiating with respect to x at the origin.
+@note sheet-1/qx01 2014-15 Part (iii) is printed first, for an analytic f = u + iv, with the remark that analytic functions do not depend on the conjugate variable. The substitution for y is misprinted with 1/2 instead of 1/(2i). A hint says to set y = 0 before differentiating with respect to x at the origin.
+@unit sheet-1/qx02 2025-26 Q2 p1
+By calculation or inspection, find (as functions of $z$) complex analytic functions $f(z)$ whose real parts are the following:
+\[
+\begin{aligned}
+&\text{(i) }\ xy&&\text{(ii) }\ \sin x\cosh y&&\text{(iii) }\ \log(x^2+y^2)\\
+&\text{(iv) }\ e^{y^2-x^2}\cos2xy&\qquad&\text{(v) }\ \frac{y}{(x+1)^2+y^2}&\qquad&\text{(vi) }\ \tan^{-1}\left(\frac{2xy}{x^2-y^2}\right)
+\end{aligned}
+\]
+Deduce that the above functions are harmonic on appropriately-chosen domains, which you should specify.
+@variant sheet-1/qx02 2015-16,2016-17
+Find, as functions of $z$, complex analytic functions $f(z)$ whose real parts are the following:
+\[
+\begin{aligned}
+&\text{(i) }\ x&&\text{(ii) }\ xy&&\text{(iii) }\ \sin x\cosh y\\
+&\text{(iv) }\ \log(x^2+y^2)&\qquad&\text{(v) }\ \frac{y}{(x+1)^2+y^2}&\qquad&\text{(vi) }\ \tan^{-1}\left(\frac{2xy}{x^2-y^2}\right)
+\end{aligned}
+\]
+Deduce that the above functions are harmonic on appropriately-chosen domains, which you should specify.
+@variant sheet-1/qx02 2014-15
+Find complex analytic functions $f(z)$ (as functions of $z$) whose real parts are the following:
+\[
+\begin{aligned}
+&\text{(i) }\ x&&\text{(ii) }\ xy&&\text{(iii) }\ \sin x\cosh y\\
+&\text{(iv) }\ \log(x^2+y^2)&\qquad&\text{(v) }\ \frac{y}{(x+1)^2+y^2}&\qquad&\text{(vi) }\ \tan^{-1}\left(\frac{2xy}{x^2-y^2}\right).
+\end{aligned}
+\]
+Deduce that the above functions are harmonic and give the domain on which they are harmonic.
+@variant sheet-1/qx02 1999-00,2000-01,2003-04,2006-07,2007-08
+Find \emph{by inspection} complex analytic functions whose real parts are the following:
+\[
+\begin{aligned}
+&\text{(i) }\ x&&\text{(ii) }\ xy&&\text{(iii) }\ \sin x\cosh y\\
+&\text{(iv) }\ \log(x^2+y^2)&\qquad&\text{(v) }\ \frac{y}{(x+1)^2+y^2}&\qquad&\text{(vi) }\ \tan^{-1}\left(\frac{2xy}{x^2-y^2}\right).
+\end{aligned}
+\]
+Deduce that the above functions are harmonic and give the domain on which they are harmonic.
+@note sheet-1/qx02 1999-00,2000-01,2003-04,2006-07,2007-08,2014-15,2015-16,2016-17 Has the function x (answer z) in place of the exponential function.
+@unit sheet-1/qx03 2025-26 Q3 p1 star
+By considering $w(z)=(i+z)/(i-z)$, show that $\phi(x,y)=\tan^{-1}\left(\dfrac{2x}{x^2+y^2-1}\right)$ is harmonic.
+@variant sheet-1/qx03 2006-07,2007-08
+Show that $\operatorname{Arctan}\frac{2x}{x^2+y^2-1}$ is harmonic. \emph{Hint.} Consider $w(z)=\frac{i+z}{i-z}$ and $h(w)=\log w$.
+@unit sheet-1/qx04 2025-26 Q4 p1
+Verify that the function $\phi(x,y)=e^x(x\cos y-y\sin y)$ is harmonic. Find its harmonic conjugate and, by considering $\nabla\phi$ or otherwise, determine the family of curves orthogonal to the family of curves $\phi(x,y)=\text{const}$.
+
+Find an analytic function $f(z)$ such that $\operatorname{Re}(f)=\phi$. Can the expression $f(z)=\phi(z,0)$ be used to determine $f(z)$ in general?
+@note sheet-1/qx04 2015-16,2016-17,2017-18 Curves orthogonal to φ(x, y) = c for a given constant c.
+@note sheet-1/qx04 2006-07,2007-08,2014-15 Curves orthogonal to φ(x, y) equal to an arbitrary constant, without the suggestion to consider the gradient; asks for “the” analytic function.
+@unit sheet-1/qx05 2025-26 Q5 p1
+Show how the principal branch of $\log z$ can be used to define a branch of $z^i$ which is single-valued and analytic on the domain $\mathcal D=\C\setminus(-\infty,0]$. Evaluate $i^i$ for this branch.
+
+Show, using polar coordinates, that the branch of $z^i$ defined above maps $\mathcal D$ onto an annulus which is covered infinitely often.
+
+How would your answers change, if at all, for a different branch?
+@note sheet-1/qx05 2015-16 Omits “and analytic” and writes the domain as the plane without the closed negative real axis.
+@note sheet-1/qx05 1999-00,2000-01,2003-04,2006-07,2007-08,2014-15 Omits “and analytic” and the final question about a different branch.
+@unit sheet-1/qx06 2025-26 Q6 p2
+Exhibit three different branches of the function $z^{3/2}$ using at least two different branch cuts. Is it true that for $z,w\in\C$, $(zw)^{3/2}=z^{3/2}w^{3/2}$?
+
+How many branch points does $[z(z+1)]^{1/3}$ have? Draw some different choices of possible branch cuts, both in the complex plane and on the Riemann sphere.
+
+Repeat for $(z^2+1)^{1/2}$.
+
+($*$) Repeat also for $[z(z+1)(z+2)]^{1/3}$ and $[z(z+1)(z+2)(z+3)]^{1/2}$.
+@variant sheet-1/qx06 2016-17
+Exhibit three different branches of the function $z^{3/2}$.
+
+How many branch points does $[z(z+1)]^{1/3}$ have? Draw some possible branch cuts, both in the complex plane and on the Riemann sphere.
+
+Repeat for $(z^2+1)^{1/2}$.
+
+($*$) Repeat also for $[z(z+1)(z+2)]^{1/3}$ and $[z(z+1)(z+2)(z+3)]^{1/2}$.
+@variant sheet-1/qx06 2015-16
+How many branch points does $f(z)=[z(z+1)]^{1/3}$ have? Draw some possible branch cuts in the complex plane and on the Riemann sphere.
+
+Repeat for $f(z)=(z^2+1)^{1/2}$.
+
+($*$) Repeat also for $f(z)=[z(z+1)(z+2)]^{1/3}$ and $f(z)=[z(z+1)(z+2)(z+3)]^{1/2}$.
+@variant sheet-1/qx06 2014-15
+How many branch points does $f(z)=[z(z+1)]^{1/3}$ have? Draw some possible branch cuts in the complex plane and on the Riemann sphere.
+
+($*$) Repeat with $f(z)=[z(z+1)(z+2)]^{1/3}$ and $f(z)=[z(z+1)(z+2)(z+3)]^{1/2}$.
+@unit sheet-1/qx07 2025-26 Q7 p2
+Let $f(z)=(z^2-1)^{1/2}$, and consider two different branches of the function $f(z)$:
+\[
+\begin{aligned}
+f_1(z)&:\ \text{branch cut }(-\infty,-1]\cup[1,\infty),\text{ with }f_1(x)=-i\sqrt{1-x^2}\text{ for real }x\in(-1,1);\\
+f_2(z)&:\ \text{branch cut }[-1,1],\text{ with }f_2(x)=+\sqrt{x^2-1}\text{ for real }x>1.
+\end{aligned}
+\]
+Find the limiting values of $f_1$ and $f_2$ above and below their respective branch cuts. Prove that $f_1$ is an even function, i.e., $f_1(z)=f_1(-z)$, and that $f_2$ is odd.
+@variant sheet-1/qx07 2015-16,2016-17
+Let $f(z)=(z^2-1)^{1/2}$, and consider two different branches of the function $f(z)$:
+\[
+\begin{aligned}
+f_1(z)&:\ \text{branch cut }[-1,1],\text{ with }f_1(x)=+\sqrt{x^2-1}\text{ for real }x>1;\\
+f_2(z)&:\ \text{branch cut }(-\infty,-1]\cup[1,\infty),\text{ with }f_2(x)=+i\sqrt{1-x^2}\text{ for real }x\in(-1,1).
+\end{aligned}
+\]
+Find the limiting values of $f_1$ and $f_2$ above and below their respective branch cuts. Prove that $f_1$ is an odd function, i.e., $f_1(z)=-f_1(-z)$, and that $f_2$ is even.
+@variant sheet-1/qx07 2014-15
+Let $f(z)=(z^2-1)^{1/2}$, and consider two different branches of the function $f(z)$:
+\[
+\begin{aligned}
+\text{1)}\quad f_1(z)&:\ \text{branch cut }[-1,1],&f_1(x)&=+\sqrt{x^2-1},&x&>1;\\
+\text{2)}\quad f_2(z)&:\ \text{branch cut }[-\infty,-1]\cup[1,\infty],&f_2(x)&=+i\sqrt{1-x^2},&|x|&<1.
+\end{aligned}
+\]
+Find the limiting values of $f_1$ and $f_2$ above and below their respective branch cuts. Prove that $f_1$ is an odd function, i.e., $f_1(z)=-f_1(-z)$, and that $f_2$ is an even one.
+@note sheet-1/qx07 2014-15,2015-16,2016-17 The two branches are named the other way round and the branch cut to infinity has the opposite overall sign.
+@unit sheet-1/qx08 2025-26 Q8 p2
+How does the disc $|z-1|<1$ transform under the mapping $z\mapsto z^{-1}$?
+
+Use the identity
+\[
+\frac{z}{(z-1)^2}=\left(\frac{1}{1-z}-\frac12\right)^2-\frac14
+\]
+to show that the map $f(z)=z/(z-1)^2$ is a one-to-one conformal mapping of the disc $|z|<1$ onto the domain $\C\setminus(-\infty,-\tfrac14]$.
+@note sheet-1/qx08 1999-00,2000-01,2003-04,2006-07,2007-08,2015-16 Writes the removed half-line as the set of x + iy with x ≤ −1/4 and y = 0.
+@unit sheet-1/qx09 2025-26 Q9 p2
+Consider the complex plane partitioned into eight open regions using as boundaries the real axis, the imaginary axis and the unit circle. Show that the map $z\mapsto(z-1)/(z+1)$ permutes these regions, and find the permutation.
+
+What is the action of $z\mapsto(z-i)/(z+i)$ on these regions?
+@unit sheet-1/qx10 2025-26 Q10 p2 dup=sheet-1/qx13
+Find conformal mappings $f_i$ of $\mathcal U_i$ onto $\mathcal V_i$ for each of the following cases. If the mapping is a composition of several functions, provide a sketch for each step. $\mathcal D$ denotes the unit disc $|z|<1$.
+\begin{enumerate}
+\item[(i)] $\mathcal U_1$ is the angular sector $\{z:0<\arg z<\alpha\}$, $\mathcal V_1=\{z:0<\operatorname{Im}(z)<1\}$.
+\item[(ii)] $\mathcal U_2=\{z:\operatorname{Re}(z)<0,\ -\tfrac\pi2<\operatorname{Im}(z)<\tfrac\pi2\}$, $\mathcal V_2$ is the quadrant $\{z:\operatorname{Re}(z)>0,\ \operatorname{Im}(z)>0\}$.
+\item[(iii)] $\mathcal U_3=\mathcal D$, $\mathcal V_3=\mathcal D\setminus(-1,0]$.
+\item[$*$ (iv)] $\mathcal U_4$ is the open region bounded between two circles $\bigl\{z:|z|<1,\ |z+i|>\sqrt2\,\bigr\}$, $\mathcal V_4=\mathcal D$.
+\end{enumerate}
+@variant sheet-1/qx10 2016-17
+Find conformal mappings $f_i$ of $\mathcal U_i$ onto $\mathcal V_i$ for each of the following cases. If the mapping is a composition of several functions, provide a sketch for each step. $\mathcal D$ denotes the unit disc $|z|<1$.
+\begin{enumerate}
+\item[(i)] $\mathcal U_1$ is the angular sector $\{z:0<\arg z<\alpha\}$, $\mathcal V_1=\{z:0<\operatorname{Im}z<1\}$.
+\item[(ii)] $\mathcal U_2=\{z:\operatorname{Re}z<0,\ -\tfrac\pi2<\operatorname{Im}z<\tfrac\pi2\}$, $\mathcal V_2=\mathcal D$.
+\item[(iii)] $\mathcal U_3=\mathcal D$, $\mathcal V_3=\mathcal D\setminus(-1,0]$.
+\item[$*$ (iv)] $\mathcal U_4$ is the open region bounded between two circles $\bigl\{z:|z|<1,\ |z+i|>\sqrt2\,\bigr\}$, $\mathcal V_4=\mathcal D$.
+\end{enumerate}
+@note sheet-1/qx10 2016-17 Part (ii) maps the half-strip onto the unit disc; that map is found, for the half-strip of width 2, in IB/complex-methods/sheet-1/qx13.
+@unit sheet-1/qx11 2025-26 Q11 p2 dup=sheet-1/qx19
+Consider the half-strip $\mathcal H=\{z:-\tfrac\pi2<\operatorname{Re}(z)<\tfrac\pi2,\ \operatorname{Im}(z)>0\}$, the strip $\mathcal S=\{z:0<\operatorname{Im}(z)<\pi\}$, and the upper half-plane (UHP) $\{z:\operatorname{Im}(z)>0\}$. Show that $g(z)=e^z$ maps $\mathcal S$ onto the UHP and that $h(z)=\sin z$ maps $\mathcal H$ onto the UHP.
+
+Find a conformal map $f:\mathcal H\to\mathcal S$. Hence find a function $\phi(x,y)$ which is harmonic on the half-strip $\mathcal H$ with the following limiting values on its boundary $\partial\mathcal H$:
+\[
+\phi(x,y)=\begin{cases}0&\text{on }\partial\mathcal H\text{ in the LHP }(x<0),\\1&\text{on }\partial\mathcal H\text{ in the RHP }(x>0).\end{cases}
+\]
+Give $\phi$ as a function of $x$ and $y$. Is there only one such function?
+@note sheet-1/qx11 2014-15,2015-16,2016-17,2017-18 The two mapping statements are displayed as a list; same regions, functions and boundary values.
+@unit sheet-1/qx12 2025-26 Q12 p3 star
+Using conformal mapping(s), find a solution to Laplace's equation in the upper half-plane $\{(x,y):y>0\}$ with boundary conditions
+\[
+\phi(x,0)=\begin{cases}1&x\in[-1,1],\\0&\text{otherwise.}\end{cases}
+\]
+[\emph{Find a map $f$ of the upper half-plane onto itself that makes the boundary conditions easier to deal with.}]
+@note sheet-1/qx12 2014-15,2015-16 Same problem and hint; the half-plane and boundary values are written in different notation.
+#! ================= SHEET 1, older questions =================
+@unit sheet-1/qx13 2014-15 Q6 p1 dup=sheet-1/qx10
+Find conformal mappings $f_i$ of $\mathcal U_i$ onto the unit disc, where
+\begin{enumerate}
+\item[(i)] $\mathcal U_1$ is the open region bounded between two circles $\{z:|z|<1,\ |z+i|>\sqrt2\}$,
+\item[(ii)] $\mathcal U_2$ is the half-strip $\{x+iy:x<0,\,-1<y<1\}$.
+\end{enumerate}
+Find also conformal mappings $g_i$
+\begin{enumerate}
+\item[(i)] of the unit disc onto the complex plane with the cut $\{\mathcal D=\C\setminus\R_-\}$,
+\item[(ii)] of the angular sector $\{z:0<\arg z<\alpha\}$ onto the strip $\{0<y<1\}$.
+\end{enumerate}
+If the mapping is a composition of several functions, provide a sketch for each step.
+@variant sheet-1/qx13 2015-16
+Find conformal mappings $f_i$ of $\mathcal U_i$ onto $\mathcal V_i$ for each of the following cases. If the mapping is a composition of several functions, provide a sketch for each step. $\mathcal D$ denotes the unit disc $\{z:|z|<1\}$.
+\begin{enumerate}
+\item[(i)] $\mathcal U_1=\{z:\operatorname{Re}z<0,\ -1<\operatorname{Im}z<1\}$, $\mathcal V_1=\mathcal D$.
+\item[(ii)] $\mathcal U_2=\mathcal D$, $\mathcal V_2$ is the cut complex plane $\C\setminus\R^-$.
+\item[(iii)] $\mathcal U_3$ is the angular sector $\{z:0<\arg z<\alpha\}$, $\mathcal V_3=\{z:0<\operatorname{Im}z<1\}$.
+\item[$*$ (iv)] $\mathcal U_4$ is the open region bounded between two circles $\bigl\{z:|z|<1,\ |z+i|>\sqrt2\,\bigr\}$, $\mathcal V_4=\mathcal D$.
+\end{enumerate}
+@note sheet-1/qx13 2015-16 The same four maps in a different order.
+@unit sheet-1/qx14 2007-08 Q12 p2
+\emph{Joukowski map}. Consider the map $f(z)=\frac12\,(z+1/z)$. Find the points where the map is not conformal and determine how the angles between two vectors at those points change at their image. Show that this map takes concentric circles with radius $r>1$ centered at the origin to cofocal ellipses. What is the image of the unit circle? Find the image of a circle with center on the $x$-axis, passing through the point $z=1$ with $z=-1$ as an interior point. Discuss any possible application to aerodynamics.
+@variant sheet-1/qx14 2014-15
+\emph{Joukowski map}. Consider the map $f(z)=\frac12\,(z+\frac1z)$. Find the points where the map is not conformal and determine how the angles between two vectors at those points change at their image. Show that this map takes concentric circles with radius $r>1$ centered at the origin to cofocal ellipses. What is the image of the unit circle?
+
+($*$) Find the image of a circle with center on the $x$-axis, passing through the point $z=1$ with $z=-1$ as an interior point. [This image has a shape of an airfoil. N. E. Joukowski was the head of the Russian Institute of Aerodynamics in 1910s, and he used this map in his studies on airfoil design.]
+@note sheet-1/qx14 2014-15 Gives the aerodynamic application as a remark instead of asking for it.
+@unit sheet-1/qx15 2014-15 Q5 p1
+Show that if $\phi(x,y)$ is a (planar) two-dimensional electrostatic potential, the corresponding electric field $\mathbf E=-\nabla\phi$ has magnitude $|f'(z)|$, where $f(z)$ is the analytic function such that $\phi=\operatorname{Re}f$. Show that $\mathbf E$ makes an angle $\alpha=\pi-\arg f'(z)$ with the $x$-axis.
+
+The potential for a line of charge of strength $q$ per unit length passing through the origin, perpendicular to the $z$-plane is $\phi=-\frac{q}{2\pi\epsilon_0}\ln r$, where $r$ is the distance from the origin. Find the harmonic conjugate of $\phi$ and the electric field. Sketch the equipotential curves as well as the field lines.
+@note sheet-1/qx15 2006-07,2007-08 Same question; does not name the angle α and writes log for ln.
+@unit sheet-1/qx16 2007-08 Q5 p1
+The isothermal lines of a steady state temperature field are the family of curves $x^2+y^2=\alpha$, $\alpha>0$. Find the general expression for the temperature, its harmonic conjugate and the equation for the family of flux lines. Sketch the isothermal and heat flow lines.
+@unit sheet-1/qx17 2007-08 Q7 p2 dup=sheet-1/qx06
+Show that $f(z)=[(z+1)\,(z-2)]^{1/3}$ has three branch points. Draw the possible branch cuts in the complex plane and the Riemann sphere.
+@unit sheet-1/qx18 2007-08 Q8 p2
+Let $f(z)$ be the branch of $\log\!\left(\frac{1+z}{1-z}\right)$ defined by branch cuts on the real axis from $-\infty$ to $-1$ and from 1 to $\infty$, with $f(0)=0$. Show, by considering the circle $z=e^{i\theta}$, that $f$ maps the disc $\{|z|<1\}$ onto the infinite strip $\{x+iy:-\pi/2<y<\pi/2\}$.
+
+Derive this result by breaking the mapping into a sequence of mappings $f_1(z)=1-z$, $f_2(z)=2/z$, $f_3(z)=z-1$, $f_4(z)=\log z$.
+@unit sheet-1/qx19 2007-08 Q10 p2 dup=sheet-1/qx11
+Let
+\[
+g(z)=\exp(\pi z/a),\qquad h(z)=\sin(\pi z/a).
+\]
+Show that $g$ maps
+\[
+\{x+iy:0<y<a\}\text{ onto }\{x+iy:y>0\}
+\]
+and $h$ maps
+\[
+\{x+iy:-a/2<x<a/2,\ y>0\}\text{ onto }\{x+iy:y>0\}.
+\]
+Find a conformal map of $\{x+iy:-a/2<x<a/2,\ y>0\}$ onto $\{x+iy:0<y<a\}$. Find a function $v$ which is harmonic on the strip $-a/2<x<a/2$, $y>0$ with limiting values on the boundaries given by: $v=0$ on parts of the boundary in the left half plane $(x<0)$ and $v=1$ on parts of the boundary in the right half plane. Is there only one such function?
+#! ================= SHEET 2, current questions =================
+@unit sheet-2/qx01 2025-26 Q1 p1
+Find the first two non-vanishing coefficients in the series expansion about the origin of each of the following functions, assuming principal branches when there is a choice. You may make use of standard expansions for $\log(1+z)$, etc.
+\[
+\text{(i) }z/\log(1+z)\qquad\text{(ii) }(\cos z)^{1/2}-1\qquad\text{(iii) }\log(1+e^z)\qquad\text{(iv) }e^{e^z}
+\]
+State the range of values of $z$ for which each series converges.
+
+How would your answers differ if you assumed branches different from the principal branch?
+@note sheet-2/qx01 1999-00,2000-01,2003-04,2005-06,2006-07,2014-15,2015-16 Same four functions and tasks; says “Taylor expansion”, and the 1999–2015 printings name the parts that need a principal branch.
+@unit sheet-2/qx02 2025-26 Q2 p1
+Let $a,b$ be complex constants, $0<|a|<|b|$. Use partial fractions to find the Laurent expansions of $1/\{(z-a)(z-b)\}$ about $z=0$ in each of the regions $|z|<|a|$, $|a|<|z|<|b|$ and $|z|>|b|$.
+@note sheet-2/qx02 1999-00,2000-01,2003-04,2005-06,2006-07,2014-15 Wording only: the condition on |a| and |b| is stated after the function.
+@unit sheet-2/qx03 2025-26 Q3 p1 dup=sheet-2/qx22
+Find the first three terms of the Laurent expansion of $f(z)=\frac{1}{\sin^2z}$ valid for $0<|z|<\pi$.
+
+($*$) Show that the function $g(z)=f(z)-z^{-2}-(z+\pi)^{-2}-(z-\pi)^{-2}$ has only removable singularities in $|z|<2\pi$. Explain how to remove them to obtain a function $G(z)$ analytic in that region. Find a Taylor Series for $G(z)$ about the origin and explain why it must be convergent in $|z|<2\pi$. Hence, or otherwise, find the three non-zero central terms of the Laurent expansion of $f(z)$ valid for $\pi<|z|<2\pi$.
+@variant sheet-2/qx03 2014-15
+Find the first three terms of the Laurent expansion of $f(z)=\dfrac{1}{\sin^2z}$ valid for $0<|z|<\pi$.
+
+($*$) By considering the function
+\[
+h(z)=f(z)-\frac1{z^2}-\frac1{(z+\pi)^2}-\frac1{(z-\pi)^2},
+\]
+find the three non-zero central terms of the Laurent expansion of $f(z)$ valid for $\pi<|z|<2\pi$.
+@note sheet-2/qx03 2015-16,2016-17,2017-18,2018-19,2019-20 Notation only: the function is written as cosec squared, and 2015-16 names the auxiliary functions h and H.
+@unit sheet-2/qx04 2025-26 Q4 p1
+Show that if $f(z)$ has a zero of order $M$ and $g(z)$ a zero of order $N$ at $z=z_0$, then $f(z)/g(z)$ has a zero of order $M-N$ if $M>N$, a removable singularity if $M=N$, and a pole of order $N-M$ if $M<N$. Show also that $1/f(z)$ has a pole of order $N$ if and only if $f(z)$ has a zero of order $N$.
+@variant sheet-2/qx04 2017-18
+Show that $f(z)$ has a zero of order $N$ at $z=z_0$ if and only if $1/f(z)$ has a pole of order $N$ there.
+@unit sheet-2/qx05 2025-26 Q5 p1 dup=sheet-2/qx16
+Write down the location and type of each of the singularities of the following functions:
+\[
+\begin{aligned}
+&\text{(i) }\ \frac{1}{z^3(z-1)^2}&\qquad&\text{(ii) }\ \tan z&\qquad&\text{(iii) }\ z\coth z&\qquad&\text{(iv) }\ \frac{e^z-e}{(1-z)^3}\\
+&\text{(v) }\ \exp(\tan z)&&\text{(vi) }\ \sinh\frac{z}{z^2-1}&&\text{(vii) }\ \log(1+e^z)&&\text{(viii) }\ \tan(z^{-1})
+\end{aligned}
+\]
+@variant sheet-2/qx05 2014-15
+Write down the positions in the complex plane and the types of the singularities of the following functions:
+\[
+\begin{aligned}
+&\text{(i) }\ \frac{1}{z^3(z-1)^2}&\qquad&\text{(ii) }\ \tan z&\qquad&\text{(iii) }\ z\coth z\\
+&\text{(iv) }\ \frac{e^z-e}{(1-z)^3}&&\text{(v) }\ \exp(\tan z)&&\text{(vi) }\ \log(1+e^z)&\qquad&\text{(vii) }\ \tan(z^{-1}).
+\end{aligned}
+\]
+@unit sheet-2/qx06 2025-26 Q6 p1 dup=sheet-2/qx17
+Evaluate $\int z\dd z$ along the straight line from $-1$ to $+1$, and along the semicircular contour in the upper half-plane between the same two points; and evaluate $\oint_\gamma\bar z\dd z$ when $\gamma$ is the circle $|z|=1$, and when $\gamma$ is the circle $|z-1|=1$.
+@variant sheet-2/qx06 2015-16
+Evaluate $\displaystyle\oint_\gamma\bar z\dd z$ when $\gamma$ is the circle $|z|=1$, and when $\gamma$ is the circle $|z-1|=1$.
+@unit sheet-2/qx07 2025-26 Q7 p1
+\begin{enumerate}
+\item[(i)] Show that if $f(z)$ and $g(z)$ are analytic, and $g$ has a simple zero at $z=z_0$, the residue of $f(z)/g(z)$ at $z=z_0$ is $f(z_0)/g'(z_0)$. In particular, show that $f(z)/(z-z_0)$ has residue $f(z_0)$.
+\item[(ii)] Prove the formula for the residue of a function $f(z)$ that has a pole of order $N$ at $z=z_0$:
+\[
+\lim_{z\to z_0}\left\{\frac{1}{(N-1)!}\frac{\mathrm d^{N-1}}{\mathrm dz^{N-1}}\bigl((z-z_0)^Nf(z)\bigr)\right\}.
+\]
+\item[(iii)] Find the residues of the poles in question 5.
+\end{enumerate}
+@variant sheet-2/qx07 2017-18
+\begin{enumerate}
+\item[(i)] Show that if $f(z)$ is analytic, then the residue of $f(z)/(z-z_0)$ at $z=z_0$ is $f(z_0)$.
+\item[(ii)] Show that if $f(z)$ is analytic and non-zero but $g(z)$ has a simple zero at $z=z_0$, the residue of $f(z)/g(z)$ at $z=z_0$ is $f(z_0)/g'(z_0)$.
+\item[(iii)] Prove the formula for the residue of a function $f(z)$ that has a pole of order $N$ at $z=z_0$:
+\[
+\lim_{z\to z_0}\left\{\frac{1}{(N-1)!}\frac{\mathrm d^{N-1}}{\mathrm dz^{N-1}}\bigl((z-z_0)^Nf(z)\bigr)\right\}.
+\]
+\item[(iv)] Find the residues of the poles in question 5.
+\end{enumerate}
+@variant sheet-2/qx07 2015-16,2016-17
+\begin{enumerate}
+\item[(i)] Show that if $f(z)$ is analytic, then the residue of $f(z)/(z-z_0)$ at $z=z_0$ is $f(z_0)$.
+\item[(ii)] Show that if $1/f(z)$ has a simple pole at $z=z_0$, then its residue at $z=z_0$ is $1/f'(z_0)$.
+\item[(iii)] Show that if $h(z)$ has a simple zero at $z=z_0$ and $g(z)$ is analytic and non-zero, the residue of $g(z)/h(z)$ at $z=z_0$ is $g(z_0)/h'(z_0)$.
+\item[(iv)] Prove the formula for the residue of a function $f(z)$ that has a pole of order $N$ at $z=z_0$:
+\[
+\lim_{z\to z_0}\left\{\frac{1}{(N-1)!}\frac{\mathrm d^{N-1}}{\mathrm dz^{N-1}}\bigl((z-z_0)^Nf(z)\bigr)\right\}.
+\]
+\end{enumerate}
+@unit sheet-2/qx08 2025-26 Q8 p2 dup=sheet-2/qx18
+Evaluate, using Cauchy's theorem or the residue theorem,
+\[
+\text{(i) }\oint_{\gamma_1}\frac{\mathrm dz}{1+z^2}\qquad\text{(ii) }\oint_{\gamma_2}\frac{\mathrm dz}{1+z^2}\qquad\text{(iii) }\oint_{\gamma_3}\frac{e^z\cot z\dd z}{1+z^2}\qquad*\text{ (iv) }\oint_{\gamma_4}\frac{z^3e^{1/z}\dd z}{1+z}
+\]
+where $x=\operatorname{Re}(z)$, $y=\operatorname{Im}(z)$, $\gamma_1$ is the elliptical contour $x^2+4y^2=1$, $\gamma_2$ is the circle $|z|=\sqrt2$, $\gamma_3$ is the circle $|z-(2+i)|=\sqrt2$ and $\gamma_4$ is the circle $|z|=2$, all traversed anti-clockwise.
+@variant sheet-2/qx08 1999-00,2000-01,2003-04,2005-06,2006-07,2014-15
+Evaluate, using Cauchy's theorem or the residue theorem:
+\begin{enumerate}
+\item[(i)] $\displaystyle\oint_C\frac{\mathrm dz}{1+z^2}$ where $C$ is the ellipse $x^2+4y^2=1$;
+\item[(ii)] $\displaystyle\oint_C\frac{\mathrm dz}{1+z^2}$ where $C$ is the circle $x^2+y^2=2$;
+\item[(iii)] $\displaystyle\oint_C\frac{e^z\cos z\dd z}{(1+z^2)\sin z}$ where $C$ is the circle $|z-(2+i)|=\sqrt2$.
+\end{enumerate}
+@note sheet-2/qx08 2015-16,2016-17,2017-18,2018-19,2019-20 Notation only: the contours are written with Re z and Im z or as x² + y² = 2, and 2015-17 write cos z over sin z for cot z.
+@unit sheet-2/qx09 2025-26 Q9 p2
+By integrating the function $z^n(z-a)^{-1}(z-a^{-1})^{-1}$ around the unit circle and applying the residue theorem, evaluate
+\[
+\int_0^{2\pi}\frac{\cos n\theta}{1-2a\cos\theta+a^2}\dd\theta
+\]
+where $a$ is real, $a>1$, and $n$ is a non-negative integer.
+
+($*$) Obtain the same result using Cauchy's integral formula instead of the residue theorem.
+@variant sheet-2/qx09 2016-17
+By integrating the function $z^n(z-a)^{-1}(z-a^{-1})^{-1}$ around the unit circle, evaluate
+\[
+\int_0^{2\pi}\frac{\cos n\theta}{1-2a\cos\theta+a^2}\dd\theta
+\]
+where $a$ is real, $a>1$, and $n$ is a non-negative integer.
+@variant sheet-2/qx09 2015-16
+By integrating the function $z^n(z-a)^{-1}(z-a^{-1})^{-1}$ around the unit circle in the $z$-plane (where $a$ is real, $a>1$, and $n$ is a non-negative integer), evaluate
+\[
+\int_0^{2\pi}\frac{\cos n\theta}{1-2a\cos\theta+a^2}\dd\theta.
+\]
+@unit sheet-2/qx10 2025-26 Q10 p2
+Evaluate $\displaystyle\int_{-\infty}^\infty\frac{\mathrm dx}{1+x+x^2}$.
+@variant sheet-2/qx10 2016-17
+Evaluate $\displaystyle\int_{-\infty}^\infty\frac{\mathrm dx}{1+x+x^2}$.
+
+($*$) Also evaluate $\displaystyle\lim_{R\to\infty}\int_{-R}^R\frac{x\dd x}{1+x+x^2}$. Why is the limit here rather than just $\displaystyle\int_{-\infty}^\infty$?
+@note sheet-2/qx10 2016-17 The extra starred limit is part (ii) of IB/complex-methods/sheet-2/qx19.
+@unit sheet-2/qx11 2025-26 Q11 p2
+By integrating around a keyhole contour, show that
+\[
+\int_0^\infty\frac{x^{a-1}\dd x}{1+x}=\frac{\pi}{\sin\pi a}\qquad(0<a<1).
+\]
+Explain why the given restrictions on the value of $a$ are necessary.
+@unit sheet-2/qx12 2025-26 Q12 p2 star
+By integrating around a contour involving the real axis and the line $z=re^{2\pi i/n}$, evaluate $\int_0^\infty\mathrm dx/(1+x^n)$, $n\geq2$. Check (by change of variable) that your answer agrees with that of the previous question.
+@note sheet-2/qx12 1999-00,2000-01,2003-04,2005-06,2006-07 Notation only: the line is written z = s exp(2πi/n) with s ≥ 0.
+@unit sheet-2/qx13 2025-26 Q13 p2
+Establish the following:
+\[
+\begin{aligned}
+\text{(i) }&\int_0^\infty\frac{\cos x}{(1+x^2)^3}\dd x=\frac{7\pi}{16e}&\qquad\text{(ii) }&\int_0^\infty\frac{x^2}{\cosh x}\dd x=\frac{\pi^3}{8}\\
+\text{(iii) }&\int_0^\infty\frac{\log x}{1+x^2}\dd x=0&\qquad*\text{ (iv) }&\int_0^\infty\frac{\sin^2x}{x^2}\dd x=\frac\pi2
+\end{aligned}
+\]
+[\emph{For part (ii), use a rectangular contour. For part (iii), integrate $(\log z)^2/(1+z^2)$ around a keyhole, or $(\log z)/(1+z^2)$ along the real axis (or both). What goes wrong with $(\log z)/(1+z^2)$ around a keyhole?}]
+@variant sheet-2/qx13 2017-18
+Establish the following:
+\[
+\begin{aligned}
+\text{(i) }&\int_0^\infty\frac{\cos x}{(1+x^2)^3}\dd x=\frac{7\pi}{16e}&\qquad\text{(ii) }&\int_0^\infty\operatorname{sech}x\dd x=\frac\pi2\\
+\text{(iii) }&\int_0^\infty\frac{\log x}{1+x^2}\dd x=0&\qquad*\text{ (iv) }&\int_0^\infty\frac{\sin^2x}{x^2}\dd x=\frac\pi2
+\end{aligned}
+\]
+[\emph{For part (ii), use a rectangular contour. For part (iii), integrate $(\log z)^2/(1+z^2)$ around a keyhole, or $\log z/(1+z^2)$ along the real axis (or both). What goes wrong with $\log z/(1+z^2)$ around a keyhole?}]
+@variant sheet-2/qx13 2014-15,2015-16,2016-17
+Establish the following:
+\[
+\text{(i) }\int_0^\infty\frac{\cos x}{(1+x^2)^3}\dd x=\frac{7\pi}{16e}\qquad\text{(ii) }\int_0^\infty\frac{\sin^2x}{x^2}\dd x=\frac\pi2\qquad\text{(iii) }\int_0^\infty\frac{\log x}{1+x^2}\dd x=0.
+\]
+[\emph{For part (iii), integrate $(\log z)^2/(1+z^2)$ around a keyhole, or $\log z/(1+z^2)$ along the real axis (or both). What goes wrong if you integrate $\log z/(1+z^2)$ around a keyhole?}]
+@variant sheet-2/qx13 1999-00,2000-01,2003-04,2005-06,2006-07
+Establish the following:
+\[
+\text{(i) }\int_0^\infty\frac{\cos x\dd x}{(1+x^2)^3}=\frac{7\pi}{16e}\,;\qquad\text{(ii) }\int_0^\infty\frac{\sin^2x\dd x}{x^2}=\frac\pi2\,;\qquad\text{(iii) }\int_0^\infty\frac{\log x}{1+x^2}\dd x=0.
+\]
+[\emph{For part (iii), integrate $(1+z^2)^{-1}(\log z)^2$ round a keyhole, or $(1+z^2)^{-1}\log z$ along the real axis (or both).}]
+@note sheet-2/qx13 2017-18 Part (ii) is the integral of sech x, which is also obtained from the rectangular contour.
+@unit sheet-2/qx14 2025-26 Q14 p2 star
+Let $P(z)$ be a non-constant polynomial. Consider the contour integral $I=\oint_\gamma\bigl(P'(z)/P(z)\bigr)\dd z$. Show that, if $\gamma$ is a contour that encloses no zeros of $P$, then $I=0$.
+
+Evaluate the limit of $I$ as $R\to\infty$, where $\gamma$ is the circle $|z|=R$, and deduce that $P$ has at least one zero in the complex plane.
+@unit sheet-2/qx15 2025-26 Q15 p2 dup=sheet-2/qx23
+By considering the integral of $(\cot z)/(z^2+\pi^2a^2)$ around a suitable large contour, prove that
+\[
+\sum_{n=-\infty}^\infty\frac{1}{n^2+a^2}=\frac\pi a\coth\pi a
+\]
+provided that $ia$ is not an integer. By considering a similar integral prove also that, if $a$ is not an integer,
+\[
+\sum_{n=-\infty}^\infty\frac{1}{(n+a)^2}=\frac{\pi^2}{\sin^2\pi a}.
+\]
+Find an expression for $\displaystyle\sum_{n=1}^\infty\frac{1}{n^2+a^2}$ and take the limit as $a\to0$ to deduce the value of $\displaystyle\sum_{n=1}^\infty\frac1{n^2}$.
+#! ================= SHEET 2, older questions =================
+@unit sheet-2/qx16 2006-07 Q4 p1 dup=sheet-2/qx05
+Write down the positions in the complex plane and the types of the singularities of the following functions:
+\[
+\begin{aligned}
+&\text{(i) }\ \frac{1}{z^3(z-1)^2}&\qquad&\text{(ii) }\ \tan z&\qquad&\text{(iii) }\ z\coth z\\
+&\text{(iv) }\ \frac{e^z-e}{(1-z)^3}&&\text{(v) }\ \exp(\tan z)&&\text{(vi) }\ \log(1+e^z)&\qquad&\text{(vii) }\ \tan(z^{-1}).
+\end{aligned}
+\]
+How does $\tan z$ behave as $|z|\to\infty$ with $\operatorname{Im}z\neq0$?
+@unit sheet-2/qx17 2006-07 Q1 p1 dup=sheet-2/qx06
+Evaluate $\oint_\gamma\bar z\dd z$ and $\oint_\gamma z^{\frac12}\dd z$ (use the principal branch of $z^{\frac12}$) in the two cases (i) $\gamma$ is the circle $|z|=1$ and (ii) $\gamma$ is the circle $|z-1|=1$.
+@unit sheet-2/qx18 2014-15 Q7 p1 dup=sheet-2/qx08
+Evaluate $\displaystyle\oint_C\frac{z^3\,e^{1/z}\dd z}{1+z}$, where $C$ is the circle $|z|=2$.
+@unit sheet-2/qx19 2006-07 Q8 p2
+\begin{enumerate}
+\item[(i)] Evaluate $\displaystyle\int_{-\infty}^\infty\frac{\mathrm dx}{1+x^2}$ by closing the contour in the upper half-plane. How does the calculation differ if you close in the lower half-plane?
+\item[(ii)] Evaluate $\displaystyle\lim_{R\to\infty}\int_{-R}^R\frac{x\dd x}{1+x+x^2}$. Why is the limit necessary?
+\item[(iii)] Evaluate $\displaystyle\int_{-\infty}^\infty\frac{e^{ikx}\mathrm dx}{1+x^2}$ for $k>0$ and for $k<0$.
+\item[(iv)] Attempt to evaluate $\displaystyle\int_{-\infty}^\infty\frac{xe^{-x^2}\mathrm dx}{1+x^2}$ by means of the residue theorem. Why did your method(s) fail? What is the value of the integral?
+\end{enumerate}
+@variant sheet-2/qx19 2014-15
+\begin{enumerate}
+\item[(i)] Evaluate $\displaystyle\int_{-\infty}^\infty\frac{\mathrm dx}{1+x^2}$ by closing the contour in the upper half-plane.
+
+How does the calculation differ if you close in the lower half-plane?
+\item[(ii)] Evaluate $\displaystyle\lim_{R\to\infty}\int_{-R}^R\frac{x\dd x}{1+x+x^2}$. Why is the limit here rather than just the integral $\displaystyle\int_{-\infty}^\infty$?
+\item[(iii)] Evaluate $\displaystyle\int_{-\infty}^\infty\frac{e^{ikx}\mathrm dx}{1+x^2}$ for $k>0$ and for $k<0$.
+\end{enumerate}
+@variant sheet-2/qx19 2015-16
+Evaluate $\displaystyle\lim_{R\to\infty}\int_{-R}^R\frac{x\dd x}{1+x+x^2}$. Why is the limit here rather than just the integral $\int_{-\infty}^\infty$?
+@unit sheet-2/qx20 2014-15 Q11 p2 dup=sheet-2/qx21
+Show that
+\[
+\int_0^{2\pi}\frac{\mathrm d\theta}{a+\cos\theta}=\frac{2\pi}{\sqrt{a^2-1}},\qquad a>1.
+\]
+Hence derive that
+\[
+\int_0^{2\pi}\frac{\mathrm d\theta}{a^2\cos^2\theta+b^2\sin^2\theta}=\frac{2\pi}{ab},\qquad(0<a<b).
+\]
+@unit sheet-2/qx21 2006-07 Q11 p2 dup=sheet-2/qx20
+Define
+\[
+I=\int_0^{2\pi}\frac{\mathrm d\theta}{a^2\cos^2\theta+b^2\sin^2\theta}.\qquad(b>a>0)
+\]
+By evaluating $\oint_Cz^{-1}\mathrm dz$, where $C$ is the ellipse
+\[
+\frac{x^2}{a^2}+\frac{y^2}{b^2}=1,
+\]
+show that $I=2\pi/ab$.
+@variant sheet-2/qx21 1999-00,2000-01
+Show, by evaluating $\oint_Cz^{-1}\mathrm dz$ where $C$ is the ellipse $z=a\cos\theta+ib\sin\theta$, that
+\[
+\int_0^{2\pi}\frac{\mathrm d\theta}{a^2\cos^2\theta+b^2\sin^2\theta}=\frac{2\pi}{ab}.
+\]
+@unit sheet-2/qx22 2006-07 Q5 p1 dup=sheet-2/qx03
+Find the first three terms of the Laurent expansion of $1/(\cos z-1)$ valid for $|z|<2\pi$. Find also the three non-zero central terms of the Laurent expansion valid for $2\pi<|z|<4\pi$.
+@unit sheet-2/qx23 2006-07 Q14 p3 dup=sheet-2/qx15
+By considering the integral of $f(z)=\dfrac{\cot z}{z^2+\pi^2a^2}$ around a suitable large contour, prove that (provided $ia$ is not an integer)
+\[
+\sum_{n=-\infty}^\infty\frac{1}{n^2+a^2}=\frac\pi a\coth(\pi a).
+\]
+By considering a similar integral, prove also that, if $a$ is not an integer,
+\[
+\sum_{n=-\infty}^\infty\frac{1}{(n+a)^2}=\frac{\pi^2}{\sin^2(\pi a)}.
+\]
+Justify the limiting operation needed as $a\to0$ in order to deduce from each of these the value of $\sum\limits_{n=1}^\infty1/n^2$.
+@variant sheet-2/qx23 2014-15
+By considering the integral of $f(z)=\dfrac{\cot z}{z^2+\pi^2a^2}$ around a suitable large contour, prove that (provided $ia$ is not an integer)
+\[
+\sum_{n=-\infty}^\infty\frac{1}{n^2+a^2}=\frac\pi a\coth(\pi a).
+\]
+By considering a similar integral, prove also that, if $a$ is not an integer,
+\[
+\sum_{n=-\infty}^\infty\frac{1}{(n+a)^2}=\frac{\pi^2}{\sin^2(\pi a)}.
+\]
+Deduce the value of $\displaystyle\sum_{n=1}^\infty\frac1{n^2}$ from the equality $\displaystyle\sum_{\substack{n=-\infty\\n\neq0}}^\infty\frac{1}{n^2+a^2}=\left[\frac\pi a\coth(\pi a)-\frac1{a^2}\right]$ justifying the limit pass $a\to0$.
+@note sheet-2/qx23 1999-00,2000-01 Wording only: “Justify the limiting operation as a → 0”.
+@unit sheet-2/qx24 2003-04 Q11 p3
+Show that, if the Taylor expansion of $\pi z\cot\pi z$ about the origin is $\sum\limits_{m=0}^\infty a_mz^m$, then
+\[
+a_{2m}=-2\sum_{n=1}^\infty n^{-2m}\qquad(m\geqslant1).
+\]
+Hence find $\sum\limits_{n=1}^\infty1/n^4$.
+@unit sheet-2/qx25 2003-04 Q12 p3
+Show, by setting $z=e^{i\theta}$ and calculating a residue, that
+\[
+\int_0^{2\pi}\log(a+b\cos\theta)\dd\theta=2\pi\log\left[\frac12\left(a+\sqrt{a^2-b^2}\right)\right]\qquad(a>b>0).
+\]
+#! ================= SHEET 3, current questions =================
+@unit sheet-3/qx01 2025-26 Q1 p1
+By using the relationship between the Fourier transform and its inverse, show that for real $a$ and $b$ with $a>0$,
+\[
+\int_{-\infty}^\infty\frac{1}{\omega^2+a^2}\,e^{i\omega t}\dd\omega=\frac\pi ae^{-a|t|}\quad\text{and}\quad\int_{-\infty}^\infty\frac{b}{(i\omega+a)^2+b^2}\,e^{i\omega t}\dd\omega=2\pi e^{-at}\sin bt\,H(t)
+\]
+where $H(t)$ is the Heaviside step function. What are the values of the integrals when $a<0$? What happens when $a=0$?
+@note sheet-3/qx01 1999-00,2000-01,2003-04,2004-05,2007-08,2014-15,2015-16 The same two identities with the exponential functions on the left; printings before 2015-16 ask what goes wrong with the integrals if a = 0.
+@unit sheet-3/qx02 2025-26 Q2 p1
+Show that the convolution of the function $e^{-|x|}$ with itself is given by $f(x)=(1+|x|)e^{-|x|}$. Use the convolution theorem for Fourier transforms to show that
+\[
+f(x)=\frac2\pi\int_{-\infty}^\infty\frac{e^{ikx}}{(1+k^2)^2}\dd k
+\]
+and verify this result by contour integration.
+@note sheet-3/qx02 1999-00,2000-01,2003-04,2004-05,2007-08,2014-15 Notation only: the convolution is called h(x); printings up to 2007-08 give it separately for x < 0 and x > 0.
+@unit sheet-3/qx03 2025-26 Q3 p1
+Let
+\[
+f(x)=\begin{cases}1&|x|<\tfrac12a,\\0&\text{otherwise;}\end{cases}\qquad g(x)=\begin{cases}a-|x|&|x|<a,\\0&\text{otherwise.}\end{cases}
+\]
+Show that
+\[
+\widetilde f(k)=\frac2k\sin\frac{ak}2\quad\text{and}\quad\widetilde g(k)=\frac4{k^2}\sin^2\frac{ak}2.
+\]
+What is the convolution of $f$ with itself? Use Parseval's identity to evaluate $\int_{-\infty}^\infty(\sin^2x)/x^2\dd x$. Verify by contour integration the inversion formula for $f(x)$ for all values of $x$ except $\pm\tfrac12a$.
+
+($*$) Verify the inversion formula also at $x=\pm\tfrac12a$.
+@variant sheet-3/qx03 2017-18
+Let
+\[
+f(x)=\begin{cases}1&|x|<\tfrac12a,\\0&\text{otherwise;}\end{cases}\qquad g(x)=\begin{cases}a-|x|&|x|<a,\\0&\text{otherwise.}\end{cases}
+\]
+Show that
+\[
+\widetilde f(k)=\frac2k\sin\frac{ak}2\quad\text{and}\quad\widetilde g(k)=\frac4{k^2}\sin^2\frac{ak}2.
+\]
+Verify by contour integration the inversion formula for $f(x)$, including the values at $x=\pm\tfrac12a$. Use Parseval's identity to evaluate $\int_{-\infty}^\infty(\sin^2x)/x^2\dd x$. What is the convolution of $f$ with itself?
+@variant sheet-3/qx03 2014-15,2015-16
+Let
+\[
+f(x)=\begin{cases}1&|x|<\tfrac12a,\\0&\text{otherwise;}\end{cases}\qquad g(x)=\begin{cases}a-|x|&|x|<a,\\0&\text{otherwise.}\end{cases}
+\]
+Show that
+\[
+\widetilde f(k)=\frac2k\sin\frac{ak}2\quad\text{and}\quad\widetilde g(k)=\frac4{k^2}\sin^2\frac{ak}2.
+\]
+Verify by contour integration the inversion formula for $f(x)$, including the value at $x=\tfrac12a$. What is the convolution of $f$ with itself?
+@variant sheet-3/qx03 1999-00,2000-01
+If
+\[
+f(x)=\begin{cases}1&\text{for }|x|<a\\0&\text{for }|x|\geq a\end{cases}\qquad\text{and}\qquad g(x)=\begin{cases}a-|x|&\text{for }|x|<a\\0&\text{for }|x|\geq a\end{cases}
+\]
+show that $\tilde f(k)=\dfrac{2\sin ak}{k}$ and $\tilde g(k)=\dfrac2{k^2}(1-\cos(ka))$.
+
+Verify (by contour integration) that the inversion formula for $f(x)$ holds \textbf{for all} real $x$.
+@variant sheet-3/qx03 2003-04,2004-05,2007-08
+If
+\[
+f(x)=\begin{cases}1&\text{for }|x|<a\\0&\text{for }|x|\geq a\end{cases}\qquad\text{and}\qquad g(x)=\begin{cases}a-|x|&\text{for }|x|<a\\0&\text{for }|x|\geq a\end{cases}
+\]
+show that $\tilde f(k)=\dfrac{2\sin ak}{k}$ and $\tilde g(k)=\dfrac2{k^2}(1-\cos(ka))$.
+
+Verify (by contour integration) that the inversion formula for $f(x)$ holds \textbf{for all} real $k$.
+@note sheet-3/qx03 2003-04,2004-05,2007-08 The step function has half-width a. The last line prints “real k”, a misprint for “real x” (correct in 1999-00 and 2000-01).
+@note sheet-3/qx03 1999-00,2000-01 The step function has half-width a.
+@note sheet-3/qx03 2014-15 Uses hats for the transforms; otherwise as in 2015-16.
+@unit sheet-3/qx04 2025-26 Q4 p1 star
+The displacement $x(t)$ of a damped harmonic oscillator obeys the the equation
+\[
+\ddot x+2\gamma\dot x+q^2x=f(t),\qquad\text{where }\gamma>0.
+\]
+Assuming that the Fourier transforms $\tilde x(\omega)$ and $\tilde f(\omega)$ exist, show that
+\[
+x(t)=\int_{-\infty}^\infty G(t-t')f(t')\mathrm dt',\qquad\text{where }G(t)=\frac1{2\pi}\int_{-\infty}^\infty\frac{e^{i\omega t}}{q^2+2i\gamma\omega-\omega^2}\mathrm d\omega.
+\]
+Show, by differentiation under the integral sign, that
+\[
+\frac{\mathrm d^2}{\mathrm dt^2}G(t)+2\gamma\frac{\mathrm d}{\mathrm dt}G(t)+q^2G(t)=\delta(t).
+\]
+Show that for $0<\gamma<q$,
+\[
+G(t)=\frac1pe^{-\gamma t}\sin(pt)\,H(t),\qquad\text{where }p=\sqrt{q^2-\gamma^2}.
+\]
+[\emph{You may use here the results from question 1.}]
+@note sheet-3/qx04 1999-00,2000-01,2003-04,2004-05,2007-08,2014-15 Wording only: “verify formally”, and the underdamped case is introduced as an assumption before G is deduced from the earlier question.
+@unit sheet-3/qx05 2025-26 Q5 p2
+Starting from the Laplace transform of 1 (namely $s^{-1}$), and using only standard properties of the Laplace transform (shifting, etc.), find the Laplace transforms of the following functions: (i) $e^{-2t}$; (ii) $t^3e^{-3t}$; (iii) $e^{3t}\sin4t$; (iv) $e^{-4t}\cosh4t$; (v) $e^{-t}H(t-1)$, where $H$ is the Heaviside step function.
+@variant sheet-3/qx05 2015-16
+Starting from the Laplace transform of 1 (namely $p^{-1}$), and using only standard properties of the Laplace transform (shifting, etc.), find the Laplace transforms of the following functions: (i) $e^{-2t}$ (ii) $t^3e^{-3t}$ (iii) $e^{3t}\sin4t$ (iv) $e^{-4t}\cosh2t$.
+@variant sheet-3/qx05 2014-15
+Using standard properties of the Laplace transform (shifting, multiplication, etc.), find the Laplace transform of the following functions: (i) $t^3e^{-3t}$, (ii) $e^{3t}\sin4t$, (iii) $e^{-4t}\cosh2t$.
+@variant sheet-3/qx05 2007-08
+Use the known properties of the Laplace transform to find the Laplace transform of the following functions: (i) $t^3e^{-3t}$, (ii) $2e^{3t}\sin4t$, (iii) $e^{-4t}\cosh2t$.
+@note sheet-3/qx05 2007-08,2014-15,2015-16 The last function has cosh 2t instead of cosh 4t, with transform (s+4)/((s+4)² − 4).
+@unit sheet-3/qx06 2025-26 Q6 p2
+Using partial fractions and expressions for the Laplace transforms of elementary functions, find the inverse Laplace transform of $F(s)=(s+3)/\{(s-2)(s^2+1)\}$. Verify this result using the Bromwich inversion formula.
+@variant sheet-3/qx06 2007-08
+Use partial fractions and a contour integral to find the inverse Laplace transform of $\frac{s+3}{(s-2)\,(s^2+1)}$.
+@note sheet-3/qx06 2014-15,2015-16,2017-18,2018-19,2019-20 Notation only: hatted transform or the variable p; 2014-15 says “by contour integration”.
+@unit sheet-3/qx07 2025-26 Q7 p2
+Use Laplace transforms to solve the differential equation
+\[
+\frac{\mathrm d^3y}{\mathrm dt^3}-3\frac{\mathrm d^2y}{\mathrm dt^2}+3\frac{\mathrm dy}{\mathrm dt}-y=t^2e^t
+\]
+with initial conditions $y(0)=1$, $\dot y(0)=0$, $\ddot y(0)=-2$.
+@unit sheet-3/qx08 2025-26 Q8 p2
+Consider a linear system obeying the differential equation
+\[
+\ddot y-3\dot y+2y=u(t),\qquad\dot y(0)=y(0)=0.
+\]
+Use Laplace transforms to determine the response of the system to the signal $u(t)=t$. Determine also the response $y(t)$ to a signal $u(t)=\delta(t)$.
+
+[\emph{For $\delta(t)$, take the Laplace transform to be $F(s)=\int_{0^-}^\infty f(t)e^{-st}\mathrm dt$, i.e. start “just left of 0”.}]
+@note sheet-3/qx08 2007-08 Same system and signals; calls the second answer the impulse response and has no hint about the lower limit.
+@unit sheet-3/qx09 2025-26 Q9 p2
+Solve the \emph{integral equation} $\displaystyle f(t)+4\int_0^t(t-\tau)f(\tau)\dd\tau=t$ for the unknown function $f$. Verify your solution.
+@unit sheet-3/qx10 2025-26 Q10 p2 star dup=sheet-3/qx23
+The zeroth order Bessel function $J_0(x)$ satisfies the differential equation
+\[
+xJ_0''+J_0'+xJ_0=0
+\]
+for $x>0$, with $J_0(0)=1$ (and $J_0'(0)=0$ from the equation). Find the Laplace transform of $J_0$ and deduce that $\int_0^\infty J_0(x)\dd x=1$. Find the convolution of $J_0$ with itself.
+@note sheet-3/qx10 2014-15 Written with the variable t; says to use the initial value theorem of the preceding question (IB/complex-methods/sheet-3/qx19).
+@note sheet-3/qx10 2015-16 Notation only: the variable is t.
+@unit sheet-3/qx11 2025-26 Q11 p2
+Use Laplace transforms to solve the heat equation $\partial T/\partial t=\partial^2T/\partial x^2$ with boundary conditions $T(x,0)=\sin^3\pi x$ $(0<x<1)$, $T(0,t)=T(1,t)=0$ $(t>0)$. [\emph{Hint: $\sin3\theta=3\sin\theta-4\sin^3\theta$.}]
+@variant sheet-3/qx11 2017-18
+Use Laplace transforms to solve the heat equation $\partial T/\partial t=\partial^2T/\partial x^2$ with boundary conditions $T(x,0)=\sin2\pi x$ $(0<x<1)$, $T(0,t)=T(1,t)=0$ $(t>0)$.
+@variant sheet-3/qx11 2015-16
+Use Laplace transforms to solve the heat equation $\partial T/\partial t=\partial^2T/\partial x^2$ with boundary conditions $T(x,0)=3\sin2\pi x$ $(0<x<1)$, $T(0,t)=T(1,t)=0$ $(t>0)$.
+@variant sheet-3/qx11 2007-08
+Use Laplace transforms to solve the heat equation $\partial T/\partial t=\partial^2T/\partial x^2$, with the boundary conditions: $T(x,0)=3\sin2\pi x$, $T(0,t)=T(1,t)=0$ for $0<x<1$, $t>0$.
+@note sheet-3/qx11 2007-08,2015-16,2017-18 The initial temperature is a multiple of sin 2πx, a single sine mode, instead of sin³ πx.
+@unit sheet-3/qx12 2025-26 Q12 p2 dup=sheet-3/qx21
+Using the equality $\int_0^\infty e^{-x^2}\dd x=\tfrac12\sqrt\pi$, find the Laplace transform of $f(t)=t^{-1/2}$. By integrating around a Bromwich keyhole contour, verify the inversion formula for $f(t)$. What is the Laplace transform of $t^{1/2}$?
+@unit sheet-3/qx13 2025-26 Q13 p2 star dup=sheet-3/qx22
+The gamma and beta functions are defined for $z,w\in\C$ by
+\[
+\Gamma(z)=\int_0^\infty t^{z-1}e^{-t}\dd t\quad\text{and}\quad\mathrm B(z,w)=\int_0^1t^{z-1}(1-t)^{w-1}\dd t
+\]
+when $\operatorname{Re}(z),\operatorname{Re}(w)>0$. Show that $\Gamma(z+1)=z\Gamma(z)$ and hence that $\Gamma(n+1)=n!$ if $n$ is a non-negative integer. Using the previous question, write down the value of $\Gamma(\tfrac12)$.
+
+For a fixed value of $z$, find the Laplace transform of $f(t)=t^{z-1}$ in terms of $\Gamma(z)$. Find the Laplace transform of the convolution $t^{z-1}*t^{w-1}$. Hence establish that
+\[
+\mathrm B(z,w)=\frac{\Gamma(z)\Gamma(w)}{\Gamma(z+w)}.\qquad(*)
+\]
+The domain of $\Gamma$ and $\mathrm B$ can be extended to the whole of $\C$, apart from isolated singularities, by analytic continuation. Does the relation $(*)$ still hold?
+@variant sheet-3/qx13 2015-16
+The gamma and beta functions are defined for $z,w\in\C$ by
+\[
+\Gamma(z)=\int_0^\infty t^{z-1}e^{-t}\dd t\quad\text{and}\quad B(z,w)=\int_0^1t^{z-1}(1-t)^{w-1}\dd t
+\]
+when $\operatorname{Re}z,\operatorname{Re}w>0$ (and by analytic continuation elsewhere). Show that $\Gamma(z+1)=z\Gamma(z)$ and hence that $\Gamma(n+1)=n!$ if $n$ is a positive integer. Using the previous question, write down the value of $\Gamma(\tfrac12)$.
+
+For a fixed value of $z$, find the Laplace transform of $f(t)=t^{z-1}$ in terms of $\Gamma(z)$. Find the Laplace transform of the convolution $t^{z-1}*t^{w-1}$. Hence establish that
+\[
+B(z,w)=\frac{\Gamma(z)\Gamma(w)}{\Gamma(z+w)}.
+\]
+@variant sheet-3/qx13 2014-15
+\emph{Gamma and beta functions.} The gamma and beta functions are defined by
+\[
+\Gamma(z)=\int_0^\infty t^{z-1}e^{-t}\dd t,\qquad B(u,v)=\int_0^1t^{u-1}(1-t)^{v-1}\dd t.
+\]
+Find the Laplace transform of $f(t)=t^{z-1}$ in terms of $\Gamma(z)$. Show that $\Gamma(z+1)=z\Gamma(z)$ and hence $\Gamma(n+1)=n!$ if $n$ is a positive integer. Using question 9, write down the value of $\Gamma(\tfrac12)$.
+
+Find the Laplace transform of the convolution $H(t)t^{u-1}*H(t)t^{v-1}$, hence establish that
+\[
+B(u,v)=\frac{\Gamma(u)\Gamma(v)}{\Gamma(u+v)}.
+\]
+#! ================= SHEET 3, older questions =================
+@unit sheet-3/qx14 2019-20 Q4 p1 star
+Suppose that $f(x)$ has period $2\pi$. Let $F(k)=\int_0^{2\pi}f(x)e^{-ikx}\dd x$ and $g(x)=f(x)e^{-a|x|}$ where $a>0$. Show that the Fourier transform of $g$ is given by
+\[
+\widetilde g(k)=\frac{F(k-ia)}{1-e^{-2\pi i(k-ia)}}-\frac{F(k+ia)}{1-e^{-2\pi i(k+ia)}}.
+\]
+Assuming that $F$ is analytic, sketch the locations of the singularities of $\widetilde g$ in the complex $k$-plane. Use a suitable contour to show that
+\[
+g(x)=\frac1{2\pi}\sum_{n=-\infty}^\infty F(n)e^{(in-a)x}
+\]
+for $x>0$ and derive a similar result when $x<0$. Deduce that
+\[
+f(x)=\frac1{2\pi}\sum_{n=-\infty}^\infty F(n)e^{inx}.
+\]
+Justify briefly your choices of contour. (You may assume that $F$ grows sufficiently slowly at infinity. In fact it is sufficient that $F(k)e^{2\pi ik}\to0$ as $|k|\to\infty$ in the upper half-plane, and $F(k)\to0$ in the lower half-plane, but you are not expected to carry out detailed calculations.)
+
+[\emph{This shows how the Fourier transform representation of a periodic function reduces to a Fourier series.}]
+@variant sheet-3/qx14 2015-16
+Suppose that $f(x)$ has period $2\pi$ and let $g(x)=f(x)e^{-a|x|}$ where $a>0$. Show that the Fourier Transform of $g$ is given by
+\[
+\widetilde g(k)=\frac{F(k-ia)}{1-e^{-2\pi i(k-ia)}}-\frac{F(k+ia)}{1-e^{-2\pi i(k+ia)}}
+\]
+where $F(k)=\int_0^{2\pi}f(x)e^{-ikx}\dd x$.
+
+Assuming that $F$ is analytic, sketch the locations of the singularities of $\widetilde g$ in the complex $k$-plane. Further assuming that $F$ decays sufficiently quickly at infinity, use the Fourier inversion theorem and a suitable contour to show that
+\[
+g(x)=\frac1{2\pi}\sum_{n=-\infty}^\infty F(n)e^{(in-a)x}
+\]
+for $x>0$ and derive a similar result when $x<0$. Deduce that
+\[
+f(x)=\frac1{2\pi}\sum_{n=-\infty}^\infty F(n)e^{inx}.
+\]
+[\emph{This shows how the Fourier transform representation of a function reduces to a Fourier series if the function is periodic.}]
+@variant sheet-3/qx14 1999-00,2000-01,2003-04,2004-05,2007-08
+Let $f(x)=g(x)e^{-a|x|}$, where $g(x+2\pi)=g(x)$ and $a>0$. Show that the Fourier transform of $f(x)$ is given by
+\[
+\tilde f(k)=\frac{c(k-ia)}{1-e^{-2\pi i(k-ia)}}-\frac{c(k+ia)}{1-e^{-2\pi i(k+ia)}},
+\]
+where the function $c$ is defined by $c(k)=\int_0^{2\pi}g(x)e^{-ikx}\mathrm dx$.
+
+Assuming that $c(k)$ is analytic, give a sketch of the complex $k$-plane, showing the singularities of $\tilde f(k)$. Use the Fourier inversion theorem and a contour integral, to show that, for $x>0$,
+\[
+f(x)=\frac1{2\pi}\sum_{-\infty}^\infty c(n)e^{(in-a)x}.
+\]
+What is the corresponding result when $x<0$?
+
+Deduce that
+\[
+g(x)=\frac1{2\pi}\sum_{-\infty}^\infty c(n)e^{inx}.
+\]
+[\emph{This shows how the Fourier-transform representation of a function reduces to a Fourier-series representation if the function is periodic.}]
+@note sheet-3/qx14 2017-18,2018-19 Wording only: F is defined after the formula for the transform.
+@unit sheet-3/qx15 2019-20 Q8 p2
+A damped simple harmonic oscillator $y(t)$ is at rest for $t<0$ but receives a positive unit impulse at $t=0$ and, subsequently, a negative one at $t=t_0>0$. It obeys the differential equation
+\[
+\ddot y+2\dot y+2y=\delta(t)-\delta(t-t_0).
+\]
+Find the Laplace transform of $y$ and, without inverting it, show that $y\to0$ as $t\to\infty$ by considering the locations of the singularities in the complex plane. Now use the Bromwich inversion formula to find $y(t)$ for all $t$.
+@note sheet-3/qx15 2017-18,2018-19 Does not mention the locations of the singularities.
+@unit sheet-3/qx16 2015-16 Q2 p1
+Using the results of the previous question and Parseval's identity, evaluate the integrals
+\[
+\int_{-\infty}^\infty\frac{\sin^2x}{x^2}\dd x\quad\text{and}\quad\int_{-\infty}^\infty\frac{\sin^4x}{x^4}\dd x.
+\]
+@variant sheet-3/qx16 1999-00,2000-01,2003-04,2004-05
+The function $f(x)$ is defined by $f(x)=1-|x|$ for $|x|<1$ and $f(x)=0$ for $|x|\geq1$. By applying Parseval's theorem, show that
+\[
+\int_0^\infty\left(\frac{\sin y}{y}\right)^4\mathrm dy=\frac\pi3.
+\]
+@note sheet-3/qx16 2014-15 Same two integrals, “From question 1, using Parceval’s identity” (misprint for Parseval).
+@note sheet-3/qx16 1999-00,2000-01,2003-04,2004-05 Only the fourth-power integral, over the positive half-line.
+@unit sheet-3/qx17 2015-16 Q10 p2
+Solve the system of differential equations $\displaystyle\frac{\mathrm d}{\mathrm dt}\begin{pmatrix}x\\y\end{pmatrix}=\begin{pmatrix}-5&10\\-1&1\end{pmatrix}\begin{pmatrix}x\\y\end{pmatrix}$ with $\begin{pmatrix}x\\y\end{pmatrix}=\begin{pmatrix}3\\1\end{pmatrix}$ at $t=0$.
+@note sheet-3/qx17 2007-08,2014-15 Same system and initial values in different notation.
+@unit sheet-3/qx18 2014-15 Q6 p2
+\emph{Poisson summation formula}. Assume that $\int_{\R}|f|\dd x<\infty$ and that the series $g(x)=\sum\limits_{k=-\infty}^\infty f(x+2\pi k)$ converges uniformly for $x\in[0,2\pi]$. By showing that $g$ is $2\pi$-periodic, prove that $g(x)=\frac1{2\pi}\sum\limits_{n=-\infty}^\infty\widehat f(n)e^{inx}$, hence derive
+\[
+\sum_{n=-\infty}^\infty f(2\pi n)=\frac1{2\pi}\sum_{n=-\infty}^\infty\widehat f(n).
+\]
+Taking $f(x)=e^{-|x|}$, evaluate the sum
+\[
+\sum_{n=-\infty}^\infty\frac1{n^2+1}.
+\]
+@unit sheet-3/qx19 2014-15 Q14 p2
+By considering the Laplace transfrom of $f'(t)$, prove that
+\[
+\lim_{t\to0}f(t)=\lim_{s\to\infty}sF(s).
+\]
+@unit sheet-3/qx20 2007-08 Q12 p3
+Use Laplace transforms to solve the following differential equation:
+\[
+ty''+y'+4ty=0,
+\]
+with initial conditions $y(0)=3$, $y'(0)=0$.
+@unit sheet-3/qx21 2007-08 Q8 p2 dup=sheet-3/qx12
+Using the known result $\int_0^\infty e^{-x^2}\mathrm dx=\frac12\sqrt\pi$, find the Laplace transforms of $f(t)=t^{-1/2}$ and $f(t)=t^{1/2}$. Verify your results by finding the inverse Laplace transform using a contour integral. (\emph{Hint: use a contour similar to a keyhole in order to avoid the branch cut}).
+@unit sheet-3/qx22 2007-08 Q9 p3 dup=sheet-3/qx13
+\emph{Gamma and Beta functions.} The Gamma function is defined by $\Gamma(n)=\int_0^\infty x^{n-1}e^{-x}\mathrm dx$. Show that $\Gamma(n+1)=n\Gamma(n)$ and therefore $\Gamma(n+1)=n!$ if $n$ is a positive integer. Show that $\Gamma(-1/2)=-2\sqrt\pi$, $\Gamma(1/2)=\sqrt\pi$ and that $\Gamma(n)$ is singular for negative integer values of $n$. The related beta function is defined as $B(m,n)=\int_0^1x^{m-1}(1-x)^{n-1}\mathrm dx$. Use the convolution theorem for Laplace transforms to establish that
+\[
+B(m,n)=\frac{\Gamma(m)\,\Gamma(n)}{\Gamma(m+n)}.
+\]
+@unit sheet-3/qx23 2007-08 Q10 p3 dup=sheet-3/qx10
+Find the Laplace transform of the zeroth order Bessel function $J_0(t)$ by using its series expansion:
+\[
+J_0(t)=1-\frac{t^2}{2^2}+\frac{t^4}{2^24^2}-\frac{t^6}{2^24^26^2}+\cdots
+\]
+and also by using the differential equation satisfied by $J_0(t)$, $tJ_0''+J_0'+tJ_0=0$. Use this to show that $\int_0^\infty J_0(t)\mathrm dt=1$. Compute the convolution of $J_0$ with itself.
+@unit sheet-3/qx24 2004-05 Q2 p1
+Show that, if $h(x)=f(x)+g(x)$, then $\tilde h(k)=\tilde f(k)+\tilde g(k)$. Let $f(x)$ be a given function. Express $\tilde g$ in terms of $\tilde f$, when $g$ is defined by
+\[
+\text{(i)}\quad g(x)=f(bx+c);\qquad\text{(iii)}\quad g(x)=xf(x).
+\]
+[Assume $b\neq0$; don't assume $b>0$.]
+
+Find the Fourier transform of $f(x)$, defined by
+\[
+f(x)=\begin{cases}1&\text{for }0<x<a\\0&\text{otherwise.}\end{cases}
+\]
+Use the above results to find the Fourier transforms of:
+\begin{enumerate}
+\item[(i)] $g(x)=1$ for $-a<x<0$, $g(x)=0$ otherwise;
+\item[(ii)] $g(x)=1$ for $-a<x<a$, $g(x)=0$ otherwise;
+\item[(iii)] $g(x)=-1$ for $-a<x<0$, $g(x)=1$ for $0<x<a$, $g(x)=0$ otherwise;
+\item[(iv)] $g(x)=|x|$ for $-a<x<a$, $g(x)=0$ otherwise;
+\item[(v)] $g(x)=a-|x|$ for $-a<x<a$, $g(x)=0$ otherwise.
+\end{enumerate}
+@note sheet-3/qx24 1999-00,2000-01 Same tasks without the remark that b need not be positive; the last item is misnumbered (iv).
+@unit sheet-3/qx25 2004-05 Q4 p1
+Let $\delta_n(x)=(n/\sqrt\pi)e^{-n^2x^2}$. Find its Fourier transform $\tilde\delta_n(k)$. Sketch $\delta_n(x)$ and $\tilde\delta_n(k)$ for large and small values of $n$. What happens as $n\to\infty$?
+@unit sheet-3/qx26 2004-05 Q8 p2
+For the differential equation $y''+xy=0$, use Fourier-transform methods to derive the \emph{Airy integral} solution
+\[
+y(x)=A\int_{-\infty}^\infty e^{i(kx-k^3/3)}\,\mathrm dk,
+\]
+where $A$ is a constant. Why do you not obtain two linearly independent solutions by this method?
+@unit sheet-3/qx27 2004-05 Q10 p3
+A continuous random variable $X$ has probability density function $f(x)$. Show that $\widetilde f(0)=1$, and that $\langle X^n\rangle=i^n\widetilde f^{(n)}(0)$, where $\langle\,\cdot\,\rangle$ denotes the expectation value.
+
+The independent random variables $X_1$ and $X_2$ have density functions $f_1(x_1)$ and $f_2(x_2)$, respectively. Show that the variable $Z=X_1+X_2$ has density function $g(z)$, where
+\[
+g(z)=\int_{-\infty}^\infty\int_{-\infty}^\infty f_1(x_1)f_2(x_2)\delta(z-x_1-x_2)\mathrm dx_1\mathrm dx_2.
+\]
+Deduce that $\widetilde g(k)=\widetilde f_1(k)\widetilde f_2(k)$.
+
+Show that, if $\{X_1,\ldots,X_N\}$ is a set of independent and identically distributed random variables, each with density function $f(x)$, having mean $\mu$ and variance $\sigma^2$, and $Z=\sum_{n=1}^NX_n$, then the probability density function for $Z$ is $h(z)$, where
+\[
+h(z)=\int_{-\infty}^\infty\frac{\mathrm dk}{2\pi}e^{ikz}\left[\widetilde f(k)\right]^N.
+\]
+By calculating the appropriate derivatives of $\widetilde f(k)$, show that $\langle Z\rangle=n\mu$ and $\operatorname{Var}Z=n\sigma^2$.
+@unit sheet-3/qx28 2004-05 Q11 p3
+The linear operator $T$, which acts on a space of suitable functions, is defined so that $T$ acting on $f(x)$ results in the function $Tf$, where
+\[
+(Tf)(x)=\int_{-\infty}^\infty\left(\int_{-\infty}^\infty f(y)e^{-iky}\mathrm dy\right)e^{ikx}\mathrm dk.
+\]
+Show that $T$ commutes with both $x$ and $d/dx$ (so that, for example, $T$ acting on the function $xf(x)$ is the same as $x$ multiplied by the function $(Tf)(x)$.)
+
+Now use the theorem which says that the only linear operator (acting on a suitable space of functions) which commutes with both $x$ and $d/dx$ is a multiple of the identity operator to complete a stunning proof of the inversion theorem.
+@unit sheet-3/qx29 1999-00 Q9 p3
+For $t\geq0$, the temperature $T(x,t)$ of a rod satisfies the heat equation
+\[
+\frac{\partial T}{\partial t}=a\frac{\partial^2T}{\partial x^2}
+\]
+with initial temperature distribution $T(x,0)=T_0e^{-b|x|}$ ($a$ and $b$ are positive.) Show that
+\[
+T(x,t)=T_0\int_0^\infty\frac{2be^{-ak^2t}\cos kx}{\pi(k^2+b^2)}\mathrm dk.
+\]
+Use the convolution theorem (instead of the inversion theorem) to find another integral representation of the solution.
+#! ================= EDITIONS =================
+@edition sheet-1 2025-26 raw/sheets/IB/complex-methods/2025-26/sheet-1.pdf lecturer="J. E. Santos" term="Lent Term 2026"
+1 p1 sheet-1/qx01 | heading=Cauchy–Riemann equations
+2 p1 sheet-1/qx02
+3 p1 sheet-1/qx03
+4 p1 sheet-1/qx04
+5 p1 sheet-1/qx05 | heading=Branches of multi-valued functions
+6 p2 sheet-1/qx06
+7 p2 sheet-1/qx07
+8 p2 sheet-1/qx08 | heading=Conformal mappings
+9 p2 sheet-1/qx09
+10 p2 sheet-1/qx10
+11 p2 sheet-1/qx11 | heading=Laplace's equation
+12 p3 sheet-1/qx12
+@edition sheet-2 2025-26 raw/sheets/IB/complex-methods/2025-26/sheet-2.pdf lecturer="J. E. Santos" term="Lent Term 2026"
+1 p1 sheet-2/qx01 | heading=Series expansions and singularities
+2 p1 sheet-2/qx02
+3 p1 sheet-2/qx03
+4 p1 sheet-2/qx04
+5 p1 sheet-2/qx05
+6 p1 sheet-2/qx06 | heading=Integration and residues
+7 p1 sheet-2/qx07 | ref=question 5>sheet-2/qx05
+8 p2 sheet-2/qx08
+9 p2 sheet-2/qx09
+10 p2 sheet-2/qx10 | heading=The calculus of residues
+11 p2 sheet-2/qx11
+12 p2 sheet-2/qx12 | ref=the previous question>sheet-2/qx11
+13 p2 sheet-2/qx13
+14 p2 sheet-2/qx14
+15 p2 sheet-2/qx15
+@edition sheet-3 2025-26 raw/sheets/IB/complex-methods/2025-26/sheet-3.pdf lecturer="J. E. Santos" term="Lent Term 2026"
+1 p1 sheet-3/qx01 | heading=Fourier transforms
+2 p1 sheet-3/qx02
+3 p1 sheet-3/qx03
+4 p1 sheet-3/qx04 | ref=question 1>sheet-3/qx01
+5 p2 sheet-3/qx05 | heading=Laplace transforms
+6 p2 sheet-3/qx06
+7 p2 sheet-3/qx07
+8 p2 sheet-3/qx08
+9 p2 sheet-3/qx09
+10 p2 sheet-3/qx10
+11 p2 sheet-3/qx11
+12 p2 sheet-3/qx12
+13 p2 sheet-3/qx13 | ref=the previous question>sheet-3/qx12
+@edition sheet-1 2024-25 raw/sheets/IB/complex-methods/2024-25/sheet-1.pdf lecturer="J. E. Santos" term="Lent Term 2025" evidence="Its extracted text is identical to the 2025-26 sheet apart from the header and copyright line."
+1 p1 sheet-1/qx01 | heading=Cauchy–Riemann equations
+2 p1 sheet-1/qx02
+3 p1 sheet-1/qx03
+4 p1 sheet-1/qx04
+5 p1 sheet-1/qx05 | heading=Branches of multi-valued functions
+6 p2 sheet-1/qx06
+7 p2 sheet-1/qx07
+8 p2 sheet-1/qx08 | heading=Conformal mappings
+9 p2 sheet-1/qx09
+10 p2 sheet-1/qx10
+11 p2 sheet-1/qx11 | heading=Laplace's equation
+12 p3 sheet-1/qx12
+@edition sheet-2 2024-25 raw/sheets/IB/complex-methods/2024-25/sheet-2.pdf lecturer="J. E. Santos" term="Lent Term 2025" evidence="Its extracted text is identical to the 2025-26 sheet apart from the header and copyright line."
+1 p1 sheet-2/qx01 | heading=Series expansions and singularities
+2 p1 sheet-2/qx02
+3 p1 sheet-2/qx03
+4 p1 sheet-2/qx04
+5 p1 sheet-2/qx05
+6 p1 sheet-2/qx06 | heading=Integration and residues
+7 p1 sheet-2/qx07 | ref=question 5>sheet-2/qx05
+8 p2 sheet-2/qx08
+9 p2 sheet-2/qx09
+10 p2 sheet-2/qx10 | heading=The calculus of residues
+11 p2 sheet-2/qx11
+12 p2 sheet-2/qx12 | ref=the previous question>sheet-2/qx11
+13 p2 sheet-2/qx13
+14 p2 sheet-2/qx14
+15 p2 sheet-2/qx15
+@edition sheet-3 2024-25 raw/sheets/IB/complex-methods/2024-25/sheet-3.pdf lecturer="J. E. Santos" term="Lent Term 2025" evidence="Its extracted text is identical to the 2025-26 sheet apart from the header and copyright line."
+1 p1 sheet-3/qx01 | heading=Fourier transforms
+2 p1 sheet-3/qx02
+3 p1 sheet-3/qx03
+4 p1 sheet-3/qx04 | ref=question 1>sheet-3/qx01
+5 p2 sheet-3/qx05 | heading=Laplace transforms
+6 p2 sheet-3/qx06
+7 p2 sheet-3/qx07
+8 p2 sheet-3/qx08
+9 p2 sheet-3/qx09
+10 p2 sheet-3/qx10
+11 p2 sheet-3/qx11
+12 p2 sheet-3/qx12
+13 p2 sheet-3/qx13 | ref=the previous question>sheet-3/qx12
+@edition sheet-1 2023-24 raw/sheets/IB/complex-methods/2023-24/sheet-1.pdf lecturer="U. Sperhake" term="Lent Term 2024" alt="sheet-1-variant-eb7e1ecbb297.pdf" evidence="Its extracted text is identical to the 2025-26 sheet apart from the header and copyright line."
+1 p1 sheet-1/qx01 | heading=Cauchy–Riemann equations
+2 p1 sheet-1/qx02
+3 p1 sheet-1/qx03
+4 p1 sheet-1/qx04
+5 p1 sheet-1/qx05 | heading=Branches of multi-valued functions
+6 p2 sheet-1/qx06
+7 p2 sheet-1/qx07
+8 p2 sheet-1/qx08 | heading=Conformal mappings
+9 p2 sheet-1/qx09
+10 p2 sheet-1/qx10
+11 p2 sheet-1/qx11 | heading=Laplace's equation
+12 p3 sheet-1/qx12
+@edition sheet-2 2023-24 raw/sheets/IB/complex-methods/2023-24/sheet-2.pdf lecturer="U. Sperhake" term="Lent Term 2024" evidence="Its extracted text is identical to the 2025-26 sheet apart from the header and copyright line."
+1 p1 sheet-2/qx01 | heading=Series expansions and singularities
+2 p1 sheet-2/qx02
+3 p1 sheet-2/qx03
+4 p1 sheet-2/qx04
+5 p1 sheet-2/qx05
+6 p1 sheet-2/qx06 | heading=Integration and residues
+7 p1 sheet-2/qx07 | ref=question 5>sheet-2/qx05
+8 p2 sheet-2/qx08
+9 p2 sheet-2/qx09
+10 p2 sheet-2/qx10 | heading=The calculus of residues
+11 p2 sheet-2/qx11
+12 p2 sheet-2/qx12 | ref=the previous question>sheet-2/qx11
+13 p2 sheet-2/qx13
+14 p2 sheet-2/qx14
+15 p2 sheet-2/qx15
+@edition sheet-3 2023-24 raw/sheets/IB/complex-methods/2023-24/sheet-3.pdf lecturer="U. Sperhake" term="Lent Term 2024" alt="sheet-3-variant-0586de919b02.pdf" evidence="Its extracted text is identical to the 2025-26 sheet apart from the header and copyright line."
+1 p1 sheet-3/qx01 | heading=Fourier transforms
+2 p1 sheet-3/qx02
+3 p1 sheet-3/qx03
+4 p1 sheet-3/qx04 | ref=question 1>sheet-3/qx01
+5 p2 sheet-3/qx05 | heading=Laplace transforms
+6 p2 sheet-3/qx06
+7 p2 sheet-3/qx07
+8 p2 sheet-3/qx08
+9 p2 sheet-3/qx09
+10 p2 sheet-3/qx10
+11 p2 sheet-3/qx11
+12 p2 sheet-3/qx12
+13 p2 sheet-3/qx13 | ref=the previous question>sheet-3/qx12
+@edition sheet-1 2021-22 raw/sheets/IB/complex-methods/2021-22/sheet-1.pdf lecturer="U. Sperhake" term="Lent Term 2022" alt="sheet-1-variant-125801c39e20.pdf" evidence="Its extracted text is identical to the 2025-26 sheet apart from the header and copyright line."
+1 p1 sheet-1/qx01 | heading=Cauchy–Riemann equations
+2 p1 sheet-1/qx02
+3 p1 sheet-1/qx03
+4 p1 sheet-1/qx04
+5 p1 sheet-1/qx05 | heading=Branches of multi-valued functions
+6 p2 sheet-1/qx06
+7 p2 sheet-1/qx07
+8 p2 sheet-1/qx08 | heading=Conformal mappings
+9 p2 sheet-1/qx09
+10 p2 sheet-1/qx10
+11 p2 sheet-1/qx11 | heading=Laplace's equation
+12 p3 sheet-1/qx12
+@edition sheet-2 2021-22 raw/sheets/IB/complex-methods/2021-22/sheet-2.pdf lecturer="U. Sperhake" term="Lent Term 2022" evidence="Its extracted text is identical to the 2025-26 sheet apart from the header and copyright line."
+1 p1 sheet-2/qx01 | heading=Series expansions and singularities
+2 p1 sheet-2/qx02
+3 p1 sheet-2/qx03
+4 p1 sheet-2/qx04
+5 p1 sheet-2/qx05
+6 p1 sheet-2/qx06 | heading=Integration and residues
+7 p1 sheet-2/qx07 | ref=question 5>sheet-2/qx05
+8 p2 sheet-2/qx08
+9 p2 sheet-2/qx09
+10 p2 sheet-2/qx10 | heading=The calculus of residues
+11 p2 sheet-2/qx11
+12 p2 sheet-2/qx12 | ref=the previous question>sheet-2/qx11
+13 p2 sheet-2/qx13
+14 p2 sheet-2/qx14
+15 p2 sheet-2/qx15
+@edition sheet-3 2021-22 raw/sheets/IB/complex-methods/2021-22/sheet-3.pdf lecturer="U. Sperhake" term="Lent Term 2022" alt="sheet-3-variant-a618e9a2caa3.pdf" evidence="Its extracted text is identical to the 2025-26 sheet apart from the header and copyright line."
+1 p1 sheet-3/qx01 | heading=Fourier transforms
+2 p1 sheet-3/qx02
+3 p1 sheet-3/qx03
+4 p1 sheet-3/qx04 | ref=question 1>sheet-3/qx01
+5 p2 sheet-3/qx05 | heading=Laplace transforms
+6 p2 sheet-3/qx06
+7 p2 sheet-3/qx07
+8 p2 sheet-3/qx08
+9 p2 sheet-3/qx09
+10 p2 sheet-3/qx10
+11 p2 sheet-3/qx11
+12 p2 sheet-3/qx12
+13 p2 sheet-3/qx13 | ref=the previous question>sheet-3/qx12
+@edition sheet-1 2020-21 raw/sheets/IB/complex-methods/2020-21/sheet-1.pdf lecturer="U. Sperhake" term="Lent Term 2021" evidence="Its extracted text is identical to the 2025-26 sheet apart from the header and copyright line."
+1 p1 sheet-1/qx01 | heading=Cauchy–Riemann equations
+2 p1 sheet-1/qx02
+3 p1 sheet-1/qx03
+4 p1 sheet-1/qx04
+5 p1 sheet-1/qx05 | heading=Branches of multi-valued functions
+6 p2 sheet-1/qx06
+7 p2 sheet-1/qx07
+8 p2 sheet-1/qx08 | heading=Conformal mappings
+9 p2 sheet-1/qx09
+10 p2 sheet-1/qx10
+11 p2 sheet-1/qx11 | heading=Laplace's equation
+12 p3 sheet-1/qx12
+@edition sheet-2 2020-21 raw/sheets/IB/complex-methods/2020-21/sheet-2.pdf lecturer="U. Sperhake" term="Lent Term 2021" evidence="Its extracted text is identical to the 2025-26 sheet apart from the header and copyright line."
+1 p1 sheet-2/qx01 | heading=Series expansions and singularities
+2 p1 sheet-2/qx02
+3 p1 sheet-2/qx03
+4 p1 sheet-2/qx04
+5 p1 sheet-2/qx05
+6 p1 sheet-2/qx06 | heading=Integration and residues
+7 p1 sheet-2/qx07 | ref=question 5>sheet-2/qx05
+8 p2 sheet-2/qx08
+9 p2 sheet-2/qx09
+10 p2 sheet-2/qx10 | heading=The calculus of residues
+11 p2 sheet-2/qx11
+12 p2 sheet-2/qx12 | ref=the previous question>sheet-2/qx11
+13 p2 sheet-2/qx13
+14 p2 sheet-2/qx14
+15 p2 sheet-2/qx15
+@edition sheet-3 2020-21 raw/sheets/IB/complex-methods/2020-21/sheet-3.pdf lecturer="U. Sperhake" term="Lent Term 2021" evidence="Its extracted text is identical to the 2025-26 sheet apart from the header and copyright line."
+1 p1 sheet-3/qx01 | heading=Fourier transforms
+2 p1 sheet-3/qx02
+3 p1 sheet-3/qx03
+4 p1 sheet-3/qx04 | ref=question 1>sheet-3/qx01
+5 p2 sheet-3/qx05 | heading=Laplace transforms
+6 p2 sheet-3/qx06
+7 p2 sheet-3/qx07
+8 p2 sheet-3/qx08
+9 p2 sheet-3/qx09
+10 p2 sheet-3/qx10
+11 p2 sheet-3/qx11
+12 p2 sheet-3/qx12
+13 p2 sheet-3/qx13 | ref=the previous question>sheet-3/qx12
+@edition sheet-1 2019-20 raw/sheets/IB/complex-methods/2019-20/sheet-1.pdf lecturer="Dr R. E. Hunt" term="Lent Term 2020"
+1 p1 sheet-1/qx01 | heading=Cauchy–Riemann equations
+2 p1 sheet-1/qx02
+3 p1 sheet-1/qx03
+4 p1 sheet-1/qx04
+5 p1 sheet-1/qx05 | heading=Branches of multi-valued functions
+6 p1 sheet-1/qx06
+7 p2 sheet-1/qx07
+8 p2 sheet-1/qx08 | heading=Conformal mappings
+9 p2 sheet-1/qx09
+10 p2 sheet-1/qx10
+11 p2 sheet-1/qx11 | heading=Laplace's equation
+12 p2 sheet-1/qx12
+@edition sheet-2 2019-20 raw/sheets/IB/complex-methods/2019-20/sheet-2.pdf lecturer="Dr R. E. Hunt" term="Lent Term 2020"
+1 p1 sheet-2/qx01 | heading=Series expansions and singularities
+2 p1 sheet-2/qx02
+3 p1 sheet-2/qx03
+4 p1 sheet-2/qx04
+5 p1 sheet-2/qx05
+6 p1 sheet-2/qx06 | heading=Integration and residues
+7 p1 sheet-2/qx07 | ref=question 5>sheet-2/qx05
+8 p2 sheet-2/qx08
+9 p2 sheet-2/qx09
+10 p2 sheet-2/qx10 | heading=The calculus of residues
+11 p2 sheet-2/qx11
+12 p2 sheet-2/qx12 | ref=the previous question>sheet-2/qx11
+13 p2 sheet-2/qx13
+14 p2 sheet-2/qx14
+15 p2 sheet-2/qx15
+@edition sheet-3 2019-20 raw/sheets/IB/complex-methods/2019-20/sheet-3.pdf lecturer="Dr R. E. Hunt" term="Lent Term 2020"
+1 p1 sheet-3/qx01 | heading=Fourier transforms
+2 p1 sheet-3/qx02
+3 p1 sheet-3/qx03
+4 p1 sheet-3/qx14
+5 p2 sheet-3/qx05 | heading=Laplace transforms
+6 p2 sheet-3/qx06
+7 p2 sheet-3/qx07
+8 p2 sheet-3/qx15
+9 p2 sheet-3/qx09
+10 p2 sheet-3/qx10
+11 p2 sheet-3/qx11
+12 p2 sheet-3/qx12
+13 p2 sheet-3/qx13 | ref=the previous question>sheet-3/qx12
+@edition sheet-1 2018-19 raw/sheets/IB/complex-methods/2018-19/sheet-1.pdf lecturer="Dr R. E. Hunt" term="Lent Term 2019"
+1 p1 sheet-1/qx01 | heading=Cauchy–Riemann equations
+2 p1 sheet-1/qx02
+3 p1 sheet-1/qx03
+4 p1 sheet-1/qx04
+5 p1 sheet-1/qx05 | heading=Branches of multi-valued functions
+6 p1 sheet-1/qx06
+7 p2 sheet-1/qx07
+8 p2 sheet-1/qx08 | heading=Conformal mappings
+9 p2 sheet-1/qx09
+10 p2 sheet-1/qx10
+11 p2 sheet-1/qx11 | heading=Laplace's equation
+12 p2 sheet-1/qx12
+@edition sheet-2 2018-19 raw/sheets/IB/complex-methods/2018-19/sheet-2.pdf lecturer="Dr R. E. Hunt" term="Lent Term 2019"
+1 p1 sheet-2/qx01 | heading=Series expansions and singularities
+2 p1 sheet-2/qx02
+3 p1 sheet-2/qx03
+4 p1 sheet-2/qx04
+5 p1 sheet-2/qx05
+6 p1 sheet-2/qx06 | heading=Integration and residues
+7 p1 sheet-2/qx07 | ref=question 5>sheet-2/qx05
+8 p2 sheet-2/qx08
+9 p2 sheet-2/qx09
+10 p2 sheet-2/qx10 | heading=The calculus of residues
+11 p2 sheet-2/qx11
+12 p2 sheet-2/qx12 | ref=the previous question>sheet-2/qx11
+13 p2 sheet-2/qx13
+14 p2 sheet-2/qx14
+15 p2 sheet-2/qx15
+@edition sheet-3 2018-19 raw/sheets/IB/complex-methods/2018-19/sheet-3.pdf lecturer="Dr R. E. Hunt" term="Lent Term 2019"
+1 p1 sheet-3/qx01 | heading=Fourier transforms
+2 p1 sheet-3/qx02
+3 p1 sheet-3/qx03
+4 p1 sheet-3/qx14
+5 p2 sheet-3/qx05 | heading=Laplace transforms
+6 p2 sheet-3/qx06
+7 p2 sheet-3/qx07
+8 p2 sheet-3/qx15
+9 p2 sheet-3/qx09
+10 p2 sheet-3/qx10
+11 p2 sheet-3/qx11
+12 p2 sheet-3/qx12
+13 p2 sheet-3/qx13 | ref=the previous question>sheet-3/qx12
+@edition sheet-1 2017-18 raw/sheets/IB/complex-methods/2017-18/sheet-1.pdf lecturer="Dr R. E. Hunt" term="Lent Term 2018"
+1 p1 sheet-1/qx01 | heading=Cauchy–Riemann equations
+2 p1 sheet-1/qx02
+3 p1 sheet-1/qx03
+4 p1 sheet-1/qx04
+5 p1 sheet-1/qx05 | heading=Branches of multi-valued functions
+6 p1 sheet-1/qx06
+7 p2 sheet-1/qx07
+8 p2 sheet-1/qx08 | heading=Conformal mappings
+9 p2 sheet-1/qx09
+10 p2 sheet-1/qx10
+11 p2 sheet-1/qx11 | heading=Laplace's equation
+12 p2 sheet-1/qx12
+@edition sheet-2 2017-18 raw/sheets/IB/complex-methods/2017-18/sheet-2.pdf lecturer="Dr R. E. Hunt" term="Lent Term 2018"
+1 p1 sheet-2/qx01 | heading=Series expansions and singularities
+2 p1 sheet-2/qx02
+3 p1 sheet-2/qx03
+4 p1 sheet-2/qx04
+5 p1 sheet-2/qx05
+6 p1 sheet-2/qx06 | heading=Integration and residues
+7 p1 sheet-2/qx07 | ref=question 5>sheet-2/qx05
+8 p2 sheet-2/qx08
+9 p2 sheet-2/qx09
+10 p2 sheet-2/qx10 | heading=The calculus of residues
+11 p2 sheet-2/qx11
+12 p2 sheet-2/qx12 | ref=the previous question>sheet-2/qx11
+13 p2 sheet-2/qx13
+14 p2 sheet-2/qx14
+15 p2 sheet-2/qx15
+@edition sheet-3 2017-18 raw/sheets/IB/complex-methods/2017-18/sheet-3.pdf lecturer="Dr R. E. Hunt" term="Lent Term 2018"
+1 p1 sheet-3/qx01 | heading=Fourier transforms
+2 p1 sheet-3/qx03
+3 p1 sheet-3/qx02
+4 p1 sheet-3/qx14
+5 p2 sheet-3/qx05 | heading=Laplace transforms
+6 p2 sheet-3/qx06
+7 p2 sheet-3/qx07
+8 p2 sheet-3/qx15
+9 p2 sheet-3/qx09
+10 p2 sheet-3/qx10
+11 p2 sheet-3/qx11
+12 p2 sheet-3/qx12
+13 p2 sheet-3/qx13 | ref=the previous question>sheet-3/qx12
+@edition sheet-1 2016-17 raw/sheets/IB/complex-methods/2016-17/sheet-1.pdf lecturer="Dr R. E. Hunt" term="Lent Term 2017"
+1 p1 sheet-1/qx01 | heading=Cauchy–Riemann equations
+2 p1 sheet-1/qx02
+3 p1 sheet-1/qx03
+4 p1 sheet-1/qx04
+5 p1 sheet-1/qx05 | heading=Branches of multi-valued functions
+6 p1 sheet-1/qx06
+7 p1 sheet-1/qx07
+8 p2 sheet-1/qx08 | heading=Conformal mappings
+9 p2 sheet-1/qx10
+10 p2 sheet-1/qx11 | heading=Laplace's equation
+11 p2 sheet-1/qx12
+12 p2 sheet-2/qx01 | heading=Series expansions
+@edition sheet-2 2016-17 raw/sheets/IB/complex-methods/2016-17/sheet-2.pdf lecturer="Dr R. E. Hunt" term="Lent Term 2017"
+1 p1 sheet-2/qx02 | heading=Singularities and Laurent series
+2 p1 sheet-2/qx03
+3 p1 sheet-2/qx05
+4 p1 sheet-2/qx06 | heading=Integration and residues
+5 p1 sheet-2/qx07
+6 p1 sheet-2/qx08
+7 p2 sheet-2/qx09
+8 p2 sheet-2/qx10 | heading=The calculus of residues
+9 p2 sheet-2/qx11
+10 p2 sheet-2/qx12 | ref=the previous question>sheet-2/qx11
+11 p2 sheet-2/qx13
+12 p2 sheet-2/qx14
+13 p2 sheet-2/qx15
+@edition sheet-1 2015-16 raw/sheets/IB/complex-methods/2015-16/sheet-1.pdf lecturer="Dr R. E. Hunt" term="Lent Term 2016" alt="sheet-1-variant-8e2c79bc567a.pdf;all-sheets.pdf"
+1 p1 sheet-1/qx01 | heading=Cauchy–Riemann equations
+2 p1 sheet-1/qx02
+3 p1 sheet-1/qx03
+4 p1 sheet-1/qx04
+5 p1 sheet-1/qx05 | heading=Branches of multi-valued functions
+6 p1 sheet-1/qx06
+7 p1 sheet-1/qx07
+8 p2 sheet-1/qx08 | heading=Conformal mappings
+9 p2 sheet-1/qx13
+10 p2 sheet-1/qx11 | heading=Laplace's equation
+11 p2 sheet-1/qx12
+@edition sheet-2 2015-16 raw/sheets/IB/complex-methods/2015-16/sheet-2.pdf lecturer="Dr R. E. Hunt" term="Lent Term 2016" alt="sheet-2-variant-1e7804966576.pdf;all-sheets.pdf"
+1 p1 sheet-2/qx01 | heading=Taylor and Laurent series
+2 p1 sheet-2/qx02
+3 p1 sheet-2/qx03
+4 p1 sheet-2/qx05
+5 p1 sheet-2/qx06 | heading=Integration and residues
+6 p1 sheet-2/qx07
+7 p1 sheet-2/qx08
+8 p2 sheet-2/qx09
+9 p2 sheet-2/qx19 | heading=The calculus of residues
+10 p2 sheet-2/qx11
+11 p2 sheet-2/qx12 | ref=the previous question>sheet-2/qx11
+12 p2 sheet-2/qx13
+13 p2 sheet-2/qx14
+14 p2 sheet-2/qx15
+@edition sheet-3 2015-16 raw/sheets/IB/complex-methods/2015-16/sheet-3.pdf lecturer="Dr R. E. Hunt" term="Lent Term 2016" alt="all-sheets.pdf"
+1 p1 qx03 | heading=Fourier Transforms
+2 p1 qx16 | ref=the previous question>sheet-3/qx03
+3 p1 qx01
+4 p1 qx02
+5 p1,2 qx14
+6 p2 qx05 | heading=Laplace Transforms
+7 p2 qx06
+8 p2 qx07
+9 p2 qx09
+10 p2 qx17
+11 p2 qx10
+12 p2 qx11
+13 p2 qx12
+14 p2 qx13 | ref=the previous question>sheet-3/qx12
+@edition sheet-1 2014-15 raw/sheets/IB/complex-methods/2014-15/sheet-1.pdf lecturer="Dr A. Shadrin" term="Lent Term 2015"
+1 p1 sheet-1/qx01 | heading=Cauchy-Riemann equations
+2 p1 sheet-1/qx02
+3 p1 sheet-1/qx03
+4 p1 sheet-1/qx04
+5 p1 sheet-1/qx15
+6 p1 sheet-1/qx13 | heading=Conformal mappings
+7 p2 sheet-1/qx14
+8 p2 sheet-1/qx11 | heading=Application to the Laplace equation
+9 p2 sheet-1/qx12
+10 p2 sheet-1/qx05 | heading=Branches of multi-valued functions
+11 p2 sheet-1/qx06
+12 p2 sheet-1/qx07
+@edition sheet-2 2014-15 raw/sheets/IB/complex-methods/2014-15/sheet-2.pdf lecturer="Dr A. Shadrin" term="Lent Term 2015"
+1 p1 sheet-2/qx01 | heading=Taylor and Laurent series
+2 p1 sheet-2/qx02
+3 p1 sheet-2/qx03
+4 p1 sheet-2/qx05
+5 p1 sheet-2/qx17 | heading=Integration and residue calculus
+6 p1 sheet-2/qx08
+7 p1 sheet-2/qx18
+8 p2 sheet-2/qx19
+9 p2 sheet-2/qx11
+10 p2 sheet-2/qx12 | ref=the previous question>sheet-2/qx11
+11 p2 sheet-2/qx20
+12 p2 sheet-2/qx13
+13 p2 sheet-2/qx14
+14 p2 sheet-2/qx23
+@edition sheet-3 2014-15 raw/sheets/IB/complex-methods/2014-15/sheet-3.pdf lecturer="Dr A. Shadrin" term="Lent Term 2015"
+1 p1 sheet-3/qx03 | heading=Fourier Transform
+2 p1 sheet-3/qx16 | ref=question 1>sheet-3/qx03
+3 p1 sheet-3/qx01
+4 p1 sheet-3/qx04 | ref=question 3>sheet-3/qx01
+5 p1 sheet-3/qx02
+6 p2 sheet-3/qx18
+7 p2 sheet-3/qx05 | heading=Laplace Transform
+8 p2 sheet-3/qx06
+9 p2 sheet-3/qx12
+10 p2 sheet-3/qx13 | ref=question 9>sheet-3/qx12
+11 p2 sheet-3/qx07
+12 p2 sheet-3/qx09
+13 p2 sheet-3/qx17
+14 p2 sheet-3/qx19
+15 p2 sheet-3/qx10 | ref=question 14>sheet-3/qx19
+@edition sheet-1 2007-08 raw/sheets/IB/complex-methods/2007-08/sheet-1.pdf lecturer="G.W. Gibbons" term="Lent Term 2008"
+1 p1 sheet-1/qx01
+2 p1 sheet-1/qx02
+3 p1 sheet-1/qx04
+4 p1 sheet-1/qx15
+5 p1 sheet-1/qx16
+6 p2 sheet-1/qx05
+7 p2 sheet-1/qx17
+8 p2 sheet-1/qx18
+9 p2 sheet-1/qx08
+10 p2 sheet-1/qx19
+11 p2 sheet-1/qx03
+12 p2 sheet-1/qx14
+@edition sheet-1 2006-07 raw/sheets/IB/complex-methods/2006-07/sheet-1.pdf lecturer="F. Quevedo" term="Lent Term 2007"
+1 p1 sheet-1/qx01
+2 p1 sheet-1/qx02
+3 p1 sheet-1/qx04
+4 p1 sheet-1/qx15
+5 p1 sheet-1/qx16
+6 p2 sheet-1/qx05
+7 p2 sheet-1/qx17
+8 p2 sheet-1/qx18
+9 p2 sheet-1/qx08
+10 p2 sheet-1/qx19
+11 p2 sheet-1/qx03
+12 p2 sheet-1/qx14
+@edition sheet-3 2007-08 raw/sheets/IB/complex-methods/2007-08/sheet-3.pdf lecturer="G. W. Gibbons" term="Lent Term 2008"
+preamble: In all cases, the Fourier transform is denoted by a tilde and defined by $\tilde f(k)=\int_{-\infty}^\infty f(x)e^{-ikx}\mathrm dx$. In all cases the Laplace transform of a function $f(t)$ is denoted by $\mathcal L\{f(t)\}\equiv F(s)=\int_0^\infty e^{-st}f(t)\mathrm dt$.
+1 p1 sheet-3/qx03 | heading=Fourier Transforms
+2 p1 sheet-3/qx01
+3 p1 sheet-3/qx04 | ref=question 2>sheet-3/qx01
+4 p2 sheet-3/qx02
+5 p2 sheet-3/qx14
+6 p2 sheet-3/qx05 | heading=Laplace Transforms
+7 p2 sheet-3/qx06
+8 p2 sheet-3/qx21
+9 p3 sheet-3/qx22
+10 p3 sheet-3/qx23
+11 p3 sheet-3/qx07
+12 p3 sheet-3/qx20
+13 p3 sheet-3/qx11
+14 p3 sheet-3/qx08
+15 p3 sheet-3/qx09
+16 p3 sheet-3/qx17
+@edition sheet-2 2006-07 raw/sheets/IB/complex-methods/2006-07/sheet-2.pdf lecturer="F. Quevedo" term="Lent Term 2007"
+1 p1 sheet-2/qx17
+2 p1 sheet-2/qx01
+3 p1 sheet-2/qx02
+4 p1 sheet-2/qx16
+5 p1 sheet-2/qx22
+6 p1 sheet-2/qx08
+7 p1 sheet-2/qx18
+8 p2 sheet-2/qx19
+9 p2 sheet-2/qx11
+10 p2 sheet-2/qx12 | ref=the previous question>sheet-2/qx11
+11 p2 sheet-2/qx21
+12 p2 sheet-2/qx13
+13 p3 sheet-2/qx14
+14 p3 sheet-2/qx23
+@edition sheet-2 2005-06 raw/sheets/IB/complex-methods/2005-06/sheet-2.ps lecturer="F. Quevedo" term="Lent Term 2006"
+1 p1 sheet-2/qx17
+2 p1 sheet-2/qx01
+3 p1 sheet-2/qx02
+4 p1 sheet-2/qx16
+5 p1 sheet-2/qx22
+6 p1 sheet-2/qx08
+7 p1 sheet-2/qx18
+8 p2 sheet-2/qx19
+9 p2 sheet-2/qx11
+10 p2 sheet-2/qx12 | ref=the previous question>sheet-2/qx11
+11 p2 sheet-2/qx21
+12 p2 sheet-2/qx13
+13 p3 sheet-2/qx14
+14 p3 sheet-2/qx23
+@edition sheet-3 2004-05 raw/sheets/IB/complex-methods/2004-05/sheet-3.pdf lecturer="F. Quevedo" term="Lent Term 2005"
+preamble: In all cases, the Fourier transform is denoted by a tilde and defined by $\tilde f(k)=\int_{-\infty}^\infty f(x)e^{-ikx}\mathrm dx$.
+1 p1 sheet-3/qx03
+2 p1 sheet-3/qx24
+3 p1 sheet-3/qx01
+4 p1 sheet-3/qx25
+5 p2 sheet-3/qx16
+6 p2 sheet-3/qx02
+7 p2 sheet-3/qx04 | ref=question 3>sheet-3/qx01
+8 p2 sheet-3/qx26
+9 p3 sheet-3/qx14
+10 p3 sheet-3/qx27
+11 p3 sheet-3/qx28
+@edition sheet-3 2003-04 raw/sheets/IB/complex-methods/2003-04/sheet-3.pdf lecturer="F. Quevedo" term="Lent Term 2004" alt="sheet-3-variant-89c61c923bdb.pdf;sheet-3-variant-a22a7ea219c3.pdf"
+preamble: In all cases, the Fourier transform is denoted by a tilde and defined by $\tilde f(k)=\int_{-\infty}^\infty f(x)e^{-ikx}\mathrm dx$.
+1 p1 sheet-3/qx03
+2 p1 sheet-3/qx24
+3 p1 sheet-3/qx01
+4 p1 sheet-3/qx25
+5 p2 sheet-3/qx16
+6 p2 sheet-3/qx02
+7 p2 sheet-3/qx04 | ref=question 3>sheet-3/qx01
+8 p2 sheet-3/qx26
+9 p3 sheet-3/qx14
+10 p3 sheet-3/qx27
+11 p3 sheet-3/qx28
+@edition sheet-1 2003-04 raw/sheets/IB/complex-methods/2003-04/sheet-1.pdf lecturer="F. Quevedo" term="Lent Term 2004" alt="sheet-1-variant-8cef3a7b5a1e.pdf;sheet-1-variant-ddaadc19b154.pdf"
+1 p1 sheet-1/qx01
+2 p1 sheet-1/qx02
+3 p1 sheet-1/qx05
+4 p1 sheet-1/qx18
+5 p2 sheet-1/qx08
+6 p2 sheet-1/qx19
+7 p2 sheet-2/qx01
+8 p2 sheet-2/qx02
+9 p2 sheet-2/qx16
+10 p2 sheet-2/qx22
+@edition sheet-2 2003-04 raw/sheets/IB/complex-methods/2003-04/sheet-2.pdf lecturer="F. Quevedo" term="Lent Term 2004" alt="sheet-2-variant-49ad18c11543.pdf;sheet-2-variant-7b3f202e8e91.pdf"
+1 p1 sheet-2/qx17
+2 p1 sheet-2/qx08
+3 p1 sheet-2/qx19
+4 p1 sheet-2/qx11
+5 p1 sheet-2/qx12 | ref=the previous question>sheet-2/qx11
+6 p2 sheet-2/qx21
+7 p2 sheet-2/qx13
+8 p2 sheet-2/qx14
+9 p2 sheet-2/qx18
+10 p2 sheet-2/qx23
+11 p3 sheet-2/qx24
+12 p3 sheet-2/qx25
+@edition sheet-1 2000-01 raw/sheets/IB/complex-methods/2000-01/sheet-1.pdf lecturer="Dr P. D. D'Eath" term="Lent term 2001"
+preamble: \emph{The first six questions are of a basic nature and cover the material in the first part of the course.}
+1 p1 sheet-1/qx01
+2 p1 sheet-1/qx02
+3 p1 sheet-1/qx05
+4 p1 sheet-1/qx18
+5 p1 sheet-2/qx01
+6 p2 sheet-2/qx02
+7 p2 sheet-2/qx16
+8 p2 sheet-1/qx08
+9 p2 sheet-1/qx19
+10 p2 sheet-2/qx22
+@edition sheet-2 2000-01 raw/sheets/IB/complex-methods/2000-01/sheet-2.pdf lecturer="Dr P. D. D'Eath" term="Lent term 2001"
+preamble: \emph{This examples sheet starts with five questions of a basic nature which cover the material in the middle part of the course.}
+1 p1 sheet-2/qx17
+2 p1 sheet-2/qx08
+3 p1 sheet-2/qx19
+4 p1 sheet-2/qx11
+5 p1 sheet-2/qx12 | ref=the previous question>sheet-2/qx11
+6 p2 sheet-2/qx21
+7 p2 sheet-2/qx13
+8 p2 sheet-2/qx14
+9 p2 sheet-2/qx18
+10 p2 sheet-2/qx23
+11 p3 sheet-2/qx24
+12 p3 sheet-2/qx25
+@edition sheet-3 2000-01 raw/sheets/IB/complex-methods/2000-01/sheet-3.pdf lecturer="Dr P. D. D'Eath" term="Lent term 2001"
+preamble: \emph{This examples sheet starts with six questions of a basic nature which cover the material in the last part of the course. The Fourier transform is denoted by a tilde and defined by $\tilde f(k)=\int_{-\infty}^\infty f(x)e^{-ikx}\mathrm dx$.}
+1 p1 sheet-3/qx03
+2 p1 sheet-3/qx24
+3 p1 sheet-3/qx01
+4 p1 sheet-3/qx25
+5 p1 sheet-3/qx16
+6 p2 sheet-3/qx02
+7 p2 sheet-3/qx04 | ref=question 3>sheet-3/qx01
+8 p2 sheet-3/qx26
+9 p3 sheet-3/qx29
+10 p3 sheet-3/qx14
+11 p4 sheet-3/qx27
+12 p4 sheet-3/qx28
+@edition sheet-1 1999-00 raw/sheets/IB/complex-methods/1999-00/sheet-1.pdf lecturer="Dr S. T. C. Siklos" term="Lent term 2000"
+preamble: \emph{The first six questions are of a basic nature and cover the material in the first part of the course.}
+1 p1 sheet-1/qx01
+2 p1 sheet-1/qx02
+3 p1 sheet-1/qx05
+4 p1 sheet-1/qx18
+5 p1 sheet-2/qx01
+6 p2 sheet-2/qx02
+7 p2 sheet-2/qx16
+8 p2 sheet-1/qx08
+9 p2 sheet-1/qx19
+10 p2 sheet-2/qx22
+@edition sheet-2 1999-00 raw/sheets/IB/complex-methods/1999-00/sheet-2.pdf lecturer="Dr S. T. C. Siklos" term="Easter term 2000"
+preamble: \emph{This examples sheet starts with five questions of a basic nature which cover the material in the middle part of the course.}
+1 p1 sheet-2/qx17
+2 p1 sheet-2/qx08
+3 p1 sheet-2/qx19
+4 p1 sheet-2/qx11
+5 p1 sheet-2/qx12 | ref=the previous question>sheet-2/qx11
+6 p2 sheet-2/qx21
+7 p2 sheet-2/qx13
+8 p2 sheet-2/qx14
+9 p2 sheet-2/qx18
+10 p2 sheet-2/qx23
+11 p3 sheet-2/qx24
+12 p3 sheet-2/qx25
+@edition sheet-3 1999-00 raw/sheets/IB/complex-methods/1999-00/sheet-3.pdf lecturer="Dr S. T. C. Siklos" term="Easter term 2000"
+preamble: \emph{This examples sheet starts with six questions of a basic nature which cover the material in the last part of the course. The Fourier transform is denoted by a tilde and defined by $\tilde f(k)=\int_{-\infty}^\infty f(x)e^{-ikx}\mathrm dx$.}
+1 p1 sheet-3/qx03
+2 p1 sheet-3/qx24
+3 p1 sheet-3/qx01
+4 p1 sheet-3/qx25
+5 p1 sheet-3/qx16
+6 p2 sheet-3/qx02
+7 p2 sheet-3/qx04 | ref=question 3>sheet-3/qx01
+8 p2 sheet-3/qx26
+9 p3 sheet-3/qx29
+10 p3 sheet-3/qx14
+11 p4 sheet-3/qx27
+12 p4 sheet-3/qx28

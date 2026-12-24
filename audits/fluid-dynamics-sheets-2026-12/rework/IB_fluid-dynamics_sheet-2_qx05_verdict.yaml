@@ -1,0 +1,20 @@
+id: IB/fluid-dynamics/sheet-2/qx05
+verdict: agree
+transcription: ok
+details: >-
+  Every result matches the blind rework: diffusion equation, initial and boundary
+  conditions, u_inf = U(1 - y/h), b_n = 2U/(n pi), the transient series, and
+  tau = -(mu U/h)[1 + 2 sum exp(-n^2 pi^2 nu t/h^2)]. The sign of the separation constant
+  is proved, term-by-term differentiation for t > 0 is justified up to y = 0, and the
+  initial condition is recovered by Abel's test, whose hypotheses hold. The integral
+  bounds on S(t) are correct and give the divergence as t -> 0+ (tau ~ -mu U/sqrt(pi nu t));
+  the geometric bound gives finiteness and the limit -mu U/h. The sign convention for the
+  stress on the boundary is stated and right. Both figures were opened and are correct.
+  The stored check.py was run and passes.
+suggested_fix: none needed
+style_observations: >-
+  Methods are within the IB schedules (separation of variables and Fourier series from IB
+  Methods) and the notation is standard. The Abel's test paragraph is more analysis than
+  a Fluid Dynamics supervisor would expect, but it is correct and short. No expected step
+  is skipped.
+independence: none

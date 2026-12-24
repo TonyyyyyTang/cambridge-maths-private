@@ -1,0 +1,13 @@
+id: IB/numerical-analysis/sheet-2/qx06
+verdict: agree
+transcription: ok
+details: >-
+  Same results and essentially the same argument as the rework. The induction, the leading coefficient
+  b_s a_{s,s-1}...a_{21}, the reading of "degree s" as "degree at most s", the separate constant case p_s = 1
+  and the lowest-order-term argument for order s are all correct and complete.
+suggested_fix: >-
+  none required. Optional: in the last part, say that the method is still explicit, since the sheet drops the word there
+  and the formula fails for implicit methods (backward Euler has one stage and order 1, but gives 1/(1-z)).
+style_observations: >-
+  Within the schedule; definitions of A- and A_0-stability are stated; no steps skipped. Standard notation.
+independence: none (stored files opened only after both reworks were written)

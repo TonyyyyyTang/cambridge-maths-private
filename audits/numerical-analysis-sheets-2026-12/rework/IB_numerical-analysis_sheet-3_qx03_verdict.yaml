@@ -1,0 +1,17 @@
+id: IB/numerical-analysis/sheet-3/qx03
+verdict: agree
+transcription: ok
+details: >-
+  All three statements are proved correctly. Rows: both inclusions are shown (the reverse one by
+  induction with l_ii = 1, where the rework inverts L_k); no nonsingularity of U or A is assumed.
+  Columns: containment and dimension exactly k are both proved, the latter from det L_k = 1.
+  Ranks: truncation to the first k components is injective on V_k, which contains the column space
+  of B_k, so rank H_k = rank B_k for every k, and the contrapositive is the required statement.
+  The case k = n is covered.
+suggested_fix: none
+style_observations: >-
+  Within the IB Numerical Analysis schedule and basic linear algebra; notation is defined and
+  standard; no expected step is skipped.
+independence: >-
+  none. Only the packet, the printed page and the sheet-3/qx06 question.tex allowed for qx07 were
+  read before both reworks were saved.

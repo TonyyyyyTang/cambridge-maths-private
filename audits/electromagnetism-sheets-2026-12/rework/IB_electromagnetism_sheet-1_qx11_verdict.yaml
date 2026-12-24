@@ -1,0 +1,14 @@
+id: IB/electromagnetism/sheet-1/qx11
+verdict: agree
+transcription: ok
+details: >-
+  Same results in every part. (a) The bound |s| <= 7/9 for r >= 3R, the bound |s| <= 3R/r, the terms
+  dropped from s^2 and the uniform O(R^3/r^4) remainder were each checked and are correct.
+  (b) (i) Q=0, p=(-qd,0,0), Q_ij=qd^2 diag(-2,1,1); (ii) Q=0, p=0, only Q_12=Q_21=3qd^2;
+  (iii) all zero. The origin-shift formulas for p and M_ij are correct, and the factorisation
+  argument in (iii) covers every moment needed. The stored check.py was run and passes.
+suggested_fix: none
+style_observations: >-
+  Everything is within the schedule and no expected step is skipped. The label c is used for the
+  origin shift and later c for a corner index in (iii); context separates them (cosmetic).
+independence: none

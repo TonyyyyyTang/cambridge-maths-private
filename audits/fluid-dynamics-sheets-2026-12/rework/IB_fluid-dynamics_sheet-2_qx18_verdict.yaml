@@ -1,0 +1,15 @@
+id: IB/fluid-dynamics/sheet-2/qx18
+verdict: agree
+transcription: ok
+details: >-
+  Same equation L du/dt + u^2/2 = gh, same solution sqrt(2gh) tanh(t sqrt(2gh)/(2L)), T = 2L/sqrt(2gh) and
+  3.03 s. The hypotheses are addressed: irrotationality by Kelvin's theorem from rest, the vessel's O(ud)
+  share of the potential difference and of its time derivative, negligible surface speed, atmospheric pressure
+  in the jet, u(0) = 0 from the finite pressure drop, and u < V throughout the separation of variables.
+  The neglect of changes in h is taken from the question, as it may be. Both figures were opened and are
+  correct; the dotted initial tangent meets the limiting value at t = 2L/sqrt(2gh), as it should.
+suggested_fix: none
+style_observations: >-
+  Within the schedule (unsteady irrotational Bernoulli). No expected step is skipped. The constant c in
+  "cu(t)" is a length while V is the limiting speed; this is clear in context.
+independence: none

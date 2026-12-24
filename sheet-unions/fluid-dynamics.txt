@@ -1,0 +1,937 @@
+@course IB/fluid-dynamics base=2026-27 unverified
+#! ================= SHEET 1, current questions =================
+@unit sheet-1/qx01 2025-26 Q1 p1 dup=sheet-1/qx15
+Consider the two-dimensional flow $u=1/(1+t)$, $v=1$ in $t>-1$. Find and sketch
+\begin{enumerate}
+\item[(i)] the streamline at $t=0$ which passes through the point $(1,1)$,
+\item[(ii)] the path of a fluid particle which is released from $(1,1)$ at $t=0$.
+\end{enumerate}
+@note sheet-1/qx01 2014-15,2015-16 States the flow for t > 0.
+@unit sheet-1/qx02 2025-26 Q2 p1
+A steady two-dimensional flow (pure straining) is given by $u=\alpha x$, $v=-\alpha y$ with $\alpha>0$ constant.
+\begin{enumerate}
+\item[(i)] Find the equation for a general streamline of the flow, and sketch some of them.
+\item[(ii)] At $t=0$ the fluid on the curve $x^2+y^2=a^2$ is marked (by an electro-chemical technique). Find the equation for this material fluid curve for $t>0$.
+\item[(iii)] Does the area within the curve change in time, and why?
+\end{enumerate}
+@note sheet-1/qx02 2004-05,2005-06,2017-18,unresolved-2005-2008,unresolved-2009-2012 Does not state the sign of the constant α.
+@unit sheet-1/qx03 2025-26 Q3 p1 dup=sheet-1/qx16
+Repeat question 2(ii) for the two-dimensional flow (simple shear) given by $u=\gamma y$, $v=0$ with $\gamma>0$ constant. Sketch the streamlines and the material curve at $\gamma t\approx0,1,2$.
+@unit sheet-1/qx04 2025-26 Q4 p1
+An incompressible two-dimensional flow is represented by a streamfunction $\psi(x,y)$ with $u=\partial\psi/\partial y$ and $v=-\partial\psi/\partial x$. Show that
+\begin{enumerate}
+\item[(i)] the streamlines are given by $\psi=\text{const}$,
+\item[(ii)] $|\mathbf u|=|\nabla\psi|$, so that the flow is faster where the streamlines are closer,
+\item[(iii)] the volume flux crossing any curve from $\mathbf x_0$ to $\mathbf x_1$ is given by $\psi(\mathbf x_1)-\psi(\mathbf x_0)$,
+\item[(iv)] $\psi=\text{const}$ on any \emph{fixed} (i.e. stationary) boundary.
+\end{enumerate}
+[\emph{Hint for (iii):} $\mathbf n\,ds=(dy,-dx)$.]
+@note sheet-1/qx04 2014-15,2015-16 Asks for the proofs without invoking the no-slip condition.
+@note sheet-1/qx04 2004-05,2005-06 Says that the volume flux is per unit z-distance.
+@unit sheet-1/qx05 2025-26 Q5 p1
+Verify that the two-dimensional flow given in Cartesian coordinates by
+\[
+u=\frac{y-b}{(x-a)^2+(y-b)^2},\qquad v=\frac{a-x}{(x-a)^2+(y-b)^2}
+\]
+satisfies $\nabla\cdot\mathbf u=0$, and then find the streamfunction $\psi(x,y)$ such that $u=\partial\psi/\partial y$ and $v=-\partial\psi/\partial x$. Sketch the streamlines.
+@unit sheet-1/qx06 2025-26 Q6 p1
+Verify that the two-dimensional flow given in polar coordinates by
+\[
+u_r=U\left(1-\frac{a^2}{r^2}\right)\cos\theta,\qquad u_\theta=-U\left(1+\frac{a^2}{r^2}\right)\sin\theta
+\]
+satisfies $\nabla\cdot\mathbf u=0$ and find the streamfunction $\psi(r,\theta)$. Sketch the streamlines, starting with $\psi=0$.
+@note sheet-1/qx06 2004-05,2005-06,2006-07,2007-08,2017-18,unresolved-2005-2008,unresolved-2009-2012 Gives the formulas for the divergence and for the velocity components from ψ in plane polar coordinates, and does not mention ψ = 0 for the sketch.
+@note sheet-1/qx06 2014-15,2015-16 Also gives the formulas for the divergence and for the velocity components from ψ in plane polar coordinates.
+@unit sheet-1/qx07 2025-26 Q7 p1 star
+Verify that the axisymmetric flow (uniaxial straining) given in cylindrical polar coordinates by $u_r=-\frac12\alpha r$, $u_z=\alpha z$ satisfies $\nabla\cdot\mathbf u=0$, and find the Stokes streamfunction $\Psi(r,z)$. Sketch the streamlines in the $(r,z)$-plane.
+
+[\emph{For axisymmetric flow in coordinates $(r,\theta,z)$}
+\[
+\nabla\cdot\mathbf u=\frac1r\frac{\partial}{\partial r}(ru_r)+\frac{\partial u_z}{\partial z},\quad\text{and}\quad u_r=-\frac1r\frac{\partial\Psi}{\partial z},\quad u_z=\frac1r\frac{\partial\Psi}{\partial r}\quad\left(\text{from }A_\theta=\frac\Psi r\right).\ ]
+\]
+@note sheet-1/qx07 2004-05,2005-06,2006-07,2007-08,2017-18,unresolved-2005-2008,unresolved-2009-2012 Printed without a star. The 2006-07 and 2007-08 sheets ask for the streamlines for α > 0.
+@unit sheet-1/qx08 2025-26 Q8 p2
+An axisymmetric jet of water of speed $U=1\,\mathrm{m\,s}^{-1}$ and cross-section $A=6\times10^{-4}\,\mathrm m^2$ strikes a wall at right angles and spreads out over it. By using the momentum integral equation over a suitable control volume, and neglecting gravity, calculate the force on the wall due to the jet.
+@unit sheet-1/qx09 2025-26 Q9 p2
+Starting from the Euler momentum equation for an incompressible fluid of density $\rho$ with a potential force $-\nabla\chi$, show that for a fixed volume $V$ enclosed by surface $\partial V$
+\[
+\frac{d}{dt}\int_V\tfrac12\rho u^2\,dV+\int_{\partial V}H\mathbf u\cdot\mathbf n\,dA=0,
+\]
+where $H=\frac12\rho u^2+p+\chi$ is the Bernoulli quantity, so concluding that $H\mathbf u$ is the energy flux and $H$ is the transportable energy. Comment on the interpretation of $\mathbf u\cdot\nabla H=0$ in steady flow.
+@note sheet-1/qx09 2006-07,2007-08,2014-15,2015-16,2016-17,2017-18,unresolved-2005-2008,unresolved-2009-2012 Does not ask for the comment on steady flow. The surface is called A.
+@variant sheet-1/qx09 2004-05,2005-06
+Starting from the Euler momentum equation for a fluid of constant density with a potential force $-\nabla\Phi$ per unit mass, show that for fixed volume $V$ enclosed by surface $A$
+\[
+\frac{d}{dt}\int_V\tfrac12\rho|\mathbf u|^2\,dV+\int_A\rho H\mathbf u\cdot\mathbf n\,dA=0,
+\]
+where $H$ is the Bernoulli quantity, $H=\frac12|\mathbf u|^2+\dfrac p\rho+\Phi$. (This is sometimes interpreted as saying that $H$ is the `transportable energy', or the `advected energy', per unit mass.)
+@unit sheet-1/qx10 2025-26 Q10 p2 dup=sheet-3/qx12
+A cylindrical tank of radius $a$ is filled to a depth $h_0$ with fluid of density $\rho$. The tank is rotated about its axis with angular velocity $\Omega$ for a long time, until the fluid rotates uniformly with it and $\mathbf u=(\Omega y,-\Omega x,0)$. Use the Euler equation and the free-surface boundary condition to determine the pressure distribution $p(r,z)$ and the height of the free surface $h(r)$ for the case $h_0\geqslant\Omega^2a^2/4g$. Comment on the physical significance of the term $\mathbf u\cdot\nabla\mathbf u$.
+@variant sheet-1/qx10 2017-18,unresolved-2005-2008,unresolved-2009-2012
+A rotating circular tank of radius $a$ is filled with a volume $V$ of fluid of density $\rho$. The tank is allowed to rotate for a long time, until the flow is a two-dimensional rigid-body motion with constant angular velocity $\omega$ around the axis (so that $u=-\omega y$, $v=\omega x$, $w=0$, $\rho=\text{const}$). Derive the equation for the pressure, $p$, at any point in the rotating fluid. What is the equation for the height $h(r)$ of the free surface? (Hint: Integrate the Euler equation to find the pressure and determine the constant of integration from the volume conservation).
+@variant sheet-1/qx10 2006-07,2007-08
+A rotating circular tank of radius $a$ is filled with a volume $V$ of fluid of density $\rho$. The tank is allowed to rotate for a long time, until the flow is a two-dimensional rigid-body motion with constant angular velocity $\Omega$ around the axis (so that $u=-\Omega y,v=\Omega x,w=0,\rho=\text{const}$). Derive the equation for the pressure, $p$, at any point in the rotating fluid. What is the equation for the height $h(r)$ of the free surface? (Hint: Integrate the Euler equation to find the pressure and determine the constant of integration from the volume conservation).
+@variant sheet-1/qx10 2012-13,2014-15,2015-16
+A rotating circular tank of radius $a$ is filled with a volume $V$ of fluid of density $\rho$. The tank is allowed to rotate for a long time, until the flow is a two-dimensional rigid-body motion with constant angular velocity $\Omega$ around the axis (so that $u=-\Omega y,v=\Omega x,w=0$). Derive the equation for the pressure $p$ at any point in the rotating fluid. What is the equation for the height $h(r)$ of the free surface?
+
+[\emph{Hint: Integrate the Euler equation to find the pressure and then use volume conservation to determine the constant of integration.}]
+@note sheet-1/qx10 2012-13,2014-15,2015-16 Printed on sheet 3.
+@note sheet-1/qx10 2006-07,2007-08,2017-18,unresolved-2005-2008,unresolved-2009-2012 Gives the volume of fluid instead of its depth, with the opposite sense of rotation, and does not ask for the comment.
+@unit sheet-1/qx11 2025-26 Q11 p2
+How high can water rise up one's arm hanging in the river from a lazily moving ($1\,\mathrm{m\,s}^{-1}$) punt? [\emph{Hint: Use Bernoulli on a surface streamline.}]
+@note sheet-1/qx11 2004-05,2005-06,2006-07,2007-08,2017-18,unresolved-2005-2008,unresolved-2009-2012 The hint adds that p = 1 atmosphere on the surface streamline.
+@unit sheet-1/qx12 2025-26 Q12 p2
+Waste water flows into a large open-topped tank with volume flux $Q$ and out through a small exit pipe of cross-sectional area $A$ into the air. In steady state, how high above the pipe is the water in the tank?
+@variant sheet-1/qx12 2006-07,2007-08,2017-18,unresolved-2005-2008,unresolved-2009-2012
+Waste water flows into a tank at $10^{-4}\,\mathrm m^3\,\mathrm s^{-1}$ and out of a short exit pipe of cross-section $4\times10^{-5}\,\mathrm m^2$ into the air. In steady state, estimate how high above the pipe is the water in the tank?
+@variant sheet-1/qx12 2004-05,2005-06
+Waste water flows into a large tank at $10^{-4}\,\mathrm m^3\,\mathrm s^{-1}$ and out of a short exit pipe of cross-section $4\times10^{-5}\,\mathrm m^2$ into the air. The flow has reached a steady state. Estimate the height of the free surface of the water in the tank, relative to the height of the exit pipe.
+@note sheet-1/qx12 2004-05,2005-06,2006-07,2007-08,2017-18,unresolved-2005-2008,unresolved-2009-2012 Gives numerical values for the volume flux and the area.
+@unit sheet-1/qx13 2025-26 Q13 p2
+A water clock is an axisymmetric vessel with a small exit pipe in the bottom. Find the shape for which the water level falls equal heights in equal intervals of time.
+@unit sheet-1/qx14 2025-26 Q14 p2 star
+A flat-bottomed barge closely fits a canal, so that while it travels slowly it still generates a fast current with speed $U$ under it. Estimate how much lower the barge sits in the water as a result of this current when $U=5\,\mathrm{m\,s}^{-1}$. [\emph{Hint: Archimedes when stationary. Flow reduces pressure, so have to sit deeper for same pressure on long bottom.}]
+@note sheet-1/qx14 2014-15,2015-16,2016-17 Printed without a star and without the hint.
+@note sheet-1/qx14 2004-05,2005-06,2006-07,2007-08 Printed without a star.
+#! ================= SHEET 1, older questions =================
+@unit sheet-1/qx15 2017-18 Q7 p2 dup=sheet-1/qx01
+Consider the two-dimensional flow $u=1/(1+t)$, $v=1$ in $t>-1$. Find and sketch
+\begin{enumerate}
+\item[(i)] the streamline at $t=0$ which passes through the point $(1,1)$,
+\item[(ii)] the path of a fluid particle which is released from $(1,1)$ at $t=0$,
+\item[(iii)] the position at $t=0$ of a streak of dye released from $(1,1)$ during the time interval $-1<t\leq0$.
+\end{enumerate}
+@unit sheet-1/qx16 2017-18 Q2 p1 dup=sheet-1/qx03
+Repeat question 1 for the two-dimensional flow (simple shear) given by $u=\gamma y$, $v=0$ with $\gamma$ constant. Which of the two flows stretches the curve faster at long times?
+@note sheet-1/qx16 2004-05,2005-06 The question to repeat is number 2.
+@note sheet-1/qx16 2006-07,2007-08 States that γ > 0.
+@note sheet-1/qx16 2014-15,2015-16 The question to repeat is number 10, and γ > 0 is stated.
+#! ================= SHEET 2, current questions =================
+@unit sheet-2/qx01 2025-26 Q1 p1
+By considering the forces acting on a small rectangular slab of incompressible, viscous fluid undergoing an unsteady parallel shear flow $\mathbf u=(u(y,t),0,0)$, including a body force $\mathbf F=(f_x,f_y,0)$, show that
+\[
+\begin{aligned}
+\rho\frac{\partial u}{\partial t}&=\mu\frac{\partial^2u}{\partial y^2}-\frac{\partial p}{\partial x}+f_x,\\
+0&=-\frac{\partial p}{\partial y}+f_y.
+\end{aligned}
+\]
+@note sheet-2/qx01 2014-15,2015-16,2017-18 Says that the body force is a force per unit volume.
+@unit sheet-2/qx02 2025-26 Q2 p1
+A film of viscous fluid of uniform thickness $h$ flows steadily under the influence of gravity down a rigid vertical wall. Assume that the surrounding air exerts only a constant pressure on the fluid. Calculate the velocity profile and find the volume flux (per unit width) of fluid down the wall.
+@note sheet-2/qx02 2014-15,2015-16,2017-18 Says that the surrounding air exerts no stress on the fluid.
+@unit sheet-2/qx03 2025-26 Q3 p1
+A long, horizontal, two-dimensional container of uniform depth $h$, filled with viscous fluid, has stationary, rigid bottom and end walls, and a rigid top that moves with constant velocity $(U,0)$ in Cartesian coordinates $(x,y)$. Assume that the flow far from the end walls is parallel and steady with components $(u(y),0)$. Determine $u(y)$ and hence determine the tangential stress exerted by the fluid on each of the top and bottom boundaries. Describe the overall force balance on a section $x_0<x<x_1$ of the flow.
+
+[\emph{Hint: No penetration through the end walls requires the volume flux across any vertical cross-section of the flow to be zero, which determines the horizontal pressure gradient.}]
+@note sheet-2/qx03 2014-15,2015-16,2017-18 Does not ask for the overall force balance.
+@unit sheet-2/qx04 2025-26 Q4 p1
+A two-dimensional, semi-infinite layer of viscous fluid lies above a rigid boundary at $y=0$ that oscillates in its own plane with velocity $(U_0\cos\omega t,0)$. There is no applied pressure gradient and the fluid flows parallel to the boundary with velocity $(u(y,t),0)$. By writing $u(y,t)=\operatorname{Re}\left[U_0f(y)e^{i\omega t}\right]$,${}^\dagger$ show that
+\[
+f(y)=\exp\left[-(1+i)\sqrt{\frac{\omega}{2\nu}}y\right]
+\]
+and hence that the velocity decays away from the boundary over a characteristic lengthscale $\sqrt{\nu/\omega}$. Sketch the velocity profile at $t=0$ and $\omega t=\pi/2$.
+
+Calculate the shear stress on the boundary and hence calculate the mean rate of doing work (per unit area) by the boundary.
+
+${}^\dagger$\emph{Real part, not Reynolds number!}
+@note sheet-2/qx04 2014-15,2015-16,2017-18 Does not ask for the sketch of the velocity profile.
+@unit sheet-2/qx05 2025-26 Q5 p1
+An infinite layer of viscous fluid of depth $h$ is initially stationary and has a stationary rigid upper boundary, while its rigid lower boundary is set into parallel motion with constant speed $U$ at time $t=0$. Write down the equation, the initial condition and the boundary conditions satisfied by the subsequent flow $(u(y,t),0)$. What is the steady flow $u_\infty(y)$ that is established after a long time? By writing $u(y,t)=u_\infty(y)-\hat u(y,t)$ and using separation of variables, determine a series solution for the transient flow $\hat u$. Show that the shear stress exerted by the fluid on the boundary at $y=0$ is divergent as $t\to0^+$ but that it is subsequently finite and tends to $-\mu U/h$ as $t\to\infty$.
+@unit sheet-2/qx06 2025-26 Q6 p2
+Water from a large deep reservoir flows steadily over a long straight weir with a wide crest. Over the weir, the water is of depth $d(x)$ and the free surface has fallen to a level $h(x)$ below that far upstream in the reservoir. Assume that the depth of water varies sufficiently slowly that the velocity is nearly horizontal and uniform in depth, and that $dh/dx$ is non-zero at the crest of the weir. Show that the volume flux (per unit length normal to the flow) is $Q=d\sqrt{2gh}$. From the condition that $Q$ does not vary along the flow, and the condition that $h+d$ is a minimum at the crest of the weir [differentiate], show that $h=\frac12d$ at the crest. Deduce that $Q^2=8gL^3/27$ where $L$ is the minimum value of $h+d$.
+@note sheet-2/qx06 2020-21 Calls the weir broad-crested.
+@note sheet-2/qx06 2014-15,2015-16,2016-17,2017-18 Calls the weir broad, and gives the reservoir a depth D with d(x) much smaller than D.
+@note sheet-2/qx06 2006-07,2007-08 Printed on sheet 3. Does not state that dh/dx is non-zero at the crest.
+@note sheet-2/qx06 2004-05,unresolved-2005-2008,unresolved-2009-2012 Printed on sheet 3. The fall of the surface is called η and the minimum value of d + η is called h; does not state that the slope of the surface is non-zero at the crest.
+@unit sheet-2/qx07 2025-26 Q7 p2 dup=sheet-2/qx12
+Calculate the vorticity of the velocity field
+\[
+u=-\alpha x-yrf(t),\quad v=-\alpha y+xrf(t),\quad w=2\alpha z
+\]
+where $r^2=x^2+y^2$. Use the (inviscid) vorticity equation to deduce that $f(t)\propto\mathrm e^{3\alpha t}$. Explain the nature of this flow and describe the physical principle illustrated by your result. (Why is the growth rate $3\alpha$?)
+@note sheet-2/qx07 2014-15,2015-16,2016-17,2017-18 Omits the last question, on the growth rate.
+@unit sheet-2/qx08 2025-26 Q8 p2
+If $\mathbf u=\boldsymbol\Omega\land\mathbf x$ (uniform rotation with angular velocity $\boldsymbol\Omega$) show that $\boldsymbol\omega=2\boldsymbol\Omega$.
+
+For a two-dimensional flow $\left(u(x,y),v(x,y),0\right)$ show that $\boldsymbol\omega=(0,0,-\nabla^2\psi)$, where $\psi$ is the streamfunction.
+
+A long cylinder filled with water has elliptical cross-section with major and minor semi-axes $a$ and $b$. While $t<0$ both the cylinder and the water within it rotate about the axis of the cylinder with uniform angular velocity $(0,0,\Omega)$. What is the vorticity of the flow? Sketch the streamlines noting that they intersect the elliptical boundary of the cylinder. (Why?).
+
+At $t=0$ the cylinder is suddenly brought to rest. What is the vorticity for $t>0$? Verify that the flow can be described by
+\[
+\psi=\frac{a^2b^2\Omega}{a^2+b^2}\left(1-\frac{x^2}{a^2}-\frac{y^2}{b^2}\right)
+\]
+in suitable coordinates and sketch the streamlines.
+@variant sheet-2/qx08 2004-05,2005-06
+If $\mathbf u=\boldsymbol\Omega\times\mathbf x$ (uniform rotation), show that the vorticity is $\boldsymbol\omega=2\boldsymbol\Omega$. For a two-dimensional flow $\left(u(x,y),v(x,y),0\right)$, show that $\boldsymbol\omega=(0,0,-\nabla^2\psi)$, where $\psi$ is the streamfunction.
+
+A long cylinder filled with water has elliptical cross-section with major and minor semi-axes $a$ and $b$. While $t<0$, both the cylinder and the water within it rotate about the axis of the cylinder with uniform angular velocity $(0,0,\Omega)$. Sketch the streamlines, noting that they intersect the elliptical boundary of the cylinder. (Why?)
+
+At $t=0$, the cylinder is suddenly brought to rest. Assuming that the flow remains two-dimensional, what does the vorticity equation say about $\nabla^2\psi$ for $t>0$? Verify that the flow for $t>0$ can be described by
+\[
+\psi=\frac{a^2b^2\Omega}{a^2+b^2}\left(1-\frac{x^2}{a^2}-\frac{y^2}{b^2}\right)
+\]
+in suitable coordinates. Sketch the streamlines.
+@variant sheet-2/qx08 unresolved-2005-2008,unresolved-2009-2012
+If $\mathbf u=\boldsymbol\Omega\times\mathbf x$ (uniform rotation with angular velocity $\boldsymbol\Omega$) show that $\boldsymbol\omega=2\boldsymbol\Omega$, where $\boldsymbol\omega$ is the vorticity. For a two-dimensional flow $\left(u(x,y),v(x,y),0\right)$, show that $\boldsymbol\omega=(0,0,-\nabla^2\psi)$, where $\psi$ is the streamfunction.
+
+A long cylinder filled with water has elliptical cross-section with major and minor semi-axes $a$ and $b$. While $t<0$, both the cylinder and the water within it rotate about the axis of the cylinder with uniform angular velocity $(0,0,\Omega)$. Sketch the streamlines, noting that they intersect the elliptical boundary of the cylinder. (Why?)
+
+At $t=0$, the cylinder is suddenly brought to rest. Assuming that the flow remains two-dimensional, what does the vorticity equation say about $\nabla^2\psi$ for $t>0$? Verify that the flow for $t>0$ can be described by
+\[
+\psi=\frac{a^2b^2\Omega}{a^2+b^2}\left(1-\frac{x^2}{a^2}-\frac{y^2}{b^2}\right)
+\]
+in suitable coordinates, and sketch the streamlines.
+@unit sheet-2/qx09 2025-26 Q9 p2
+A sphere of radius $a$ moves with constant velocity $U$ through inviscid fluid otherwise at rest. How far ahead of the sphere is there a disturbance of magnitude $\frac1{20}U$? Show that the acceleration of a fluid particle at distance $x$ ahead of the centre of the sphere is
+\[
+3U^2\left(\frac{a^3}{x^4}-\frac{a^6}{x^7}\right).
+\]
+@note sheet-2/qx09 2004-05,2005-06,2006-07,2007-08,unresolved-2005-2008,unresolved-2009-2012 Says that the disturbance is relative to the far field, and does not say that the fluid is inviscid.
+@unit sheet-2/qx10 2025-26 Q10 p2 dup=sheet-2/qx14
+Write down the velocity potential $\phi(x,y)$ for the two-dimensional flow produced by a point source of strength $q$ located at the origin in a uniform stream $(U,0)$. Show that there is a stagnation point at $(-a,0)$, where $a=q/2\pi U$. Sketch the streamlines. Show that the streamfunction is given by $\psi=Uy+Ua\theta$, where $\theta$ is the polar angle from the positive $x$ axis. From the sketch and the streamfunction show that $\phi$ represents the flow past a semi-infinite body whose width tends to $2\pi a$ far downstream.
+@note sheet-2/qx10 2014-15,2015-16,2016-17,2017-18 Notation only: the strength of the source is m.
+#! ================= SHEET 2, older questions =================
+@unit sheet-2/qx11 2016-17 Q7 p1
+Using a Taylor expansion, show that, to leading order in small $\delta\mathbf x$, $\mathbf u(\mathbf x+\delta\mathbf x)-\mathbf u(\mathbf x)$ can be written in suffix notation as $(E_{ij}+\frac12\varepsilon_{jik}\omega_k)\delta x_j$ where $E_{ij}=E_{ji}$ and $\omega_k=(\nabla\times\mathbf u)_k$. Find $E_{ij}$ and $\omega_k$ for the case of linear shear flow $\mathbf u=(y,0,0)$ and sketch the streamlines of the flows $(\mathbf u_1)_i=E_{ij}x_j$ and $(\mathbf u_2)_i=\frac12\varepsilon_{jik}\omega_kx_j$ for this case.
+@note sheet-2/qx11 2004-05,2005-06,unresolved-2005-2008,unresolved-2009-2012 Writes the symmetric tensor as e and states the error term O(|δx|²).
+@note sheet-2/qx11 2006-07,2007-08 Writes the symmetric tensor as e, and states neither the expansion nor the order of the error.
+@unit sheet-2/qx12 2005-06 Q2 p1 dup=sheet-2/qx07
+Calculate the vorticity $\boldsymbol\omega$ of the velocity field
+\[
+u=-\alpha x-yrf(t),\quad v=-\alpha y+xrf(t),\quad w=2\alpha z
+\]
+where $r^2=x^2+y^2$. Show that $\nabla.\mathbf u=0$ for any function $f(t)$, and that the vorticity equation is satisfied if and only if $f(t)\propto\mathrm e^{3\alpha t}$.
+
+Calculate the velocity components $u_r$ and $u_\theta$ in cylindrical polar coordinates. Consider a material curve that starts at $t=0$ as $z=0$, $r=a_0$. Show that this becomes $z=0$, $r=a_0e^{-\alpha t}$. Verify the circulation theorem for this material curve.
+@note sheet-2/qx12 unresolved-2005-2008,unresolved-2009-2012 Writes out the vorticity equation.
+@note sheet-2/qx12 2006-07,2007-08 Omits the check that the divergence vanishes and asks only that the vorticity equation holds if f(t) has the stated form.
+@unit sheet-2/qx13 2007-08 Q4 p1
+A two-dimensional irrotational flow occupies the half-space $y<0$ and is given by the velocity potential $\phi=\mathrm e^{ky}\sin kx\,(k>0)$. Check that the flow is also incompressible. Calculate the velocity field $\mathbf u$ and the stream function $\psi(x,y)$. Sketch the streamlines.
+@unit sheet-2/qx14 2007-08 Q6 p2 dup=sheet-2/qx10
+Write down the velocity potential $\phi(r,\theta,z)$ for the axisymmetric flow produced by a point source of strength $m$ located at the origin in a uniform stream $(0,0,U)$. Show that there is a stagnation point at $(0,0,-\frac12a)$, where $a=(m/\pi U)^{1/2}$. Sketch the streamlines. Show that the Stokes streamfunction is given by $\Psi=\frac12Ur^2-mz/4\pi(z^2+r^2)^{1/2}$. From the sketch and the streamfunction show that $\phi$ represents the flow around a semi-infinite body whose radius tends to $a$ far downstream.
+
+${}^*$Sketch the flow if the source is located instead at $(0,0,-l)$ and there is also a sink of equal strength at $(0,0,l)$
+@unit sheet-2/qx15 unresolved-2009-2012 Q4 p1
+Show that velocity potential $\phi$ cannot have an extreme value at an interior point of the fluid. Deduce that the speed cannot have a maximum value at an interior point. (Hint: $\phi$ and its partial derivatives satisfy Laplace's equation.)
+@unit sheet-2/qx16 unresolved-2009-2012 Q5 p1
+(1) Is the motion incompressible for the flows given by the following velocity potentials: (a) $\phi=C(x^2+y^2)$ (b) $\phi=C(x^2-y^2)$ ? If so, determine the corresponding stream functions. (2) Is the motion irrotational for the flows given by the following stream functions: (a) $\psi=C(x^2+y^2)$ (b) $\psi=C(x^2-y^2)$? If so, determine the corresponding velocity potentials. Sketch the streamlines for all cases ((1) and (2)) and the lines of constant $\phi$ where possible.
+@unit sheet-2/qx17 unresolved-2009-2012 Q7 p2
+In spherical polar coordinates $(r,\theta,\xi)$ the velocity potential
+\[
+\phi=-kr^2P_2(\cos\theta)
+\]
+represents the axisymmetric flow produced by the confluence of two equal and opposite streams. Sketch the stream line pattern in any plane through the axis of symmetry. If now a solid sphere with surface $r=a$ is placed in this flow, how is the velocity potential modified? Hence, determine the distribution of velocity and pressure over the surface of the sphere.
+@unit sheet-2/qx18 2005-06 Q7 p2 dup=sheet-3/qx02
+An orifice in the side of a large open vessel full of water leads smoothly into a horizontal tube of uniform cross-section and length $L$. The diameter of the tube is small in comparison with $L$ and with the size of the vessel and the depth $h$ of the orifice below the free surface. A plug at the end of the tube is suddenly removed and the water begins to flow. Neglecting small changes in $h$, show from the relevant form of Bernoulli's theorem, or otherwise, that the outflow velocity at subsequent times $t$ is approximately
+\[
+\sqrt{2gh}\tanh\left(\frac{t\sqrt{2gh}}{2L}\right).
+\]
+Deduce that the time it takes for the flow to accelerate to a fraction $(e^2-1)/(e^2+1)=0.7616$ of its limiting value is $2L/\sqrt{(2gh)}$, and verify that this time is about 3 seconds for a garden hose $L=9$ m long supplied by a rainwater tank with $h=1.8$ m.
+#! ================= SHEET 3, current questions =================
+@unit sheet-3/qx01 2025-26 Q1 p1
+The velocity in the far-field of steady uniform flow past a stationary two-dimensional aerofoil with circulation $\kappa$ takes the form
+\[
+\mathbf u=(U,0)+\frac{\kappa}{2\pi r}(-\sin\theta,\cos\theta)+O(1/r^2),
+\]
+where the $O(1/r^2)$ dipole term depends on the detailed shape of the object. Determine the pressure $p(r,\theta)$ in the far-field to the same level of approximation. Use the momentum integral equation to show that the aerofoil experiences a force $(0,-\rho U\kappa)$.
+@unit sheet-3/qx02 2025-26 Q2 p1 dup=sheet-2/qx18
+An orifice in the side of an open vessel containing water leads smoothly into a horizontal tube of uniform cross-section and length $L$. The diameter of the tube is small compared with $L$, with the horizontal dimensions of the free surface, and with the depth $h$ of the orifice below the free surface. A plug at the end of the tube is suddenly removed and the water begins to flow. Show, using the expression for the pressure in unsteady irrotational flow, that the outflow velocity at subsequent times $t$ is approximately
+\[
+\sqrt{2gh}\tanh\left(\frac{t\sqrt{2gh}}{2L}\right).
+\]
+Estimate the time scale for the flow in a garden hose to accelerate to its maximum velocity (Assume that tap pressure is equivalent to $\rho gh$ with $h=5\,\mathrm m$.)
+@note sheet-3/qx02 2006-07,2007-08 Printed on sheet 2. Asks on what time-scale the flow in a garden hose accelerates.
+@unit sheet-3/qx03 2025-26 Q3 p1 dup=sheet-3/qx10,sheet-3/qx11
+A rigid circular disc of radius $R$ is at a height $h(t)$ above a fixed horizontal plane $z=0$, and inviscid incompressible fluid fills the gap $0<z<h(t)$, $r<R$ between them. Assume that $h\ll R$ and that the axisymmetric flow in the thin gap has radial component $u_r(r,t)$ independent of $z$. Use conservation of mass and the boundary conditions to deduce that the velocity in the gap is given by
+\[
+\mathbf u=\nabla\phi\quad\text{with}\quad\phi=\frac{\dot h}{4h}\left(2z^2-r^2\right).
+\]
+Assuming that the pressure at the edge of the disc is a constant $p_0$ (as velocities and pressures are much larger in the thin gap than elsewhere), find the pressure distribution in the gap and hence determine the force on the plane due to the motion.
+@note sheet-3/qx03 2020-21,2021-22,2022-23 Wording only: the pressure distribution under the disc.
+@unit sheet-3/qx04 2025-26 Q4 p1
+A rigid sphere of radius $a$ executes small-amplitude oscillations with velocity $U(t)\mathbf e_z$ about the centre $r=0$ of a larger fixed sphere of radius $b$. By linearising the boundary condition on the smaller sphere onto $r=a$, find the velocity potential for the induced irrotational motion of fluid that fills the gap between the two spheres and, again neglecting terms quadratic in the amplitude, show that the (dynamic) pressure on the surface of the inner sphere is
+\[
+\frac{a^3+\frac12b^3}{b^3-a^3}\,\rho\dot Ua\cos\theta,
+\]
+where $\theta$ is the angle from $\mathbf e_z$. Hence find the force exerted by the fluid on the inner sphere. Why is the force on the outer fixed sphere different? Comment on the case of a tight fit.
+@note sheet-3/qx04 2016-17,2017-18,2019-20 The pressure to be shown contains an additional function p₀(t) of time only.
+@note sheet-3/qx04 2012-13,2014-15,2015-16 Wording only.
+@note sheet-3/qx04 2006-07,2007-08 Wording only: the moving sphere is immersed in fluid contained within a larger concentric fixed sphere.
+@note sheet-3/qx04 2004-05,2005-06 Printed on sheet 2. Wording only: the moving sphere is immersed in fluid contained within a larger concentric fixed sphere.
+@unit sheet-3/qx05 2025-26 Q5 p1
+A U-tube consists of two long uniform vertical tubes of different cross-sectional areas $A_1$, $A_2$ connected at the base by a short tube of large cross-section, and contains an inviscid, incompressible fluid whose surface, in equilibrium, is at height $h$ above the base. Derive the equation governing the nonlinear oscillations of the displacement $\zeta(t)$ of the surface in the tube of cross-section $A_2$
+\[
+(h+r\zeta)\frac{d^2\zeta}{dt^2}+\frac r2\left(\frac{d\zeta}{dt}\right)^2+g\zeta=0\quad\text{where}\quad r=1-A_2/A_1.
+\]
+@note sheet-3/qx05 2006-07,2007-08 Printed on sheet 2, with the hint to take χ = 0 and φ = 0 at the bottom of the U-tube.
+@note sheet-3/qx05 2004-05,2005-06,unresolved-2005-2008,unresolved-2009-2012 Printed on sheet 2, with the hint to take φ = 0 at the bottom of the U-tube and to remember that the time derivative of φ in Bernoulli's theorem is taken at a fixed point.
+@unit sheet-3/qx06 2025-26 Q6 p2
+Water fills a square container $0\leqslant x\leqslant a$, $0\leqslant y\leqslant a$ to an equilibrium depth $h$. Write down the equation and (exact) boundary conditions for the velocity potential and the motion of the free surface when it is disturbed from equilibrium. Explain how to linearise the free-surface conditions for small-amplitude disturbances. Seek separable solutions proportional to $\exp(-i\omega t)$ to the linearised equations, and thence obtain the frequencies of the `normal modes'. Show the sign of the surface displacement in plan view for the five lowest frequency modes.
+@variant sheet-3/qx06 2016-17,2017-18,2019-20
+Water fills a square container with sidewalls at $x=0,a$, $y=0,a$ and base at $z=-h$. If the `free' surface, which at rest is at $z=0$, displaces to $z=\zeta(x,y,t)$ and the motion is irrotational, write down the equation and (exact) boundary conditions satisfied by the velocity potential $\phi(x,y,z,t)$. For small-amplitude motion [$|\zeta|\ll h$, $|\zeta_x|\ll1$, $|\zeta_y|\ll1$] linearise the free-surface conditions, and deduce that there is then a doubly infinite family of separable solutions of the form
+\[
+\phi=f(x)g(y)h(z)\mathrm e^{-\mathrm i\omega t}\ ,\quad\zeta=f(x)g(y)\mathrm e^{-\mathrm i\omega t}\ ,
+\]
+i.e. a `normal mode' oscillating at a single [angular] frequency $\omega$. Show the sign of the surface displacement in plan view for each of five lowest frequency modes.
+@note sheet-3/qx06 2014-15,2015-16 Asks directly for the linearised boundary conditions and for the relationship between the frequency and the wave number.
+@note sheet-3/qx06 2012-13,2004-05,unresolved-2005-2008,unresolved-2009-2012 Asks directly for the linearised boundary conditions and the frequencies.
+@note sheet-3/qx06 2006-07,2007-08 Printed on sheet 2. Asks directly for the linearised boundary conditions and the frequencies.
+@unit sheet-3/qx07 2025-26 Q7 p2
+Fluid of density $\rho_1$ occupies the region $z>0$ and overlies another fluid of density $\rho_2$ (with $\rho_2>\rho_1$), which occupies the region $z<0$. Show that small-amplitude oscillations with interfacial displacement $\zeta(x,t)\propto\exp[i(kx-\omega t)]$, $k>0$, satisfy the dispersion relation
+\[
+\omega^2=gk\left(\frac{\rho_2-\rho_1}{\rho_2+\rho_1}\right).
+\]
+[\emph{Hint: You will need different potentials $\phi_1$ and $\phi_2$ for the two regions and should apply the kinematic boundary condition to the flow in each region.}]
+@note sheet-3/qx07 2016-17,2017-18,2019-20 Writes the interface as z = Re(ζ₀ exp i(kx − ωt)) with k|ζ₀| much smaller than 1.
+@note sheet-3/qx07 2004-05,2012-13,2014-15,2015-16,unresolved-2005-2008,unresolved-2009-2012 Asks for the frequencies of small oscillations without writing down the form of the interface.
+@note sheet-3/qx07 2006-07,2007-08 Printed on sheet 2. Asks for the frequencies of small oscillations without writing down the form of the interface.
+@unit sheet-3/qx08 2025-26 Q8 p2
+Wind blows steadily with uniform speed $U$ from west to east over the United Kingdom. What is the magnitude and direction of the horizontal pressure gradient? Estimate (to 1 s.f.) the pressure difference between London and Edinburgh when $U=10\,\mathrm{m\ s}^{-1}$.
+
+[\emph{You may need to look up values for the physical parameters.}]
+@note sheet-3/qx08 2012-13,2014-15,2015-16,2016-17,2017-18,2019-20 Does not mention the number of significant figures.
+@unit sheet-3/qx09 2025-26 Q9 p2
+Derive the linearized, rotating, shallow-water equations governing the horizontal flow $(u,v)$ in a layer of inviscid fluid of depth $h_0+\eta(x,y,t)$, where $\eta\ll h_0$, $f$ is the Coriolis parameter and $g$ is the acceleration due to gravity,
+\[
+\begin{gathered}
+\frac{\partial u}{\partial t}-fv=-g\frac{\partial\eta}{\partial x},\\
+\frac{\partial v}{\partial t}+fu=-g\frac{\partial\eta}{\partial y},\\
+\frac{\partial\eta}{\partial t}+h_0\left(\frac{\partial u}{\partial x}+\frac{\partial v}{\partial y}\right)=0.
+\end{gathered}
+\]
+Consider flow parallel to a coastline $x=0$ with $u\equiv0$ and show that
+\[
+\frac{\partial^2\eta}{\partial t^2}-gh_0\frac{\partial^2\eta}{\partial y^2}=0\qquad\text{and}\qquad\frac{\partial^2\eta}{\partial t\partial x}+f\frac{\partial\eta}{\partial y}=0.
+\]
+Find wave-like solutions of the form $\eta=A(x)B(y-ct)$ for arbitrary functions $B$, and determine the constant wave speed $c$. Given $f>0$ and $\eta\to0$ as $x\to\infty$, determine the $x$-structure function $A$ and explain why waves can only travel in the negative $y$ direction.
+
+[\emph{These solutions represent coastally trapped Kelvin waves. They travel southwards along the east coast of England and northwards along the west coast of the Netherlands. One large such wave was responsible for the devastating floods in East Anglia and the Netherlands in 1953.}]
+@note sheet-3/qx09 2012-13,2014-15,2015-16,2016-17,2017-18,2019-20,2020-21,2021-22 Does not state that f > 0.
+#! ================= SHEET 3, older questions =================
+@unit sheet-3/qx10 2017-18 Q2 p1 dup=sheet-3/qx03
+A rigid circular disc of mass $M$, radius $R$ and negligible thickness moves vertically along its axis through an incompressible inviscid fluid above a fixed horizontal plane on $z=0$, the disc occupying $r<R$, $z=h(t)$ in cylindrical polar coordinates $(r,\theta,z)$. Assuming that (for $h\ll R$) the flow in the gap $r<R$, $0<z<h(t)$ between disc and plane is axisymmetric with horizontal component independent of $z$, i.e. the fluid velocity there is $\mathbf u=u_r(r,t)\,\hat{\mathbf r}+u_z(r,z,t)\,\hat{\mathbf z}$, show that incompressiblity and the no-penetration conditions imply
+\[
+\mathbf u=\nabla\phi\quad\text{with}\quad\phi=\frac{\dot h}{4h}\left(2z^2-r^2\right).
+\]
+Find the pressure distribution under the disc and, on the assumption that the pressure can be taken to be uniform (in space) over the top of the disc, determine the force on the disc.
+@unit sheet-3/qx11 2015-16 Q2 p1 dup=sheet-3/qx03
+A rigid disk of radius $R$ is at a height $h(t)$ above a fixed horizontal plane $z=0$, with incompressible, inviscid fluid filling the gap between them, and $h\ll R$. Given that the flow is axisymmetric and has a horizontal component that is independent of $z$, determine the velocity potential
+\[
+\phi=\frac{\dot h}{4h}\left(2z^2-r^2\right)
+\]
+such that $\mathbf u=(u,0,w)=\nabla\phi$ in cylindrical polar coordinates $(r,\theta,z)$. Ignoring gravity and assuming that the pressure at the edge of the disk is approximately constant, find the pressure distribution under the disk and hence the force on the fixed plane. Explain how the pressure distribution accelerates the radial flow in the cases $\dot h>0$ and $\dot h<0$.
+@variant sheet-3/qx11 2006-07,2007-08
+A rigid disk of radius $R$ is at a height $h(t)$ above a fixed plane $z=0$, with fluid filling the gap between them, and $h\ll R$. Neglecting end effects from near the edge of the disk, show that the flow in the gap is described by
+\[
+\phi=\frac{\dot h}{2h}\left(z^2-\tfrac12x^2-\tfrac12y^2\right)
+\]
+Assuming that the pressure at the edge of the disk is approximately constant, find the pressure distribution under the disk and hence the force on the fixed plane. Explain how the pressure distribution accelerates the radial flow in the cases $\dot h>0$ and $\dot h<0$.
+@variant sheet-3/qx11 2004-05,2005-06
+A rigid disk of radius $R$ is at a height $h(t)$ above a fixed plane $z=0$, with fluid filling the gap between them, and $h\ll R$. Neglecting end effects from near the edge of the disk, show that the flow in the gap is described by
+\[
+\phi=\frac{\dot h}{2h}\left(z^2-\tfrac12x^2-\tfrac12y^2\right),
+\]
+where the dot denotes the time derivative. Assuming that the pressure at the edge of the disk is constant, find the pressure distribution under the disk and hence the force on the fixed plane. Explain how the pressure distribution accelerates the radial flow in the cases $\dot h>0$ and $\dot h<0$.
+@note sheet-3/qx11 2004-05,2005-06 Printed on sheet 2.
+@unit sheet-3/qx12 2017-18 Q7 p2 dup=sheet-1/qx10
+A rotating circular tank with sides at $r=a$ and base at $z=0$ in cylindrical polars $(r,\theta,z)$ is is filled with a volume $V$ of fluid of density $\rho$. The tank is allowed to rotate for a long time, until (through the action of viscosity) the flow is a steady rigid-body motion with constant angular velocity $\Omega$ around the $z$-axis (so that $u=-\Omega y,v=\Omega x,w=0$ in cartesians or equivalently $u_r=0$, $u_\theta=\Omega r$, $u_z=0$ in cylindrical polars) and the fluid has a `free' surface at $z=h(r)$ on which the (absolute) pressure takes the constant (atmospheric) value $p_0$. Use the Navier-Stokes equations to determine the (absolute) pressure in the fluid, and hence $h(r)$, up to a constant and then use volume conservation to determine $h(r)$ completely. What is the largest value of $\Omega$ for which the fluid covers the whole base?
+@unit sheet-3/qx13 2004-05 Q3 p1,2
+Find the frequencies of small-amplitude oscillations for the water surface in a vertical cylinder of radius $a$ and of large depth. [You may assume that the velocity potential is given by separable solutions to Laplace's equation of the form $\phi(r,z,t)=J_0(kr)e^{kz-i\omega t}$ for axisymmetric oscillations and $\phi(r,\theta,z,t)=J_n(kr)\cos(n\theta)e^{kz-i\omega t}$ for non-axisymmetric oscillations, where the functions $J_0$, $J_1$ etc. are called Bessel functions; see over for graphs of $J_0$, $J_1$ and $J_2$.] What restriction does the kinematic boundary condition at $r=a$ place on the value of $k$?
+
+*What is the lowest frequency for a cup of tea? Show the sign of the surface displacement in plan view for the three lowest frequency modes. [The first root of $J_0'(z)=0$ is $z=3.83$ while the first root of $J_1'(z)=0$ is $z=1.84$.]*
+
+\diagram{bessel}{Bessel functions for Q4, J0(x) (solid curve), J1(x) (dashed), J2(x) (dash-dotted).}
+@note sheet-3/qx13 2006-07,2007-08 Wording only. The graphs of the Bessel functions are mentioned but are not on the archived pages.
+@note sheet-3/qx13 unresolved-2009-2012 Wording only. The caption of the graphs is printed but the graphs are missing.
+@unit sheet-3/qx14 2007-08 Q2 p1
+A sphere is immersed in an infinite ocean of incompressible fluid of density $\rho$. Its radius is given by $R(t)=a+b\sin nt$, where $a$, $b$ and $n$ are constants with $b<a$. The fluid moves radially under no external forces and the constant pressure at infinity is $P$. If $a\geq5b$, show that the maximum pressure attained on the surface of the sphere is $P+\rho n^2b(a-b)$. What is the corresponding formula if $b<a\leq5b$?
+@note sheet-3/qx14 2004-05,2005-06,unresolved-2005-2008,unresolved-2009-2012 Printed on sheet 2. Wording only.
+@unit sheet-3/qx15 2004-05 Q5 p2
+An idealized river flows in a channel of rectangular cross-section, with a flat, horizontal bottom, and with width $w(x)$ varying slowly along the channel. Far upstream, the fluid velocity $u$ has the constant value $U$, the depth of the water has the constant value $H$, and the width of the channel has the constant value $W$. Taking $u(x)$ to be constant over each cross-section of the channel, show [from mass conservation and Bernoulli] that
+\[
+\frac Ww=\frac uU\left(1+\tfrac12F^2-\tfrac12F^2\frac{u^2}{U^2}\right),\quad\text{where}\quad F^2=\frac{U^2}{gH}.
+\]
+Sketch this relationship. Observation of the river shows that $u(x)$ is steady and slowly varying and that far downstream $w\to W$ but $u\to V\neq U$. What can be deduced about $W/w$ in the region of varying width? Find $V$ and the depth far downstream.
+@note sheet-3/qx15 2006-07,2007-08 Notation only: the upstream velocity is V, the downstream velocity is U, and F stands for V²/(gH).
+@unit sheet-3/qx16 2004-05 Q6 p2
+Rework the analysis of a hydraulic jump in your lecture notes using the reference frame in which the jump is stationary. In that reference frame, write down the flux of energy (kinetic plus potential) and the rate of working of pressure forces at control surfaces on either side on the jump. The difference between the fluxes at the two sides is the rate of energy dissipation $D$ due to friction (viscosity) in the jump. By eliminating the speed of the jump relative to the fluid behind it, $(V-U_2)$, show that
+\[
+D=\frac{\rho g}4(V+U_1)\frac{(h_2-h_1)^3}{h_2},
+\]
+where $h_1$ and $h_2$ are, respectively, the fluid depths ahead of and behind the jump and $V+U_1$ is the speed of the jump relative to the fluid ahead of it.
+@note sheet-3/qx16 2006-07,2007-08 Starts from the analysis in the lecture notes without asking to rework it in the frame of the jump.
+@unit sheet-3/qx17 2007-08 Q8 p2
+Two line vortices are initially at $(0,d)$ and $(0,-d)$ in Cartesian coordinates. Describe the motion of the vortices if their strengths are: (a) $+\kappa$ and $-\kappa$; (b) $+\kappa$ and $+\kappa$; and (c) $+2\kappa$ and $-\kappa$.
+
+A two-dimensional fluid flow contains a line source of strength $m$ fixed at the origin and two freely moving line vortices of strength $\pm\kappa$. Each vortex moves due to the combined velocity field of the source and the other vortex. Suppose that the two vortices are symmetrically placed at $(r(t),\pm\theta(t))$ in polar coordinates. Find $\dot r$ and $\dot\theta$ and hence show that
+\[
+r\sin\theta=A\mathrm e^{-2m\theta/\kappa}
+\]
+where $A$ is a constant. Sketch the vortex paths.
+#! ================= EDITIONS =================
+@edition sheet-1 2025-26 raw/sheets/IB/fluid-dynamics/2025-26/sheet-1.pdf lecturer="Eric Lauga" term="Lent 2026" evidence="The comment and the note are printed at the top of page 2."
+preamble: \emph{Comment and advice on the wording of questions in fluid mechanics:} In the context of the course, you are expected to assume that water behaves in flows like the ones below as an incompressible, inviscid fluid, though the question often doesn't say so explicitly! Densities, viscosities and other parameters are constants unless stated otherwise. Words like `small' and `narrow' often imply use of a suitable approximation. \textbf{Note to students and supervisors:} Every answer should include a relevant sketch.
+1 p1 sheet-1/qx01
+2 p1 sheet-1/qx02
+3 p1 sheet-1/qx03 | ref=question 2(ii)>sheet-1/qx02
+4 p1 sheet-1/qx04
+5 p1 sheet-1/qx05
+6 p1 sheet-1/qx06
+7 p1 sheet-1/qx07
+8 p2 sheet-1/qx08
+9 p2 sheet-1/qx09
+10 p2 sheet-1/qx10
+11 p2 sheet-1/qx11
+12 p2 sheet-1/qx12
+13 p2 sheet-1/qx13
+14 p2 sheet-1/qx14
+@edition sheet-2 2025-26 raw/sheets/IB/fluid-dynamics/2025-26/sheet-2.pdf lecturer="Eric Lauga" term="Lent 2026"
+1 p1 sheet-2/qx01
+2 p1 sheet-2/qx02
+3 p1 sheet-2/qx03
+4 p1 sheet-2/qx04
+5 p1 sheet-2/qx05
+6 p2 sheet-2/qx06
+7 p2 sheet-2/qx07
+8 p2 sheet-2/qx08
+9 p2 sheet-2/qx09
+10 p2 sheet-2/qx10
+@edition sheet-3 2025-26 raw/sheets/IB/fluid-dynamics/2025-26/sheet-3.pdf lecturer="Eric Lauga" term="Lent 2026"
+1 p1 sheet-3/qx01
+2 p1 sheet-3/qx02
+3 p1 sheet-3/qx03
+4 p1 sheet-3/qx04
+5 p1 sheet-3/qx05
+6 p2 sheet-3/qx06
+7 p2 sheet-3/qx07
+8 p2 sheet-3/qx08
+9 p2 sheet-3/qx09
+@edition sheet-1 2024-25 raw/sheets/IB/fluid-dynamics/2024-25/sheet-1.pdf lecturer="Eric Lauga" term="Lent 2025" evidence="The comment and the note are printed at the top of page 2."
+preamble: \emph{Comment and advice on the wording of questions in fluid mechanics:} In the context of the course, you are expected to assume that water behaves in flows like the ones below as an incompressible, inviscid fluid, though the question often doesn't say so explicitly! Densities, viscosities and other parameters are constants unless stated otherwise. Words like `small' and `narrow' often imply use of a suitable approximation. \textbf{Note to students and supervisors:} Every answer should include a relevant sketch.
+1 p1 sheet-1/qx01
+2 p1 sheet-1/qx02
+3 p1 sheet-1/qx03 | ref=question 2(ii)>sheet-1/qx02
+4 p1 sheet-1/qx04
+5 p1 sheet-1/qx05
+6 p1 sheet-1/qx06
+7 p1 sheet-1/qx07
+8 p2 sheet-1/qx08
+9 p2 sheet-1/qx09
+10 p2 sheet-1/qx10
+11 p2 sheet-1/qx11
+12 p2 sheet-1/qx12
+13 p2 sheet-1/qx13
+14 p2 sheet-1/qx14
+@edition sheet-2 2024-25 raw/sheets/IB/fluid-dynamics/2024-25/sheet-2.pdf lecturer="Eric Lauga" term="Lent 2025"
+1 p1 sheet-2/qx01
+2 p1 sheet-2/qx02
+3 p1 sheet-2/qx03
+4 p1 sheet-2/qx04
+5 p1 sheet-2/qx05
+6 p2 sheet-2/qx06
+7 p2 sheet-2/qx07
+8 p2 sheet-2/qx08
+9 p2 sheet-2/qx09
+10 p2 sheet-2/qx10
+@edition sheet-1 2023-24 raw/sheets/IB/fluid-dynamics/2023-24/sheet-1.pdf lecturer="Prof. J. R. Lister" term="Lent 2024" alt="sheet-1-variant-B.pdf" evidence="The comment and the note are printed at the top of page 2."
+preamble: \emph{Comment and advice on the wording of questions in fluid mechanics:} In the context of the course, you are expected to assume that water behaves in flows like the ones below as an incompressible, inviscid fluid, though the question often doesn't say so explicitly! Densities, viscosities and other parameters are constants unless stated otherwise. Words like `small' and `narrow' often imply use of a suitable approximation. \textbf{Note to students and supervisors:} Every answer should include a relevant sketch.
+1 p1 sheet-1/qx01
+2 p1 sheet-1/qx02
+3 p1 sheet-1/qx03 | ref=question 2(ii)>sheet-1/qx02
+4 p1 sheet-1/qx04
+5 p1 sheet-1/qx05
+6 p1 sheet-1/qx06
+7 p1 sheet-1/qx07
+8 p2 sheet-1/qx08
+9 p2 sheet-1/qx09
+10 p2 sheet-1/qx10
+11 p2 sheet-1/qx11
+12 p2 sheet-1/qx12
+13 p2 sheet-1/qx13
+14 p2 sheet-1/qx14
+@edition sheet-2 2023-24 raw/sheets/IB/fluid-dynamics/2023-24/sheet-2.pdf lecturer="Prof. J. R. Lister" term="Lent 2024"
+1 p1 sheet-2/qx01
+2 p1 sheet-2/qx02
+3 p1 sheet-2/qx03
+4 p1 sheet-2/qx04
+5 p1 sheet-2/qx05
+6 p2 sheet-2/qx06
+7 p2 sheet-2/qx07
+8 p2 sheet-2/qx08
+9 p2 sheet-2/qx09
+10 p2 sheet-2/qx10
+@edition sheet-3 2023-24 raw/sheets/IB/fluid-dynamics/2023-24/sheet-3.pdf lecturer="Prof. J. R. Lister" term="Lent 2024"
+1 p1 sheet-3/qx01
+2 p1 sheet-3/qx02
+3 p1 sheet-3/qx03
+4 p1 sheet-3/qx04
+5 p1 sheet-3/qx05
+6 p2 sheet-3/qx06
+7 p2 sheet-3/qx07
+8 p2 sheet-3/qx08
+9 p2 sheet-3/qx09
+@edition sheet-1 2022-23 raw/sheets/IB/fluid-dynamics/2022-23/sheet-1.pdf lecturer="Prof. J. R. Lister" term="Lent 2023" evidence="The comment and the note are printed at the top of page 2."
+preamble: \emph{Comment and advice on the wording of questions in fluid mechanics:} In the context of the course, you are expected to assume that water behaves in flows like the ones below as an incompressible, inviscid fluid, though the question often doesn't say so explicitly! Densities, viscosities and other parameters are constants unless stated otherwise. Words like `small' and `narrow' often imply use of a suitable approximation. \textbf{Note to students and supervisors:} Every answer should include a relevant sketch.
+1 p1 sheet-1/qx01
+2 p1 sheet-1/qx02
+3 p1 sheet-1/qx03 | ref=question 2(ii)>sheet-1/qx02
+4 p1 sheet-1/qx04
+5 p1 sheet-1/qx05
+6 p1 sheet-1/qx06
+7 p1 sheet-1/qx07
+8 p2 sheet-1/qx08
+9 p2 sheet-1/qx09
+10 p2 sheet-1/qx10
+11 p2 sheet-1/qx11
+12 p2 sheet-1/qx12
+13 p2 sheet-1/qx13
+14 p2 sheet-1/qx14
+@edition sheet-2 2022-23 raw/sheets/IB/fluid-dynamics/2022-23/sheet-2.pdf lecturer="Prof. J. R. Lister" term="Lent 2023"
+1 p1 sheet-2/qx01
+2 p1 sheet-2/qx02
+3 p1 sheet-2/qx03
+4 p1 sheet-2/qx04
+5 p1 sheet-2/qx05
+6 p2 sheet-2/qx06
+7 p2 sheet-2/qx07
+8 p2 sheet-2/qx08
+9 p2 sheet-2/qx09
+10 p2 sheet-2/qx10
+@edition sheet-3 2022-23 raw/sheets/IB/fluid-dynamics/2022-23/sheet-3.pdf lecturer="Prof. J. R. Lister" term="Lent 2023"
+1 p1 sheet-3/qx01
+2 p1 sheet-3/qx02
+3 p1 sheet-3/qx03
+4 p1 sheet-3/qx04
+5 p1 sheet-3/qx05
+6 p2 sheet-3/qx06
+7 p2 sheet-3/qx07
+8 p2 sheet-3/qx08
+9 p2 sheet-3/qx09
+@edition sheet-1 2021-22 raw/sheets/IB/fluid-dynamics/2021-22/sheet-1.pdf lecturer="Prof. J. R. Lister" term="Lent 2022" evidence="The comment and the note are printed at the top of page 2."
+preamble: \emph{Comment and advice on the wording of questions in fluid mechanics:} In the context of the course, you are expected to assume that water behaves in flows like the ones below as an incompressible, inviscid fluid, though the question often doesn't say so explicitly! Densities, viscosities and other parameters are constants unless stated otherwise. Words like `small' and `narrow' often imply use of a suitable approximation. \textbf{Note to students and supervisors:} Every answer should include a relevant sketch.
+1 p1 sheet-1/qx01
+2 p1 sheet-1/qx02
+3 p1 sheet-1/qx03 | ref=question 2(ii)>sheet-1/qx02
+4 p1 sheet-1/qx04
+5 p1 sheet-1/qx05
+6 p1 sheet-1/qx06
+7 p1 sheet-1/qx07
+8 p2 sheet-1/qx08
+9 p2 sheet-1/qx09
+10 p2 sheet-1/qx10
+11 p2 sheet-1/qx11
+12 p2 sheet-1/qx12
+13 p2 sheet-1/qx13
+14 p2 sheet-1/qx14
+@edition sheet-2 2021-22 raw/sheets/IB/fluid-dynamics/2021-22/sheet-2.pdf lecturer="Prof. J. R. Lister" term="Lent 2022"
+1 p1 sheet-2/qx01
+2 p1 sheet-2/qx02
+3 p1 sheet-2/qx03
+4 p1 sheet-2/qx04
+5 p1 sheet-2/qx05
+6 p2 sheet-2/qx06
+7 p2 sheet-2/qx07
+8 p2 sheet-2/qx08
+9 p2 sheet-2/qx09
+10 p2 sheet-2/qx10
+@edition sheet-3 2021-22 raw/sheets/IB/fluid-dynamics/2021-22/sheet-3.pdf lecturer="Prof. J. R. Lister" term="Lent 2022"
+1 p1 sheet-3/qx01
+2 p1 sheet-3/qx02
+3 p1 sheet-3/qx03
+4 p1 sheet-3/qx04
+5 p1 sheet-3/qx05
+6 p2 sheet-3/qx06
+7 p2 sheet-3/qx07
+8 p2 sheet-3/qx08
+9 p2 sheet-3/qx09
+@edition sheet-1 2020-21 raw/sheets/IB/fluid-dynamics/2020-21/sheet-1.pdf lecturer="Prof. J. R. Lister" term="Lent 2021" evidence="The comment and the note are printed at the top of page 2."
+preamble: \emph{Comment and advice on the wording of questions in fluid mechanics:} In the context of the course, you are expected to assume that water behaves in flows like the ones below as an incompressible, inviscid fluid, though the question often doesn't say so explicitly! Densities, viscosities and other parameters are constants unless stated otherwise. Words like `small' and `narrow' often imply use of a suitable approximation. \textbf{Note to students and supervisors:} Every answer should include a relevant sketch.
+1 p1 sheet-1/qx01
+2 p1 sheet-1/qx02
+3 p1 sheet-1/qx03 | ref=question 2(ii)>sheet-1/qx02
+4 p1 sheet-1/qx04
+5 p1 sheet-1/qx05
+6 p1 sheet-1/qx06
+7 p1 sheet-1/qx07
+8 p2 sheet-1/qx08
+9 p2 sheet-1/qx09
+10 p2 sheet-1/qx10
+11 p2 sheet-1/qx11
+12 p2 sheet-1/qx12
+13 p2 sheet-1/qx13
+14 p2 sheet-1/qx14
+@edition sheet-2 2020-21 raw/sheets/IB/fluid-dynamics/2020-21/sheet-2.pdf lecturer="Prof. J. R. Lister" term="Lent 2021"
+1 p1 sheet-2/qx01
+2 p1 sheet-2/qx02
+3 p1 sheet-2/qx03
+4 p1 sheet-2/qx04
+5 p1 sheet-2/qx05
+6 p2 sheet-2/qx06
+7 p2 sheet-2/qx07
+8 p2 sheet-2/qx08
+9 p2 sheet-2/qx09
+10 p2 sheet-2/qx10
+@edition sheet-3 2020-21 raw/sheets/IB/fluid-dynamics/2020-21/sheet-3.pdf lecturer="Prof. J. R. Lister" term="Lent 2021"
+1 p1 sheet-3/qx01
+2 p1 sheet-3/qx02
+3 p1 sheet-3/qx03
+4 p1 sheet-3/qx04
+5 p1 sheet-3/qx05
+6 p2 sheet-3/qx06
+7 p2 sheet-3/qx07
+8 p2 sheet-3/qx08
+9 p2 sheet-3/qx09
+@edition sheet-3 2019-20 raw/sheets/IB/fluid-dynamics/2019-20/sheet-3.pdf lecturer="Professor N. G. Berloff" term="Lent 2020"
+preamble: \textbf{Note to students and supervisors:} Every answer should include a relevant sketch.
+1 p1 sheet-3/qx02
+2 p1 sheet-3/qx10
+3 p1 sheet-3/qx04
+4 p2 sheet-3/qx05
+5 p2 sheet-3/qx06
+6 p2 sheet-3/qx07
+7 p2 sheet-3/qx08
+8 p3 sheet-3/qx09
+@edition sheet-1 2017-18 raw/sheets/IB/fluid-dynamics/2017-18/sheet-1.pdf lecturer="Professor Natalia Berloff" term="Lent 2018"
+1 p1 sheet-1/qx02
+2 p1 sheet-1/qx16 | ref=question 1>sheet-1/qx02
+3 p1 sheet-1/qx04
+4 p1 sheet-1/qx05
+5 p1 sheet-1/qx06
+6 p1 sheet-1/qx07
+7 p2 sheet-1/qx15
+8 p2 sheet-1/qx08
+9 p2 sheet-1/qx09
+10 p2 sheet-1/qx11
+11 p2 sheet-1/qx10
+12 p2 sheet-1/qx12
+13 p2 sheet-1/qx13
+@edition sheet-2 2017-18 raw/sheets/IB/fluid-dynamics/2017-18/sheet-2.pdf lecturer="Professor N. G. Berloff" term="Lent 2018"
+preamble: \textbf{Note to students and supervisors:} Every answer should include a relevant sketch.
+1 p1 sheet-2/qx01
+2 p1 sheet-2/qx02
+3 p1 sheet-2/qx03
+4 p1 sheet-2/qx04
+5 p2 sheet-2/qx05
+6 p2 sheet-2/qx06
+7 p2 sheet-2/qx07
+8 p2 sheet-2/qx08
+9 p2 sheet-2/qx09
+10 p3 sheet-2/qx10
+@edition sheet-3 2017-18 raw/sheets/IB/fluid-dynamics/2017-18/sheet-3.pdf lecturer="Professor N. G. Berloff" term="Lent 2018"
+preamble: \textbf{Note to students and supervisors:} Every answer should include a relevant sketch.
+1 p1 sheet-3/qx02
+2 p1 sheet-3/qx10
+3 p1 sheet-3/qx04
+4 p2 sheet-3/qx05
+5 p2 sheet-3/qx06
+6 p2 sheet-3/qx07
+7 p2 sheet-3/qx12
+8 p2 sheet-3/qx08
+9 p3 sheet-3/qx09
+@edition sheet-2 2016-17 raw/sheets/IB/fluid-dynamics/2016-17/sheet-2.pdf lecturer="Professor N. G. Berloff" term="Lent 2017"
+preamble: \textbf{Note to students and supervisors:} Every answer should include a relevant sketch.
+1 p1 sheet-1/qx11
+2 p1 sheet-1/qx12
+3 p1 sheet-1/qx14
+4 p1 sheet-2/qx06
+5 p1 sheet-1/qx08
+6 p1 sheet-1/qx09
+7 p1 sheet-2/qx11
+8 p2 sheet-2/qx07
+9 p2 sheet-2/qx08
+10 p2 sheet-2/qx09
+11 p2 sheet-2/qx10
+@edition sheet-3 2016-17 raw/sheets/IB/fluid-dynamics/2016-17/sheet-3.pdf lecturer="Professor N. G. Berloff" term="Lent 2017"
+preamble: \textbf{Note to students and supervisors:} Every answer should include a relevant sketch.
+1 p1 sheet-3/qx02
+2 p1 sheet-3/qx10
+3 p1 sheet-3/qx04
+4 p2 sheet-3/qx05
+5 p2 sheet-3/qx06
+6 p2 sheet-3/qx07
+7 p2 sheet-3/qx12
+8 p2 sheet-3/qx08
+9 p3 sheet-3/qx09
+@edition sheet-1 2015-16 raw/sheets/IB/fluid-dynamics/2015-16/sheet-1.pdf lecturer="Professor P. F. Linden" term="Lent 2016" alt="sheets-1-3-bundle.pdf"
+preamble: \textbf{Note to students and supervisors:} Every answer should include a relevant sketch.
+1 p1 sheet-2/qx01
+2 p1 sheet-2/qx02
+3 p1 sheet-2/qx03
+4 p1 sheet-2/qx04
+5 p2 sheet-2/qx05
+6 p2 sheet-1/qx01
+7 p2 sheet-1/qx04
+8 p2 sheet-1/qx05
+9 p2 sheet-1/qx06
+10 p2 sheet-1/qx02
+11 p2 sheet-1/qx16 | ref=question 10>sheet-1/qx02
+@edition sheet-2 2015-16 raw/sheets/IB/fluid-dynamics/2015-16/sheet-2.pdf lecturer="Professor P. F. Linden" term="Lent 2016" alt="sheets-1-3-bundle.pdf"
+preamble: \textbf{Note to students and supervisors:} Every answer should include a relevant sketch.
+1 p1 sheet-1/qx11
+2 p1 sheet-1/qx12
+3 p1 sheet-1/qx14
+4 p1 sheet-2/qx06
+5 p1 sheet-1/qx08
+6 p1 sheet-1/qx09
+7 p1 sheet-2/qx11
+8 p2 sheet-2/qx07
+9 p2 sheet-2/qx08
+10 p2 sheet-2/qx09
+11 p2 sheet-2/qx10
+@edition sheet-3 2015-16 raw/sheets/IB/fluid-dynamics/2015-16/sheet-3.pdf lecturer="Professor P. F. Linden" term="Lent 2016" alt="sheets-1-3-bundle.pdf"
+preamble: \textbf{Note to students and supervisors:} Every answer should include a relevant sketch.
+1 p1 sheet-3/qx02
+2 p1 sheet-3/qx11
+3 p1 sheet-3/qx04
+4 p1 sheet-3/qx05
+5 p2 sheet-3/qx06
+6 p2 sheet-3/qx07
+7 p2 sheet-1/qx10
+8 p2 sheet-3/qx08
+9 p2 sheet-3/qx09
+@edition sheet-1 2014-15 raw/sheets/IB/fluid-dynamics/2014-15/sheet-1.pdf lecturer="Professor P. F. Linden" term="Lent 2015"
+preamble: \textbf{Note to students and supervisors:} Every answer should include a relevant sketch.
+1 p1 sheet-2/qx01
+2 p1 sheet-2/qx02
+3 p1 sheet-2/qx03
+4 p1 sheet-2/qx04
+5 p2 sheet-2/qx05
+6 p2 sheet-1/qx01
+7 p2 sheet-1/qx04
+8 p2 sheet-1/qx05
+9 p2 sheet-1/qx06
+10 p2 sheet-1/qx02
+11 p2 sheet-1/qx16 | ref=question 10>sheet-1/qx02
+@edition sheet-2 2014-15 raw/sheets/IB/fluid-dynamics/2014-15/sheet-2.pdf lecturer="Professor P. F. Linden" term="Lent 2015"
+preamble: \textbf{Note to students and supervisors:} Every answer should include a relevant sketch.
+1 p1 sheet-1/qx11
+2 p1 sheet-1/qx12
+3 p1 sheet-1/qx14
+4 p1 sheet-2/qx06
+5 p1 sheet-1/qx08
+6 p1 sheet-1/qx09
+7 p1 sheet-2/qx11
+8 p2 sheet-2/qx07
+9 p2 sheet-2/qx08
+10 p2 sheet-2/qx09
+11 p2 sheet-2/qx10
+@edition sheet-3 2014-15 raw/sheets/IB/fluid-dynamics/2014-15/sheet-3.pdf lecturer="Professor P. F. Linden" term="Lent 2015"
+preamble: \textbf{Note to students and supervisors:} Every answer should include a relevant sketch.
+1 p1 sheet-3/qx02
+2 p1 sheet-3/qx11
+3 p1 sheet-3/qx04
+4 p1 sheet-3/qx05
+5 p2 sheet-3/qx06
+6 p2 sheet-3/qx07
+7 p2 sheet-1/qx10
+8 p2 sheet-3/qx08
+9 p2 sheet-3/qx09
+@edition sheet-3 2012-13 raw/sheets/IB/fluid-dynamics/2012-13/sheet-3.pdf lecturer="Professor M. G. Worster" term="Lent 2013"
+preamble: \textbf{Note to students and supervisors:} Every answer should include a relevant sketch.
+1 p1 sheet-3/qx02
+2 p1 sheet-3/qx11
+3 p1 sheet-3/qx04
+4 p1 sheet-3/qx05
+5 p2 sheet-3/qx06
+6 p2 sheet-3/qx07
+7 p2 sheet-1/qx10
+8 p2 sheet-3/qx08
+9 p2 sheet-3/qx09
+@edition sheet-1 2007-08 raw/sheets/IB/fluid-dynamics/2007-08/sheet-1.pdf lecturer="Professor H. E. Huppert" term="Lent 2008"
+1 p1 sheet-1/qx02
+2 p1 sheet-1/qx16 | ref=question 1>sheet-1/qx02
+3 p1 sheet-1/qx04
+4 p1 sheet-1/qx05
+5 p1 sheet-1/qx06
+6 p2 sheet-1/qx07
+7 p2 sheet-1/qx15
+8 p2 sheet-1/qx08
+9 p2 sheet-1/qx09
+10 p2 sheet-1/qx11
+11 p2 sheet-1/qx10
+12 p2 sheet-1/qx12
+13 p2 sheet-1/qx13
+14 p2 sheet-1/qx14
+@edition sheet-2 2007-08 raw/sheets/IB/fluid-dynamics/2007-08/sheet-2.pdf lecturer="Professor H. E. Huppert" term="Lent 2008"
+1 p1 sheet-2/qx11
+2 p1 sheet-2/qx12
+3 p1 sheet-2/qx08
+4 p1 sheet-2/qx13
+5 p1 sheet-2/qx09
+6 p2 sheet-2/qx14
+7 p2 sheet-3/qx02
+8 p2 sheet-3/qx05
+9 p2 sheet-3/qx06
+10 p2 sheet-3/qx07
+@edition sheet-3 2007-08 raw/sheets/IB/fluid-dynamics/2007-08/sheet-3.pdf lecturer="Professor H. E. Huppert" term="Lent 2008"
+1 p1 sheet-3/qx13
+2 p1 sheet-3/qx14
+3 p1 sheet-3/qx11
+4 p1 sheet-3/qx04
+5 p1 sheet-2/qx06
+6 p2 sheet-3/qx15
+7 p2 sheet-3/qx16
+8 p2 sheet-3/qx17
+@edition sheet-1 2006-07 raw/sheets/IB/fluid-dynamics/2006-07/sheet-1.pdf lecturer="Professor H. E. Huppert" term="Michaelmas 2006"
+1 p1 sheet-1/qx02
+2 p1 sheet-1/qx16 | ref=question 1>sheet-1/qx02
+3 p1 sheet-1/qx04
+4 p1 sheet-1/qx05
+5 p1 sheet-1/qx06
+6 p2 sheet-1/qx07
+7 p2 sheet-1/qx15
+8 p2 sheet-1/qx08
+9 p2 sheet-1/qx09
+10 p2 sheet-1/qx11
+11 p2 sheet-1/qx10
+12 p2 sheet-1/qx12
+13 p2 sheet-1/qx13
+14 p2 sheet-1/qx14
+@edition sheet-2 2006-07 raw/sheets/IB/fluid-dynamics/2006-07/sheet-2.pdf lecturer="Professor H. E. Huppert" term="Michaelmas 2006"
+1 p1 sheet-2/qx11
+2 p1 sheet-2/qx12
+3 p1 sheet-2/qx08
+4 p1 sheet-2/qx13
+5 p1 sheet-2/qx09
+6 p2 sheet-2/qx14
+7 p2 sheet-3/qx02
+8 p2 sheet-3/qx05
+9 p2 sheet-3/qx06
+10 p2 sheet-3/qx07
+@edition sheet-3 2006-07 raw/sheets/IB/fluid-dynamics/2006-07/sheet-3.pdf lecturer="Professor H. E. Huppert" term="Michaelmas 2006"
+1 p1 sheet-3/qx13
+2 p1 sheet-3/qx14
+3 p1 sheet-3/qx11
+4 p1 sheet-3/qx04
+5 p1 sheet-2/qx06
+6 p2 sheet-3/qx15
+7 p2 sheet-3/qx16
+8 p2 sheet-3/qx17
+@edition sheet-1 2005-06 raw/sheets/IB/fluid-dynamics/2005-06/sheet-1.pdf lecturer="E. J. Hinch" term="October 2005"
+1 p1 sheet-1/qx15
+2 p1 sheet-1/qx02
+3 p1 sheet-1/qx16 | ref=question 2>sheet-1/qx02
+4 p1 sheet-1/qx04
+5 p1 sheet-1/qx05
+6 p1 sheet-1/qx06
+7 p2 sheet-1/qx07
+8 p2 sheet-1/qx08
+9 p2 sheet-1/qx09
+10 p2 sheet-1/qx11
+11 p2 sheet-1/qx14
+12 p2 sheet-1/qx12
+13 p2 sheet-1/qx13
+@edition sheet-2 2005-06 raw/sheets/IB/fluid-dynamics/2005-06/sheet-2.pdf lecturer="E. J. Hinch" term="October 2005"
+1 p1 sheet-2/qx11
+2 p1 sheet-2/qx12
+3 p1 sheet-2/qx08
+4 p1 sheet-2/qx13
+5 p1 sheet-2/qx09
+6 p1 sheet-2/qx14
+7 p2 sheet-2/qx18
+8 p2 sheet-3/qx05
+9 p2 sheet-3/qx14
+10 p2 sheet-3/qx11
+11 p2 sheet-3/qx04
+@edition sheet-1 2004-05 raw/sheets/IB/fluid-dynamics/2004-05/sheet-1.pdf lecturer="E. J. Hinch" term="October 2004"
+1 p1 sheet-1/qx15
+2 p1 sheet-1/qx02
+3 p1 sheet-1/qx16 | ref=question 2>sheet-1/qx02
+4 p1 sheet-1/qx04
+5 p1 sheet-1/qx05
+6 p1 sheet-1/qx06
+7 p2 sheet-1/qx07
+8 p2 sheet-1/qx08
+9 p2 sheet-1/qx09
+10 p2 sheet-1/qx11
+11 p2 sheet-1/qx14
+12 p2 sheet-1/qx12
+13 p2 sheet-1/qx13
+@edition sheet-2 2004-05 raw/sheets/IB/fluid-dynamics/2004-05/sheet-2.pdf lecturer="E. J. Hinch" term="November 2004" alt="sheet-2-variant-B.pdf"
+1 p1 sheet-2/qx11
+2 p1 sheet-2/qx12
+3 p1 sheet-2/qx08
+4 p1 sheet-2/qx13
+5 p1 sheet-2/qx09
+6 p1 sheet-2/qx14
+7 p2 sheet-2/qx18
+8 p2 sheet-3/qx05
+9 p2 sheet-3/qx14
+10 p2 sheet-3/qx11
+11 p2 sheet-3/qx04
+@edition sheet-3 2004-05 raw/sheets/IB/fluid-dynamics/2004-05/sheet-3.pdf lecturer="E. J. Hinch" term="November 2004" alt="sheet-3-variant-B.pdf"
+1 p1 sheet-3/qx06
+2 p1 sheet-3/qx07
+3 p1,2 sheet-3/qx13
+4 p1 sheet-2/qx06
+5 p2 sheet-3/qx15
+6 p2 sheet-3/qx16
+@edition sheet-1 unresolved-2009-2012 raw/sheets/IB/fluid-dynamics/unresolved-undated-berloff-copyright-2012/sheet-1.pdf lecturer="Dr N. G. Berloff" term="undated" evidence="The sheet carries no term. Its copyright line is 2012, and the same text without a copyright line was already online in December 2008."
+1 p1 sheet-1/qx02
+2 p1 sheet-1/qx16 | ref=question 1>sheet-1/qx02
+3 p1 sheet-1/qx04
+4 p1 sheet-1/qx05
+5 p1 sheet-1/qx06
+6 p1 sheet-1/qx07
+7 p2 sheet-1/qx15
+8 p2 sheet-1/qx08
+9 p2 sheet-1/qx09
+10 p2 sheet-1/qx11
+11 p2 sheet-1/qx10
+12 p2 sheet-1/qx12
+13 p2 sheet-1/qx13
+@edition sheet-2 unresolved-2009-2012 raw/sheets/IB/fluid-dynamics/unresolved-undated-berloff-copyright-2012/sheet-2.pdf lecturer="Dr N. G. Berloff" term="undated" evidence="The sheet carries no term. Its copyright line is 2012, and the same text without a copyright line was already online in December 2008."
+1 p1 sheet-2/qx11
+2 p1 sheet-2/qx12
+3 p1 sheet-2/qx08
+4 p1 sheet-2/qx15
+5 p1 sheet-2/qx16
+6 p1 sheet-2/qx09
+7 p2 sheet-2/qx17
+8 p2 sheet-2/qx14
+9 p2 sheet-2/qx18
+10 p2 sheet-3/qx05
+11 p2 sheet-3/qx14
+@edition sheet-3 unresolved-2009-2012 raw/sheets/IB/fluid-dynamics/unresolved-undated-berloff-copyright-2012/sheet-3.pdf lecturer="Dr N. G. Berloff" term="undated" evidence="The sheet carries no term. Its copyright line is 2012, and the same text without a copyright line was already online in December 2008."
+1 p1 sheet-3/qx17
+2 p1 sheet-3/qx06
+3 p1 sheet-3/qx07
+4 p1,2 sheet-3/qx13
+5 p2 sheet-2/qx06
+6 p2 sheet-3/qx15
+7 p2 sheet-3/qx16
+@edition sheet-1 unresolved-2005-2008 raw/sheets/IB/fluid-dynamics/unresolved-undated-berloff-pre-2009/sheet-1.pdf lecturer="Dr N. G. Berloff" term="undated" evidence="The sheet carries no term. It was captured by the Internet Archive on 9 December 2008 and follows the wording of the 2004 sheets."
+1 p1 sheet-1/qx02
+2 p1 sheet-1/qx16 | ref=question 1>sheet-1/qx02
+3 p1 sheet-1/qx04
+4 p1 sheet-1/qx05
+5 p1 sheet-1/qx06
+6 p1 sheet-1/qx07
+7 p2 sheet-1/qx15
+8 p2 sheet-1/qx08
+9 p2 sheet-1/qx09
+10 p2 sheet-1/qx11
+11 p2 sheet-1/qx10
+12 p2 sheet-1/qx12
+13 p2 sheet-1/qx13
+@edition sheet-2 unresolved-2005-2008 raw/sheets/IB/fluid-dynamics/unresolved-undated-berloff-pre-2009/sheet-2.pdf lecturer="Dr N. G. Berloff" term="undated" evidence="The sheet carries no term. It was captured by the Internet Archive on 9 December 2008 and follows the wording of the 2004 sheets."
+1 p1 sheet-2/qx11
+2 p1 sheet-2/qx12
+3 p1 sheet-2/qx08
+4 p1 sheet-2/qx15
+5 p1 sheet-2/qx16
+6 p1 sheet-2/qx09
+7 p2 sheet-2/qx17
+8 p2 sheet-2/qx14
+9 p2 sheet-2/qx18
+10 p2 sheet-3/qx05
+11 p2 sheet-3/qx14
+@edition sheet-3 unresolved-2005-2008 raw/sheets/IB/fluid-dynamics/unresolved-undated-berloff-pre-2009/sheet-3.pdf lecturer="Dr N. G. Berloff" term="undated" evidence="The sheet carries no term. It was captured by the Internet Archive on 9 December 2008 and follows the wording of the 2004 sheets."
+1 p1 sheet-3/qx17
+2 p1 sheet-3/qx06
+3 p1 sheet-3/qx07
+4 p1,2 sheet-3/qx13
+5 p2 sheet-2/qx06
+6 p2 sheet-3/qx15
+7 p2 sheet-3/qx16

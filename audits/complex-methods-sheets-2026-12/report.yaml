@@ -1,0 +1,344 @@
+scope: 20% audit of the IB Complex Methods example sheets 1-3 (73 units); fresh Claude Opus 5.6 subagents
+date: '2026-12-23'
+auditor: 'Fresh Claude Opus 5.6 auditor subagents (at most two units each, new context). by_solver gives
+  the model that wrote each stored solution: the audit is cross-model only for Codex (GPT) units, and
+  between Claude models or same-model for the rest'
+seed: 20261223
+selector: random.Random(seed).sample per stratum (sheet, then tripos), each ceil(20%), population sorted
+  by id; population = ai-draft units with course or also_courses equal to the course
+population: 73
+sample_size: 15
+sample_fraction: 0.2055
+verdict_counts:
+  agree: 15
+  minor: 0
+  substantive: 0
+  transcription: 0
+  unsure: 0
+substantive_error_rate: 0/15
+minor_rate: 0/15
+transcription_error_rate: 0/15
+full_course_review_triggered: false
+check_scripts: 15/15 exit 0 when re-run by the main agent
+independence: 'Each auditor wrote and froze its blind reworks (packet with exact question text and source
+  locators, rendered source page, and any packet-listed question figure only) before opening the stored
+  solution.tex, check.py or comparison.md. '
+by_solver:
+  Claude Opus 5.6:
+    agree: 15
+units:
+- id: IB/complex-methods/sheet-3/qx27
+  solver: Claude Opus 5.6
+  verdict: agree
+  transcription: ok
+  rework: rework/IB_complex-methods_sheet-3_qx27.md
+  check: rework/IB_complex-methods_sheet-3_qx27_check.py
+  check_exit: 0
+  verdict_file: rework/IB_complex-methods_sheet-3_qx27_verdict.yaml
+  details: 'Every part is answered and every result matches the blind rework: f~(0) = 1; <X^n> = i^n f~^(n)(0)
+    when <|X|^n> is finite; the density of X_1 + X_2; g~ = f1~ f2~; h~ = f~^N with the inversion integral;
+    <Z> = N mu and Var Z = N sigma^2. Checked line by line: the min(2|x|, |h|x^2/2) bound and the split
+    at |x| = R; the Cauchy counterexample; the interchange of order for the distribution function and
+    for g~; independence of Z_m and X_{m+1} in the induction; the conditions stated for the inversion
+    theorem; finiteness of <Z^2>; and both derivatives of f~^N at 0. The printed n in "n mu" and "n sigma^2"
+    is a misprint for N in the source; question.tex keeps it and the solution states the correction.'
+  suggested_fix: none
+  style_observations: 'Within the IB Complex Methods schedule together with IA Probability. The epsilon-R
+    argument for differentiating under the integral is fuller than a Methods supervisor would require,
+    but it is correct. Optional: remark that differentiating P(Z <= z), written with H(z - x_1 - x_2),
+    gives the printed delta-function formula directly, which is probably the route the question intends.'
+  independence: The unit's folder was not opened before the rework was frozen. The git log shown automatically
+    in the session context contained the commit subject "qx27 and qx28 (first + blind solve agreed; misprint
+    n for N recorded in qx27; checks pass)", so the misprint and the agreement of the two solvers were
+    known in advance; the misprint is also plain on the page. Listings of the packets and render folders
+    showed the names of other units in the sample. After freezing, one other unit's verdict file (sheet-2/qx25)
+    was read for its format only.
+- id: IB/complex-methods/sheet-3/qx21
+  solver: Claude Opus 5.6
+  verdict: agree
+  transcription: ok
+  rework: rework/IB_complex-methods_sheet-3_qx21.md
+  check: rework/IB_complex-methods_sheet-3_qx21_check.py
+  check_exit: 0
+  verdict_file: rework/IB_complex-methods_sheet-3_qx21_verdict.yaml
+  details: 'Same results as the blind rework: sqrt(pi/s) and sqrt(pi)/(2 s^{3/2}), with both inversions
+    carried out in full on the keyhole Bromwich contour. Rechecked: phases on both sides of the cut (-i,
+    +i for s^{-1/2}; +i, -i for s^{-3/2}), the arc bounds including the pieces with 0 <= Re s <= c, the
+    vanishing small circle for s^{-1/2}, and the cancellation of -4i eps^{-1/2} (circle) against +4i eps^{-1/2}
+    e^{-eps t} (cut) for s^{-3/2}. The figure keyhole-bromwich.png is a real figure and was inspected:
+    contour, orientation, cut and labels match the text. The stored check.py was rerun and passes.'
+  suggested_fix: none
+  style_observations: All methods are in the schedule. The analyticity of the two transforms in Re s >
+    0 is stated without a reason; "the integrals converge absolutely there" would be enough. The s^{-3/2}
+    inversion could be shortened by integrating by parts on the Bromwich line, but the direct calculation
+    is correct and follows the hint.
+  independence: Nothing from the unit folder was opened before the rework was written. Reading the printed
+    page for qx19 (2014-15 sheet) showed its question 9, a variant of this question that names the Bromwich
+    keyhole contour; it gives no more than the hint here does.
+- id: IB/complex-methods/sheet-1/qx09
+  solver: Claude Opus 5.6
+  verdict: agree
+  transcription: ok
+  rework: rework/IB_complex-methods_sheet-1_qx09.md
+  check: rework/IB_complex-methods_sheet-1_qx09_check.py
+  check_exit: 0
+  verdict_file: rework/IB_complex-methods_sheet-1_qx09_verdict.yaml
+  details: 'Same sign-triple method and same results: (D1 D2 E2 E1)(D4 D3 E3 E4) for (z-1)/(z+1), and
+    (D1 D3 E2)(D4 E3 E1) with D2 and E4 each mapped to itself for (z-i)/(z+i). For both maps the solution
+    proves one-to-one and onto with the explicit inverse, checks that the pole and the omitted value 1
+    lie on the boundary curves, and carries out all sixteen images.'
+  suggested_fix: none
+  style_observations: Methods are within the IB Complex Methods schedule and the notation is defined.
+    No expected step is skipped. A labelled diagram of the eight regions would help the reader but is
+    not requested.
+  independence: none. Before the rework was written only the prompt, the packets, the archive page images
+    and a file listing of the audit folder were seen, plus the automatic git status and recent commit
+    titles, which say nothing about this unit.
+- id: IB/complex-methods/sheet-1/qx14
+  solver: Claude Opus 5.6
+  verdict: agree
+  transcription: ok
+  rework: rework/IB_complex-methods_sheet-1_qx14.md
+  check: rework/IB_complex-methods_sheet-1_qx14_check.py
+  check_exit: 0
+  verdict_file: rework/IB_complex-methods_sheet-1_qx14_verdict.yaml
+  details: 'Every result matches the blind rework: critical points +-1 with angles doubled, confocal ellipses
+    with foci +-1, unit circle to [-1,1] covered twice, and the symmetric aerofoil with nose at -1-2e^2/(1+2e)
+    and cusp v ~ +-(sqrt2 e/(1+e))(1-u)^(3/2) at w=1. The Kutta circulation, trailing-edge speed U cos(alpha)/(1+e)
+    and lift 2 pi rho U^2 (1+e) sin(alpha) also match, the lift being confirmed by an independent Blasius
+    contour integral. Simplicity of the image curve and the exterior-to-exterior bijection (one-to-one,
+    into, onto) were checked line by line and are valid; the blind rework stated that bijection without
+    a full proof, so for that step this is a check of the stored argument, not a second derivation. The
+    stored figure has the correct shape and labels.'
+  suggested_fix: none
+  style_observations: The aerodynamics part uses the Kutta condition and quotes the Kutta-Joukowski theorem
+    without proof. Both belong to fluid dynamics rather than the Complex Methods schedule, but the question
+    asks for a discussion and the theorem is named. This part is longer than a supervisor would expect
+    (the exterior bijection proof especially). Notation is standard.
+  independence: none. Before the rework was written only the prompt, the two packets, the archive page
+    images, file names in the audit rework and render folders, and the automatic git status and recent
+    commit titles were seen; none describes this unit's solution.
+- id: IB/complex-methods/sheet-1/qx13
+  solver: Claude Opus 5.6
+  verdict: agree
+  transcription: ok
+  rework: rework/IB_complex-methods_sheet-1_qx13.md
+  check: rework/IB_complex-methods_sheet-1_qx13_check.py
+  check_exit: 0
+  verdict_file: rework/IB_complex-methods_sheet-1_qx13_verdict.yaml
+  details: 'All four maps are correct. Stored f1 = -1 times the rework''s f1 and stored f2 = i times the
+    rework''s f2, both rotations of the disc; g1 and g2 are identical to the rework. The algebra reducing
+    f2 to i(1+sinh(pi z/2))/(1-sinh(pi z/2)) was rechecked by hand. Every step is shown to be analytic
+    with non-zero derivative, one-to-one and onto the stated region. The conventions R_- = (-infinity,
+    0] and 0 < alpha <= 2 pi are stated. All four figures were opened: they show the starting region and
+    the image after every step, and the marked points and boundary colours match the text.'
+  suggested_fix: none
+  style_observations: Methods are within the IB Complex Methods schedule and the notation is standard.
+    No expected step is skipped. For f2, going directly through s = sinh(pi z/2) to the left half-plane
+    is shorter, but the five elementary steps are equally valid.
+  independence: none. Before the rework was written only the prompt, the packets, the archive page images
+    and a file listing of the audit folder were seen, plus the automatic git status and recent commit
+    titles, which say nothing about this unit.
+- id: IB/complex-methods/sheet-1/qx16
+  solver: Claude Opus 5.6
+  verdict: agree
+  transcription: ok
+  rework: rework/IB_complex-methods_sheet-1_qx16.md
+  check: rework/IB_complex-methods_sheet-1_qx16_check.py
+  check_exit: 0
+  verdict_file: rework/IB_complex-methods_sheet-1_qx16_verdict.yaml
+  details: 'Same results as the blind rework, with the stored constant A equal to half the rework''s:
+    T = A log(x^2+y^2) + B with A non-zero, V = 2A arg z + C, flux lines the half-lines arg z = constant.
+    The reduction of Laplace''s equation to (sF'')'' = 0, the exclusion of A = 0, the multivaluedness
+    of V and the direction of the flux are all treated correctly. The requested sketch is a real figure:
+    concentric circles with radii in the fixed ratio 1.5 (equal temperature steps), twelve rays from the
+    origin, arrows outwards as stated for A < 0.'
+  suggested_fix: none
+  style_observations: Methods are within the IB Complex Methods schedule and the notation is standard.
+    No expected step is skipped.
+  independence: none. Before the rework was written only the prompt, the two packets, the archive page
+    images, file names in the audit rework and render folders, and the automatic git status and recent
+    commit titles were seen; none describes this unit's solution.
+- id: IB/complex-methods/sheet-2/qx03
+  solver: Claude Opus 5.6
+  verdict: agree
+  transcription: ok
+  rework: rework/IB_complex-methods_sheet-2_qx03.md
+  check: rework/IB_complex-methods_sheet-2_qx03_check.py
+  check_exit: 0
+  verdict_file: rework/IB_complex-methods_sheet-2_qx03_verdict.yaml
+  details: Same inner expansion, values of G at 0 and +-pi, Taylor series of G and outer central terms
+    as the rework. Removability is proved at all three points (pi by periodicity, -pi by evenness), the
+    convergence in |z|<2pi is correctly deduced from Taylor's theorem for G rather than from the separate
+    series, and the coefficients of z^0 and z^2 are shown to be non-zero (pi^2>6, pi^4>90). The recurrence
+    values b_1, b_2, b_3 were re-checked by hand. The stored check.py was run and passes.
+  suggested_fix: none
+  style_observations: Methods are within the IB Complex Methods schedule and the notation is standard.
+    The general Taylor coefficient of G is given through a recurrence; a closed form with Bernoulli numbers
+    or zeta(2n+2) exists but is not needed. No expected step is skipped. The star is a margin symbol in
+    print and "($*$)" in question.tex, which is presentation only.
+  independence: none. Before the reworks of both units were written, only the prompt, the two packets,
+    the archive page image and file listings of the audit folder (names only) were seen, plus the automatic
+    git status and recent commit titles, which say nothing about this unit.
+- id: IB/complex-methods/sheet-2/qx17
+  solver: Claude Opus 5.6
+  verdict: agree
+  transcription: ok
+  rework: rework/IB_complex-methods_sheet-2_qx17.md
+  check: rework/IB_complex-methods_sheet-2_qx17_check.py
+  check_exit: 0
+  verdict_file: rework/IB_complex-methods_sheet-2_qx17_verdict.yaml
+  details: 'Same results as the blind rework (anticlockwise): (i) 2 pi i and -4i/3; (ii) 2 pi i and 0.
+    The branch is stated and the parametrisation starts and ends at the cut. In (ii) the passage through
+    the branch point z = 0 is handled by a valid limiting argument; the end-point size (2/3)(2 sin(delta/2))^(3/2)
+    and the omitted-arc bound 2 delta (2 sin(delta/2))^(1/2) were rechecked and are correct.'
+  suggested_fix: none
+  style_observations: Within the IB Complex Methods schedule. The orientation is not printed and the solution
+    states its choice. The limiting argument in (ii) is fuller than many supervisors would ask for, but
+    it is needed for a complete proof because z^(1/2) is not analytic at the point 0 of the contour.
+  independence: No solution, history or evidence for this unit seen before freezing the rework. A listing
+    of the audit folder showed the names, not the contents, of other units' packets and rework files.
+    The page image also shows the neighbouring questions.
+- id: IB/complex-methods/sheet-1/qx04
+  solver: Claude Opus 5.6
+  verdict: agree
+  transcription: ok
+  rework: rework/IB_complex-methods_sheet-1_qx04.md
+  check: rework/IB_complex-methods_sheet-1_qx04_check.py
+  check_exit: 0
+  verdict_file: rework/IB_complex-methods_sheet-1_qx04_verdict.yaml
+  details: Same conjugate, orthogonal family, f(z) = z e^z + ic and counterexample phi = y. Every part
+    is answered. The orthogonal family is justified in both directions, the critical point z = -1 is excluded,
+    and the criterion phi_y(x,0) = 0 for f(z) = phi(z,0) + ic is correctly proved in both directions.
+  suggested_fix: none
+  style_observations: Methods are within the IB Complex Methods schedule and the notation is standard.
+    No expected step is skipped. The criterion for when phi(z,0) works goes beyond what the question needs,
+    but it is correct and useful. One forward reference (f' = (1+z)e^z is used before f is found) is flagged
+    in the text.
+  independence: none. Before the rework was written only the prompt, the packets, the archive page image
+    and a file listing of the audit folder were seen, plus the automatic git status and recent commit
+    titles, which say nothing about this unit.
+- id: IB/complex-methods/sheet-2/qx25
+  solver: Claude Opus 5.6
+  verdict: agree
+  transcription: ok
+  rework: rework/IB_complex-methods_sheet-2_qx25.md
+  check: rework/IB_complex-methods_sheet-2_qx25_check.py
+  check_exit: 0
+  verdict_file: rework/IB_complex-methods_sheet-2_qx25_verdict.yaml
+  details: 'Same result and essentially the same argument as the blind rework: a + b cos(theta) = A|1
+    + cz|^2 on |z| = 1 with A = (a + sqrt(a^2 - b^2))/2 and 0 < c < 1, then the residue (log A)/i at z
+    = 0. Checked line by line: 0 < c < b/a < 1, A(1 + c^2) = a, 2Ac = b, analyticity of the principal
+    Log(1 + cz) for |z| < 1/c, the real-part step, the residue and the removable case A = 1. All are correct.'
+  suggested_fix: none
+  style_observations: 'Within the IB Complex Methods schedule. Optional: one sentence saying why the residue
+    theorem cannot be applied directly to log(a + (b/2)(z + 1/z))/(iz) (branch points at 0 and -c inside
+    the circle) would motivate the factorisation; its absence is not a gap.'
+  independence: No solution, history or evidence for this unit seen before freezing the rework. A listing
+    of the audit folder showed the names, not the contents, of other units' packets and rework files.
+    The page images also show the other questions on pages 1 and 3. After freezing, one other unit's verdict
+    file (sheet-2/qx17) was read for its format only.
+- id: IB/complex-methods/sheet-1/qx03
+  solver: Claude Opus 5.6
+  verdict: agree
+  transcription: ok
+  rework: rework/IB_complex-methods_sheet-1_qx03.md
+  check: rework/IB_complex-methods_sheet-1_qx03_check.py
+  check_exit: 0
+  verdict_file: rework/IB_complex-methods_sheet-1_qx03_verdict.yaml
+  details: Same formula for w, same split into |z|<1 (phi = Im Log w) and |z|>1 (phi = Im Log(-w)), and
+    harmonicity proved from the Cauchy-Riemann equations. The branch of the logarithm, the sign of Re
+    w and the excluded circle are all treated. The closing remark about continuing phi across the circle
+    is correct.
+  suggested_fix: none
+  style_observations: Methods are within the IB Complex Methods schedule and the notation is standard.
+    No expected step is skipped. The printed question is starred (optional); the star is not part of the
+    question text.
+  independence: none. Before the rework was written only the prompt, the packets, the archive page image
+    and a file listing of the audit folder were seen, plus the automatic git status and recent commit
+    titles, which say nothing about this unit.
+- id: IB/complex-methods/sheet-2/qx23
+  solver: Claude Opus 5.6
+  verdict: agree
+  transcription: ok
+  rework: rework/IB_complex-methods_sheet-2_qx23.md
+  check: rework/IB_complex-methods_sheet-2_qx23_check.py
+  check_exit: 0
+  verdict_file: rework/IB_complex-methods_sheet-2_qx23_verdict.yaml
+  details: 'Same results as the blind rework: (pi/a) coth(pi a), pi^2/sin^2(pi a), and sum 1/n^2 = pi^2/6
+    from each. Checked line by line: the bound |cot z| <= coth(pi/2) on all four sides, the residues at
+    n pi, at +-i pi a and at -pi a, the contour estimates, absolute convergence of both two-sided series,
+    removal of the n = 0 term, and both interchange estimates (a^2 sum 1/n^4, and 10|a|/n^3 for |a| <=
+    1/2). All are correct. The rework uses the Weierstrass M-test where the stored solution uses explicit
+    error bounds; both are valid.'
+  suggested_fix: none
+  style_observations: Within the IB Complex Methods schedule. The sums are proved for complex a, while
+    the limit a -> 0 is taken through real a only; this is stated and is enough to deduce the value of
+    the series. The explicit error bounds could be shortened by the M-test, but they are elementary and
+    complete.
+  independence: No solution, history or evidence for this unit seen before freezing the rework. A listing
+    of the audit folder showed the names, not the contents, of other units' packets and rework files.
+    The page image also shows the neighbouring question. After freezing, one other unit's verdict file
+    (sheet-2/qx17) was read for its format only.
+- id: IB/complex-methods/sheet-2/qx01
+  solver: Claude Opus 5.6
+  verdict: agree
+  transcription: ok
+  rework: rework/IB_complex-methods_sheet-2_qx01.md
+  check: rework/IB_complex-methods_sheet-2_qx01_check.py
+  check_exit: 0
+  verdict_file: rework/IB_complex-methods_sheet-2_qx01_verdict.yaml
+  details: Same coefficients, open discs of convergence and other-branch answers as the rework. The stored
+    solution also proves the upper bound on each radius and settles the boundary circles ((i) |z|<=1,
+    (ii) |z|<=pi/2, (iii) |z|<=pi except +-i pi); the bound (*), the term-by-term integration, the factorisation
+    of cos z, the residues of h' and the Dirichlet test were re-checked and are valid. The other-branch
+    part is answered for all four functions, including the constant term becoming zero in (i). The stored
+    check.py was run and passes.
+  suggested_fix: none
+  style_observations: Everything needed is within the IB Complex Methods schedule. The boundary-circle
+    analysis (integral of the binomial series, Cauchy product, Dirichlet's test) goes well beyond what
+    a supervisor would expect; the open discs are stated before it in each part, so the expected answer
+    is easy to find. Notation is standard.
+  independence: none. Before the reworks of both units were written, only the prompt, the two packets,
+    the archive page image and file listings of the audit folder (names only) were seen, plus the automatic
+    git status and recent commit titles, which say nothing about this unit.
+- id: IB/complex-methods/sheet-2/qx14
+  solver: Claude Opus 5.6
+  verdict: agree
+  transcription: ok
+  rework: rework/IB_complex-methods_sheet-2_qx14.md
+  check: rework/IB_complex-methods_sheet-2_qx14_check.py
+  check_exit: 0
+  verdict_file: rework/IB_complex-methods_sheet-2_qx14_verdict.yaml
+  details: 'Same results as the blind rework: I = 0 on zero-free contours, lim I = 2 pi i n with n = deg
+    P >= 1, and a zero exists by contradiction. The cancellation in zP'' - nP, the lower bound |P| >=
+    |a_n|R^n/2 for R >= max(1, 2A/|a_n|), and the estimate 4 pi n A/(|a_n| R) were rechecked and are correct,
+    including n = 1 and A = 0. No factorisation of P is used, so the deduction is not circular.'
+  suggested_fix: none
+  style_observations: Within the IB Complex Methods schedule (Cauchy's theorem and the length-times-maximum
+    estimate). The orientation and the condition that no zero lies on the contour are stated. No skipped
+    steps.
+  independence: No solution, history or evidence for this unit seen before freezing the rework. A listing
+    of the audit folder showed the names, not the contents, of other units' packets and rework files.
+    The page image also shows the neighbouring questions.
+- id: IB/complex-methods/sheet-3/qx19
+  solver: Claude Opus 5.6
+  verdict: agree
+  transcription: ok
+  rework: rework/IB_complex-methods_sheet-3_qx19.md
+  check: rework/IB_complex-methods_sheet-3_qx19_check.py
+  check_exit: 0
+  verdict_file: rework/IB_complex-methods_sheet-3_qx19_verdict.yaml
+  details: 'Same theorem and argument as the blind rework. Hypothesis: int_0^oo |f''|e^{-sigma t} dt finite
+    for some sigma >= 0. From it the stored solution proves that f(0+) exists, that f(t)e^{-st} -> 0,
+    that L{f''} = sF(s) - f(0+), and that L{f''} -> 0 by splitting at delta. Each inequality was rechecked
+    (including the use of sigma >= 0 on (0,1]) and is valid. The assumed hypotheses are stated openly,
+    as the question gives none. The printed misprint "transfrom" is preserved. The stored check.py was
+    rerun and passes.'
+  suggested_fix: none
+  style_observations: 'Within the schedule, though more careful than a supervisor would require: with
+    |f''| <= M e^{gamma t} the last step is one line, |L{f''}| <= M/(s-gamma). Optional: the proof works
+    unchanged for f continuous with f'' piecewise continuous; and one sentence could say why a hypothesis
+    is needed (f = sin(1/t) has sF(s) -> 0 but no limit at 0).'
+  independence: Nothing from the unit folder was opened before the rework was written. The session's automatic
+    git context showed recent commit subjects, none about this unit.

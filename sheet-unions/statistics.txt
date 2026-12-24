@@ -1,0 +1,1624 @@
+@course IB/statistics base=2026-27 unverified
+#! U-years: unresolved-2004-2005 = footer 26 January 2004, unresolved-2005-2006 = footer 20 September 2005, unresolved-2007-2008 = footer 22 January 2008 (all R. Weber).
+#! pages converted: R. Weber's PDFs carry two printed pages on each page; page numbers here are those of the PDF.
+#! sheet-4 is the unnumbered "Statistics Further Examples Sheet" (ex4 on the lecturer's page).
+#! ================= SHEET 1, current questions =================
+@unit sheet-1/qx01 2025-26 Q1 p1
+Ask your supervisor to test you on the sheet of common distributions on the course website.
+@note sheet-1/qx01 2009-10,2010-11,2011-12,2012-13,2013-14,2014-15,2015-16,2016-17,2017-18,2018-19 The sheet of common distributions was handed out in lectures.
+@unit sheet-1/qx02 2025-26 Q2 p1
+If $X\sim\operatorname{Exp}(\lambda)$ and $Y\sim\operatorname{Exp}(\mu)$ are independent, derive the distribution of $\min(X,Y)$. If $X\sim\Gamma(\alpha,\lambda)$ and $Y\sim\Gamma(\beta,\lambda)$ are independent, derive the distributions of $X+Y$ and $X/(X+Y)$.
+@note sheet-1/qx02 2009-10,2010-11,2017-18,2018-19 Headed "Probability review".
+@note sheet-1/qx02 2011-12,2012-13,2013-14,2014-15,2015-16,2016-17 Headed "Probability review"; the distributions are written Exponential and Gamma.
+@unit sheet-1/qx03 2025-26 Q3 p1
+(a) Let $X_1,\ldots,X_n$ be independent Poisson random variables with $X_i$ having parameter $i\theta$ for some $\theta>0$. Find a real-valued sufficient statistic $T$, and compute its distribution. Show that the maximum likelihood estimator $\hat\theta$ of $\theta$ is unbiased.
+
+(b) For some $n\ge2$, let $X_1,\ldots,X_n\overset{\text{iid}}{\sim}\operatorname{Exp}(\theta)$. Find a minimal sufficient statistic $T$, and compute its distribution. Show that the maximum likelihood estimator $\hat\theta$ of $\theta$ is biased but asymptotically unbiased. Find an injective function $h$ on $(0,\infty)$ such that, writing $\psi=h(\theta)$, the maximum likelihood estimator $\hat\psi$ of the new parameter $\psi$ is unbiased.
+@note sheet-1/qx03 2018-19 Part (b) assumes n > 2 instead of n at least 2.
+@variant sheet-1/qx03 2010-11,2017-18
+(a) Let $X_1,\ldots,X_n$ be independent Poisson random variables, with $X_i$ having parameter $i\theta$ for some $\theta>0$. Find a real-valued sufficient statistic $T$, and compute its distribution. Show that the maximum likelihood estimator $\hat\theta$ of $\theta$ is a function of $T$, and show that it is unbiased.
+
+(b) For some $n>2$, let $X_1,\ldots,X_n\overset{\text{iid}}{\sim}\operatorname{Exp}(\theta)$. Find a minimal sufficient statistic $T$, and compute its distribution. Show that the maximum likelihood estimator $\hat\theta$ of $\theta$ is a function of $T$, and is biased but asymptotically unbiased. Find an injective function $h$ on $(0,\infty)$ such that, writing $\psi=h(\theta)$, the maximum likelihood estimator $\hat\psi$ of the new parameter $\psi$ is unbiased.
+@variant sheet-1/qx03 2009-10
+(a) Let $X_1,\ldots,X_n$ be independent Poisson random variables, with $X_i$ having parameter $i\theta$ for some $\theta>0$. Find a real-valued sufficient statistic $T$, and compute its distribution. Show that the maximum likelihood estimator $\hat\theta$ of $\theta$ is a function of $T$, and show that it is unbiased.
+
+(b) For some $n>2$, let $X_1,\ldots,X_n\overset{\text{iid}}{\sim}\operatorname{Exp}(\theta)$. Find a minimal sufficient statistic $T$, and compute its distribution. Show that the maximum likelihood estimator $\hat\theta$ of $\theta$ is a function of $T$, and is biased but asymptotically unbiased. Find a reparametrisation of the model in terms of a parameter $\psi=h(\theta)$, where $h$ is bijective, such that the maximum likelihood estimator $\hat\psi$ of $\psi$ is unbiased.
+@variant sheet-1/qx03 2008-09
+(a) Let $X_1,\ldots,X_n$ be independent Poisson random variables, with $X_i$ having parameter $i\theta$ for some $\theta>0$. Find a real-valued sufficient statistic $T$, and compute its distribution. Show that the maximum likelihood estimator $\hat\theta$ of $\theta$ is a function of $T$, and show that it is unbiased.
+
+(b) For some $n>2$, let $X_1,\ldots,X_n\overset{\text{iid}}{\sim}\operatorname{Exp}(\theta)$. Find a real-valued sufficient statistic $T$, and compute its distribution. Show that the maximum likelihood estimator $\hat\theta$ of $\theta$ is a function of $T$, and is biased but asymptotically unbiased. Find a reparametrisation of the model in terms of a parameter $\psi=h(\theta)$, where $h$ is bijective, such that the maximum likelihood estimator $\hat\psi$ of $\psi$ is unbiased.
+@variant sheet-1/qx03 2011-12,2012-13,2013-14,2014-15,2015-16,2016-17
+\begin{enumerate}
+\item[(a)] Let $X_1,\ldots,X_n$ be independent Poisson random variables, with $X_i$ having mean $i\theta$, for some $\theta>0$. Show that $T=T(\mathbf X)=\sum_{i=1}^nX_i$ is a sufficient statistic for $\theta$ and write down the distribution of $T$. Show that the maximum likelihood estimator $\hat\theta$ of $\theta$ is a function of $T$, and show that it is unbiased.
+\item[(b)] For some $n>2$, let $X_1,\ldots,X_n$ be iid with $X_i\sim\operatorname{Exponential}(\theta)$. Find a minimal sufficient statistic $T$ and write down its distribution. Show that the maximum likelihood estimator $\hat\theta$ of $\theta$ is a function of $T$, and show that it is biased, but asymptotically unbiased. Find an injective function $h$ on $(0,\infty)$ such that, writing $\psi=h(\theta)$, the maximum likelihood estimator $\hat\psi$ of the new parameter $\psi$ is unbiased.
+\end{enumerate}
+@variant sheet-1/qx03 unresolved-2004-2005,unresolved-2007-2008
+(Sufficiency) Let $X_1,\ldots,X_n$ be independent Poisson random variables with $X_j$ having parameter $j\lambda$, where $\lambda>0$ is an unknown parameter. Find a sufficient statistic for $\lambda$. What is its distribution?
+@unit sheet-1/qx04 2025-26 Q4 p1
+For some $n\ge2$ let $X_1,\ldots,X_n\overset{\text{iid}}{\sim}\operatorname{Unif}(\theta,2\theta)$ for some $\theta>0$. Show that $\tilde\theta=2X_1/3$ is an unbiased estimator of $\theta$. Use the Rao--Blackwell theorem to find an unbiased estimator $\hat\theta$ which is a function of a minimal sufficient statistic and which satisfies $\operatorname{Var}(\hat\theta)<\operatorname{Var}(\tilde\theta)$ for all $\theta>0$.
+@note sheet-1/qx04 2010-11,2017-18,2018-19 Notation only: the distribution is written U[θ, 2θ] and the variances carry the index θ.
+@variant sheet-1/qx04 2009-10
+For some $n\ge2$ let $X_1,\ldots,X_n\overset{iid}{\sim}U[\theta,2\theta]$, for some $\theta>0$. Show that $\tilde\theta=\frac23X_1$ is an unbiased estimator of $\theta$. Find an unbiased estimator $\hat\theta$ which is a function of a minimal sufficient statistic and which satisfies $\operatorname{Var}_\theta(\hat\theta)<\operatorname{Var}_\theta(\tilde\theta)$ for all $\theta>0$.
+@variant sheet-1/qx04 2008-09
+For some $n\ge2$ let $X_1,\ldots,X_n\overset{iid}{\sim}U[\theta,2\theta]$, for some $\theta>0$. Show that $\tilde\theta=\frac23X_1$ is an unbiased estimator of $\theta$. Find an unbiased estimator $\hat\theta$ which is a function of a sufficient statistic taking values in a subset of $\mathbb R^2$ and which satisfies $\operatorname{Var}_\theta(\hat\theta)<\operatorname{Var}_\theta(\tilde\theta)$ for all $\theta>0$.
+@variant sheet-1/qx04 2011-12,2012-13,2013-14,2014-15,2015-16,2016-17
+For some $n\ge2$, suppose that $X_1,\ldots,X_n$ are iid random variables uniformly distributed on $[\theta,2\theta]$ for some $\theta>0$. Show that $\tilde\theta=\frac23X_1$ is an unbiased estimator of $\theta$. Show that $T(\mathbf X)=(\min_iX_i,\max_iX_i)$ is a minimal sufficient statistic for $\theta$. Use the Rao--Blackwell theorem to find an unbiased estimator $\hat\theta$ of $\theta$ which is a function of $T$ and whose variance is strictly smaller than the variance of $\tilde\theta$ for all $\theta>0$.
+@variant sheet-1/qx04 1999-00,unresolved-2004-2005,unresolved-2007-2008
+(Lecture 3, Rao-Blackwell theorem) Suppose $X_1,\ldots,X_n$ are independent random variables uniformly distributed over $(\theta,2\theta)$. Show that a sufficient statistic for $\theta$ is $T(X)=(\min_iX_i,\max_iX_i)$ and that an unbiased estimator of $\theta$ is $\hat\theta=\frac23X_1$. Find an unbiased estimator of $\theta$ which is a function of $T(X)$ and whose mean square error is no more than that of $\hat\theta$.
+
+Note that this is another example in which the sufficient statistic turns out to be a vector, despite the fact that the parameter $\theta$ is only a scalar.
+@unit sheet-1/qx05 2025-26 Q5 p1
+Let $X_1,\ldots,X_n\overset{\text{iid}}{\sim}\operatorname{Unif}(0,\theta)$. Find the maximum likelihood estimator $\hat\theta$ of $\theta$. By considering the distribution of $\hat\theta/\theta$ and for $\alpha\in(0,1)$, find an appropriate, one-sided $100(1-\alpha)\%$ confidence interval for $\theta$ based on $\hat\theta$.
+@note sheet-1/qx05 2017-18,2018-19 Notation only: the distribution is written U[0, θ].
+@note sheet-1/qx05 2010-11 Asks for a 100(1-α)% confidence interval, without "an appropriate, one-sided"; the distribution is written U[0, θ].
+@variant sheet-1/qx05 2009-10
+Let $X_1,\ldots,X_n\overset{iid}{\sim}U[0,\theta]$. Find the maximum likelihood estimator $\hat\theta$ of $\theta$, and for $\alpha\in(0,1)$, find a $100(1-\alpha)\%$ confidence interval for $\theta$ based on $\hat\theta$.
+@unit sheet-1/qx06 2025-26 Q6 p1
+Suppose that $X_1\sim N(\theta_1,1)$ and $X_2\sim N(\theta_2,1)$ independently, where $\theta_1$ and $\theta_2$ are unknown. Show that both the square $S$ and the circle $C$ in $\R^2$ given by
+\[
+\begin{aligned}
+S&=\{(\theta_1,\theta_2)\ :\ |\theta_1-X_1|\le2.236,|\theta_2-X_2|\le2.236\}\\
+C&=\{(\theta_1,\theta_2)\ :\ (\theta_1-X_1)^2+(\theta_2-X_2)^2\le5.991\}
+\end{aligned}
+\]
+are $95\%$ confidence sets for $(\theta_1,\theta_2)$. \emph{Hint:} $\Phi(2.236)=(1+\sqrt{0.95})/2$ \emph{where} $\Phi$ \emph{is the distribution function of a} $N(0,1)$ \emph{random variable.} What might be a sensible criterion for choosing between $S$ and $C$?
+@note sheet-1/qx06 2008-09,2009-10,2010-11,2017-18,2018-19 The hint speaks of the distribution function of the N(0,1) distribution.
+@variant sheet-1/qx06 2011-12,2012-13,2013-14,2014-15,2015-16
+Suppose that $X_1\sim N(\theta_1,1)$ and $X_2\sim N(\theta_2,1)$ independently, where $\theta_1$ and $\theta_2$ are unknown. Show that $(\theta_1-X_1)^2+(\theta_2-X_2)^2$ has a $\chi_2^2$ distribution and that this is the same as $\operatorname{Exponential}(\frac12)$, i.e., the exponential distribution with mean 2.
+
+Show that both the square $S$ and circle $C$ in $\R^2$, given by
+\[
+\begin{aligned}
+S&=\{(\theta_1,\theta_2):|\theta_1-X_1|\le2.236;\ |\theta_2-X_2|\le2.236\}\\
+C&=\{(\theta_1,\theta_2):(\theta_1-X_1)^2+(\theta_2-X_2)^2\le5.991\}
+\end{aligned}
+\]
+are $95\%$ confidence regions for $(\theta_1,\theta_2)$.
+
+\emph{Hint:} $\Phi(2.236)=(1+\sqrt{.95})/2$, \emph{where} $\Phi$ \emph{is the distribution function of} $N(0,1)$. What might be a sensible criterion for choosing between $S$ and $C$?
+@variant sheet-1/qx06 2016-17
+Suppose that $X_1\sim N(\theta_1,1)$ and $X_2\sim N(\theta_2,1)$ independently, where $\theta_1$ and $\theta_2$ are unknown. Show that $(\theta_1-X_1)^2+(\theta_2-X_2)^2$ has a $\chi_2^2$ distribution and that this is the same as $\operatorname{Exponential}(\frac12)$, i.e., the exponential distribution with mean 2.
+
+Show that both the square $S$ and circle $C$ in $\R^2$, given by
+\[
+\begin{aligned}
+S&=\{(\theta_1,\theta_2):|\theta_1-X_1|\le2.236;\ |\theta_2-X_2|\le2.236\}\\
+C&=\{(\theta_1,\theta_2):(\theta_1-X_1)^2+(\theta_2-X_2)^2\le5.991\}
+\end{aligned}
+\]
+are $95\%$ confidence regions for $(\theta_1,\theta_2)$. What might be a sensible criterion for choosing between $S$ and $C$?
+
+\emph{Hint:} $\Phi(2.236)=(1+\sqrt{.95})/2$, \emph{where} $\Phi$ \emph{is the distribution function of} $N(0,1)$.
+@variant sheet-1/qx06 1999-00,unresolved-2004-2005,unresolved-2007-2008
+(Lecture 4, confidence intervals) Suppose that $X_1\sim N(\theta_1,1)$ and $X_2\sim N(\theta_2,1)$ independently, where $\theta_1$ and $\theta_2$ are unknown. For this model, $(\theta_1-X_1)^2+(\theta_2-X_2)^2$ has the distribution $\mathcal E(\frac12)$, i.e., the exponential distribution with mean 2. (A fact you may recall from Probability IA, and which we will prove again later.)
+
+Show that both the square $S$ and circle $C$ in $\R^2$, given by
+\[
+\begin{aligned}
+S&=\{(\theta_1,\theta_2):|\theta_1-X_1|\le2.236;\ |\theta_2-X_2|\le2.236\}\\
+C&=\{(\theta_1,\theta_2):(\theta_1-X_1)^2+(\theta_2-X_2)^2\le5.991\}
+\end{aligned}
+\]
+are $95\%$ confidence regions for $(\theta_1,\theta_2)$, in the sense that $\mathbb P(S\text{ contains }(\theta_1,\theta_2))=0.95$ and $\mathbb P(C\text{ contains }(\theta_1,\theta_2))=0.95$. \emph{Hint:} $\Phi(2.236)=(1+\sqrt{.95})/2$, \emph{where} $\Phi$ \emph{is the cdf of} $N(0,1)$.
+
+Which of $S$ and $C$ would you prefer, and why?
+@unit sheet-1/qx07 2025-26 Q7 p1
+Suppose the number of defects in a silicon wafer can be modelled with a Poisson distribution for which the parameter $\lambda$ is known to be either 1 or 1.5. Suppose the prior mass function for $\lambda$ is
+\[
+\pi_\lambda(1)=0.4,\qquad\pi_\lambda(1.5)=0.6.
+\]
+A random sample of five wafers finds $x=(3,1,4,6,2)$ defects respectively. Show that the posterior distribution for $\lambda$ given $x$ is
+\[
+\pi_{\lambda|Z}(1\mid x)=0.012,\qquad\pi_{\lambda|X}(1.5\mid x)=0.988.
+\]
+@note sheet-1/qx07 2008-09,2009-10,2010-11,2017-18,2018-19 The defects are on rolls of magnetic recording tape, and both posterior probabilities carry the index λ|X (the sheets of 2021-22 and 2025-26 misprint the first one as λ|Z).
+@note sheet-1/qx07 2011-12,2012-13,2013-14,2014-15,2015-16,2016-17 The defects are on rolls of magnetic recording tape, λ is called the mean, the data vector is bold, and both posterior probabilities carry the index λ|X.
+@note sheet-1/qx07 unresolved-2004-2005,unresolved-2007-2008 The defects are on rolls of magnetic recording tape, λ is called the mean, and the prior and the posterior are both written π with index λ. Ends with the remark that a calculator will be needed.
+@note sheet-1/qx07 1999-00 The defects are on rolls of magnetic recording tape, λ is called the mean, the prior is written p and the posterior f. Ends with the remark that a calculator will be needed.
+@unit sheet-1/qx08 2025-26 Q8 p1
+(a) Suppose $X=(X_1,\ldots,X_n)$ has probability density function $f_X(\,\cdot\,;\theta)$, and suppose $T$ is a sufficient statistic for $\theta$. Let $\hat\theta_{\text{MLE}}$ be the unique maximum likelihood estimator of $\theta$. Show that $\hat\theta_{\text{MLE}}$ is a function of $T$.
+
+(b) Now adopt a Bayesian perspective, and suppose that the parameter $\theta$ has a prior density function $\pi_\theta$. Let the estimator $\hat\theta_{\text{Bayes}}$ be the unique minimiser of the expected value of the loss function $L$ under the posterior distribution. Show that $\hat\theta_{\text{Bayes}}$ is also a function of $T$.
+@unit sheet-1/qx09 2025-26 Q9 p1
+Let $X_1,\ldots,X_n$ be independent and identically distributed with conditional probability density function $f(x\mid\theta)=\theta x^{\theta-1}\mathbf 1_{\{0\le x\le1\}}$ for some $\theta>0$. Suppose the prior distribution for $\theta$ is $\Gamma(\alpha,\lambda)$. Find the posterior distribution of $\theta$ given $X=(X_1,\ldots,X_n)$ and the Bayesian point estimator of $\theta$ under the quadratic loss function.
+@note sheet-1/qx09 2009-10,2010-11,2017-18 The density is supported on the open interval (0,1).
+@note sheet-1/qx09 2008-09 The density is supported on the open interval (0,1); the indicator symbol itself is missing in print and only its index appears.
+@note sheet-1/qx09 2011-12,2012-13,2013-14,2014-15,2015-16,2016-17 The density is given for 0 < x < 1 and is zero otherwise, and the prior is written Gamma(α, β) with α, β > 0.
+@variant sheet-1/qx09 unresolved-2004-2005,unresolved-2007-2008
+(Lecture 5, Bayes estimation) Suppose $X_1,\ldots,X_n$ form a random sample from the following pdf:
+\[
+f(x\mid\theta)=\begin{cases}\theta x^{\theta-1}&0<x<1\\0,&\text{otherwise}\end{cases}
+\]
+and that the prior for $\theta$ is $\operatorname{gamma}(\alpha,\beta)$, $\alpha>0,\beta>0$, with density
+\[
+\pi(\theta)=\frac{\beta^\alpha\theta^{\alpha-1}e^{-\beta\theta}}{\Gamma(\alpha)},\quad\theta>0.
+\]
+Show that the posterior distribution of $\theta$ is $\operatorname{gamma}(\alpha+n,\beta-\sum_i\log x_i)$ and hence that a point estimate for $\theta$ under quadratic loss function is
+\[
+\frac{\alpha+n}{\beta-\sum_{i=1}^n\log x_i}.
+\]
+\emph{Hint: You may want to refer to the notes for Lecture 1 to remind yourself of some basic facts about the gamma distribution.}
+@variant sheet-1/qx09 1999-00
+(Lecture 5, Bayes estimation) Suppose $X_1,\ldots,X_n$ form a random sample from the following pdf:
+\[
+f(x\mid\theta)=\begin{cases}\theta x^{\theta-1}&0<x<1\\0,&\text{otherwise}\end{cases}
+\]
+and that the prior for $\theta$ is $\operatorname{gamma}(\alpha,\beta)$, $\alpha>0,\beta>0$, with density
+\[
+p(\theta)=\frac{\beta^\alpha\theta^{\alpha-1}e^{-\beta\theta}}{\Gamma(\alpha)},\quad\theta>0.
+\]
+Show that the posterior distribution of $\theta$ is $\operatorname{gamma}(\alpha+n,\beta-\sum_i\log x_i)$ and hence that a point estimate for $\theta$ under quadratic loss function is
+\[
+\frac{\alpha+n}{\beta-\sum_{i=1}^n\log x_i}.
+\]
+Hint: You may want to refer to the notes for Lecture 1 to remind yourself of some basic facts about the gamma distribution.
+@unit sheet-1/qx10 2025-26 Q10 p2
+\textbf{(Law of small numbers)} For each $n\in\N$, let $X_{n1},\ldots,X_{nn}\overset{\text{iid}}{\sim}\operatorname{Bernoulli}(p_n)$ and let $S_n=\sum_{i=1}^nX_{ni}$. Prove that if $np_n\to\lambda\in(0,\infty)$ as $n\to\infty$, then for each $x\in\{0,1,2,\ldots\}$,
+\[
+\mathbb P(S_n=x)\to\mathbb P(Y=x)
+\]
+as $n\to\infty$ where $Y\sim\operatorname{Poisson}(\lambda)$.
+@note sheet-1/qx10 2008-09,2009-10,2010-11,2017-18,2018-19 Notation only: the limit distribution is written Poi(λ).
+@unit sheet-1/qx11 2025-26 Q11 p2
+For some $n\ge3$, let $\varepsilon_1,\ldots,\varepsilon_n\overset{\text{iid}}{\sim}N(0,1)$, set $X_1=\varepsilon_1$ and $X_i=\theta X_{i-1}+(1-\theta^2)^{1/2}\varepsilon_i$ for $i=2,\ldots,n$ and some $\theta\in(-1,1)$. Find a sufficient statistic for $\theta$ that takes values in a subset of $\R^3$.
+@unit sheet-1/qx12 2025-26 Q12 p2 star
+\textbf{(Harder)} Let $\hat\theta$ be an unbiased estimator of $\theta\in\Theta=\R$ satisfying $\mathbb E_\theta(\hat\theta^2)<\infty$ for all $\theta\in\Theta$. We say that $\hat\theta$ is a uniform minimum variance unbiased (UMVU) estimator if $\operatorname{Var}_\theta(\hat\theta)\le\operatorname{Var}_\theta(\tilde\theta)$ for all $\theta\in\Theta$ and any other unbiased estimator $\tilde\theta$. Prove that a necessary and sufficient condition for $\hat\theta$ to be a UMVU estimator is that $\mathbb E_\theta(\hat\theta U)=0$ for all $\theta\in\Theta$ and all estimators $U$ with $\mathbb E_\theta(U)=0$ and $\mathbb E_\theta(U^2)<\infty$ (i.e. `$\hat\theta$ is uncorrelated with every unbiased estimator of 0'). Is the estimator $\hat\theta$ in Question 4 a UMVU estimator?
+@note sheet-1/qx12 2017-18,2018-19 Marked with a plus sign instead of the word "Harder"; the last sentence refers to the question on U[θ, 2θ] by its number on that sheet.
+@note sheet-1/qx12 2008-09,2009-10,2010-11 Marked with a plus sign instead of the word "Harder"; the parameter space is any subset Θ of the real line; the last sentence refers to the question on U[θ, 2θ] by its number on that sheet.
+#! ================= SHEET 1, older questions =================
+@unit sheet-1/qx13 2017-18 Q3 p1
+Suppose that $X$ and $T$ have probability density functions $f_X(x;\theta)$ and $f_T(u;\theta)$ respectively. Prove the factorisation criterion for the sufficiency of $T$.
+@variant sheet-1/qx13 2012-13
+Suppose that $X_1,\ldots,X_n$ are iid with probability density function $f_X(x;\theta)$, and suppose that $T$ is such that $(\mathbf X,T)$ has a joint probability density function. Prove the factorisation criterion for the sufficiency of $T$.
+@variant sheet-1/qx13 2008-09,2009-10,2010-11,2011-12
+Suppose that $(X,T)$ have a joint probability density function $f_{X,T}(x,t;\theta)$. Prove the factorisation criterion for the sufficiency of $T$.
+@unit sheet-1/qx14 2016-17 Q3 p1
+In a genetics experiment, a sample of $n$ individuals was found to include $a,b,c$ of the three possible genotypes $GG$, $Gg$, $gg$ respectively. The population frequency of a gene of type $G$ is $\theta/(\theta+1)$, where $\theta$ is unknown, and it is assumed that the individuals are unrelated and that two genes in a single individual are independent. Show that the likelihood of $\theta$ is proportional to $\theta^{2a+b}/(1+\theta)^{2a+2b+2c}$ and that the maximum likelihood estimate of $\theta$ is $(2a+b)/(b+2c)$.
+@note sheet-1/qx14 1999-00,unresolved-2004-2005,unresolved-2007-2008 Same text, headed "Lecture 2, MLE".
+@unit sheet-1/qx15 2016-17 Q5 p1
+Suppose $X_1,\ldots,X_n$ are independent random variables with distribution $\operatorname{Bin}(1,p)$.
+\begin{enumerate}
+\item[(a)] Show that a sufficient statistic for $\theta=(1-p)^2$ is $T(\mathbf X)=\sum_{i=1}^nX_i$ and that the MLE for $\theta$ is $\bigl(1-\frac1nT\bigr)^2$.
+
+\emph{Hint: use the chain rule,} $df/d\theta=(df/dp)(dp/d\theta)$.
+\item[(b)] Show that the MLE is a biased estimator for $\theta$. Let $\tilde\theta=\mathbf 1_{\{X_1+X_2=0\}}(\mathbf X)$. Show that $\tilde\theta$ is unbiased for $\theta$. Use the Rao--Blackwell theorem to find a function of $T$ which is an unbiased estimator for $\theta$.
+\end{enumerate}
+@note sheet-1/qx15 2011-12,2012-13,2013-14,2014-15 Notation only: the indicator is written 1(X₁ + X₂ = 0).
+@variant sheet-1/qx15 1999-00,unresolved-2004-2005,unresolved-2007-2008
+(Lecture 3, Rao-Blackwell theorem) Suppose $X_1,\ldots,X_n$ are independent random variables with distribution $B(1,p)$.
+
+(a) Show that a sufficient statistic for $\theta=(1-p)^2$ is $T(X)=\sum_{i=1}^nX_i$ and that the MLE for $\theta$ is $\bigl(1-\frac1nT\bigr)^2$.
+
+\emph{Hint: Use the chain rule,} $df/d\theta=(df/dp)(dp/d\theta)$.
+
+(b) The MLE is a biased estimator for $\theta$. Find a function of $T$ which is an unbiased estimator for $\theta$.
+
+\emph{Hint:} $\theta=\mathbb P(X_1+X_2=0)$. \emph{Recall example 1(b) above.}
+@unit sheet-1/qx16 2016-17 Q7 p2 dup=sheet-1/qx05
+\begin{enumerate}
+\item[(a)] Let $X_1,\ldots X_n$ be iid with $X_i\sim U[0,\theta]$. Find the maximum likelihood estimator $\hat\theta$ of $\theta$. Show that the distribution of $R(\mathbf X,\theta)=\hat\theta/\theta$ does not depend on $\theta$, and use $R(\mathbf X,\theta)$ to find a $100(1-\alpha)\%$ confidence interval for $\theta$ for $0<\alpha<1$.
+\item[(b)] The lengths (in minutes) of calls to a call centre may be modelled as iid exponentially distributed random variables, and $n$ such call lengths are observed. The original sample is lost, but the data manager has noted down $n$ and $t$ where $t$ is the total length of the $n$ calls in minutes. Derive a $95\%$ confidence interval for the probability that a call is longer than 2 minutes if $n=50$ and $t=105.3$.
+\end{enumerate}
+@unit sheet-1/qx17 2008-09 Q2 p1
+If $Y\sim\chi_m^2$ and $Z\sim\chi_n^2$ are independent, we say $X=\frac{Y/m}{Z/n}$ has an $F$-distribution with $m$ and $n$ degrees of freedom, and write $X\sim F_{m,n}$. Show that the probability density function of $X$ is
+\[
+f_X(x;m,n)=\frac{\Gamma(\frac{m+n}2)(m/n)^{m/2}x^{\frac m2-1}}{\Gamma(m/2)\Gamma(n/2)(1+\frac{mx}n)^{(m+n)/2}},\quad x>0.
+\]
+@unit sheet-1/qx18 unresolved-2007-2008 Q7 p1 dup=sheet-1/qx05,sheet-1/qx16
+(Lecture 4, confidence intervals) A random variable is uniformly distributed over $(0,\theta)$. Show that the maximum of a random sample of $n$ values of this variable is sufficient for $\theta$ and that this is also the MLE for $\theta$. Show also that a $100\gamma\%$ confidence interval for $\theta$ is $(y_n,y_n/(1-\gamma)^{1/n})$, $y_n$ being the maximum of the sample.
+@variant sheet-1/qx18 2008-09
+Let $X_1,\ldots,X_n\overset{iid}{\sim}U[0,\theta]$. For $\alpha\in(0,1)$, find a $100(1-\alpha)\%$ confidence interval for $\theta$ based on a real-valued sufficient statistic.
+@unit sheet-1/qx19 unresolved-2007-2008 Q1 p1
+(Lecture 1, unbiased estimation) Suppose $X_1,X_2$ are independent samples from $B(1,p)$. Let $T=X_1+X_2$. In cases (a)--(c) show that $\hat\theta$ is an unbiased estimator of $\theta$. Prove the statement made in case (d).
+
+(a) $\theta=2008-p$, $\hat\theta=2008-\frac12T$.
+
+(b) $\theta=(1-p)^2$, $\hat\theta=1$ if $T=0$ and $\hat\theta=0$ otherwise.
+
+(c) $\theta=(1-3p)^2$, $\hat\theta=(-2)^T$.
+
+(d) $\theta=\bigl(1-\frac12p\bigr)^{-1}$, there is no unbiased estimator of $\theta$.
+
+\emph{Hint: Note that} $T\sim B(2,p)$ \emph{and} $\mathbb E\hat\theta(T)=(1-p)^2\hat\theta(0)+2p(1-p)\hat\theta(1)+p^2\hat\theta(2)$.
+
+You should note from this example that an unbiased estimator can be silly (as in case (c) where $\hat\theta=-2$ when $T=1$ even though we know $\theta>0$), or may not even exist (as in case (d)).
+@note sheet-1/qx19 unresolved-2004-2005 The number in part (a) is 2004 instead of 2008.
+@note sheet-1/qx19 1999-00 The number in part (a) is 1997 instead of 2008.
+@unit sheet-1/qx20 unresolved-2007-2008 Q3 p1
+(Lecture 2, MLE and sufficiency) Suppose $X_1,\ldots,X_n$ is a random sample from a $\operatorname{gamma}(\alpha,\lambda)$ distribution with density function
+\[
+f(x\mid\alpha,\lambda)=\frac{\lambda^\alpha x^{\alpha-1}e^{-\lambda x}}{\Gamma(\alpha)},\quad x>0.
+\]
+Let $\theta=(\alpha,\lambda)$. What is meant by saying that $T(X)$ is sufficient for $\theta$? Find a sufficient statistic for $\theta$. How might you find MLEs for $\alpha$ and $\lambda$?
+
+\emph{Hint. In this example the sufficient statistic is a vector with two components.}
+@unit sheet-1/qx21 unresolved-2007-2008 Q4 p1 dup=sheet-1/qx03
+(Lecture 2, MLE and sufficiency) In each of cases (a)--(c) write down the likelihood of $\theta$ and show that the stated $T(X)$ is a sufficient statistic for $\theta$.
+
+In each case also find a MLE of $\theta$ and show that it is a function of $T(X)$. Find the distribution of $T(X)$ and determine whether or not the MLE is an unbiased estimator of $\theta$. If it is not, verify that it is asymptotically unbiased, and find some other estimator which is unbiased.
+
+(a) $X_1,\ldots,X_n$ are independent Poisson random variables, with $X_i$ having mean $i\theta$, where $\theta>0$. $T(X)=\sum_{i=1}^nX_i$.
+
+(b) $X_1,\ldots,X_n$ are independent normal random variables, with $X_i\sim N(\theta,\sigma_i^2)$ and $\sigma_i^2$, $i=1,\ldots,n$, known. $T(X)=\sum_{i=1}^nX_i/\sigma_i^2$.
+
+(c) $X_1,\ldots,X_n$ are $n>2$ independent and exponentially distributed random variables, with parameter $\theta$, i.e., with density $f(x\mid\theta)=\theta e^{-\theta x}$, $x>0$. $T(X)=\sum_{i=1}^nX_i$.
+
+\emph{Hint: In case (a),} $T(X)\sim P\bigl(\frac12n(n+1)\theta\bigr)$. \emph{In case (b),} $T(X)\sim N\bigl(\theta\sum_i\sigma_i^{-2},\sum_i\sigma_i^{-2}\bigr)$. \emph{In case (c),} $T(X)\sim\operatorname{gamma}(n,\theta)$. \emph{Do you understand why?}
+@unit sheet-1/qx22 unresolved-2007-2008 Q9 p2
+(Lecture 5, Bayes estimation) Each word that baby Hamlet speaks is chosen independently and with equal probability from a set of $k$ words. Suppose your prior belief is that $k$ is equally likely to be either 5, 6, 7 or 8. You hear him say `to not be or be to'. Show that the posterior probability mass function of $k$ is proportional to $q(k):=(k-1)(k-2)(k-3)/k^5$, $k=5,6,7,8$, and is 0 otherwise.
+
+Given that $q(k)$ has values 0.00768, 0.00772, 0.00714, 0.00641 for $k=5,6,7,8$ respectively, find a point estimate of $k$ under the loss function
+\[
+L(k,\hat k)=\begin{cases}0&\text{if }\hat k=k,\\1&\text{if }\hat k\ne k.\end{cases}
+\]
+How does this particular choice of prior distribution and loss function relate to maximum likelihood estimation?
+@unit sheet-1/qx23 unresolved-2007-2008 Q11 p2
+(Lecture 5, Bayes estimation) Suppose $X_1,\ldots,X_n$ are IID from a distribution uniform on $(\theta-\frac12,\theta+\frac12)$, and that the prior for $\theta$ is uniform on $(10,20)$. Calculate the posterior distribution for $\theta$, given $x=X_1,\ldots,X_n$ and show that the point estimate for $\theta$ under both quadratic and absolute error loss functions is
+\[
+\hat\theta=\tfrac12\Bigl[\max_i(x_i-\tfrac12)\lor10+\min_i(x_i+\tfrac12)\land20\Bigr].
+\]
+The notation here is $a\lor b=\max\{a,b\}$ and $a\land b=\min\{a,b\}$.
+@unit sheet-1/qx24 unresolved-2007-2008 Q13 p2
+(Lecture 5, Bayes estimation) Suppose that $X$ is distributed as a binomial random variable $B(n,\theta)$. Suppose the prior distribution for $\theta$ is the uniform distribution on $[0,1]$ and the loss function is
+\[
+L(\theta,\hat\theta)=(\theta-\hat\theta)^2/\theta(1-\theta).
+\]
+Show that, based on the single observation $x$, the point estimate for $\theta$ is $\hat\theta=x/n$.
+
+\emph{Hint: You may want to refer to the notes for Lecture 1 to remind yourself of some basic facts about the beta distribution. Recall}
+\[
+\int_0^1x^{a-1}(1-x)^{b-1}\,dx=B(a,b):=\frac{\Gamma(a)\Gamma(b)}{\Gamma(a+b)}
+\]
+\emph{and that} $\Gamma(a)=(a-1)!$ \emph{when} $a$ \emph{is an integer.}
+#! ================= SHEET 2, current questions =================
+@unit sheet-2/qx01 2025-26 Q1 p1
+Let $X$ have density function
+\[
+f(x\mid\theta)=\frac{\theta}{(x+\theta)^2},\quad x>0,
+\]
+where $\theta\in(0,\infty)$ is an unknown parameter. Find the likelihood ratio test of size $0.05$ of $H_0:\theta=1$ against $H_1:\theta=2$ and show that the probability of Type II error is $19/21$.
+@note sheet-2/qx01 2009-10,2010-11,2011-12,2012-13,2013-14,2014-15,2015-16,2016-17,2017-18,2018-19 Notation only: the density is written f(x; θ).
+@variant sheet-2/qx01 2008-09
+Let $X$ have density function
+\[
+f(x;\theta)=\frac{\theta}{(x+\theta)^2},\quad x>0,
+\]
+where $\theta\in(0,\infty)$ is an unknown parameter. Find the likelihood ratio test of $H_0:\theta=1$ against $H_1:\theta=2$ and show that the probability of Type II error is $19/21$.
+@variant sheet-2/qx01 unresolved-2004-2005,unresolved-2005-2006,unresolved-2007-2008
+(Lecture 6, Hypothesis testing) A positive random variable $X$ has density function
+\[
+f(x\mid\theta)=\frac{\theta}{(\theta+x)^2},\quad x>0
+\]
+where $\theta>0$ is an unknown parameter. Find the best test of size $0.05$ of $H_0:\theta=1$ vs $H_1:\theta=2$, and show that the probability of Type II error is $19/21$.
+@unit sheet-2/qx02 2025-26 Q2 p1
+Let $X\sim N(\mu,1)$ where $\mu$ is unknown. Find the most powerful tests of sizes $0.05$ and $0.01$ for the following hypotheses:
+
+(a) $H_0:\mu=0$ vs $H_1:\mu=4$.
+
+(b) $H_0:\mu=4$ vs $H_1:\mu=0$.
+
+Explain how to interpret your results when the realised value is $X(\omega)=2.1$.
+@unit sheet-2/qx03 2025-26 Q3 p1
+Let $X_1,\ldots,X_n,Y_1,\ldots,Y_n$ be independent, with $X_1,\ldots,X_n\sim\operatorname{Exp}(\theta_1)$ and $Y_1,\ldots,Y_n\sim\operatorname{Exp}(\theta_2)$. Recalling the forms of the relevant MLEs from Sheet 1, show that the likelihood ratio of $H_0:\theta_1=\theta_2$ and $H_1:\theta_1\ne\theta_2$ is a monotone function of $|T-1/2|$, where
+\[
+T=\frac{\sum_{i=1}^nX_i}{\sum_{i=1}^nX_i+\sum_{i=1}^nY_i}.
+\]
+By writing down the distribution of $T$ under $H_0$, express the likelihood ratio test of size $\alpha$ in terms of $|T-1/2|$ and the quantiles of a beta distribution.
+@variant sheet-2/qx03 2011-12,2012-13,2013-14,2014-15,2015-16,2016-17
+Let $X_1,\ldots X_n,Y_1,\ldots,Y_n$ be independent, with $X_1,\ldots,X_n\sim\operatorname{Exponential}(\theta_1)$ and $Y_1,\ldots,Y_n\sim\operatorname{Exponential}(\theta_2)$. Recalling the forms of the relevant MLEs from Sheet 1, show that the likelihood ratio of $H_0:\theta_1=\theta_2$ and $H_1:\theta_1\ne\theta_2$ is a monotone function of $|t-1/2|$, where $t$ is the observed value of the statistic $T$ given by
+\[
+T=\frac{\sum_{i=1}^nX_i}{\sum_{i=1}^nX_i+\sum_{i=1}^nY_i}.
+\]
+By writing down the distribution of $T$ under $H_0$, express the likelihood ratio test of size $\alpha$ in terms of $|T-1/2|$ and the percentage points of a beta distribution.
+
+\emph{Hint: use Question 2 on Example Sheet 1.}
+@variant sheet-2/qx03 2008-09,2009-10
+Let $X_1,\ldots X_n,Y_1,\ldots,Y_n$ be independent, with $X_1,\ldots,X_n\sim\operatorname{Exp}(\theta_1)$ and $Y_1,\ldots,Y_n\sim\operatorname{Exp}(\theta_2)$. Find the likelihood ratio test of size $\alpha$ of $H_0:\theta_1=\theta_2$ against $H_1:\theta_1\ne\theta_2$, expressing it in terms of the statistic
+\[
+T=\frac{\sum_{i=1}^nX_i}{\sum_{i=1}^nX_i+\sum_{i=1}^nY_i},
+\]
+and the quantiles of a standard distribution.
+@variant sheet-2/qx03 unresolved-2005-2006,unresolved-2007-2008
+(Lecture 8, Generalized likelihood ratio tests) Let $X_1,\ldots,X_n$ be an IID random sample from an exponential distribution $\mathcal E(\theta_1)$, with density
+\[
+f(x\mid\theta_1)=\theta_1e^{-\theta_1x},\quad x>0
+\]
+and let $Y_1,\ldots,Y_n$ be an independent IID random sample from $\mathcal E(\theta_2)$.
+
+Find the form of the likelihood ratio test for testing $H_0:\theta_1=\theta_2$ against $H_1:\theta_1\ne\theta_2$. Show that the test can be expressed in terms of the statistic
+\[
+T=\textstyle\sum_iX_i/(\sum_iX_i+\sum_iY_i).
+\]
+By showing that when $H_0$ is true the distribution of $T$ does not depend on $\theta=\theta_1=\theta_2$, construct a test of exact size $\alpha$ of $H_0$ against $H_1$ based on $T$.
+@variant sheet-2/qx03 unresolved-2004-2005
+(Lecture 8, Generalized likelihood ratio tests) Let $X_1,\ldots,X_n$ be an IID random sample from an exponential distribution $\mathcal E(\theta_1)$, with density
+\[
+f(x\mid\theta_1)=\theta_1e^{-\theta_1x},\quad x>0
+\]
+and let $Y_1,\ldots,Y_n$ be an independent IID random sample from $\mathcal E(\theta_2)$.
+
+Find the form of the likelihood ratio test for testing $H_0:\theta_1=\theta_2$ against $H_1:\theta_1\ne\theta_2$. Show that the test can be expressed in terms of the statistic
+\[
+T=\textstyle\sum_iX_i/(\sum_iX_i+\sum_iY_j).
+\]
+By showing that when $H_0$ is true the distribution of $T$ does not depend on $\theta=\theta_1=\theta_2$, construct a test of exact size $\alpha$ of $H_0$ against $H_1$ based on $T$.
+@unit sheet-2/qx04 2025-26 Q4 p1
+A machine produces biodegradable plastic articles (many of which are defective) in bunches of three articles at a time. Under the null hypothesis that each article has a constant (but unknown) probability $\theta$ of being defective, write down the probabilities $p_i(\theta)$ of a bunch having $i$ defective articles, for $i=0,1,2,3$. In a trial run in which 512 bunches were produced, the numbers of bunches with $i$ defective articles were 213 $(i=0)$, 228 $(i=1)$, 57 $(i=2)$ and 14 $(i=3)$. Carry out Pearson's chi-squared test at the $5\%$ level of the null hypothesis, explaining carefully why the test statistic should be referred to the $\chi_2^2$ distribution.
+@note sheet-2/qx04 2010-11,2011-12,2012-13,2013-14,2014-15,2015-16,2016-17,2017-18,2018-19 The plastic articles are not called biodegradable.
+@variant sheet-2/qx04 2008-09,2009-10
+A machine produces plastic articles in bunches of three articles at a time. The process is rather unreliable, and quite a few defective articles are produced. In an experimental run of the machine, 512 bunches were produced. Of these, the numbers of bunches with $i=0,1,2,3$ defective articles were 213 $(i=0)$, 228 $(i=1)$, 57 $(i=2)$ and 14 $(i=3)$. Test the hypothesis that each article has a constant (but unknown) probability $\theta$ of being defective, independently of all other articles.
+@variant sheet-2/qx04 unresolved-2004-2005,unresolved-2005-2006,unresolved-2007-2008
+(Lecture 9, Chi-squared tests of categorical data) A machine produces plastic articles in bunches of three articles at a time. The process is rather unreliable, and quite a few defective articles are observed. In an experimental run of the machine, 512 bunches were produced. Of these, the numbers of bunches with $i=0,1,2,3$ defective articles were 213 $(i=0)$, 228 $(i=1)$, 57 $(i=2)$, and 14 $(i=3)$. Test the hypothesis that each article has a constant (but unknown) probability $\theta$ of being defective, independently of all other articles.
+@unit sheet-2/qx05 2025-26 Q5 p1
+Let $f_0$ and $f_1$ be probability mass functions on a countable set $\mathcal X$. State and prove a version of the Neyman--Pearson lemma for a size $\alpha$ test of $H_0:f=f_0$ against $H_1:f=f_1$ assuming that $\alpha$ is such that there exists a likelihood ratio test of exact size $\alpha$.
+@note sheet-2/qx05 2011-12,2012-13,2013-14,2014-15,2015-16,2016-17 The mass functions are those of a vector X = (X₁, …, Xₙ) on the countable set 𝒳ⁿ.
+@unit sheet-2/qx06 2025-26 Q6 p1
+A random sample of 59 people from the planet Krypton yielded the results below.
+\[
+\begin{matrix}
+&&\text{Eye-colour}&\\
+&&\text{Blue}&\text{Brown}\\
+\text{Sex}&\text{Male}&19&10\\
+&\text{Female}&9&21
+\end{matrix}
+\]
+Carry out a Pearson's chi-squared test at the $5\%$ level of the null hypothesis that sex and eye-colour are independent factors on Krypton. Now carry out the corresponding test at the $5\%$ level of the null hypothesis that each of the cell probabilities is equal to $1/4$. Comment on your results.
+@note sheet-2/qx06 2010-11,2011-12,2012-13,2013-14,2014-15,2015-16,2016-17,2017-18,2018-19 The categories are printed 1 (Blue), 2 (Brown), 1 (Male), 2 (Female).
+@note sheet-2/qx06 2008-09 Asks for "a chi-squared test at the 5% level that sex and eye-colour are independent factors" and then for a chi-squared test of the second hypothesis, without naming Pearson. The categories are printed 1 (Blue), 2 (Brown), 1 (Male), 2 (Female).
+@note sheet-2/qx06 2009-10 Asks for "a chi-squared test at the 5% level that sex and eye-colour are independent factors" and then for a chi-squared test of the second hypothesis, without naming Pearson. The categories are printed 1 (Blue), 2 (Brown), 1 (Male), 2 (Female), and the table stands at the top of page 2, after the text of the question.
+@unit sheet-2/qx07 2025-26 Q7 p1
+Write down from lectures the model and hypotheses for a test of homogeneity in a two-way contingency table. By first deriving the MLEs under each hypothesis, show that the likelihood ratio and Pearson's chi-squared tests are identical to those for the independence test. Apply the homogeneity test to the data below from a clinical trial for a drug, obtained by randomly allocating 150 patients to three equal groups (so the row totals are fixed).
+\[
+\begin{matrix}
+&\text{Improved}&\text{No difference}&\text{Worse}\\
+\text{Placebo}&18&17&15\\
+\text{Half dose}&20&10&20\\
+\text{Full dose}&25&13&12
+\end{matrix}
+\]
+@variant sheet-2/qx07 2008-09,2009-10
+Write down the model and hypotheses for a test of homogeneity in a two-way contingency table. Show that the likelihood ratio and Pearson's chi-squared tests are identical to those for the independence test. Perform the homogeneity test on the data below from a clinical trial for a drug, obtained by randomly allocating 150 patients to three equal groups.
+\[
+\begin{matrix}
+&\text{Improved}&\text{No difference}&\text{Worse}\\
+\text{Placebo}&18&17&15\\
+\text{Half dose}&20&10&20\\
+\text{Full dose}&25&13&12
+\end{matrix}
+\]
+@unit sheet-2/qx08 2025-26 Q8 p2
+Let $X_1,\ldots,X_n\overset{\text{iid}}{\sim}\operatorname{Exp}(\theta)$. Find the likelihood ratio test of size $\alpha$ of $H_0:\theta=\theta_0$ against $H_1:\theta=\theta_1$ where $\theta_1>\theta_0$ and derive an expression for the power function. Is the test uniformly most powerful for testing $H_0:\theta=\theta_0$ against $H_1:\theta>\theta_0$? Is it uniformly most powerful for testing $H_0:\theta\le\theta_0$ against $H_1:\theta>\theta_0$?
+@note sheet-2/qx08 2010-11,2011-12,2012-13,2013-14,2014-15,2015-16,2016-17,2017-18 Notation only: the condition is printed as H₁: θ = θ₁ (> θ₀).
+@unit sheet-2/qx09 2025-26 Q9 p2
+If $X\sim N(0,1)$ and $Y\sim\chi_n^2$ are independent, we say that $T=X/\sqrt{Y/n}$ has a $t$-distribution with $n$ degrees of freedom and write $T\sim t_n$. Show that the probability density function of $T$ is
+\[
+f_T(t)=\frac{\Gamma(\frac{n+1}2)}{\Gamma(\frac n2)}\frac1{(n\pi)^{1/2}}\frac1{(1+t^2/n)^{(n+1)/2}},\quad t\in\R.
+\]
+@variant sheet-2/qx09 2008-09,2009-10
+If $X\sim N(0,1)$ and $Y\sim\chi_n^2$ are independent, we say that $T=\frac X{\sqrt{Y/n}}$ has a $t$-distribution with $n$ degrees of freedom and write $T\sim t_n$. Derive the probability density function of $T$.
+@unit sheet-2/qx10 2025-26 Q10 p2
+Let $X_1,\ldots,X_n\overset{\text{iid}}{\sim}N(\mu,\sigma^2)$, where $\sigma^2$ is unknown, and suppose we are interested in testing $H_0:\mu=\mu_0$ against $H_1:\mu\ne\mu_0$. Letting $\overline X=n^{-1}\sum_{i=1}^nX_i$ and $S_{XX}=\sum_{i=1}^n(X_i-\overline X)^2$, show that the likelihood ratio can be expressed as
+\[
+L_X(H_0,H_1)=\left(1+\frac{T^2}{n-1}\right)^{n/2},
+\]
+where $T=\frac{n^{1/2}(\overline X-\mu_0)}{\{S_{XX}/(n-1)\}^{1/2}}$. Determine the distribution of $T$ under $H_0$, and hence determine the size $\alpha$ likelihood ratio test.
+@note sheet-2/qx10 2010-11,2011-12,2012-13,2013-14,2014-15,2015-16,2016-17,2017-18 Notation only: the likelihood ratio is written Λ.
+@variant sheet-2/qx10 2008-09
+Let $X_1,\ldots,X_n\overset{iid}{\sim}N(\mu,\sigma^2)$, where $\sigma$ is unknown, and suppose we are interested in testing $H_0:\mu=\mu_0$ against $H_1:\mu\ne\mu_0$. Derive the likelihood ratio test of size $\alpha$.
+@variant sheet-2/qx10 2009-10
+Let $X_1,\ldots,X_n\overset{iid}{\sim}N(\mu,\sigma^2)$, where $\sigma^2$ is unknown, and suppose we are interested in testing $H_0:\mu=\mu_0$ against $H_1:\mu\ne\mu_0$. Derive the likelihood ratio test of size $\alpha$.
+@unit sheet-2/qx11 2025-26 Q11 p2
+Statisticians A and B obtain independent samples $X_1,\ldots,X_{10}$ and $Y_1,\ldots,Y_{17}$ respectively, both from a $N(\mu,\sigma^2)$ distribution with both $\mu$ and $\sigma$ unknown. They estimate $(\mu,\sigma^2)$ by $(\overline X,S_{XX}/9)$ and $(\overline Y,S_{YY}/16)$ respectively, where for example, $\overline X=\frac1{10}\sum_{i=1}^{10}X_i$ and $S_{XX}=\sum_{i=1}^{10}(X_i-\overline X)^2$. Given that the values $\overline X=5.5$ and $\overline Y=5.8$, which statistician's estimate of $\sigma^2$ is more probable to have exceeded the true value by more than $50\%$? Find this probability (approximately) in each case.
+@note sheet-2/qx11 2012-13,2013-14,2014-15,2015-16,2016-17 Adds a hint: this is something of a "trick" question (why?), and χ² tables may be helpful.
+@note sheet-2/qx11 2008-09,2009-10 Says that both samples are independent and identically distributed from the normal distribution.
+@variant sheet-2/qx11 unresolved-2004-2005,unresolved-2005-2006,unresolved-2007-2008
+(Lecture 10, Distributions of the sample mean and variance) Statisticians A and B obtain independent IID samples, $X_1,\ldots,X_{10}$ and $Y_1,\ldots,Y_{17}$ respectively, from a $N(\mu,\sigma^2)$ distribution, for which $\mu$ and $\sigma^2$ are both unknown. They estimate $(\mu,\sigma^2)$ by $\bigl(\bar X,S_{XX}/9\bigr)$ and $\bigl(\bar Y,S_{YY}/16\bigr)$, respectively. Given that $\bar X=5.5$ and $\bar Y=5.8$, which statistician's estimate of $\sigma^2$ is more probable to have exceeded the true value of $\sigma^2$ by more than $50\%$? Find this probability (approximately) in each case.
+
+\emph{Hint: This is something of a `trick' question. Why? You may find} $\chi^2$ \emph{tables helpful.}
+@unit sheet-2/qx12 2025-26 Q12 p2 star
+\textbf{(Harder)} In Question 5, does there exist a version of the Neyman--Pearson lemma when a likelihood ratio test of exact size $\alpha$ does not exist?
+@note sheet-2/qx12 2010-11,2011-12,2012-13,2013-14,2014-15,2015-16,2016-17,2017-18,2018-19 Marked with a plus sign instead of the word "Harder"; refers to the Neyman–Pearson question by its number on that sheet.
+@note sheet-2/qx12 2008-09,2009-10 Marked with a star instead of the word "Harder"; refers to the Neyman–Pearson question by its number on that sheet.
+#! ================= SHEET 2, older questions =================
+@unit sheet-2/qx13 2017-18 Q10 p2
+Let $C=\{x:t(x)<k\}$ denote the critical region of a test of a simple null hypothesis based on a test statistic $T=t(X)$. Show that if the null distribution function $F$ of $T$ is continuous then under this hypothesis the $p$-value $P=F(T)$ has a $U(0,1)$ distribution.
+
+[\emph{Hint: It may help to consider the case where} $F$ \emph{is also strictly increasing first. In general, for} $u\in(0,1]$, \emph{let} $F^{-1}(u)=\inf\{x\in\R:F(x)\ge u\}$ \emph{and show that} $x\ge F^{-1}(u)$ \emph{iff} $F(x)\ge u$.]
+@note sheet-2/qx13 2008-09,2009-10 The hint does not suggest starting with a strictly increasing F.
+@unit sheet-2/qx14 2016-17 Q2 p1
+Let $X_1,X_2,\ldots,X_n$ be iid random variables, each with a Poisson distribution with parameter $\theta$ (and therefore with mean $\theta$ and variance $\theta$). Find the form of the likelihood ratio test of $H_0:\theta=1$ against $H_1:\theta=1.21$. By using the Central Limit Theorem to approximate the distribution of $\sum_iX_i$, show that the smallest value of $n$ required to make $\alpha=0.05$ and $\beta\le0.1$ (where $\alpha$ and $\beta$ are the Type I and Type II error probabilities) is somewhere near 212.
+@variant sheet-2/qx14 unresolved-2004-2005,unresolved-2005-2006,unresolved-2007-2008
+(Lecture 6, Hypothesis testing) Let $X_1,X_2,\ldots,X_n$ be IID random variables, each with the Poisson distribution of parameter $\theta$ (and therefore of mean $\theta$ and variance $\theta$). Find the best size $\alpha$ test of $H_0:\theta=1$ against $H_1:\theta=1.21$. By using the Central Limit Theorem to approximate the distribution of $\sum_iX_i$ show that the smallest value of $n$ required to make $\alpha=0.05$ and $\beta\le0.1$ (where $\alpha$ and $\beta$ are the Type I and Type II error probabilities) is somewhere near 213.
+@unit sheet-2/qx15 2016-17 Q4 p1
+Let $X\sim\operatorname{Bin}(2,\theta)$ and consider testing $H_0:\theta=\frac12$ against $H_1:\theta=\frac34$. Find the possible values of $\alpha$ for which there exists a likelihood ratio test with size exactly $\alpha$.
+@unit sheet-2/qx16 2016-17 Q5 p1
+Let $X_1,\ldots,X_n$ be iid random variables each with a $N(\mu_0,\sigma^2)$ distribution, where $\mu_0$ is known and $\sigma^2$ is unknown. Find the best (most powerful) test of size at most $\alpha$ for testing $H_0:\sigma^2=\sigma_0^2$ against $H_1:\sigma^2=\sigma_1^2$ for known $\sigma_0^2$ and $\sigma_1^2$ $(>\sigma_0^2)$. Show that this test is a size $\alpha$ uniformly most powerful test for testing $H_0':\sigma^2\le\sigma_0^2$ against $H_1':\sigma^2>\sigma_0^2$.
+@unit sheet-2/qx17 2016-17 Q10 p2,3
+The following data were published in a 1986 medical paper (doi:10.1136/bmj.292.6524.879) comparing two treatments for kidney stones (a very painful condition), where the `Old' treatment is a standard surgical operation, and the `New' is `keyhole' surgery. Exactly 350 patients were chosen to receive each treatment.
+\[
+\begin{matrix}
+&\text{Success}&\text{Failure}&\text{Total}\\
+\text{Old}&273\ (78\%)&77&350\\
+\text{New}&289\ (83\%)&61&350\\
+\text{Total}&562\ (80\%)&138&700
+\end{matrix}
+\]
+Test the hypothesis that the old and new treatments are equally successful. On this basis, which treatment would you prefer?
+
+Closer examination reveals that the treatments were not given at random, but patients were deliberately selected for the `New' treatment. When the patients are split into those with `Small' $(<2\text{ cm})$ and those with `Large' $(\ge2\text{ cm})$ stones, the following results were found.
+\[
+\begin{matrix}
+&\text{Small stones}&&\\
+&\text{Success}&\text{Failure}&\text{Total}\\
+\text{Old}&81\ (93\%)&6&87\\
+\text{New}&234\ (87\%)&36&270\\
+\text{Total}&315\ (88\%)&42&357
+\end{matrix}
+\qquad
+\begin{matrix}
+&\text{Large 77stones}&&\\
+&\text{Success}&\text{Failure}&\text{Total}\\
+\text{Old}&192\ (73\%)&71&263\\
+\text{New}&55\ (69\%)&25&80\\
+\text{Total}&247\ (72\%)&96&343
+\end{matrix}
+\]
+Test the hypothesis that the treatments are equally effective in small stones, and the hypothesis that the treatments are equally effective in large stones. How would you combine these test statistics into a single test of the hypothesis that the treatments are equally effective in Small stones, \emph{and} equally effective in Large stones? Do you wish to revise your conclusion about the relative effectiveness of the two treatments?
+
+How might you express these findings in words to a member of your family with minimal understanding of statistics?
+@unit sheet-2/qx18 2009-10 Q3 p1 dup=sheet-2/qx08
+Let $X_1,\ldots,X_n\overset{iid}{\sim}\operatorname{Exp}(\theta)$. Find the likelihood ratio test of size $\alpha$ of $H_0:\theta=\theta_0$ against $H_1:\theta=\theta_1$ $(>\theta_0)$ and write down an expression for the power function. Is the test uniformly most powerful for testing $H_0:\theta\le\theta_0$ against $H_1:\theta>\theta_0$?
+
+Find chi-squared distribution tables either by looking in a textbook or, for example, from http://\allowbreak{}www.statsoft.com/\allowbreak{}textbook/\allowbreak{}sttable.html\#chi, or (better still) by downloading the statistical programming language \textbf{R} from http://\allowbreak{}cran.r-project.org/ and using one of the manuals on that site to help you write your own tables. Use these tables to find the smallest sample size yielding a test of size $0.05$ of $H_0:\theta\le1$ against $H_1:\theta>1$ whose power function is at least $0.9$ at $\theta=3$.
+@variant sheet-2/qx18 unresolved-2004-2005,unresolved-2005-2006,unresolved-2007-2008
+(Lecture 7, Further hypothesis testing) Find the best size $\alpha$ test of $H_0:\theta=\theta_0$ vs $H_1:\theta=\theta_1$ $(>\theta_0)$ and write down an expression for the power function when $X_1,\ldots,X_n$ are IID exponential random variables, with parameter $\theta$.
+
+Use $\chi^2$ tables to find the least sample size which will allow us to test $H_0:\theta=1$ against $H_1:\theta=3$ with $\alpha=5\%$ and $\beta\le10\%$. Describe the appropriate critical region numerically. [\emph{Hint: Recall the equivalence of the} $\operatorname{gamma}(n/2,1/2)$ \emph{and} $\chi_n^2$ \emph{distributions.}]
+@unit sheet-2/qx19 unresolved-2007-2008 Q4 p1
+(Lecture 7, Further hypothesis testing) Let $X_1,X_2,\ldots,X_n$ be a sample of size $n$ from the distribution with probability density function
+\[
+\frac12\lambda e^{-\lambda|x|},\quad-\infty<x<\infty,\quad\lambda>0,
+\]
+where $\lambda$ is unknown. It is desired to test the hypothesis $H_0:\lambda=\lambda_0$ against $H_1:\lambda=\lambda_1$ where $\lambda_1>\lambda_0$. Find the test that minimizes the sum of the probabilities of the two types of error. Denote the size of this test by $\alpha$. Is this the most powerful test of size $\alpha$ for testing $H_0:\lambda=\lambda_0$ against $H_1:\lambda=\lambda_2$, for each $\lambda_2>\lambda_0$?
+@unit sheet-2/qx20 unresolved-2007-2008 Q6 p1
+(Lecture 8, Generalized likelihood ratio tests) The data $x_1,\ldots,x_n$ has been observed and it is known that $x_i$ is a sample from a Poisson distribution with an unknown mean $\lambda_i$. It is desired to test $H_0:\lambda_1=\cdots=\lambda_n$ against a general alternative hypothesis that the $\lambda_i$ are arbitrary. Show that, on the basis of the generalized likelihood ratio test, $H_0$ should be rejected for large values of the test statistic
+\[
+2\sum_{i=1}^nx_i\log(x_i/\bar x),
+\]
+where $\bar x=(1/n)\sum_ix_i$. Show that this statistic is approximately
+\[
+\frac1{\bar x}\sum_{i=1}^n(x_i-\bar x)^2.
+\]
+What would you conclude for data $(3,5,1,6,5)$?
+@unit sheet-2/qx21 unresolved-2007-2008 Q7 p1,2
+(Lecture 9, Chi-squared tests of categorical data)
+
+(i) It is known that an observation made on a certain system will yield a result falling into one of $k$ categories, $C_1,C_2,\ldots,C_k$. To each value of the real parameter $\theta$ in a given interval corresponds a probability distribution $p_i(\theta)$ $(i=1,2,\ldots,k)$. The null hypothesis is made that, for some unknown value of $\theta$, the probability of a result falling into category $C_i$ is $p_i(\theta)$. A total of $n$ observations is made, of which $n_i$ fall into category $C_i$ $(i=1,2,\ldots,k)$. Show carefully how to use a $\chi^2$ distribution in testing the above hypothesis, and describe how you would carry out the test, using a statistic of the form
+\[
+\sum_{i=1}^k(n_i-e_i)^2/e_i,
+\]
+where $e_i$ is the expected number of observations in category $C_i$ under (an appropriate case of) the null hypothesis.
+
+(ii) A scientist gets observations in three categories, across which he suspects a linear trend of probability, in which case
+\[
+p_1(\theta)=\frac13-\theta,\quad p_2(\theta)=\frac13,\quad p_3(\theta)=\frac13+\theta
+\]
+for some value of $\theta$ such that $-\frac13<\theta<\frac13$. The numbers observed are $n_1=12$, $n_2=24$, $n_3=24$. Test the hypothesis of linearity.
+@unit sheet-2/qx22 unresolved-2007-2008 Q9 p2
+(Lecture 9, Chi-squared tests of categorical data) From each of six batches of seed a random sample of 100 seeds was selected for sowing. The numbers of seeds that failed to germinate in the six samples of 100 seeds were
+\[
+12,20,9,17,24,16.
+\]
+Test the hypothesis that the proportion of non-germinating seeds was the same for all batches.
+@unit sheet-2/qx23 unresolved-2007-2008 Q10 p2 dup=sheet-2/qx17
+(Lecture 9, Chi-squared tests of categorical data) The following data is for clinical trials of old and new treatments for a disease. Exactly 1,100 patients were chosen to receive each treatment.
+\[
+\begin{matrix}
+&\text{Survive}&\text{Die}&\text{Total}\\
+\text{Old}&505&595&1{,}100\\
+\text{New}&195&905&1{,}100\\
+\text{Total}&700&1{,}500&2{,}200
+\end{matrix}
+\]
+Test the hypotheis that the old and new treatments are equally successful. On this basis, which treatment would you prefer?
+
+In fact, the trials took place at two hospitals, for which the data is given below. Doctors at Hospital A, a famous research hospital, designed the trial. Their patients tend to be more seriously ill and they also used the new treatment more often. Do you wish to revise your conclusion about the relative effectiveness of the two treatments?
+\[
+\begin{matrix}
+&\text{Hospital A}&&\\
+&\text{Survive}&\text{Die}&\text{Total}\\
+\text{Old}&5&95&100\\
+\text{New}&100&900&1{,}000\\
+\text{Total}&105&995&1{,}100
+\end{matrix}
+\qquad
+\begin{matrix}
+&\text{Hospital B}&&\\
+&\text{Survive}&\text{Die}&\text{Total}\\
+\text{Old}&500&500&1{,}000\\
+\text{New}&95&5&100\\
+\text{Total}&595&505&1{,}100
+\end{matrix}
+\]
+What lesson do you learn from this example?
+@unit sheet-2/qx24 unresolved-2007-2008 Q11 p2 dup=sheet-2/qx06
+(Lecture 9, Chi-squared tests of categorical data) A random sample of 59 people from the planet Krypton yielded the following results:
+\[
+\begin{matrix}
+&&\text{Eye-colour}&\\
+&&\text{1 (Blue)}&\text{2 (Brown)}\\
+\text{Sex}&\text{1 (Male)}&19&10\\
+&\text{2 (Female)}&9&21
+\end{matrix}
+\]
+Professor A had believed that sex and eye-colour are independent factors on Krypton. After doing a $\chi^2$ test of his hypothesis against the alternative
+\[
+H_1:\sum_i\sum_jp_{ij}=1,
+\]
+he finds that he has to reject it at the $5\%$ level and even at the $1\%$ level.
+
+Professor B has always believed the much stronger hypothesis that $p_{ij}=\frac14$ for all $i$ and $j$. After doing a $\chi^2$ test of his hypothesis against $H_1$, he finds that he does not need to reject it at the $5\%$ level.
+
+You are asked for expert statistical advice: firstly, to check the calculations, and secondly, to comment on whether or not Statistics is an absurd subject.
+@unit sheet-2/qx25 unresolved-2007-2008 Q12 p2
+(Lecture 9, Chi-squared tests of categorical data) In Exercises 10 and 11 you have performed Pearson $\chi^2$ tests. Explain carefully how the form of the null and alternative hypotheses in these exercises differ.
+#! ================= SHEET 3, current questions =================
+@unit sheet-3/qx01 2025-26 Q1 p1
+Let $X\sim N_n(\mu,\Sigma)$, and let $A$ be an arbitrary $m\times n$ matrix. Prove directly from the definition that $AX$ has an $m$-variate normal distribution $AX\sim N_m(A\mu,A\Sigma A^T)$.
+@unit sheet-3/qx02 2025-26 Q2 p1
+Let $X$ and $Y$ be $N(0,1)$ random variables such that $\operatorname{cov}(X,Y)=0$. Show by example that $X$ and $Y$ need not be independent. (Hint: Take $Y=XZ$ where $X$ and $Z$ are independent and the distribution of $Z$ is chosen appropriately.)
+@unit sheet-3/qx03 2025-26 Q3 p1
+Let $X\sim N_n(\mu,\sigma^2I)$ where $I$ is the $n\times n$ identity matrix, and let $P$ be an $n\times n$ orthogonal projection matrix; i.e. $P^2=P=P^T$. Show that the random vectors $PX$ and $(I-P)X$ are independent.
+@unit sheet-3/qx04 2025-26 Q4 p1
+Let $X\sim N_n(\mu,\Sigma)$, and let $X_1$ denote the first $n_1$ components of $X$. Let $\mu_1$ denote the first $n_1$ components of $\mu$, and let $\Sigma_{11}$ denote the upper left $n_1\times n_1$ block of $\Sigma$. Show that $X_1\sim N_{n_1}(\mu_1,\Sigma_{11})$.
+@unit sheet-3/qx05 2025-26 Q5 p1
+Consider the simple linear regression model
+\[
+Y_i=a+bx_i+\varepsilon_i,\quad i=1,\ldots,n
+\]
+where $\varepsilon_1,\ldots,\varepsilon_n\overset{\text{iid}}{\sim}N(0,\sigma^2)$ and $\sum_{i=1}^nx_i=0$. Derive from first principles explicit expressions for the MLEs $\hat a$, $\hat b$, and $\hat\sigma^2$. Show that we can obtain the same expressions if we regard the simple linear regression model as a special case of the general linear regression model $Y=X\beta+\varepsilon$ and specialise the formulae $\hat\beta=(X^TX)^{-1}X^TY$ and $\hat\sigma^2=n^{-1}\|Y-X\hat\beta\|^2$.
+@note sheet-3/qx05 2009-10,2010-11,2011-12,2012-13,2013-14,2014-15,2015-16,2016-17,2017-18,2018-19 Says "general linear model" for "general linear regression model".
+@unit sheet-3/qx06 2025-26 Q6 p1
+The relationship between the range in metres, $Y$, of a howitzer with muzzle velocity $v$ metres per second fired at angle of elevation $\alpha$ degrees is assumed to be
+\[
+Y=\frac{v^2}g\sin(2\alpha)+\varepsilon,
+\]
+where $g=9.81$ and $\varepsilon\sim N(0,\sigma^2)$. Estimate $v$ from the following independent observations made on 9 shells.
+\[
+\begin{matrix}
+\alpha\text{ (deg)}&5&10&15&20&25&30&35&40&45\\
+\sin(2\alpha)&0.1736&0.3420&0.5&0.6428&0.7660&0.8660&0.9397&0.9848&1\\
+\text{range (m)}&4860&9580&14080&18100&21550&24350&26400&27700&28300
+\end{matrix}
+\]
+@unit sheet-3/qx07 2025-26 Q7 p1
+Consider the one-way analysis of variance (ANOVA) model
+\[
+Y_{ij}=\mu_i+\varepsilon_{ij},\quad i=1,\ldots,I,j=1,\ldots,n_i,
+\]
+where $(\varepsilon_{ij})\overset{\text{iid}}{\sim}N(0,\sigma^2)$. Derive from first principles explicit expressions for the MLEs $\hat\mu_1,\ldots,\hat\mu_I$ and $\hat\sigma^2$. Show that we can obtain the same expressions if we regard the ANOVA model as a special case of the general linear regression model $Y=X\beta+\varepsilon$ and specialise the formulae $\hat\beta=(X^TX)^{-1}X^TY$ and $\hat\sigma^2=n^{-1}\|Y-X\hat\beta\|^2$.
+@note sheet-3/qx07 2009-10,2010-11,2011-12,2012-13,2013-14,2014-15,2017-18,2018-19 Says "general linear model" for "general linear regression model".
+@unit sheet-3/qx08 2025-26 Q8 p1
+Consider the linear model $Y=X\beta+\varepsilon$ where $\mathbb E\varepsilon=0$ and $\operatorname{Cov}(\varepsilon)=\sigma^2\Sigma$, for some unknown parameter $\sigma^2$ and known positive definite matrix $\Sigma$. Derive the form of the Generalised Least Squares estimator $\tilde\beta^{GLS}$, defined by
+\[
+\tilde\beta^{GLS}=\underset\beta{\operatorname{argmin}}\ (Y-X\beta)^T\Sigma^{-1}(Y-X\beta).
+\]
+State and prove a version of the Gauss--Markov theorem for $\tilde\beta^{GLS}$.
+@note sheet-3/qx08 2009-10,2010-11,2017-18,2018-19 States σ² > 0.
+@note sheet-3/qx08 2008-09 States that the unknown parameter is σ > 0.
+@unit sheet-3/qx09 2025-26 Q9 p2
+A medical scientist believes that a certain measurement of patient health (e.g. the blood cholesterol level) is influenced by whether a patient has a certain characteristic (e.g. green eyes). The scientist recruits $n$ patients with various combinations of a list of $p$ characteristics. The data $(Y_i)$ are collected, where $Y_i$ is the health measurement of the $i$th patient. The data are modelled as $Y=X\beta+\varepsilon$ where $\varepsilon\sim N_n(0,\sigma^2I)$ for unknown parameters $\beta\in\R^p$ and $\sigma^2>0$, and where $X$ is the $n\times p$ matrix such that $x_{ij}=1$ if patient $i$ has characteristic $j$, and $x_{ij}=0$ otherwise. Assume that the columns of $X$ are linearly independent.
+
+(a) For a certain characteristic $j$, interpret the hypotheses $H_0:\beta_j=0$ vs $H_1:\beta_j\ne0$. Find the likelihood ratio test of size $\alpha$.
+
+(b) The scientist repeats the test in part (a) for each characteristic $j=1,\ldots,p$, and finds that there is one attribute $j^*$ for which the null hypothesis is rejected. To what extent is there evidence that characteristic $j^*$ is associated to the health measurement? Does this depend on the number of characteristics $p$?
+@variant sheet-3/qx09 2018-19
+A medical scientist believes that a certain measurement of patient health (e.g. the blood cholesterol level) is influenced by whether a patient has a certain characteristic (e.g. green eyes). The scientist recruits $n$ patients with various combinations of a list of $p$ characteristics. The data $(Y_i)_i$ is collected, where $Y_i$ is the health measurement of the $i$th patient. The data is modelled as $Y=X\beta+\varepsilon$ where $\varepsilon\sim N_n(0,\sigma^2I)$ for unknown parameters $\beta\in\R^p$ and $\sigma^2$, and where $X$ is the $n\times p$ matrix such that $x_{ij}=1$ if patient $i$ has characteristic $j$ and $x_{ij}=0$ otherwise. Assume that the columns of $X$ are linearly independent.
+
+(a) For a certain characteristic $j$, interpret the hypotheses $H_0:\beta_j=0$ vs $H_1:\beta_j\ne0$. Find the likelihood ratio test of size $\alpha$.
+
+(b) The scientist repeats the test in part (a) for each characteristic $j=1,\ldots,p$, and finds that there is one attribute $j^*$ for which the null hypothesis is rejected. To what extent is there evidence that characteristic $j^*$ affects the health measurement?
+@unit sheet-3/qx10 2025-26 Q10 p2
+Consider the one-way ANOVA model of Question 7. Letting $\overline Y_i=n_i^{-1}\sum_{j=1}^{n_i}Y_{ij}$ and $\overline Y=n^{-1}\sum_{i=1}^I\sum_{j=1}^{n_i}Y_{ij}$ with $n=n_1+\ldots n_I$, show from first principles that the size $\alpha$ likelihood ratio test of equality of means rejects $H_0$ if
+\[
+\frac{\frac1{I-1}\sum_{i=1}^In_i(\overline Y_i-\overline Y)^2}{\frac1{n-I}\sum_{i=1}^I\sum_{j=1}^{n_i}(Y_{ij}-\overline Y_i)^2}>k
+\]
+where $F(k)=1-\alpha$ and $F$ is the distribution function of the $F_{I-1,n-I}$ distribution; i.e. if `the ratio of the between groups sum of squares to the within groups sum of squares is large'.
+@note sheet-3/qx10 2018-19 The sum is printed correctly as n = n₁ + … + n_I (the sheets of 2021-22 and 2025-26 omit the last plus sign), and the group means carry a dot: Ȳ with index i·.
+@note sheet-3/qx10 2017-18 The ratio is called F and the test rejects if F exceeds the upper α point of the F distribution with I-1 and n-I degrees of freedom.
+@note sheet-3/qx10 2010-11 The ratio is called F and the test rejects if F exceeds the upper α point of the F distribution with I-1 and n-I degrees of freedom. The overall mean is misprinted with two sums over i.
+@note sheet-3/qx10 2013-14 Prints "Question 9", although the ANOVA question is number 8 on that sheet. The ratio is called F and the test rejects if F exceeds the upper α point of the F distribution with I-1 and n-I degrees of freedom; the means are written with indices i+ and ++.
+@note sheet-3/qx10 2011-12,2012-13,2014-15 The ratio is called F and the test rejects if F exceeds the upper α point of the F distribution with I-1 and n-I degrees of freedom; the means are written with indices i+ and ++.
+@variant sheet-3/qx10 2009-10
+Derive from first principles the form of the size $\alpha$ likelihood ratio test of equality of means in the one-way ANOVA model of \textbf{4.}.
+@variant sheet-3/qx10 2008-09
+Derive from first principles the form of the size $\alpha$ likelihood ratio test of equality of means in a one-way Analysis of Variance model.
+@unit sheet-3/qx11 2025-26 Q11 p2
+In the standard linear model $Y=X\beta+\varepsilon$ with $\varepsilon\sim N_n(0,\sigma^2I)$ and MLE $\hat\beta$, determine the distribution of the quadratic form $(\hat\beta-\beta)^TX^TX(\hat\beta-\beta)$. (Hint: Consider $(X^TX)^{1/2}(\hat\beta-\beta)$, where the square root is a matrix square root.) Use the $F$-distribution to find a $(1-\alpha)$-level confidence set for $\beta$, i.e. a random set $C(Y)$ such that $\mathbb P_{\beta,\sigma^2}(b\in C(Y))=1-\alpha$ for all $\beta,\sigma^2$. What is the shape of this confidence set?
+@variant sheet-3/qx11 2010-11,2017-18
+In the standard linear model $Y=X\beta+\epsilon$ with $\epsilon\sim N_n(0,\sigma^2I)$ and MLE $\hat\beta$, determine the distribution of the quadratic form $(\hat\beta-\beta)^TX^TX(\hat\beta-\beta)$. (\emph{Hint: Consider} $(X^TX)^{1/2}(\hat\beta-\beta)$, \emph{where the square root is a matrix square root.}) Hence find a $(1-\alpha)$-level confidence set for $\beta$ based on a root which has an $F$-distribution. What shape is this confidence set?
+@variant sheet-3/qx11 2009-10
+In the standard linear model $Y=X\beta+\epsilon$ with $\epsilon\sim N_n(0,\sigma^2I)$ and MLE $\hat\beta$, determine the distribution of the quadratic form $(\hat\beta-\beta)^TX^TX(\hat\beta-\beta)$. Hence find a $(1-\alpha)$-level confidence set for $\beta$ based on a root which has an $F$-distribution. What shape is this confidence set?
+@unit sheet-3/qx12 2025-26 Q12 p2 star
+\textbf{(Optional)} Download R from http://\allowbreak{}cran.r-project.org/. Use it to compute a $95\%$ confidence set for the vector of mean chick weights for the different food supplements in the chickwts data set (one of the built-in data sets in R. (Hint: Type ?model.matrix to find out how to obtain the design matrix.) Now use R to compute $95\%$ confidence intervals for each of the individual mean chick weights. Which intervals exclude the estimate of the overall mean chick weight in the null model which assumes that the mean chick weight does not depend on the food supplement?
+@note sheet-3/qx12 2010-11,2017-18,2018-19 Marked with a plus sign instead of the word "Optional"; the bracket after "one of the in-built data sets in R" is closed (the later sheets leave it open).
+@variant sheet-3/qx12 2009-10
+Use \textbf{R} to compute a $95\%$ confidence set for the vector of mean chick weights for the different food supplements in the chickwts data set (one of the in-built data sets in \textbf{R}). (\emph{Hint: Type} ?model.matrix \emph{to find out how to obtain the design matrix.})
+#! ================= SHEET 3, older questions =================
+@unit sheet-3/qx13 2017-18 Q2 p1
+Let $X_1,\ldots,X_n\overset{iid}{\sim}N(0,\sigma^2)$. Derive the distribution of $X_1^2/\sigma^2$. Using moment generating functions or otherwise, deduce that $\sum_{i=1}^nX_i^2\sim\sigma^2\chi_n^2$.
+@unit sheet-3/qx14 2017-18 Q7 p2
+Let $X_1,\ldots,X_n\overset{iid}{\sim}N(\mu,\sigma^2)$. By considering the distribution of the linearly transformed random vector
+\[
+(\bar X,X_1-\bar X,X_2-\bar X,\ldots,X_n-\bar X),
+\]
+where $\bar X=n^{-1}\sum_{i=1}^nX_i$, show that $\bar X$ and $(X_1-\bar X,\ldots,X_n-\bar X)$ are independent. Hence give an alternative proof to the one from lectures of the fact that $\bar X$ and $S_{XX}=\sum_{i=1}^n(X_i-\bar X)^2$ are independent.
+@note sheet-3/qx14 2008-09,2009-10 Says "the random vector", without "linearly transformed".
+@unit sheet-3/qx15 2017-18 Q9 p2
+Consider again the simple linear regression model in \textbf{4.}. Let $A$ be an $n\times n$ orthogonal matrix where the entries in the first row are all equal to $1/\sqrt n$, and where the $j$th entry in the second row is $x_j/\sqrt{S_{xx}}$. By considering the distribution of $Z=AY$, where $Y=(Y_1,\ldots,Y_n)^T$, derive the joint distribution of $\hat a$, $\hat b$ and $\hat\sigma^2$.
+@note sheet-3/qx15 2009-10 The simple linear regression model is question 2 of that sheet.
+@unit sheet-3/qx16 2016-17 Q4 p1 dup=sheet-3/qx01,sheet-3/qx04
+\begin{enumerate}
+\item[(a)] Let $\mathbf X\sim N_n(\boldsymbol\mu,\Sigma)$, and let $A$ be an arbitrary $m\times n$ matrix. Prove directly from the definition that $A\mathbf X$ has an $m$-variate normal distribution. Show that $\operatorname{cov}(A\mathbf X)=A\Sigma A^T$, and that $A\mathbf X\sim N_m(A\boldsymbol\mu,A\Sigma A^T)$. Give an alternative proof that $A\mathbf X\sim N_m(A\boldsymbol\mu,A\Sigma A^T)$ using moment generating functions.
+\item[(b)] Let $\mathbf X\sim N_n(\boldsymbol\mu,\Sigma)$, and let $\mathbf X_{\mathbf 1}$ denote the first $n_1$ components of $\mathbf X$. Let $\boldsymbol\mu_{\mathbf 1}$ denote the first $n_1$ components of $\boldsymbol\mu$, and let $\Sigma_{11}$ denote the upper left $n_1\times n_1$ block of $\Sigma$. Show that $\mathbf X_{\mathbf 1}\sim N_{n_1}(\boldsymbol\mu_{\mathbf 1},\Sigma_{11})$.
+\end{enumerate}
+@variant sheet-3/qx16 2009-10,2010-11,2017-18
+Let $X\sim N_n(\mu,\Sigma)$, and let $A$ be an arbitrary $m\times n$ matrix. Prove directly from the definition that $AX$ has an $m$-variate normal distribution. Show further that $AX\sim N_m(A\mu,A\Sigma A^T)$. Give an alternative proof of this result using moment generating functions.
+@variant sheet-3/qx16 2008-09
+Let $X\sim N_d(\mu,\Sigma)$, and let $A$ be an arbitrary $p\times d$ matrix. Give two proofs of the fact that $AX\sim N_p(A\mu,A\Sigma A^T)$: one directly from the (general) definition and the other using moment generating functions.
+@unit sheet-3/qx17 2016-17 Q3 p1
+Suppose that $X_1,\ldots,X_m$ are iid $N(\mu_X,\sigma_X^2)$, and, independently, $Y_1,\ldots,Y_n$ are iid $N(\mu_Y,\sigma_Y^2)$, with $\mu_X$, $\mu_Y$, $\sigma_X^2$ and $\sigma_Y^2$ unknown. Write down the distributions of $S_{XX}/\sigma_X^2$ and $S_{YY}/\sigma_Y^2$. Derive a $100(1-\alpha)\%$ confidence interval for $\sigma_X^2/\sigma_Y^2$.
+@unit sheet-3/qx18 2016-17 Q6 p2 dup=sheet-3/qx06
+Consider the model $Y_i=bx_i+\varepsilon_i$, $i=1,\ldots,n$, where the $\varepsilon_i$ are independent with mean zero and variance $\sigma^2$ (regression through the origin). Write this in the form $\mathbf Y=X\boldsymbol\beta+\boldsymbol\varepsilon$, and find the least squares estimator of $b$.
+
+The relationship between the range in metres, $Y$, of a howitzer with muzzle velocity $v$ metres per second fired at angle of elevation $\alpha$ degrees is assumed to be $Y=\frac{v^2}g\sin(2\alpha)+\varepsilon$, where $g=9.81$ and where $\varepsilon$ has mean zero and variance $\sigma^2$. Estimate $v$ from the following independent observations made on 9 shells.
+\[
+\begin{matrix}
+\alpha\text{ (deg)}&5&10&15&20&25&30&35&40&45\\
+\sin2\alpha&0.1736&0.3420&0.5&0.6428&0.7660&0.8660&0.9397&0.9848&1\\
+\text{range (m)}&4860&9580&14080&18100&21550&24350&26400&27700&28300
+\end{matrix}
+\]
+@unit sheet-3/qx19 2016-17 Q7 p2
+Consider the model $Y_i=\mu+\varepsilon_i$, $i=1,\ldots,n$, where $\varepsilon_i$ are iid $N(0,\sigma^2)$ random variables. Write this in matrix form $\mathbf Y=X\boldsymbol\beta+\boldsymbol\varepsilon$, and find the MLE $\hat{\boldsymbol\beta}$. Find the fitted values, the residuals and the residual sum of squares. Show how applying Theorem 13.3 (in lectures) to this case gives the independence of $\bar Y$ and $S_{YY}$ for an iid sample from $N(\mu,\sigma^2)$. Write down an unbiased estimate $\tilde\sigma^2$ of $\sigma^2$.
+@note sheet-3/qx19 2014-15 The theorem is numbered 13.2.
+@note sheet-3/qx19 2011-12,2012-13,2013-14 The theorem is numbered 3.7.
+@unit sheet-3/qx20 2016-17 Q8 p2
+Consider the linear model $\mathbf Y=X\boldsymbol\beta+\boldsymbol\varepsilon$ where $\mathbf Y$ is an $n\times1$ vector of observations, $X$ is a known $n\times p$ matrix of rank $p$, $\boldsymbol\beta$ is a $p\times1$ unknown parameter vector and $\boldsymbol\varepsilon$ is an $n\times1$ vector of uncorrelated random variables with mean zero and variance $\sigma^2$ (i.e. we are \emph{not} assuming that the $\varepsilon_i$ are normally distributed). Let $\hat{\boldsymbol\beta}$ denote the least squares estimate of $\boldsymbol\beta$, $\hat{\mathbf Y}$ denote the vector of fitted values, and let $\mathbf R$ be the vector of residuals. Find $\mathbb E(\mathbf R)$ and $\operatorname{cov}(\mathbf R)$. Show that $\operatorname{cov}(\mathbf R,\hat{\boldsymbol\beta})=0$ and $\operatorname{cov}(\mathbf R,\hat{\mathbf Y})=0$.
+@note sheet-3/qx20 2011-12 The errors are assumed independent rather than uncorrelated.
+@unit sheet-3/qx21 2016-17 Q9 p2
+For the simple linear regresssion model $Y_i=a+bx_i+\varepsilon_i$, $i=1,\ldots,n$, where $\sum_ix_i=0$ and where the $\varepsilon_i$ are iid $N(0,\sigma^2)$ random variables, the MLEs $\hat a$ and $\hat b$ were found in Question 5. Find the distribution of $\hat{\boldsymbol\beta}=(\hat a,\hat b)^T$. Find a $95\%$ confidence interval for $b$ and for the mean value of $Y$ when $x=1$. [Hint: Look at ``Applications of the distribution theory'' in lectures.]
+@note sheet-3/qx21 2011-12 The regression question is number 6 on that sheet, and there is no hint.
+@note sheet-3/qx21 2012-13 The regression question is number 6 on that sheet.
+@note sheet-3/qx21 2013-14 Prints "Question 6", although the regression question is number 5 on that sheet.
+@unit sheet-3/qx22 2016-17 Q10 p2,3
+\emph{Question 19H from 2013 Part II paper}
+
+Consider the general linear model $Y=X\theta+\epsilon$ where $X$ is a known $n\times p$ matrix, $\theta$ is an unknown $p\times1$ vector of parameters, and $\epsilon$ is an $n\times1$ vector of independent $N(0,\sigma^2)$ random variables with unknown variance $\sigma^2$. Assume the $p\times p$ matrix $X^TX$ is invertible. Let
+\[
+\begin{aligned}
+\hat\theta&=(X^TX)^{-1}X^TY\\
+\hat\epsilon&=Y-X\hat\theta
+\end{aligned}
+\]
+What are the distributions of $\hat\theta$ and $\hat\epsilon$? Show that $\hat\theta$ and $\hat\epsilon$ are uncorrelated.
+
+Four apple trees stand in a $2\times2$ rectangular grid. The annual yield of the tree at coordinate $(i,j)$ conforms to the model
+\[
+y_{ij}=\alpha_i+\beta x_{ij}+\epsilon_{ij},\quad i,j\in\{1,2\},
+\]
+where $x_{ij}$ is the amount of fertilizer applied to tree $(i,j)$, $\alpha_1,\alpha_2$ may differ because of varying soil across rows, and the $\epsilon_{ij}$ are $N(0,\sigma^2)$ random variables that are independent of one another and from year to year. The following two possible experiments are to be compared:
+\[
+\text{I}:(x_{ij})=\begin{pmatrix}0&1\\2&3\end{pmatrix}\quad\text{and}\quad\text{II}:(x_{ij})=\begin{pmatrix}0&2\\3&1\end{pmatrix}.
+\]
+Represent these as general linear models, with $\theta=(\alpha_1,\alpha_2,\beta)$. Compare the variances of estimates of $\beta$ under I and II.
+
+With II the following yields are observed:
+\[
+(y_{ij})=\begin{pmatrix}100&300\\600&400\end{pmatrix}.
+\]
+Forecast the total yield that will be obtained next year if no fertilizer is used. What is the $95\%$ predictive interval for this yield?
+@unit sheet-3/qx23 2012-13 Q3 p1
+Suppose that $X_1,\ldots,X_m$ and $Y_1,\ldots,Y_n$ are independent, with $X_i\sim N(\mu_X,\sigma^2)$, $i=1,\ldots,m$, and $Y_i\sim N(\mu_Y,\sigma^2)$, $i=1,\ldots,n$, where $\mu_X$, $\mu_Y$ and $\sigma^2$ are unknown. Write down the distributions of $\bar X-\bar Y$ and $\frac{S_{XX}+S_{YY}}{\sigma^2}$. Find a $100(1-\alpha)\%$ confidence interval for $\mu_X-\mu_Y$.
+@unit sheet-3/qx24 2009-10 Q3 p1 dup=sheet-3/qx06
+The relationship between the range in metres, $Y$, of a howitzer with muzzle velocity $v$ metres per second fired at angle of elevation $\alpha$ degrees is assumed to be
+\[
+Y=\frac{v^2}g\sin(2\alpha)+\epsilon,
+\]
+where $g=9.81$ and where $\epsilon\sim N(0,\sigma^2)$. Estimate $v$ from the following independent observations made on 9 shells. Provide a $95\%$ confidence interval for $v$ based on a root which has a $t$-distribution.
+\[
+\begin{matrix}
+\alpha\text{ (deg)}&5&10&15&20&25&30&35&40&45\\
+\sin2\alpha&0.1736&0.3420&0.5&0.6428&0.7660&0.8660&0.9397&0.9848&1\\
+\text{range (m)}&4860&9580&14080&18100&21550&24350&26400&27700&28300
+\end{matrix}
+\]
+@note sheet-3/qx24 2008-09 Asks for "a 95% confidence interval for v", without mentioning a root with a t-distribution.
+@unit sheet-3/qx25 2009-10 Q7 p2
+Download the `Cars data demo' at http://\allowbreak{}www.statslab.cam.ac.uk/\allowbreak{}$\sim$rjs57/\allowbreak{}Teaching.html and work through the commands in \textbf{R}. Carry out the exercise at the end.
+@unit sheet-3/qx26 2009-10 Q12 p2 dup=sheet-3/qx12
+\textbf{(Continuation)} Now use \textbf{R} to compute $95\%$ confidence intervals for each of the individual mean chick weights. Which intervals exclude the estimate of the overall mean chick weight in the null model which assumes that the mean chick weight does not depend on the food supplement?
+@unit sheet-3/qx27 2008-09 Q1 p1 dup=sheet-3/qx05,sheet-3/qx15
+Consider the simple linear regression model
+\[
+Y_i=\alpha+\beta x_i+\epsilon_i
+\]
+where $\epsilon_1,\ldots,\epsilon_n\overset{iid}{\sim}N(0,\sigma^2)$ and $\sum_{i=1}^nx_i=0$. Derive from first principles explicit expressions for the MLEs $\hat\alpha$, $\hat\beta$ and $\hat\sigma^2$. Let $A$ be an $n\times n$ orthogonal matrix where the entries in the first row are all equal to $1/\sqrt n$, and where the $j$th entry in the second row is $x_j/\sqrt{S_{xx}}$. By considering the distribution of $Z=AY$, derive the joint distribution of $\hat\alpha$, $\hat\beta$ and $\hat\sigma^2$.
+@unit sheet-3/qx28 2008-09 Q5 p1
+Suppose $X_1,\ldots,X_m,Y_1,\ldots,Y_n$ are independent, with $X_1,\ldots,X_m\sim N(\mu_X,\sigma^2)$ and $Y_1,\ldots,Y_n\sim N(\mu_Y,\sigma^2)$, where $\sigma$ is unknown. Derive the likelihood ratio test of size $\alpha$ of $H_0:\mu_X=\mu_Y$ against $H_1:\mu_X\ne\mu_Y$, showing in particular that it can be expressed in terms of
+\[
+T=\frac{(\bar X-\bar Y)}{\sqrt{\frac{S_{XX}+S_{YY}}{m+n-2}(\frac1m+\frac1n)}}.
+\]
+@unit sheet-3/qx29 2008-09 Q6 p2
+Download the `Mobile phone data' at http://\allowbreak{}www.statslab.cam.ac.uk/\allowbreak{}$\sim$rjs57/\allowbreak{}Teaching.html, and read the description that accompanies the data. Explain why, if each student carries out the task both with and without a mobile phone, we should consider a single sample $t$-test based on the matched paired differences, whereas if students are assigned only to one group or the other, we should consider a two sample $t$-test. Carry out both tests at the $5\%$ level.
+@unit sheet-3/qx30 2008-09 Q7 p2
+Suppose $X_1,\ldots,X_m,Y_1,\ldots,Y_n$ are independent, with $X_1,\ldots,X_m\sim N(\mu_X,\sigma_X^2)$ and $Y_1,\ldots,Y_n\sim N(\mu_Y,\sigma_Y^2)$, and we wish to test $H_0:\sigma_X^2=\sigma_Y^2$ against $H_1:\sigma_X^2>\sigma_Y^2$ with $\mu_X,\mu_Y$ unknown. Show that for $S_{XX}/S_{YY}>m/n$, the likelihood ratio is an increasing function of $S_{XX}/S_{YY}$, and derive a size $\alpha$ test.
+@unit sheet-3/qx31 2008-09 Q10 p2
+If $X_1,\ldots,X_n$ are independent with $X_i\sim N(\mu_i,1)$, we say $X=\sum_{i=1}^nX_i^2$ has a \emph{non-central chi-squared distribution} with $n$ degrees of freedom and non-centrality parameter $\lambda=\sum_{i=1}^n\mu_i^2$ and write $X\sim\chi_n^2(\lambda)$. In this case $X$ has probability density function
+\[
+f(x;n,\lambda)=\sum_{r=0}^\infty\frac{e^{-\lambda/2}\lambda^r}{2^rr!}\frac{x^{\frac n2+r-1}e^{-x/2}}{2^{\frac n2+r}\Gamma(\frac n2+r)},\quad x\in(0,\infty).
+\]
+Show that if $R\sim\operatorname{Poi}(\lambda/2)$ and the conditional distribution of $X$ given $R$ is $\chi_{n+2R}^2$, then $X\sim\chi_n^2(\lambda)$. Hence or otherwise compute $\mathbb E(X)$ and $\operatorname{Var}(X)$.
+@unit sheet-3/qx32 2008-09 Q11 p2 star
+\textbf{(Extension of Cochran's theorem)} Let $Y\sim N_n(\mu,\sigma^2I)$, and let $A_1,\ldots,A_k$ be $n\times n$ symmetric matrices with $\operatorname{rank}(A_i)=r_i$ and $A_1+\ldots+A_k=I$. Suppose that $r_1+\ldots r_k=n$. Write down expressions for $A_i^2$ and $A_jA_i$ for $j\ne i$. Hence show that we have the orthogonal direct sum decomposition $\R^n=\operatorname{Im}(A_1)\oplus\ldots\oplus\operatorname{Im}(A_k)$, where $\operatorname{Im}(A_i)=\{A_ix:x\in\R^n\}$ denotes the image of $A_i$. Deduce that there exists an $n\times n$ orthogonal matrix $Q$ such that
+\[
+Q^TA_iQ=\begin{pmatrix}0&0&0\\0&I_{r_i}&0\\0&0&0\end{pmatrix}
+\]
+for all $i=1,\ldots,k$, where the ones occur in diagonal entries $\sum_{l=1}^{i-1}r_l+1,\ldots,\sum_{l=1}^ir_l$. Finally, show that $Y^TA_1Y,\ldots,Y^TA_kY$ are independent, with $Y^TA_iY\sim\sigma^2\chi_{r_i}^2(\frac1{\sigma^2}\mu^TA_i\mu)$.
+@unit sheet-3/qx33 2008-09 Q12 p2
+Let $Y=X\beta+\epsilon$, where $X$ and $\beta$ are partitioned as $X=(X_0\ X_1)$ and $\beta^T=(\beta_0^T,\beta_1^T)$ (where $\beta_0$ has $p_0$ components and $\beta_1$ has $p-p_0$ components). Recall that the likelihood ratio statistic for testing $H_0:\beta_1=0$ against $H_1:\beta_1\ne0$ is $\|PY-P_0Y\|^2/\|Y-PY\|^2$, where $P=X(X^TX)^{-1}X^T$ and $P_0=X_0(X_0^TX_0)^{-1}X_0^T$. Determine the joint distribution of $\|PY-P_0Y\|^2$ and $\|Y-PY\|^2$ under $H_1$.
+@unit sheet-3/qx34 unresolved-2007-2008 Q1 p1
+(Lecture 11, The $t$-test) A sample of nine pieces of steel wire of type A yields the following breaking strengths: 11.99, 12.02, 12.03, 12.09, 12.14, 12.16, 12.16, 12.16, 12.23. Use a $t$-test to test for any difference in mean breaking strength between wire A and a standard type whose mean breaking strength is known to be 12.10 units.
+@unit sheet-3/qx35 unresolved-2007-2008 Q2 p1
+(Lecture 11, The $t$-test) The following figures give the \% extension under a given load for two random samples of lengths of yarn, the first sample being taken before washing and the second after six washings.
+\[
+\begin{matrix}
+\text{Before washing:}&12.3&13.7&10.4&11.4&14.9&12.6&\\
+\text{After 6 washings:}&15.7&10.3&12.6&14.5&12.6&13.8&11.9
+\end{matrix}
+\]
+Do they provide any justification for concluding that extensibility is affected by washing? (You may assume that the standard deviation is unaltered by the washings.)
+@unit sheet-3/qx36 unresolved-2007-2008 Q3 p1
+(Lecture 11, The $t$-test) In another experiment with the same type of yarn, six lengths of yarn were selected at random and each length cut into two halves. One of the halves was tested for extension without washing, and the other after six washings, giving the following \% extensions:
+\[
+\begin{matrix}
+\text{Length:}&\text{A}&\text{B}&\text{C}&\text{D}&\text{E}&\text{F}\\
+\text{Before washing:}&13.9&12.5&11.0&11.8&10.8&14.6\\
+\text{After 6 washings:}&14.7&12.1&13.2&13.6&11.5&15.4
+\end{matrix}
+\]
+What evidence do these provide as to the effect of washing on extensibility? Why should this experiment be analysed differently from the previous one?
+@note sheet-3/qx36 1999-00 The six lengths are numbered 1 to 6 instead of A to F.
+@unit sheet-3/qx37 unresolved-2007-2008 Q4 p1
+(Lecture 11, The $t$-test) The following data is sampled from a $N(\mu,\sigma^2)$ distribution where both $\mu$ and $\sigma^2$ are unknown.
+\[
+6.82\quad6.07\quad3.74\quad6.87\quad5.92
+\]
+For this data, $\sum_ix_i=29.42$ and $\sum_ix_i^2=179.588$.
+
+(a) Find a $95\%$ confidence interval for $\mu$ and show that its width is about 3.16.
+
+(b) Suppose it becomes known that the true value of $\sigma^2$ is 1. Show that the $95\%$ confidence interval for $\mu$ now has a width of 1.76.
+
+Note that the width of the confidence interval has turned out to be narrower when the true value of $\sigma^2$ is known. Will this always happen?
+
+(c) Consider the event that the $95\%$ confidence interval for $\mu$ is narrower when $\sigma^2$ is known than it is when $\sigma^2$ is unknown, given that both intervals are computed from the same data, $X_1,\ldots,X_n$, where these are IID samples from $N(\mu,\sigma^2)$.
+
+Show that if $n=5$ then this event has probability $1-F_4(a)$, where $a=4(1.96/2.78)^2=1.988$, and $F_4$ is the cdf of the $\chi_4^2$ distribution. Verify from tables that this probability is a bit less than 0.75 (actually, 0.737).
+@unit sheet-3/qx38 unresolved-2007-2008 Q5 p1
+(Lecture 12, The $F$-test and analysis of variance)
+
+A butter-packing machine in a dairy packs butter in 250g packages though the actual weights packed vary. In a trial run, the following deviations from the nominal 250g were recorded:
+\[
+5,8,0,3,-1,1,6,5,8,4,9,0,4.
+\]
+It is proposed to replace the machine with a new model which, it is claimed, has smaller variability in package weights. A trial run on the new machine produced the following deviations from the nominal 250g:
+\[
+3,-2,1,4,0,2,1,5,3,2,1,4.
+\]
+Test a null hypothesis that the variability of new machine is no better than the old.
+
+Suppose the variance of the new machine is actually one-third that of the old, i.e. $\sigma_{\text{new}}^2=\frac13\sigma_{\text{old}}^2$. On the basis of 13 trials of the old machine and 12 trials of the new machine a $5\%$ level test is to be made of $H_0:\sigma_{\text{new}}^2=\sigma_{\text{old}}^2$ against $H_1:\sigma_{\text{new}}^2<\sigma_{\text{old}}^2$. What is the probability that a type II error will be made? \emph{Hint:} $F_{0.55}^{(12,11)}=0.932$.
+@unit sheet-3/qx39 unresolved-2007-2008 Q6 p1,2
+(Lecture 12, The $F$-test and analysis of variance) An experiment was carried out to determine whether four specific temperatures used in the firing of bricks affected the density of the brick. The experiment led to the following data for 5 samples at $110^\circ$ and $120^\circ$, and 4 at $130^\circ$ and $140^\circ$:
+\[
+\begin{matrix}
+{}^\circ C&110^\circ&120^\circ&130^\circ&140^\circ\\
+&20.8&20.6&20.9&20.8\\
+&20.9&20.3&20.8&20.9\\
+\text{data}&20.7&20.2&20.8&20.9\\
+&20.6&20.3&20.7&20.4\\
+&20.7&20.5&&
+\end{matrix}
+\]
+Carry out a one-way ANOVA to test for an effect of temperature upon density.
+@unit sheet-3/qx40 unresolved-2007-2008 Q7 p2 dup=sheet-3/qx06,sheet-3/qx18
+(Lecture 13, Linear regression and least squares) Show that the least squares estimator of $\beta$ in a model $Y_i=\beta x_i+\epsilon_i$, (a regression through the origin), is $\hat\beta=\sum_ix_iY_i/\sum_ix_i^2$. Under what assumptions is this also the MLE?
+
+The range (in $m$) of a howitzer with muzzle velocity $V$ $m/s$ fired at angle of elevation $\alpha$ is $g^{-1}V^2\sin2\alpha$, where $g=9.81$. Suppose that 9 shells are fired at different angles of elevation, with the following results:
+\[
+\begin{matrix}
+\alpha&5&10&15&20&25&30&35&40&45\\
+\sin2\alpha&0.1736&0.3420&0.5&0.6428&0.7660&0.8660&0.9397&0.9848&1\\
+\text{range}&4{,}860&9{,}580&14{,}080&18{,}100&21{,}550&24{,}350&26{,}400&27{,}700&28{,}300
+\end{matrix}
+\]
+(Ranges are given in m, and angles in degrees.) Estimate $V$ from these data.
+@unit sheet-3/qx41 unresolved-2007-2008 Q8 p2
+(Lecture 13, Linear regression and least squares) A beaker of liquid is heated, and then removed from the source of heat and left to cool in room whose temperature is $9^\circ$C. The temperature of the liquid is measured at the moment it is removed from the heat, and at intervals of 1 minute thereafter. The following results are observed:
+\[
+\begin{matrix}
+\text{time (secs)}&0&1&2&3&4&5&6\\
+\text{temperature (}{}^\circ\text{C)}&100&82&60&50&40&32&28
+\end{matrix}
+\]
+Set up, and study, an appropriate regression model. \emph{Hint: The temperature of the liquid decays towards room temperature exponentially with time.}
+@unit sheet-3/qx42 unresolved-2007-2008 Q9 p2
+(Lecture 14, Hypothesis tests in regression models) Carry out a linear regression analysis on the following data:
+\[
+\begin{matrix}x\\y\end{matrix}\quad
+\begin{matrix}
+-3&-3&-2&-1&0&1&1&2&2&3\\
+114&110&111&107&107&108&104&105&103&101
+\end{matrix}
+\]
+Find a $95\%$ confidence interval for $\beta$, the true slope of the regression line, and for the mean value of $Y$ when $x=1$.
+@unit sheet-3/qx43 unresolved-2007-2008 Q10 p2
+(Lecture 14, Hypothesis tests in regression models) Five groups of 25 male fruitflies have been kept under quite different conditions. Within each group longevity $(y)$ is positively correlated with thorax size $(x)$. Suppose that in the $i$th group
+\[
+y_{ij}=\alpha_i+\beta_ix_{ij}+\epsilon_{ij},\quad j=1,\ldots,25,
+\]
+where $\epsilon_{ij}$ are IID $N(0,\sigma^2)$. It is desired to test $H_0:\beta_1=\cdots=\beta_5$ against the alternative that $H_0$ is not true. On minimizing $S=\sum_{i=1}^5\sum_{j=1}^{25}(y_{ij}-\alpha_i-\beta_ix_{ij})^2$, with respect to $\alpha_1,\ldots,\alpha_5$, $\beta_1,\ldots,\beta_5$ under constraints appropriate to $H_0$ and $H_1$, we find minimized values of $R_0=12821.0$ and $R_1=12633.2$ respectively. Test $H_0$, saying how you determine the degrees of freedom used in your test. You may assume, by analogy with similar tests you have seen, appropriate distributional results for $R_0$, $R_1$ and $R_0-R_1$. (The calculation required to answer this question is trivial. The important thing is to see if you can understand the rationale that underlies it.)
+@unit sheet-3/qx44 unresolved-2007-2008 Q11 p2
+(Lecture 15, Computational methods) Twelve language students were asked to read an article in Japanese and then answer 25 multiple-choice questions about the article. Six students (randomly chosen) were presented with the questions written in English and six were presented with the questions in Japanese. Their scores were
+\[
+\begin{matrix}
+\text{Questions written in English:}&12&17&19&22&25&25\\
+\text{Questions written in Japanese:}&10&11&13&16&21&24
+\end{matrix}
+\]
+It is desired to test a null hypothesis that the language in which the questions are presented makes no difference to the students' performances. To do this a computer program was used to randomly sample 6 numbers without replacement from the set of 12 numbers above and to compute their total. This process was repeated 200 times. Totals of 85, 87, 88, 89, 90, $\ldots$, 120, 121, 122, 123 and 130 were observed to occur 1, 2, 1, 3, 5, $\ldots$, 5, 8, 3, 1 and 1 times respectively.
+
+Use this information to conduct a $5\%$ level test of the null hypothesis, explaining the thinking that underlies your test. What do you think are the advantages and disadvantages of this test (which is known as a `permutation test') compared to the two-sample $t$-test for equality of means?
+@unit sheet-3/qx45 unresolved-2007-2008 Q12 p2
+(Lecture 16, Decision theory and Bayesian inference) A random variable $X$ is observed. If it comes from class $A$ its distribution is $N(0,1)$, and if it comes from class $B$ its distribution is $N(1,25)$. Classes $A$ and $B$ are equally likely, so the prior is $\mathbb P(A)=\mathbb P(B)=\frac12$. Under 0--1 loss, what is the Bayes rule for classification (i.e., what rule minimizes the probability of misclassification)? How should $X=1.5$ be classified? What is the probability that when $X=1.5$ a misclassification occurs?
+#! ================= SHEET 4: the "Statistics Further Examples Sheet" =================
+@unit sheet-4/qx01 unresolved-2007-2008 Q2 p1 dup=sheet-1/qx21
+(Sufficiency, MLE, confidence intervals) Suppose that $X_1,\ldots,X_n$ are independent random variables, $X_j\sim N(\theta,\sigma_j^2)$, where $\theta$ is an unknown parameter, but the $\sigma_j^2$, $j=1,\ldots,n$ are known. Find a sufficient statistic for $\theta$. What is its distribution? Find the MLE of $\theta$, and find a $95\%$ confidence interval for $\theta$.
+@unit sheet-4/qx02 unresolved-2007-2008 Q3 p1 dup=sheet-1/qx03
+(Sufficiency, MLE, confidence intervals) Suppose that $n>2$, and
+\[
+f(x\mid\lambda)=\begin{cases}\lambda e^{-\lambda x}&(x\ge0),\\0&(x<0).\end{cases}
+\]
+Find a sufficient statistic $T_n=T_n(X_1,\ldots,X_n)$ for $\lambda$, and write down its density. Obtain the maximum-likelihood estimator for $\lambda$ and show that it is biased, but that some multiple of it is not. Find the distribution of $U_n=2\lambda\sum_{i=1}^nX_i$ and hence obtain a $95\%$ confidence interval for $\lambda$.
+@unit sheet-4/qx03 unresolved-2007-2008 Q4 p1
+(Rao-Blackwellization) The random variables $X_1,\ldots,X_n$ are IID Poisson with mean $\mu$. Write down a simple unbiased estimator of $\theta=P(X_1=0)$. Is it a function of the sufficient statistic for $\mu$? If not, find a better estimate by conditioning on the sufficient statistic.
+@unit sheet-4/qx04 unresolved-2007-2008 Q5 p1
+(Bayes estimation) Show that the posterior mean can never be an unbiased estimator of $\theta$.
+
+\emph{Hint: Show that} $\mathbb E_\theta[E_X(X-\theta)^2]$ \emph{and} $\mathbb E_X[E_\theta(X-\theta)^2]$ \emph{are respectively} $\mathbb E\theta^2-\mathbb EX^2$ \emph{and} $\mathbb EX^2-\mathbb E\theta^2$ \emph{and hence that} $\mathbb E(X-\theta)^2=0$.
+@unit sheet-4/qx05 unresolved-2007-2008 Q6 p1
+(Lecture 9. Chi-squared tests of categorical data) Show that in a $2\times2$ contingency table, with observed frequencies $Y_{ij}$ $(i,j=1,2)$, the usual expression for the statistic $X^2$ may be put in the form
+\[
+Y_{++}(Y_{11}Y_{22}-Y_{12}Y_{21})^2/(Y_{1+}Y_{2+}Y_{+1}Y_{+2})
+\]
+where $+$ denotes summation over both values of the corresponding subscript.
+@unit sheet-4/qx06 unresolved-2007-2008 Q7 p1
+(regression) Suppose that for given $x_1,\ldots,x_n$,
+\[
+Y_i\sim N(\beta x_i,x_i\sigma^2),\quad i=1,\ldots,n,
+\]
+independently. Show that this is equivalent to the model
+\[
+\frac{Y_i}{\sqrt{x_i}}=\beta\sqrt{x_i}+\epsilon_i,
+\]
+where $\epsilon_1,\ldots,\epsilon_n$ are IID $N(0,\sigma^2)$. Show that both the MLE and LSE of $\beta$ is $\hat\beta=\bar Y/\bar x$.
+
+A nationwide chain of 500 retail shops has just started its annual sale. Management would like to estimate, by 9pm on the first day of the sale, the total sales there have been that first day. It is difficult to collect data from all shops by 9pm, but this can be done for 50 of the shops. The shops differ in size: shop $i$ is of size $x_i$; first day sales in shop $i$ are $y_i$. The total size of shops in the chain, $\sum_{i=1}^{500}x_i$, is known, as are the pairs $(x_i,y_i)$, for the sample $i=1,\ldots,50$.
+
+Explain, using the ideas in the regression model at the start of the question, how you could estimate the total sales. What assumption are you making about the relationship between sales and shop size? Is this reasonable? What assumption are you making about the sample of 50 shops? Supposing that all these assumptions are valid, show that your estimator of $\sum_{i=1}^{500}y_i$ is unbiased.
+@unit sheet-4/qx07 unresolved-2007-2008 Q8 p1
+(regression) Suppose that $n$ points are to be chosen in the interval $[-1,1]$ for estimating $a$ and $\beta$ in the regression model
+\[
+y_i=a+\beta x_i+\epsilon_i,
+\]
+where the $\epsilon_1,\ldots,\epsilon_n$ are IID $N(0,\sigma^2)$. What values should be given to $x_1,\ldots,x_n$ so as to minimize $\operatorname{var}(\hat\beta)$?
+@unit sheet-4/qx08 unresolved-2007-2008 Q9 p1
+(Lecture 4. confidence intervals) Suppose $X_1,X_2$ two IID samples from a uniform distribution on $\bigl(\theta-\frac12,\theta+\frac12\bigr)$. Show that $(\min_ix_i,\max_ix_i)$ is a $50\%$ confidence interval for $\theta$. Suppose you observe the data $x=(4.0,3.4)$. How certain are you that $\theta$ lies in the interval $(3.4,4.0)$?
+
+\emph{Hint:} $\mathbb P(\min_ix_i\le\theta\le\max_ix_i)=\mathbb P(X_1\le\theta\le X_2)+\mathbb P(X_2\le\theta\le X_1)$. \emph{Why?}
+@unit sheet-4/qx09 unresolved-2007-2008 Q11 p2 dup=sheet-3/qx01
+(theory of multivariate normal) Define the \emph{multivariate normal} distribution as follows. If $\mathbf y$ is a $p$-vector with $p$-dimensional pdf:
+\[
+f_{\mathbf y}(\mathbf y)=\frac1{|2\pi\Sigma|^{\frac12}}\exp-\frac12\{(\mathbf y-\mu)^T\Sigma^{-1}(\mathbf y-\mu)\},\ \mathbf y\in\R^p,
+\]
+where $\mu$ is a $p$-vector and $\Sigma$ a symmetric, positive definite $p\times p$ matrix, then $\mathbf Y$ is said to have a multivariate normal distribution, and we write
+\[
+\mathbf Y\sim\mathrm N_p(\mu,\Sigma).
+\]
+Prove the following:
+
+(i) $Y_1,\ldots,Y_p$ are independent if and only if $\Sigma$ is diagonal. Also show that when $\Sigma=kI$, $\mu=\mu\mathbf 1$ then $Y_1,\ldots,Y_p$ are IID.
+
+(ii) If $\mathbf Y\sim\mathrm N_p(\mu,\Sigma)$, then $\mathbf Z=A\mathbf Y\sim\mathrm N_p(A\mu,A\Sigma A^T)$. (Note the special case: Lemma 3.4.1 from notes.)
+
+(iii) Show that $\Sigma^{-\frac12}(\mathbf Y-\mu)\sim\mathrm N_p(0,I)$.
+
+(iv) From (iii), deduce that $\mathbb E[\mathbf Y]=\mu$, and that the $ij^{\text{th}}$ entry of $\Sigma,\sigma_{ij}$, is $\operatorname{cov}(Y_i,Y_j)$.
+@unit sheet-4/qx10 unresolved-2007-2008 Q12 p2
+(theory of bivariate normal) Suppose $(X_i,Y_i)$ $1\le i\le n$ are IID from a bivariate normal population with mean $\mu=(\mu_X,\mu_Y)^T$, and $\Sigma=\begin{pmatrix}\sigma_X^2&\rho\sigma_X\sigma_Y\\\rho\sigma_X\sigma_Y&\sigma_Y^2\end{pmatrix}$.
+
+(a) Calculate the conditional distribution of $Y_i$ given $X_i$.
+
+(b) Suppose we attempt to fit the linear model
+\[
+Y_i=\alpha+\beta(x_i-\bar x)+\epsilon_i.
+\]
+From (a), argue that the hypotheses $H_0:\beta=0$ and $H_0:\rho=0$ are equivalent.
+
+(c) Letting $S^2=(n-2)^{-1}\sum_{i=1}^n(Y_i-\hat\alpha-\hat\beta(x_i-\bar x))^2$, and $S_{XX}=\sum_{i=1}^n(x_i-\bar x)^2$, show that
+\[
+\frac{\sqrt{S_{XX}}\hat\beta}S=\sqrt{n-2}\frac r{\sqrt{1-r^2}}.
+\]
+where $r$ is the sample covariance, $\sum_{i=1}^n(y_i-\bar y)(x_i-\bar x)/(\Sigma(y_i-\bar y)^2\Sigma(y_i-\bar x)^2)^{\frac12}$. Therefore construct a test of $H_0:\beta=0$ depending only on $r^2$ and $n$.
+@unit sheet-4/qx11 unresolved-2007-2008 Q13 p2
+(Strong Likelihood Principle) On the Planet Altair A, all nuclear power stations were installed exactly 20 years ago by ANFL. It is known that cataclysmic accidents occur at a Poisson process of constant (but unknown) rate $\lambda$ per year. The first cataclysmic accident has just happened. ANFL argue that it is not fair to apply statistics just after an accident has occurred. However GreenAlt, the local conservation movement, argues as follows:
+
+$1^\circ$. The likelihood of getting precisely 1 accident (some time) in a 20-year period is
+\[
+(20\lambda)e^{-20\lambda}
+\]
+by the formula for the Poisson distribution.
+
+$2^\circ$. The likelihood that the first accident occurs at time 20 is
+\[
+\lambda e^{-20\lambda}
+\]
+by the formula for the exponential distribution.
+
+$3^\circ$. Since these likelihoods are proportional and since the constant of proportionality, 20, will drop out of every statistical consideration, any inferences about $\lambda$ made on the basis that the first accident has just occurred must be the same as those based on the fact that precisely 1 accident has occurred in all in 20 years.
+
+Most of the people-in-the-street on Altair A believe that there is substance in ANFL's argument and that GreenAlt are trying to overturn common sense with silly mathematics. What do you think? The Problem is not unknown on Planet Earth; and GreenAlt's argument, if valid, remains valid if 1 accident is replaced by 3 or 4.
+#! ================= EDITIONS =================
+@edition sheet-1 2025-26 raw/sheets/IB/statistics/2025-26/sheet-1.pdf lecturer="not printed" term="Lent 2026"
+1 p1 sheet-1/qx01
+2 p1 sheet-1/qx02
+3 p1 sheet-1/qx03
+4 p1 sheet-1/qx04
+5 p1 sheet-1/qx05
+6 p1 sheet-1/qx06
+7 p1 sheet-1/qx07
+8 p1 sheet-1/qx08
+9 p1 sheet-1/qx09
+10 p2 sheet-1/qx10
+11 p2 sheet-1/qx11
+12 p2 sheet-1/qx12 | ref=Question 4>sheet-1/qx04
+@edition sheet-2 2025-26 raw/sheets/IB/statistics/2025-26/sheet-2.pdf lecturer="not printed" term="Lent 2026"
+1 p1 sheet-2/qx01
+2 p1 sheet-2/qx02
+3 p1 sheet-2/qx03
+4 p1 sheet-2/qx04
+5 p1 sheet-2/qx05
+6 p1 sheet-2/qx06
+7 p1 sheet-2/qx07
+8 p2 sheet-2/qx08
+9 p2 sheet-2/qx09
+10 p2 sheet-2/qx10
+11 p2 sheet-2/qx11
+12 p2 sheet-2/qx12 | ref=Question 5>sheet-2/qx05
+@edition sheet-3 2025-26 raw/sheets/IB/statistics/2025-26/sheet-3.pdf lecturer="not printed" term="Lent 2026"
+1 p1 sheet-3/qx01
+2 p1 sheet-3/qx02
+3 p1 sheet-3/qx03
+4 p1 sheet-3/qx04
+5 p1 sheet-3/qx05
+6 p1 sheet-3/qx06
+7 p1 sheet-3/qx07
+8 p1 sheet-3/qx08
+9 p2 sheet-3/qx09
+10 p2 sheet-3/qx10 | ref=Question 7>sheet-3/qx07
+11 p2 sheet-3/qx11
+12 p2 sheet-3/qx12
+@edition sheet-1 2021-22 raw/sheets/IB/statistics/2021-22/sheet-1.pdf lecturer="not printed" term="Lent 2022"
+1 p1 sheet-1/qx01
+2 p1 sheet-1/qx02
+3 p1 sheet-1/qx03
+4 p1 sheet-1/qx04
+5 p1 sheet-1/qx05
+6 p1 sheet-1/qx06
+7 p1 sheet-1/qx07
+8 p1 sheet-1/qx08
+9 p1 sheet-1/qx09
+10 p2 sheet-1/qx10
+11 p2 sheet-1/qx11
+12 p2 sheet-1/qx12 | ref=Question 4>sheet-1/qx04
+@edition sheet-2 2021-22 raw/sheets/IB/statistics/2021-22/sheet-2.pdf lecturer="not printed" term="Lent 2022"
+1 p1 sheet-2/qx01
+2 p1 sheet-2/qx02
+3 p1 sheet-2/qx03
+4 p1 sheet-2/qx04
+5 p1 sheet-2/qx05
+6 p1 sheet-2/qx06
+7 p1 sheet-2/qx07
+8 p2 sheet-2/qx08
+9 p2 sheet-2/qx09
+10 p2 sheet-2/qx10
+11 p2 sheet-2/qx11
+12 p2 sheet-2/qx12 | ref=Question 5>sheet-2/qx05
+@edition sheet-3 2021-22 raw/sheets/IB/statistics/2021-22/sheet-3.pdf lecturer="not printed" term="Lent 2022"
+1 p1 sheet-3/qx01
+2 p1 sheet-3/qx02
+3 p1 sheet-3/qx03
+4 p1 sheet-3/qx04
+5 p1 sheet-3/qx05
+6 p1 sheet-3/qx06
+7 p1 sheet-3/qx07
+8 p1 sheet-3/qx08
+9 p2 sheet-3/qx09
+10 p2 sheet-3/qx10 | ref=Question 7>sheet-3/qx07
+11 p2 sheet-3/qx11
+12 p2 sheet-3/qx12
+@edition sheet-1 2018-19 raw/sheets/IB/statistics/2018-19/sheet-1.pdf lecturer="Michael Tehranchi" term="Lent 2019"
+1 p1 sheet-1/qx01
+2 p1 sheet-1/qx02
+3 p1 sheet-1/qx03
+4 p1 sheet-1/qx04
+5 p1 sheet-1/qx05
+6 p1 sheet-1/qx06
+7 p1 sheet-1/qx07
+8 p1,2 sheet-1/qx08
+9 p2 sheet-1/qx09
+10 p2 sheet-1/qx10
+11 p2 sheet-1/qx11
+12 p2 sheet-1/qx12 | ref=4>sheet-1/qx04
+@edition sheet-2 2018-19 raw/sheets/IB/statistics/2018-19/sheet-2.pdf lecturer="Michael Tehranchi" term="Lent 2019"
+1 p1 sheet-2/qx01
+2 p1 sheet-2/qx02
+3 p1 sheet-2/qx03
+4 p1 sheet-2/qx04
+5 p1 sheet-2/qx05
+6 p1 sheet-2/qx06
+7 p1,2 sheet-2/qx07
+8 p2 sheet-2/qx08
+9 p2 sheet-2/qx09
+10 p2 sheet-2/qx10
+11 p2 sheet-2/qx11
+12 p2 sheet-2/qx12 | ref=5.>sheet-2/qx05
+@edition sheet-3 2018-19 raw/sheets/IB/statistics/2018-19/sheet-3.pdf lecturer="Michael Tehranchi" term="Lent 2019"
+1 p1 sheet-3/qx01
+2 p1 sheet-3/qx02
+3 p1 sheet-3/qx03
+4 p1 sheet-3/qx04
+5 p1 sheet-3/qx05
+6 p1 sheet-3/qx06
+7 p1 sheet-3/qx07
+8 p1 sheet-3/qx08
+9 p1,2 sheet-3/qx09
+10 p2 sheet-3/qx10 | ref=7>sheet-3/qx07
+11 p2 sheet-3/qx11
+12 p2 sheet-3/qx12
+@edition sheet-1 2017-18 raw/sheets/IB/statistics/2017-18/sheet-1.pdf lecturer="R. J. Samworth" term="Lent 2018" evidence="The name comes from the initials and the contact address printed on the sheet."
+1 p1 sheet-1/qx01
+2 p1 sheet-1/qx02
+3 p1 sheet-1/qx13
+4 p1 sheet-1/qx03
+5 p1 sheet-1/qx04
+6 p1 sheet-1/qx05
+7 p1 sheet-1/qx06
+8 p2 sheet-1/qx07
+9 p2 sheet-1/qx09
+10 p2 sheet-1/qx10
+11 p2 sheet-1/qx11
+12 p2 sheet-1/qx12 | ref=5.>sheet-1/qx04
+@edition sheet-2 2017-18 raw/sheets/IB/statistics/2017-18/sheet-2.pdf lecturer="R. J. Samworth" term="Lent 2018" evidence="The name comes from the initials and the contact address printed on the sheet."
+1 p1 sheet-2/qx01
+2 p1 sheet-2/qx03
+3 p1 sheet-2/qx04
+4 p1 sheet-2/qx05
+5 p1 sheet-2/qx06
+6 p2 sheet-2/qx07
+7 p2 sheet-2/qx08
+8 p2 sheet-2/qx09
+9 p2 sheet-2/qx10
+10 p2 sheet-2/qx13
+11 p2 sheet-2/qx11
+12 p2 sheet-2/qx12 | ref=4.>sheet-2/qx05
+@edition sheet-3 2017-18 raw/sheets/IB/statistics/2017-18/sheet-3.pdf lecturer="R. J. Samworth" term="Lent 2018" evidence="The name comes from the initials and the contact address printed on the sheet."
+1 p1 sheet-3/qx16
+2 p1 sheet-3/qx13
+3 p1 sheet-3/qx04
+4 p1 sheet-3/qx05
+5 p1 sheet-3/qx06
+6 p1,2 sheet-3/qx07
+7 p2 sheet-3/qx14
+8 p2 sheet-3/qx08
+9 p2 sheet-3/qx15 | ref=4.>sheet-3/qx05
+10 p2 sheet-3/qx10 | ref=6.>sheet-3/qx07
+11 p2 sheet-3/qx11
+12 p2 sheet-3/qx12
+@edition sheet-1 2010-11 raw/sheets/IB/statistics/2010-11/sheet-1.pdf lecturer="R. J. Samworth" term="Lent 2011" evidence="The name comes from the initials and the contact address printed on the sheet."
+1 p1 sheet-1/qx01
+2 p1 sheet-1/qx02
+3 p1 sheet-1/qx13
+4 p1 sheet-1/qx03
+5 p1 sheet-1/qx04
+6 p1 sheet-1/qx05
+7 p1 sheet-1/qx06
+8 p2 sheet-1/qx07
+9 p2 sheet-1/qx09
+10 p2 sheet-1/qx10
+11 p2 sheet-1/qx11
+12 p2 sheet-1/qx12 | ref=5.>sheet-1/qx04
+@edition sheet-2 2010-11 raw/sheets/IB/statistics/2010-11/sheet-2.pdf lecturer="R. J. Samworth" term="Lent 2011" evidence="The name comes from the initials and the contact address printed on the sheet."
+1 p1 sheet-2/qx01
+2 p1 sheet-2/qx03
+3 p1 sheet-2/qx04
+4 p1 sheet-2/qx05
+5 p1 sheet-2/qx06
+6 p2 sheet-2/qx07
+7 p2 sheet-2/qx08
+8 p2 sheet-2/qx09
+9 p2 sheet-2/qx10
+10 p2 sheet-2/qx13
+11 p2 sheet-2/qx11
+12 p2 sheet-2/qx12 | ref=4.>sheet-2/qx05
+@edition sheet-3 2010-11 raw/sheets/IB/statistics/2010-11/sheet-3.pdf lecturer="R. J. Samworth" term="Lent 2011" evidence="The name comes from the initials and the contact address printed on the sheet."
+1 p1 sheet-3/qx16
+2 p1 sheet-3/qx13
+3 p1 sheet-3/qx04
+4 p1 sheet-3/qx05
+5 p1 sheet-3/qx06
+6 p1,2 sheet-3/qx07
+7 p2 sheet-3/qx14
+8 p2 sheet-3/qx08
+9 p2 sheet-3/qx15 | ref=4.>sheet-3/qx05
+10 p2 sheet-3/qx10 | ref=6.>sheet-3/qx07
+11 p2 sheet-3/qx11
+12 p2 sheet-3/qx12
+@edition sheet-1 2016-17 raw/sheets/IB/statistics/2016-17/sheet-1.pdf lecturer="D. J. Spiegelhalter" term="Lent 2017" evidence="The name comes from the initials and the contact address printed on the sheet."
+1 p1 sheet-1/qx01
+2 p1 sheet-1/qx02
+3 p1 sheet-1/qx14
+4 p1 sheet-1/qx03
+5 p1 sheet-1/qx15
+6 p1,2 sheet-1/qx04
+7 p2 sheet-1/qx16
+8 p2 sheet-1/qx06
+9 p2 sheet-1/qx07
+10 p2 sheet-1/qx09
+11 p2 sheet-1/qx11
+@edition sheet-2 2016-17 raw/sheets/IB/statistics/2016-17/sheet-2.pdf lecturer="D. J. Spiegelhalter" term="Lent 2017" evidence="The name comes from the initials and the contact address printed on the sheet."
+1 p1 sheet-2/qx01
+2 p1 sheet-2/qx14
+3 p1 sheet-2/qx05
+4 p1 sheet-2/qx15
+5 p1 sheet-2/qx16
+6 p1 sheet-2/qx08
+7 p1,2 sheet-2/qx03 | ref=Question 2 on Example Sheet 1>sheet-1/qx02
+8 p2 sheet-2/qx04
+9 p2 sheet-2/qx06
+10 p2,3 sheet-2/qx17
+11 p3 sheet-2/qx12 | ref=Question 3>sheet-2/qx05
+@edition sheet-3 2016-17 raw/sheets/IB/statistics/2016-17/sheet-3.pdf lecturer="D. J. Spiegelhalter" term="Lent 2017" evidence="The name comes from the initials and the contact address printed on the sheet."
+1 p1 sheet-2/qx10
+2 p1 sheet-2/qx11
+3 p1 sheet-3/qx17
+4 p1 sheet-3/qx16
+5 p1 sheet-3/qx05
+6 p2 sheet-3/qx18
+7 p2 sheet-3/qx19
+8 p2 sheet-3/qx20
+9 p2 sheet-3/qx21 | ref=Question 5>sheet-3/qx05
+10 p2,3 sheet-3/qx22
+@edition sheet-1 2015-16 raw/sheets/IB/statistics/2015-16/sheet-1.pdf lecturer="D. J. Spiegelhalter" term="Lent 2016" evidence="The name comes from the initials and the contact address printed on the sheet."
+1 p1 sheet-1/qx01
+2 p1 sheet-1/qx02
+3 p1 sheet-1/qx14
+4 p1 sheet-1/qx03
+5 p1 sheet-1/qx15
+6 p1,2 sheet-1/qx04
+7 p2 sheet-1/qx16
+8 p2 sheet-1/qx06
+9 p2 sheet-1/qx07
+10 p2 sheet-1/qx09
+11 p2 sheet-1/qx11
+@edition sheet-2 2015-16 raw/sheets/IB/statistics/2015-16/sheet-2.pdf lecturer="D. J. Spiegelhalter" term="Lent 2016" evidence="The name comes from the initials and the contact address printed on the sheet."
+1 p1 sheet-2/qx01
+2 p1 sheet-2/qx14
+3 p1 sheet-2/qx05
+4 p1 sheet-2/qx15
+5 p1 sheet-2/qx16
+6 p1 sheet-2/qx08
+7 p1,2 sheet-2/qx03 | ref=Question 2 on Example Sheet 1>sheet-1/qx02
+8 p2 sheet-2/qx04
+9 p2 sheet-2/qx06
+10 p2,3 sheet-2/qx17
+11 p3 sheet-2/qx12 | ref=Question 3>sheet-2/qx05
+@edition sheet-3 2015-16 raw/sheets/IB/statistics/2015-16/sheet-3.pdf lecturer="D. J. Spiegelhalter" term="Lent 2016" evidence="The name comes from the initials and the contact address printed on the sheet."
+1 p1 sheet-2/qx10
+2 p1 sheet-2/qx11
+3 p1 sheet-3/qx17
+4 p1 sheet-3/qx16
+5 p1 sheet-3/qx05
+6 p2 sheet-3/qx18
+7 p2 sheet-3/qx19
+8 p2 sheet-3/qx20
+9 p2 sheet-3/qx21 | ref=Question 5>sheet-3/qx05
+10 p2,3 sheet-3/qx22
+@edition sheet-1 2014-15 raw/sheets/IB/statistics/2014-15/sheet-1.pdf lecturer="D. J. Spiegelhalter" term="Lent 2015" evidence="The name comes from the initials and the contact address printed on the sheet."
+1 p1 sheet-1/qx01
+2 p1 sheet-1/qx02
+3 p1 sheet-1/qx14
+4 p1 sheet-1/qx03
+5 p1 sheet-1/qx15
+6 p1 sheet-1/qx04
+7 p2 sheet-1/qx16
+8 p2 sheet-1/qx06
+9 p2 sheet-1/qx07
+10 p2 sheet-1/qx09
+11 p2 sheet-1/qx11
+@edition sheet-2 2014-15 raw/sheets/IB/statistics/2014-15/sheet-2.pdf lecturer="D. J. Spiegelhalter" term="Lent 2015" evidence="The name comes from the initials and the contact address printed on the sheet."
+1 p1 sheet-2/qx01
+2 p1 sheet-2/qx14
+3 p1 sheet-2/qx05
+4 p1 sheet-2/qx15
+5 p1 sheet-2/qx16
+6 p1 sheet-2/qx08
+7 p1,2 sheet-2/qx03 | ref=Question 2 on Example Sheet 1>sheet-1/qx02
+8 p2 sheet-2/qx04
+9 p2 sheet-2/qx06
+10 p2 sheet-2/qx07
+11 p2 sheet-2/qx12 | ref=Question 3>sheet-2/qx05
+@edition sheet-3 2014-15 raw/sheets/IB/statistics/2014-15/sheet-3.pdf lecturer="D. J. Spiegelhalter" term="Lent 2015" evidence="The name comes from the initials and the contact address printed on the sheet."
+1 p1 sheet-3/qx16
+2 p1 sheet-2/qx10
+3 p1 sheet-2/qx11
+4 p1 sheet-3/qx17
+5 p1 sheet-3/qx05
+6 p2 sheet-3/qx18
+7 p2 sheet-3/qx19
+8 p2 sheet-3/qx07
+9 p2 sheet-3/qx20
+10 p2 sheet-3/qx21 | ref=Question 5>sheet-3/qx05
+11 p2 sheet-3/qx10 | ref=Question 8>sheet-3/qx07
+@edition sheet-1 2013-14 raw/sheets/IB/statistics/2013-14/sheet-1.pdf lecturer="S. M. Pitts" term="Lent 2014" evidence="The name comes from the initials and the contact address printed on the sheet."
+1 p1 sheet-1/qx01
+2 p1 sheet-1/qx02
+3 p1 sheet-1/qx14
+4 p1 sheet-1/qx03
+5 p1 sheet-1/qx15
+6 p1 sheet-1/qx04
+7 p2 sheet-1/qx16
+8 p2 sheet-1/qx06
+9 p2 sheet-1/qx07
+10 p2 sheet-1/qx09
+11 p2 sheet-1/qx11
+@edition sheet-2 2013-14 raw/sheets/IB/statistics/2013-14/sheet-2.pdf lecturer="S. M. Pitts" term="Lent 2014" evidence="The name comes from the initials and the contact address printed on the sheet."
+1 p1 sheet-2/qx01
+2 p1 sheet-2/qx14
+3 p1 sheet-2/qx05
+4 p1 sheet-2/qx15
+5 p1 sheet-2/qx16
+6 p1 sheet-2/qx08
+7 p1,2 sheet-2/qx03 | ref=Question 2 on Example Sheet 1>sheet-1/qx02
+8 p2 sheet-2/qx04
+9 p2 sheet-2/qx06
+10 p2 sheet-2/qx07
+11 p2 sheet-2/qx12 | ref=Question 3>sheet-2/qx05
+@edition sheet-3 2013-14 raw/sheets/IB/statistics/2013-14/sheet-3.pdf lecturer="S. M. Pitts" term="Lent 2014" evidence="The name comes from the initials and the contact address printed on the sheet. The two cross-references to Questions 6 and 9 are misprinted for Questions 5 and 8."
+1 p1 sheet-3/qx16
+2 p1 sheet-2/qx10
+3 p1 sheet-2/qx11
+4 p1 sheet-3/qx17
+5 p1 sheet-3/qx05
+6 p2 sheet-3/qx18
+7 p2 sheet-3/qx19
+8 p2 sheet-3/qx07
+9 p2 sheet-3/qx20
+10 p2 sheet-3/qx21 | ref=Question 6>sheet-3/qx05
+11 p2 sheet-3/qx10 | ref=Question 9>sheet-3/qx07
+@edition sheet-1 2012-13 raw/sheets/IB/statistics/2012-13/sheet-1.pdf lecturer="S. M. Pitts" term="Lent 2013" evidence="The name comes from the initials and the contact address printed on the sheet."
+1 p1 sheet-1/qx01
+2 p1 sheet-1/qx02
+3 p1 sheet-1/qx13
+4 p1 sheet-1/qx14
+5 p1 sheet-1/qx03
+6 p1 sheet-1/qx15
+7 p2 sheet-1/qx04
+8 p2 sheet-1/qx16
+9 p2 sheet-1/qx06
+10 p2 sheet-1/qx07
+11 p2 sheet-1/qx09
+12 p2 sheet-1/qx11
+@edition sheet-2 2012-13 raw/sheets/IB/statistics/2012-13/sheet-2.pdf lecturer="S. M. Pitts" term="Lent 2013" evidence="The name comes from the initials and the contact address printed on the sheet."
+1 p1 sheet-2/qx01
+2 p1 sheet-2/qx14
+3 p1 sheet-2/qx05
+4 p1 sheet-2/qx15
+5 p1 sheet-2/qx16
+6 p1 sheet-2/qx08
+7 p1,2 sheet-2/qx03 | ref=Question 2 on Example Sheet 1>sheet-1/qx02
+8 p2 sheet-2/qx04
+9 p2 sheet-2/qx06
+10 p2 sheet-2/qx07
+11 p2 sheet-3/qx16
+12 p2 sheet-2/qx12 | ref=Question 3>sheet-2/qx05
+@edition sheet-3 2012-13 raw/sheets/IB/statistics/2012-13/sheet-3.pdf lecturer="S. M. Pitts" term="Lent 2013" evidence="The name comes from the initials and the contact address printed on the sheet."
+1 p1 sheet-2/qx09
+2 p1 sheet-2/qx10
+3 p1 sheet-3/qx23
+4 p1 sheet-2/qx11
+5 p1 sheet-3/qx17
+6 p1 sheet-3/qx05
+7 p2 sheet-3/qx18
+8 p2 sheet-3/qx19
+9 p2 sheet-3/qx07
+10 p2 sheet-3/qx20
+11 p2 sheet-3/qx21 | ref=Question 6>sheet-3/qx05
+12 p2 sheet-3/qx10 | ref=Question 9>sheet-3/qx07
+@edition sheet-1 2011-12 raw/sheets/IB/statistics/2011-12/sheet-1.pdf lecturer="S. M. Pitts" term="Lent 2012" evidence="The name comes from the initials and the contact address printed on the sheet."
+1 p1 sheet-1/qx01
+2 p1 sheet-1/qx02
+3 p1 sheet-1/qx13
+4 p1 sheet-1/qx14
+5 p1 sheet-1/qx03
+6 p1 sheet-1/qx15
+7 p2 sheet-1/qx04
+8 p2 sheet-1/qx16
+9 p2 sheet-1/qx06
+10 p2 sheet-1/qx07
+11 p2 sheet-1/qx09
+12 p2 sheet-1/qx11
+@edition sheet-2 2011-12 raw/sheets/IB/statistics/2011-12/sheet-2.pdf lecturer="S. M. Pitts" term="Lent 2012" evidence="The name comes from the initials and the contact address printed on the sheet."
+1 p1 sheet-2/qx01
+2 p1 sheet-2/qx14
+3 p1 sheet-2/qx05
+4 p1 sheet-2/qx15
+5 p1 sheet-2/qx16
+6 p1 sheet-2/qx08
+7 p1,2 sheet-2/qx03 | ref=Question 2 on Example Sheet 1>sheet-1/qx02
+8 p2 sheet-2/qx04
+9 p2 sheet-2/qx06
+10 p2 sheet-2/qx07
+11 p2 sheet-3/qx16
+12 p2 sheet-2/qx12 | ref=Question 3>sheet-2/qx05
+@edition sheet-3 2011-12 raw/sheets/IB/statistics/2011-12/sheet-3.pdf lecturer="S. M. Pitts" term="Lent 2012" evidence="The name comes from the initials and the contact address printed on the sheet."
+1 p1 sheet-2/qx09
+2 p1 sheet-2/qx10
+3 p1 sheet-3/qx23
+4 p1 sheet-2/qx11
+5 p1 sheet-3/qx17
+6 p1 sheet-3/qx05
+7 p2 sheet-3/qx18
+8 p2 sheet-3/qx19
+9 p2 sheet-3/qx07
+10 p2 sheet-3/qx20
+11 p2 sheet-3/qx21 | ref=Question 6>sheet-3/qx05
+12 p2 sheet-3/qx10 | ref=Question 9>sheet-3/qx07
+@edition sheet-1 2009-10 raw/sheets/IB/statistics/2009-10/sheet-1.pdf lecturer="R. J. Samworth" term="Lent 2010" evidence="The name comes from the initials and the contact address printed on the sheet."
+1 p1 sheet-1/qx01
+2 p1 sheet-1/qx02
+3 p1 sheet-1/qx13
+4 p1 sheet-1/qx03
+5 p1 sheet-1/qx04
+6 p1 sheet-1/qx05
+7 p1 sheet-1/qx06
+8 p1,2 sheet-1/qx07
+9 p2 sheet-1/qx09
+10 p2 sheet-1/qx10
+11 p2 sheet-1/qx11
+12 p2 sheet-1/qx12 | ref=5.>sheet-1/qx04
+@edition sheet-2 2009-10 raw/sheets/IB/statistics/2009-10/sheet-2.pdf lecturer="R. J. Samworth" term="Lent 2010" evidence="The name comes from the initials and the contact address printed on the sheet."
+1 p1 sheet-2/qx01
+2 p1 sheet-2/qx03
+3 p1 sheet-2/qx18
+4 p1 sheet-2/qx04
+5 p1,2 sheet-2/qx06
+6 p2 sheet-2/qx07
+7 p2 sheet-2/qx13
+8 p2 sheet-2/qx05
+9 p2 sheet-2/qx09
+10 p2 sheet-2/qx10
+11 p2 sheet-2/qx11
+12 p2 sheet-2/qx12 | ref=8.>sheet-2/qx05
+@edition sheet-3 2009-10 raw/sheets/IB/statistics/2009-10/sheet-3.pdf lecturer="R. J. Samworth" term="Lent 2010" evidence="The name comes from the initials and the contact address printed on the sheet."
+1 p1 sheet-3/qx16
+2 p1 sheet-3/qx05
+3 p1 sheet-3/qx24
+4 p1 sheet-3/qx07
+5 p1,2 sheet-3/qx14
+6 p2 sheet-3/qx08
+7 p2 sheet-3/qx25
+8 p2 sheet-3/qx15 | ref=2.>sheet-3/qx05
+9 p2 sheet-3/qx10 | ref=4.>sheet-3/qx07
+10 p2 sheet-3/qx11
+11 p2 sheet-3/qx12
+12 p2 sheet-3/qx26
+@edition sheet-1 2008-09 raw/sheets/IB/statistics/2008-09/sheet-1.pdf lecturer="R. J. Samworth" term="Lent 2009" evidence="The name comes from the initials and the contact address printed on the sheet."
+1 p1 sheet-3/qx16
+2 p1 sheet-1/qx17
+3 p1 sheet-1/qx10
+4 p1 sheet-1/qx13
+5 p1 sheet-1/qx03
+6 p1 sheet-1/qx04
+7 p1 sheet-1/qx18
+8 p2 sheet-1/qx06
+9 p2 sheet-1/qx07
+10 p2 sheet-1/qx09
+11 p2 sheet-1/qx11
+12 p2 sheet-1/qx12 | ref=6.>sheet-1/qx04
+@edition sheet-2 2008-09 raw/sheets/IB/statistics/2008-09/sheet-2.pdf lecturer="R. J. Samworth" term="Lent 2009" evidence="The name comes from the initials and the contact address printed on the sheet."
+1 p1 sheet-2/qx01
+2 p1 sheet-2/qx05
+3 p1 sheet-2/qx03
+4 p1 sheet-2/qx13
+5 p1 sheet-2/qx18
+6 p1,2 sheet-2/qx04
+7 p2 sheet-2/qx06
+8 p2 sheet-2/qx07
+9 p2 sheet-2/qx09
+10 p2 sheet-2/qx10
+11 p2 sheet-2/qx11
+12 p2 sheet-2/qx12 | ref=2.>sheet-2/qx05
+@edition sheet-3 2008-09 raw/sheets/IB/statistics/2008-09/sheet-3.pdf lecturer="R. J. Samworth" term="Lent 2009" evidence="The name comes from the initials and the contact address printed on the sheet."
+1 p1 sheet-3/qx27
+2 p1 sheet-3/qx24
+3 p1 sheet-3/qx14
+4 p1 sheet-3/qx08
+5 p1 sheet-3/qx28
+6 p2 sheet-3/qx29
+7 p2 sheet-3/qx30
+8 p2 sheet-3/qx25
+9 p2 sheet-3/qx10
+10 p2 sheet-3/qx31
+11 p2 sheet-3/qx32
+12 p2 sheet-3/qx33
+@edition sheet-1 unresolved-2007-2008 raw/sheets/IB/statistics/unresolved-footer-2008-01-22/sheet-1.pdf lecturer="Richard Weber" term="not printed" evidence="The sheet carries no term. The footer date is 22 January 2008, which points to the Lent Term of that year, but the academic year is not printed. The PDF carries two printed pages on each page."
+1 p1 sheet-1/qx19
+2 p1 sheet-1/qx14
+3 p1 sheet-1/qx20
+4 p1 sheet-1/qx21
+5 p1 sheet-1/qx15 | ref=example 1(b)>sheet-1/qx19
+6 p1 sheet-1/qx04
+7 p1 sheet-1/qx18
+8 p2 sheet-1/qx06
+9 p2 sheet-1/qx22
+10 p2 sheet-1/qx07
+11 p2 sheet-1/qx23
+12 p2 sheet-1/qx09
+13 p2 sheet-1/qx24
+@edition sheet-2 unresolved-2007-2008 raw/sheets/IB/statistics/unresolved-footer-2008-01-22/sheet-2.pdf lecturer="Richard Weber" term="not printed" evidence="The sheet carries no term. The footer date is 22 January 2008, which points to the Lent Term of that year, but the academic year is not printed. The PDF carries two printed pages on each page."
+1 p1 sheet-2/qx01
+2 p1 sheet-2/qx14
+3 p1 sheet-2/qx18
+4 p1 sheet-2/qx19
+5 p1 sheet-2/qx03
+6 p1 sheet-2/qx20
+7 p1,2 sheet-2/qx21
+8 p2 sheet-2/qx04
+9 p2 sheet-2/qx22
+10 p2 sheet-2/qx23
+11 p2 sheet-2/qx24
+12 p2 sheet-2/qx25 | ref=Exercises 10>sheet-2/qx23 | ref=11>sheet-2/qx24
+13 p2 sheet-2/qx11
+@edition sheet-3 unresolved-2007-2008 raw/sheets/IB/statistics/unresolved-footer-2008-01-22/sheet-3.pdf lecturer="Richard Weber" term="not printed" evidence="The sheet carries no term. The footer date is 22 January 2008, which points to the Lent Term of that year, but the academic year is not printed. The PDF carries two printed pages on each page."
+1 p1 sheet-3/qx34
+2 p1 sheet-3/qx35
+3 p1 sheet-3/qx36 | ref=the previous one>sheet-3/qx35
+4 p1 sheet-3/qx37
+5 p1 sheet-3/qx38
+6 p1,2 sheet-3/qx39
+7 p2 sheet-3/qx40
+8 p2 sheet-3/qx41
+9 p2 sheet-3/qx42
+10 p2 sheet-3/qx43
+11 p2 sheet-3/qx44
+12 p2 sheet-3/qx45
+@edition sheet-4 unresolved-2007-2008 raw/sheets/IB/statistics/unresolved-footer-2008-01-22/further-examples.pdf lecturer="Richard Weber" term="not printed" evidence="The sheet carries no term. The footer date is 22 January 2008, which points to the Lent Term of that year, but the academic year is not printed. The PDF carries two printed pages on each page. The printed title is Statistics Further Examples Sheet; it is the fourth file (ex4) on the lecturer's page and is recorded here as sheet 4. Question 10 is printed as a heading only, '(contingency table)', with no text, so it has no unit." numbering=printed
+1 p1 sheet-1/qx03
+2 p1 sheet-4/qx01
+3 p1 sheet-4/qx02
+4 p1 sheet-4/qx03
+5 p1 sheet-4/qx04
+6 p1 sheet-4/qx05
+7 p1 sheet-4/qx06
+8 p1 sheet-4/qx07
+9 p1 sheet-4/qx08
+11 p2 sheet-4/qx09
+12 p2 sheet-4/qx10
+13 p2 sheet-4/qx11
+@edition sheet-1 unresolved-2004-2005 raw/sheets/IB/statistics/unresolved-footer-2004-01-26/sheet-1.pdf lecturer="Richard Weber" term="not printed" evidence="The sheet carries no term. The footer date is 26 January 2004, which points to the Lent Term of that year, but the academic year is not printed. The PDF carries two printed pages on each page. The copy was online in April 2005."
+1 p1 sheet-1/qx19
+2 p1 sheet-1/qx14
+3 p1 sheet-1/qx20
+4 p1 sheet-1/qx21
+5 p1 sheet-1/qx15 | ref=example 1(b)>sheet-1/qx19
+6 p1 sheet-1/qx04
+7 p1 sheet-1/qx18
+8 p2 sheet-1/qx06
+9 p2 sheet-1/qx22
+10 p2 sheet-1/qx07
+11 p2 sheet-1/qx23
+12 p2 sheet-1/qx09
+13 p2 sheet-1/qx24
+@edition sheet-2 unresolved-2004-2005 raw/sheets/IB/statistics/unresolved-footer-2004-01-26/sheet-2.pdf lecturer="Richard Weber" term="not printed" evidence="The sheet carries no term. The footer date is 26 January 2004, which points to the Lent Term of that year, but the academic year is not printed. The PDF carries two printed pages on each page. The copy was online in April 2005."
+1 p1 sheet-2/qx01
+2 p1 sheet-2/qx14
+3 p1 sheet-2/qx18
+4 p1 sheet-2/qx19
+5 p1 sheet-2/qx03
+6 p1 sheet-2/qx20
+7 p1,2 sheet-2/qx21
+8 p2 sheet-2/qx04
+9 p2 sheet-2/qx22
+10 p2 sheet-2/qx23
+11 p2 sheet-2/qx24
+12 p2 sheet-2/qx25 | ref=Exercises 10>sheet-2/qx23 | ref=11>sheet-2/qx24
+13 p2 sheet-2/qx11
+@edition sheet-3 unresolved-2004-2005 raw/sheets/IB/statistics/unresolved-footer-2004-01-26/sheet-3.pdf lecturer="Richard Weber" term="not printed" evidence="The sheet carries no term. The footer date is 26 January 2004, which points to the Lent Term of that year, but the academic year is not printed. The PDF carries two printed pages on each page. The copy was online in April 2005."
+1 p1 sheet-3/qx34
+2 p1 sheet-3/qx35
+3 p1 sheet-3/qx36 | ref=the previous one>sheet-3/qx35
+4 p1 sheet-3/qx37
+5 p1 sheet-3/qx38
+6 p1,2 sheet-3/qx39
+7 p2 sheet-3/qx40
+8 p2 sheet-3/qx41
+9 p2 sheet-3/qx42
+10 p2 sheet-3/qx43
+11 p2 sheet-3/qx44
+12 p2 sheet-3/qx45
+@edition sheet-4 unresolved-2004-2005 raw/sheets/IB/statistics/unresolved-footer-2004-01-26/further-examples.pdf lecturer="Richard Weber" term="not printed" evidence="The sheet carries no term. The footer date is 26 January 2004, which points to the Lent Term of that year, but the academic year is not printed. The PDF carries two printed pages on each page. The copy was online in April 2005. The printed title is Statistics Further Examples Sheet; it is the fourth file (ex4) on the lecturer's page and is recorded here as sheet 4. Question 10 is printed as a heading only, '(contingency table)', with no text, so it has no unit." numbering=printed
+1 p1 sheet-1/qx03
+2 p1 sheet-4/qx01
+3 p1 sheet-4/qx02
+4 p1 sheet-4/qx03
+5 p1 sheet-4/qx04
+6 p1 sheet-4/qx05
+7 p1 sheet-4/qx06
+8 p1 sheet-4/qx07
+9 p1 sheet-4/qx08
+11 p2 sheet-4/qx09
+12 p2 sheet-4/qx10
+13 p2 sheet-4/qx11
+@edition sheet-2 unresolved-2005-2006 raw/sheets/IB/statistics/unresolved-footer-2005-09-20/sheet-2.pdf lecturer="Richard Weber" term="not printed" evidence="The sheet carries no term. The footer date is 20 September 2005 and the copy was online in January 2006, but the academic year is not printed. The PDF carries two printed pages on each page."
+1 p1 sheet-2/qx01
+2 p1 sheet-2/qx14
+3 p1 sheet-2/qx18
+4 p1 sheet-2/qx19
+5 p1 sheet-2/qx03
+6 p1 sheet-2/qx20
+7 p1,2 sheet-2/qx21
+8 p2 sheet-2/qx04
+9 p2 sheet-2/qx22
+10 p2 sheet-2/qx23
+11 p2 sheet-2/qx24
+12 p2 sheet-2/qx25 | ref=Exercises 10>sheet-2/qx23 | ref=11>sheet-2/qx24
+13 p2 sheet-2/qx11
+@edition sheet-1 1999-00 raw/sheets/IB/statistics/1999-00/sheet-1.pdf lecturer="Richard Weber" term="Lent Term 2000" evidence="The PDF carries two printed pages on each page."
+1 p1 sheet-1/qx19
+2 p1 sheet-1/qx14
+3 p1 sheet-1/qx20
+4 p1 sheet-1/qx21
+5 p1 sheet-1/qx15 | ref=example 1(b)>sheet-1/qx19
+6 p1 sheet-1/qx04
+7 p1 sheet-1/qx18
+8 p2 sheet-1/qx06
+9 p2 sheet-1/qx22
+10 p2 sheet-1/qx07
+11 p2 sheet-1/qx23
+12 p2 sheet-1/qx09
+13 p2 sheet-1/qx24
+@edition sheet-3 1999-00 raw/sheets/IB/statistics/1999-00/sheet-3.pdf lecturer="Richard Weber" term="Lent Term 2000" evidence="The PDF carries two printed pages on each page. In the archived copy the right edge of printed pages 2 and 4 is cut off; the missing words agree with the later printings."
+1 p1 sheet-3/qx34
+2 p1 sheet-3/qx35
+3 p1 sheet-3/qx36 | ref=the previous one>sheet-3/qx35
+4 p1 sheet-3/qx37
+5 p1 sheet-3/qx38
+6 p1,2 sheet-3/qx39
+7 p2 sheet-3/qx40
+8 p2 sheet-3/qx41
+9 p2 sheet-3/qx42
+10 p2 sheet-3/qx43
+11 p2 sheet-3/qx44
+12 p2 sheet-3/qx45

@@ -1,0 +1,50 @@
+course: IB/numerical-analysis
+population: 42
+strata:
+  sheet:
+    population: 42
+    sampled: 9
+  tripos:
+    population: 0
+    sampled: 0
+seed: 20261224
+method: random.Random(seed).sample per stratum (sheet, then tripos), each ceil(20%),
+  population sorted by id; population = ai-draft units with course or also_courses
+  equal to the course
+sample:
+- id: IB/numerical-analysis/sheet-1/qx08
+  unit_dir: courses/IB/numerical-analysis/sheets/sheet-1/qx08
+  packet: packets/IB_numerical-analysis_sheet-1_qx08.md
+  rework: rework/IB_numerical-analysis_sheet-1_qx08.md
+- id: IB/numerical-analysis/sheet-2/qx11
+  unit_dir: courses/IB/numerical-analysis/sheets/sheet-2/qx11
+  packet: packets/IB_numerical-analysis_sheet-2_qx11.md
+  rework: rework/IB_numerical-analysis_sheet-2_qx11.md
+- id: IB/numerical-analysis/sheet-3/qx01
+  unit_dir: courses/IB/numerical-analysis/sheets/sheet-3/qx01
+  packet: packets/IB_numerical-analysis_sheet-3_qx01.md
+  rework: rework/IB_numerical-analysis_sheet-3_qx01.md
+- id: IB/numerical-analysis/sheet-3/qx08
+  unit_dir: courses/IB/numerical-analysis/sheets/sheet-3/qx08
+  packet: packets/IB_numerical-analysis_sheet-3_qx08.md
+  rework: rework/IB_numerical-analysis_sheet-3_qx08.md
+- id: IB/numerical-analysis/sheet-3/qx03
+  unit_dir: courses/IB/numerical-analysis/sheets/sheet-3/qx03
+  packet: packets/IB_numerical-analysis_sheet-3_qx03.md
+  rework: rework/IB_numerical-analysis_sheet-3_qx03.md
+- id: IB/numerical-analysis/sheet-2/qx03
+  unit_dir: courses/IB/numerical-analysis/sheets/sheet-2/qx03
+  packet: packets/IB_numerical-analysis_sheet-2_qx03.md
+  rework: rework/IB_numerical-analysis_sheet-2_qx03.md
+- id: IB/numerical-analysis/sheet-1/qx02
+  unit_dir: courses/IB/numerical-analysis/sheets/sheet-1/qx02
+  packet: packets/IB_numerical-analysis_sheet-1_qx02.md
+  rework: rework/IB_numerical-analysis_sheet-1_qx02.md
+- id: IB/numerical-analysis/sheet-2/qx06
+  unit_dir: courses/IB/numerical-analysis/sheets/sheet-2/qx06
+  packet: packets/IB_numerical-analysis_sheet-2_qx06.md
+  rework: rework/IB_numerical-analysis_sheet-2_qx06.md
+- id: IB/numerical-analysis/sheet-3/qx07
+  unit_dir: courses/IB/numerical-analysis/sheets/sheet-3/qx07
+  packet: packets/IB_numerical-analysis_sheet-3_qx07.md
+  rework: rework/IB_numerical-analysis_sheet-3_qx07.md

@@ -1,0 +1,18 @@
+id: IB/complex-methods/sheet-2/qx25
+verdict: agree
+transcription: ok
+details: >-
+  Same result and essentially the same argument as the blind rework: a + b cos(theta) = A|1 + cz|^2 on
+  |z| = 1 with A = (a + sqrt(a^2 - b^2))/2 and 0 < c < 1, then the residue (log A)/i at z = 0. Checked line
+  by line: 0 < c < b/a < 1, A(1 + c^2) = a, 2Ac = b, analyticity of the principal Log(1 + cz) for
+  |z| < 1/c, the real-part step, the residue and the removable case A = 1. All are correct.
+suggested_fix: none
+style_observations: >-
+  Within the IB Complex Methods schedule. Optional: one sentence saying why the residue theorem cannot be
+  applied directly to log(a + (b/2)(z + 1/z))/(iz) (branch points at 0 and -c inside the circle) would
+  motivate the factorisation; its absence is not a gap.
+independence: >-
+  No solution, history or evidence for this unit seen before freezing the rework. A listing of the audit
+  folder showed the names, not the contents, of other units' packets and rework files. The page images also
+  show the other questions on pages 1 and 3. After freezing, one other unit's verdict file (sheet-2/qx17)
+  was read for its format only.

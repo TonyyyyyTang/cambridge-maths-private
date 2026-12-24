@@ -1,0 +1,74 @@
+course: IB/complex-methods
+population: 73
+strata:
+  sheet:
+    population: 73
+    sampled: 15
+  tripos:
+    population: 0
+    sampled: 0
+seed: 20261223
+method: random.Random(seed).sample per stratum (sheet, then tripos), each ceil(20%),
+  population sorted by id; population = ai-draft units with course or also_courses
+  equal to the course
+sample:
+- id: IB/complex-methods/sheet-3/qx27
+  unit_dir: courses/IB/complex-methods/sheets/sheet-3/qx27
+  packet: packets/IB_complex-methods_sheet-3_qx27.md
+  rework: rework/IB_complex-methods_sheet-3_qx27.md
+- id: IB/complex-methods/sheet-3/qx21
+  unit_dir: courses/IB/complex-methods/sheets/sheet-3/qx21
+  packet: packets/IB_complex-methods_sheet-3_qx21.md
+  rework: rework/IB_complex-methods_sheet-3_qx21.md
+- id: IB/complex-methods/sheet-1/qx09
+  unit_dir: courses/IB/complex-methods/sheets/sheet-1/qx09
+  packet: packets/IB_complex-methods_sheet-1_qx09.md
+  rework: rework/IB_complex-methods_sheet-1_qx09.md
+- id: IB/complex-methods/sheet-1/qx14
+  unit_dir: courses/IB/complex-methods/sheets/sheet-1/qx14
+  packet: packets/IB_complex-methods_sheet-1_qx14.md
+  rework: rework/IB_complex-methods_sheet-1_qx14.md
+- id: IB/complex-methods/sheet-1/qx13
+  unit_dir: courses/IB/complex-methods/sheets/sheet-1/qx13
+  packet: packets/IB_complex-methods_sheet-1_qx13.md
+  rework: rework/IB_complex-methods_sheet-1_qx13.md
+- id: IB/complex-methods/sheet-1/qx16
+  unit_dir: courses/IB/complex-methods/sheets/sheet-1/qx16
+  packet: packets/IB_complex-methods_sheet-1_qx16.md
+  rework: rework/IB_complex-methods_sheet-1_qx16.md
+- id: IB/complex-methods/sheet-2/qx03
+  unit_dir: courses/IB/complex-methods/sheets/sheet-2/qx03
+  packet: packets/IB_complex-methods_sheet-2_qx03.md
+  rework: rework/IB_complex-methods_sheet-2_qx03.md
+- id: IB/complex-methods/sheet-2/qx17
+  unit_dir: courses/IB/complex-methods/sheets/sheet-2/qx17
+  packet: packets/IB_complex-methods_sheet-2_qx17.md
+  rework: rework/IB_complex-methods_sheet-2_qx17.md
+- id: IB/complex-methods/sheet-1/qx04
+  unit_dir: courses/IB/complex-methods/sheets/sheet-1/qx04
+  packet: packets/IB_complex-methods_sheet-1_qx04.md
+  rework: rework/IB_complex-methods_sheet-1_qx04.md
+- id: IB/complex-methods/sheet-2/qx25
+  unit_dir: courses/IB/complex-methods/sheets/sheet-2/qx25
+  packet: packets/IB_complex-methods_sheet-2_qx25.md
+  rework: rework/IB_complex-methods_sheet-2_qx25.md
+- id: IB/complex-methods/sheet-1/qx03
+  unit_dir: courses/IB/complex-methods/sheets/sheet-1/qx03
+  packet: packets/IB_complex-methods_sheet-1_qx03.md
+  rework: rework/IB_complex-methods_sheet-1_qx03.md
+- id: IB/complex-methods/sheet-2/qx23
+  unit_dir: courses/IB/complex-methods/sheets/sheet-2/qx23
+  packet: packets/IB_complex-methods_sheet-2_qx23.md
+  rework: rework/IB_complex-methods_sheet-2_qx23.md
+- id: IB/complex-methods/sheet-2/qx01
+  unit_dir: courses/IB/complex-methods/sheets/sheet-2/qx01
+  packet: packets/IB_complex-methods_sheet-2_qx01.md
+  rework: rework/IB_complex-methods_sheet-2_qx01.md
+- id: IB/complex-methods/sheet-2/qx14
+  unit_dir: courses/IB/complex-methods/sheets/sheet-2/qx14
+  packet: packets/IB_complex-methods_sheet-2_qx14.md
+  rework: rework/IB_complex-methods_sheet-2_qx14.md
+- id: IB/complex-methods/sheet-3/qx19
+  unit_dir: courses/IB/complex-methods/sheets/sheet-3/qx19
+  packet: packets/IB_complex-methods_sheet-3_qx19.md
+  rework: rework/IB_complex-methods_sheet-3_qx19.md

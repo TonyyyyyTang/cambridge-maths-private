@@ -1,0 +1,21 @@
+id: IB/complex-methods/sheet-3/qx21
+verdict: agree
+transcription: ok
+details: >-
+  Same results as the blind rework: sqrt(pi/s) and sqrt(pi)/(2 s^{3/2}), with both
+  inversions carried out in full on the keyhole Bromwich contour. Rechecked: phases on
+  both sides of the cut (-i, +i for s^{-1/2}; +i, -i for s^{-3/2}), the arc bounds
+  including the pieces with 0 <= Re s <= c, the vanishing small circle for s^{-1/2}, and
+  the cancellation of -4i eps^{-1/2} (circle) against +4i eps^{-1/2} e^{-eps t} (cut) for
+  s^{-3/2}. The figure keyhole-bromwich.png is a real figure and was inspected: contour,
+  orientation, cut and labels match the text. The stored check.py was rerun and passes.
+suggested_fix: none
+style_observations: >-
+  All methods are in the schedule. The analyticity of the two transforms in Re s > 0 is
+  stated without a reason; "the integrals converge absolutely there" would be enough. The
+  s^{-3/2} inversion could be shortened by integrating by parts on the Bromwich line, but
+  the direct calculation is correct and follows the hint.
+independence: >-
+  Nothing from the unit folder was opened before the rework was written. Reading the
+  printed page for qx19 (2014-15 sheet) showed its question 9, a variant of this question
+  that names the Bromwich keyhole contour; it gives no more than the hint here does.

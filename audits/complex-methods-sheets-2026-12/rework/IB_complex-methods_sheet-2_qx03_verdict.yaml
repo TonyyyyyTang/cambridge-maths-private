@@ -1,0 +1,19 @@
+id: IB/complex-methods/sheet-2/qx03
+verdict: agree
+transcription: ok
+details: >-
+  Same inner expansion, values of G at 0 and +-pi, Taylor series of G and outer central terms as the
+  rework. Removability is proved at all three points (pi by periodicity, -pi by evenness), the
+  convergence in |z|<2pi is correctly deduced from Taylor's theorem for G rather than from the
+  separate series, and the coefficients of z^0 and z^2 are shown to be non-zero (pi^2>6, pi^4>90).
+  The recurrence values b_1, b_2, b_3 were re-checked by hand. The stored check.py was run and passes.
+suggested_fix: none
+style_observations: >-
+  Methods are within the IB Complex Methods schedule and the notation is standard. The general Taylor
+  coefficient of G is given through a recurrence; a closed form with Bernoulli numbers or
+  zeta(2n+2) exists but is not needed. No expected step is skipped. The star is a margin symbol in
+  print and "($*$)" in question.tex, which is presentation only.
+independence: >-
+  none. Before the reworks of both units were written, only the prompt, the two packets, the archive
+  page image and file listings of the audit folder (names only) were seen, plus the automatic git
+  status and recent commit titles, which say nothing about this unit.

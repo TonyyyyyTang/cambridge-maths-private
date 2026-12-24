@@ -1,0 +1,15 @@
+id: IB/numerical-analysis/sheet-3/qx01
+verdict: agree
+transcription: ok
+details: >-
+  Same results as the rework: l_43 is free, u_33 = 0, u_34 = 2, u_44 = 7/2 - 2 l_43, all other
+  entries are forced. The stored solution proves both directions (every factorization has this
+  form, and every value of l_43 gives one). Its solution line (-1/2, 1/2, 0, 0) + t(-1, 3, 4, 0)
+  is the rework's line with parameter 4t, and it is derived from the factorization with
+  l_43 = 0, using that L is nonsingular.
+suggested_fix: none
+style_observations: >-
+  Uses the lecture-style column-row form of LU; within the schedule; standard notation; no
+  expected step is skipped.
+independence: >-
+  none. Only the packet and the printed page were read before both reworks were saved.

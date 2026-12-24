@@ -1,0 +1,187 @@
+scope: IB Numerical Analysis example sheets 1 to 3 (42 sheet units; the Tripos units were audited separately)
+date: '2026-12-24'
+auditor: 'Fresh Claude Opus 5.6 auditor subagents (at most two units each, new context). by_solver gives
+  the model that wrote each stored solution: the audit is cross-model only for Codex (GPT) units, and
+  between Claude models or same-model for the rest'
+seed: 20261224
+selector: random.Random(seed).sample per stratum (sheet, then tripos), each ceil(20%), population sorted
+  by id; population = ai-draft units with course or also_courses equal to the course
+population: 42
+sample_size: 9
+sample_fraction: 0.2143
+verdict_counts:
+  agree: 9
+  minor: 0
+  substantive: 0
+  transcription: 0
+  unsure: 0
+substantive_error_rate: 0/9
+minor_rate: 0/9
+transcription_error_rate: 0/9
+full_course_review_triggered: false
+check_scripts: 9/9 exit 0 when re-run by the main agent
+independence: 'Each auditor wrote and froze its blind reworks (packet with exact question text and source
+  locators, rendered source page, and any packet-listed question figure only) before opening the stored
+  solution.tex, check.py or comparison.md. '
+by_solver:
+  Claude Opus 5.6:
+    agree: 9
+units:
+- id: IB/numerical-analysis/sheet-1/qx08
+  solver: Claude Opus 5.6
+  verdict: agree
+  transcription: ok
+  rework: rework/IB_numerical-analysis_sheet-1_qx08.md
+  check: rework/IB_numerical-analysis_sheet-1_qx08_check.py
+  check_exit: 0
+  verdict_file: rework/IB_numerical-analysis_sheet-1_qx08_verdict.yaml
+  details: Same nodes 1/2 -+ sqrt(3)/6 and weights 1/2, 1/2 as the rework. The stored solution proves
+    that orthogonality is necessary, solves the two orthogonality equations correctly, derives the weights
+    from f=1 and f=x, and writes out the requested tests for 1, x, x^2 and x^3. Exactness on all cubics
+    then follows by linearity, and uniqueness up to swapping the nodes is justified.
+  suggested_fix: none
+  style_observations: Within the IB Numerical Analysis schedule; standard notation; no expected step is
+    skipped.
+  independence: none. Only the packet and the printed page were read before the rework was saved.
+- id: IB/numerical-analysis/sheet-2/qx11
+  solver: Claude Opus 5.6
+  verdict: agree
+  transcription: ok
+  rework: rework/IB_numerical-analysis_sheet-2_qx11.md
+  check: rework/IB_numerical-analysis_sheet-2_qx11_check.py
+  check_exit: 0
+  verdict_file: rework/IB_numerical-analysis_sheet-2_qx11_verdict.yaml
+  details: 'Same results as the rework: defects (1/4)h^4 y'''''''' for the predictor and -(3/22)h^4 y''''''''
+    for the corrector, order exactly three for both, and the estimate (6/17)|y^P - y^C|. The stored solution
+    expands the corrector about t_{n+3} and the rework about t_{n+2}; all ten stored coefficients were
+    rechecked by hand. It shows the order is not higher (y = t^4), states the exact-back-values assumption,
+    and bounds the implicit term by the Lipschitz condition, both when the corrector is solved exactly
+    and when it is applied once to y^P. The sign of the final relation is correct.'
+  suggested_fix: none
+  style_observations: Within the IB Numerical Analysis schedule; standard notation; no expected step is
+    skipped. The contraction remark is slightly more than a supervisor would require, but it is correct.
+  independence: none. Only the packet and the printed pages were read before both reworks were saved.
+- id: IB/numerical-analysis/sheet-3/qx01
+  solver: Claude Opus 5.6
+  verdict: agree
+  transcription: ok
+  rework: rework/IB_numerical-analysis_sheet-3_qx01.md
+  check: rework/IB_numerical-analysis_sheet-3_qx01_check.py
+  check_exit: 0
+  verdict_file: rework/IB_numerical-analysis_sheet-3_qx01_verdict.yaml
+  details: 'Same results as the rework: l_43 is free, u_33 = 0, u_34 = 2, u_44 = 7/2 - 2 l_43, all other
+    entries are forced. The stored solution proves both directions (every factorization has this form,
+    and every value of l_43 gives one). Its solution line (-1/2, 1/2, 0, 0) + t(-1, 3, 4, 0) is the rework''s
+    line with parameter 4t, and it is derived from the factorization with l_43 = 0, using that L is nonsingular.'
+  suggested_fix: none
+  style_observations: Uses the lecture-style column-row form of LU; within the schedule; standard notation;
+    no expected step is skipped.
+  independence: none. Only the packet and the printed page were read before both reworks were saved.
+- id: IB/numerical-analysis/sheet-3/qx08
+  solver: Claude Opus 5.6
+  verdict: agree
+  transcription: ok
+  rework: rework/IB_numerical-analysis_sheet-3_qx08.md
+  check: rework/IB_numerical-analysis_sheet-3_qx08_check.py
+  check_exit: 0
+  verdict_file: rework/IB_numerical-analysis_sheet-3_qx08_verdict.yaml
+  details: 'Same results and essentially the same argument as the blind rework. Checked line by line:
+    the sign convention and angle choice in (1); the row-by-row induction (a), (b), including k(i) = i-1
+    and a rotation with two zero elements; the sum of i-1-k(i); the bottom-up order [n-1,n], ..., [2,3]
+    and the claim that rows i-1 and i are zero in columns 2..i-2 just before each rotation; the n = 5
+    zero patterns; k(i) >= i-2 and the count n-1; and the final Q = (VW)^T. No error or gap found.'
+  suggested_fix: none
+  style_observations: Methods are within the IB Numerical Analysis schedule. The solution states A real
+    and n >= 2 for the second part, both reasonable. Notation Omega^{[p,q]} differs from the sheet's Omega^{(p,q)}
+    in question 7, but it is defined before use.
+  independence: No file in the unit folder was opened before the rework was written. The startup context
+    (git log titles and a pasted progress note) showed that the unit had been solved, that two solutions
+    agreed and that it concerns Givens rotation counts, but no mathematical content beyond the question.
+    A listing of the rework folder showed only other units' file names.
+- id: IB/numerical-analysis/sheet-3/qx03
+  solver: Claude Opus 5.6
+  verdict: agree
+  transcription: ok
+  rework: rework/IB_numerical-analysis_sheet-3_qx03.md
+  check: rework/IB_numerical-analysis_sheet-3_qx03_check.py
+  check_exit: 0
+  verdict_file: rework/IB_numerical-analysis_sheet-3_qx03_verdict.yaml
+  details: 'All three statements are proved correctly. Rows: both inclusions are shown (the reverse one
+    by induction with l_ii = 1, where the rework inverts L_k); no nonsingularity of U or A is assumed.
+    Columns: containment and dimension exactly k are both proved, the latter from det L_k = 1. Ranks:
+    truncation to the first k components is injective on V_k, which contains the column space of B_k,
+    so rank H_k = rank B_k for every k, and the contrapositive is the required statement. The case k =
+    n is covered.'
+  suggested_fix: none
+  style_observations: Within the IB Numerical Analysis schedule and basic linear algebra; notation is
+    defined and standard; no expected step is skipped.
+  independence: none. Only the packet, the printed page and the sheet-3/qx06 question.tex allowed for
+    qx07 were read before both reworks were saved.
+- id: IB/numerical-analysis/sheet-2/qx03
+  solver: Claude Opus 5.6
+  verdict: agree
+  transcription: ok
+  rework: rework/IB_numerical-analysis_sheet-2_qx03.md
+  check: rework/IB_numerical-analysis_sheet-2_qx03_check.py
+  check_exit: 0
+  verdict_file: rework/IB_numerical-analysis_sheet-2_qx03_verdict.yaml
+  details: 'Same result as the rework: b_0 = 5/12, b_1 = -4/3, b_2 = 23/12, from the same three order
+    conditions, derived by Taylor expansion with necessity and uniqueness stated. The added claim that
+    the order is exactly 3 (k = 4 coefficient 9, i.e. error constant 9/24 = 3/8) is also correct.'
+  suggested_fix: none
+  style_observations: Within the schedule; no steps skipped. The solution correctly says that the b_m,
+    printed in bold on the sheet, are scalars.
+  independence: none (stored files opened only after both reworks were written)
+- id: IB/numerical-analysis/sheet-1/qx02
+  solver: Claude Opus 5.6
+  verdict: agree
+  transcription: ok
+  rework: rework/IB_numerical-analysis_sheet-1_qx02.md
+  check: rework/IB_numerical-analysis_sheet-1_qx02_check.py
+  check_exit: 0
+  verdict_file: rework/IB_numerical-analysis_sheet-1_qx02_verdict.yaml
+  details: Same argument and result as the rework. The stored proof treats x=0,1 separately, uses the
+    auxiliary function omega(x)e(t)-e(x)omega(t), states the smoothness Rolle needs, and counts distinct
+    zeros 3, 4, 3, 2, 1 correctly, including the endpoint zeros of phi'. The fourth derivative, omega''''=24
+    and the final rearrangement are correct.
+  suggested_fix: none
+  style_observations: Within the IB Numerical Analysis schedule; standard notation; no expected step is
+    skipped.
+  independence: none. Only the packet and the printed page were read before the rework was saved.
+- id: IB/numerical-analysis/sheet-2/qx06
+  solver: Claude Opus 5.6
+  verdict: agree
+  transcription: ok
+  rework: rework/IB_numerical-analysis_sheet-2_qx06.md
+  check: rework/IB_numerical-analysis_sheet-2_qx06_check.py
+  check_exit: 0
+  verdict_file: rework/IB_numerical-analysis_sheet-2_qx06_verdict.yaml
+  details: Same results and essentially the same argument as the rework. The induction, the leading coefficient
+    b_s a_{s,s-1}...a_{21}, the reading of "degree s" as "degree at most s", the separate constant case
+    p_s = 1 and the lowest-order-term argument for order s are all correct and complete.
+  suggested_fix: 'none required. Optional: in the last part, say that the method is still explicit, since
+    the sheet drops the word there and the formula fails for implicit methods (backward Euler has one
+    stage and order 1, but gives 1/(1-z)).'
+  style_observations: Within the schedule; definitions of A- and A_0-stability are stated; no steps skipped.
+    Standard notation.
+  independence: none (stored files opened only after both reworks were written)
+- id: IB/numerical-analysis/sheet-3/qx07
+  solver: Claude Opus 5.6
+  verdict: agree
+  transcription: ok
+  rework: rework/IB_numerical-analysis_sheet-3_qx07.md
+  check: rework/IB_numerical-analysis_sheet-3_qx07_check.py
+  check_exit: 0
+  verdict_file: rework/IB_numerical-analysis_sheet-3_qx07_verdict.yaml
+  details: Same Q = (1/7)[[6,-2,-3],[3,6,2],[2,-3,6]] and R = [[7,8,11/7],[0,3,1/7],[0,0,5/7]] as the
+    rework. Every displayed rotation and intermediate matrix agrees with the rework or was recomputed
+    by hand. The three starting types are each justified, including why earlier zeros survive. The sign
+    condition is shown to be attainable by rotations alone (det R = det A = 15 > 0), and the pair used
+    in the third rotation is shown to be nonzero. The uniqueness proof uses det A != 0 to identify the
+    leading elements with the diagonal ones, and the orthogonal and upper triangular argument is complete
+    for both Q and R.
+  suggested_fix: none
+  style_observations: Within the IB Numerical Analysis schedule; the convention for Omega^(p,q) is stated
+    and standard. The other two orders are explained but not computed, which the question does not require.
+  independence: none. Only the packet, the printed page and the question.tex of sheet-3/qx06 (allowed
+    by the instructions) were read before both reworks were saved.

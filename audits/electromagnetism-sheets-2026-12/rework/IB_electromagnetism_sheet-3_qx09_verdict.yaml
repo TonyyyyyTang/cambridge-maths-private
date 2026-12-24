@@ -1,0 +1,14 @@
+id: IB/electromagnetism/sheet-3/qx09
+verdict: agree
+transcription: ok
+details: >-
+  Same results as the rework: (a) the divergence is d^mu Phi times the wave operator on Phi, hence zero;
+  (b) T_00 = eps0 E^2/2 + B^2/(2 mu0), T_0i = -S_i/c (T^{0i} = +S_i/c), d_nu T^{mu nu} = -F^mu_nu j^nu, and the
+  time component is dw/dt + div S = -E.J. The sourced and homogeneous Maxwell equations are each used
+  where needed and every index sign was re-derived. The statement that the printed signs need
+  eta = diag(-1,1,1,1) is correct. The stored check.py was run and passes.
+suggested_fix: none
+style_observations: >-
+  Within the schedule; no expected step is skipped. The signature differs from the one used in qx07
+  (each unit states its own).
+independence: none

@@ -1,0 +1,58 @@
+course: IB/electromagnetism
+population: 51
+strata:
+  sheet:
+    population: 51
+    sampled: 11
+  tripos:
+    population: 0
+    sampled: 0
+seed: 20261223
+method: random.Random(seed).sample per stratum (sheet, then tripos), each ceil(20%),
+  population sorted by id; population = ai-draft units with course or also_courses
+  equal to the course
+sample:
+- id: IB/electromagnetism/sheet-3/qx07
+  unit_dir: courses/IB/electromagnetism/sheets/sheet-3/qx07
+  packet: packets/IB_electromagnetism_sheet-3_qx07.md
+  rework: rework/IB_electromagnetism_sheet-3_qx07.md
+- id: IB/electromagnetism/sheet-2/qx19
+  unit_dir: courses/IB/electromagnetism/sheets/sheet-2/qx19
+  packet: packets/IB_electromagnetism_sheet-2_qx19.md
+  rework: rework/IB_electromagnetism_sheet-2_qx19.md
+- id: IB/electromagnetism/sheet-2/qx16
+  unit_dir: courses/IB/electromagnetism/sheets/sheet-2/qx16
+  packet: packets/IB_electromagnetism_sheet-2_qx16.md
+  rework: rework/IB_electromagnetism_sheet-2_qx16.md
+- id: IB/electromagnetism/sheet-3/qx15
+  unit_dir: courses/IB/electromagnetism/sheets/sheet-3/qx15
+  packet: packets/IB_electromagnetism_sheet-3_qx15.md
+  rework: rework/IB_electromagnetism_sheet-3_qx15.md
+- id: IB/electromagnetism/sheet-1/qx05
+  unit_dir: courses/IB/electromagnetism/sheets/sheet-1/qx05
+  packet: packets/IB_electromagnetism_sheet-1_qx05.md
+  rework: rework/IB_electromagnetism_sheet-1_qx05.md
+- id: IB/electromagnetism/sheet-3/qx14
+  unit_dir: courses/IB/electromagnetism/sheets/sheet-3/qx14
+  packet: packets/IB_electromagnetism_sheet-3_qx14.md
+  rework: rework/IB_electromagnetism_sheet-3_qx14.md
+- id: IB/electromagnetism/sheet-1/qx07
+  unit_dir: courses/IB/electromagnetism/sheets/sheet-1/qx07
+  packet: packets/IB_electromagnetism_sheet-1_qx07.md
+  rework: rework/IB_electromagnetism_sheet-1_qx07.md
+- id: IB/electromagnetism/sheet-3/qx09
+  unit_dir: courses/IB/electromagnetism/sheets/sheet-3/qx09
+  packet: packets/IB_electromagnetism_sheet-3_qx09.md
+  rework: rework/IB_electromagnetism_sheet-3_qx09.md
+- id: IB/electromagnetism/sheet-1/qx08
+  unit_dir: courses/IB/electromagnetism/sheets/sheet-1/qx08
+  packet: packets/IB_electromagnetism_sheet-1_qx08.md
+  rework: rework/IB_electromagnetism_sheet-1_qx08.md
+- id: IB/electromagnetism/sheet-1/qx11
+  unit_dir: courses/IB/electromagnetism/sheets/sheet-1/qx11
+  packet: packets/IB_electromagnetism_sheet-1_qx11.md
+  rework: rework/IB_electromagnetism_sheet-1_qx11.md
+- id: IB/electromagnetism/sheet-3/qx10
+  unit_dir: courses/IB/electromagnetism/sheets/sheet-3/qx10
+  packet: packets/IB_electromagnetism_sheet-3_qx10.md
+  rework: rework/IB_electromagnetism_sheet-3_qx10.md

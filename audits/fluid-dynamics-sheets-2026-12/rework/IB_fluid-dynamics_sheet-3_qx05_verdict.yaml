@@ -1,0 +1,17 @@
+id: IB/fluid-dynamics/sheet-3/qx05
+verdict: agree
+transcription: ok
+details: >-
+  Same derivation and result as the blind rework: volume conservation, potentials linear in z
+  in each tube, unsteady Bernoulli at the two free surfaces, and division by 1 + A2/A1 > 0,
+  giving the printed equation. The points most often skipped are all present: irrotationality
+  is justified (inviscid, started from rest), the potential difference across the connecting
+  tube is estimated and shown negligible, and the time derivative of phi is taken at fixed z.
+  The stated range -h < zeta < h A1/A2 and the energy check are correct. The figure was opened
+  and is correct: levels, signs and velocities match the text. The stored check.py was run and
+  passes.
+suggested_fix: none needed
+style_observations: >-
+  Within the IB Fluid Dynamics schedule; standard notation. The energy check is extra to the
+  question but short and clearly labelled.
+independence: none

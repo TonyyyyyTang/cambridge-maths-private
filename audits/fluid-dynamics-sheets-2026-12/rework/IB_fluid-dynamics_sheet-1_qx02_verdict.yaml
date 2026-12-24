@@ -1,0 +1,18 @@
+id: IB/fluid-dynamics/sheet-1/qx02
+verdict: agree
+transcription: ok
+details: >-
+  Same results as the blind rework in all three parts: xy = c (each branch of the
+  hyperbola is one streamline; c = 0 gives the four half-axes and the stagnation
+  point), x^2 e^{-2 alpha t} + y^2 e^{2 alpha t} = a^2, and constant area pi a^2
+  because div u = 0. The "if and only if" for the material curve is justified by
+  inverting the particle map, and dA/dt is derived from the swept area and the
+  divergence theorem. Both figures were opened: hyperbolae in all four quadrants
+  with arrows in along the y-axis and out along the x-axis, and the circle and
+  ellipses at alpha t = 1/2 and 1 to scale. The stored check.py was run and passes.
+suggested_fix: none needed
+style_observations: >-
+  All methods are within the IB Fluid Dynamics schedule and the notation is standard.
+  The streamfunction psi = alpha x y is not mentioned; it is an optional alternative,
+  not an omission.
+independence: none

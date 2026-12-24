@@ -1,0 +1,19 @@
+id: IB/complex-methods/sheet-3/qx19
+verdict: agree
+transcription: ok
+details: >-
+  Same theorem and argument as the blind rework. Hypothesis: int_0^oo |f'|e^{-sigma t} dt
+  finite for some sigma >= 0. From it the stored solution proves that f(0+) exists, that
+  f(t)e^{-st} -> 0, that L{f'} = sF(s) - f(0+), and that L{f'} -> 0 by splitting at delta.
+  Each inequality was rechecked (including the use of sigma >= 0 on (0,1]) and is valid.
+  The assumed hypotheses are stated openly, as the question gives none. The printed
+  misprint "transfrom" is preserved. The stored check.py was rerun and passes.
+suggested_fix: none
+style_observations: >-
+  Within the schedule, though more careful than a supervisor would require: with
+  |f'| <= M e^{gamma t} the last step is one line, |L{f'}| <= M/(s-gamma). Optional: the
+  proof works unchanged for f continuous with f' piecewise continuous; and one sentence
+  could say why a hypothesis is needed (f = sin(1/t) has sF(s) -> 0 but no limit at 0).
+independence: >-
+  Nothing from the unit folder was opened before the rework was written. The session's
+  automatic git context showed recent commit subjects, none about this unit.

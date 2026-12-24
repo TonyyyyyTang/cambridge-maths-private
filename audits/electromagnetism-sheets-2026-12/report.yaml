@@ -1,0 +1,210 @@
+scope: IB Electromagnetism example sheets 1 to 3 (51 sheet units)
+date: '2026-12-23'
+auditor: 'Fresh Claude Opus 5.6 auditor subagents (at most two units each, new context). by_solver gives
+  the model that wrote each stored solution: the audit is cross-model only for Codex (GPT) units, and
+  between Claude models or same-model for the rest'
+seed: 20261223
+selector: random.Random(seed).sample per stratum (sheet, then tripos), each ceil(20%), population sorted
+  by id; population = ai-draft units with course or also_courses equal to the course
+population: 51
+sample_size: 11
+sample_fraction: 0.2157
+verdict_counts:
+  agree: 11
+  minor: 0
+  substantive: 0
+  transcription: 0
+  unsure: 0
+substantive_error_rate: 0/11
+minor_rate: 0/11
+transcription_error_rate: 0/11
+full_course_review_triggered: false
+check_scripts: 11/11 exit 0 when re-run by the main agent
+independence: 'Each auditor wrote and froze its blind reworks (packet with exact question text and source
+  locators, rendered source page, and any packet-listed question figure only) before opening the stored
+  solution.tex, check.py or comparison.md. '
+by_solver:
+  Claude Opus 5.6:
+    agree: 11
+units:
+- id: IB/electromagnetism/sheet-3/qx07
+  solver: Claude Opus 5.6
+  verdict: agree
+  transcription: ok
+  rework: rework/IB_electromagnetism_sheet-3_qx07.md
+  check: rework/IB_electromagnetism_sheet-3_qx07_check.py
+  check_exit: 0
+  verdict_file: rework/IB_electromagnetism_sheet-3_qx07_verdict.yaml
+  details: 'Same boosts and residual fields as the rework: v = c^2 B_z/E_y gives B'' = 0 when E^2 > c^2
+    B^2, and v = E_y/B_z gives E'' = 0 when E^2 < c^2 B^2, with |v| < c verified in each case. The axis
+    choice covers the case of one field already zero, all six transformed components are computed, and
+    "not both" is proved in every inertial frame from the invariant. The stored signs (signature (+,-,-,-),
+    F^{0i} = -E_i/c) are self-consistent. The stored check.py was run and passes.'
+  suggested_fix: none
+  style_observations: 'Within the schedule. Optional only: F_{mu nu}F^{mu nu} = 2(B^2 - E^2/c^2) is quoted
+    without the one-line component computation. The signature here is (+,-,-,-) while qx09 uses (-,+,+,+);
+    each unit states its own, so nothing is wrong, but one convention across the sheet would read better.'
+  independence: none
+- id: IB/electromagnetism/sheet-2/qx19
+  solver: Claude Opus 5.6
+  verdict: agree
+  transcription: ok
+  rework: rework/IB_electromagnetism_sheet-2_qx19.md
+  check: rework/IB_electromagnetism_sheet-2_qx19_check.py
+  check_exit: 0
+  verdict_file: rework/IB_electromagnetism_sheet-2_qx19_verdict.yaml
+  details: ''
+  suggested_fix: ''
+  style_observations: 'All methods are within the IB Electromagnetism schedule. The Biot-Savart bound
+    used for B_out = 0 was rechecked: mu0|J|/(4 pi) * 2 pi a * pi/(s-a) = pi mu0 |J| a/(2(s-a)), correct.
+    The self-field remark that motivates the average in the force law is brief and heuristic, but the
+    question only asks for the expression to be stated. Radial coordinate is s where the printed question
+    gives no symbol; other questions on the sheet use s, so this is consistent.'
+  independence: none
+- id: IB/electromagnetism/sheet-2/qx16
+  solver: Claude Opus 5.6
+  verdict: agree
+  transcription: ok
+  rework: rework/IB_electromagnetism_sheet-2_qx16.md
+  check: rework/IB_electromagnetism_sheet-2_qx16_check.py
+  check_exit: 0
+  verdict_file: rework/IB_electromagnetism_sheet-2_qx16_verdict.yaml
+  details: ''
+  suggested_fix: ''
+  style_observations: All methods are within the IB Electromagnetism schedule. Laplace's equation is derived
+    from steady charge conservation and uniform sigma, end effects and the uniqueness argument are stated,
+    the constancy of I in r is noted, and the spherical case is carried out in full. The remark that a
+    length L has resistance R/L is useful. "Coaxial cylinders." and "Concentric spheres." are plain-text
+    run-in headings; notation is standard.
+  independence: none
+- id: IB/electromagnetism/sheet-3/qx15
+  solver: Claude Opus 5.6
+  verdict: agree
+  transcription: ok
+  rework: rework/IB_electromagnetism_sheet-3_qx15.md
+  check: rework/IB_electromagnetism_sheet-3_qx15_check.py
+  check_exit: 0
+  verdict_file: rework/IB_electromagnetism_sheet-3_qx15_verdict.yaml
+  details: ''
+  suggested_fix: ''
+  style_observations: All methods are within the IB Electromagnetism schedule. All four Maxwell equations,
+    both wall conditions, the trivial case n = 0 and the cut-off are treated explicitly. The curl-curl
+    identity is quoted without proof, which is acceptable as IA Vector Calculus bookwork. Notation is
+    standard. No sketch is requested.
+  independence: none (Phase A used only the packet and pages 1 and 2 of the source PDF; the rework .md
+    was written before the unit folder was located or opened)
+- id: IB/electromagnetism/sheet-1/qx05
+  solver: Claude Opus 5.6
+  verdict: agree
+  transcription: ok
+  rework: rework/IB_electromagnetism_sheet-1_qx05.md
+  check: rework/IB_electromagnetism_sheet-1_qx05_check.py
+  check_exit: 0
+  verdict_file: rework/IB_electromagnetism_sheet-1_qx05_verdict.yaml
+  details: ''
+  suggested_fix: ''
+  style_observations: All methods are within the IB Electromagnetism schedule. Every symmetry step, the
+    zero flux through the curved side and both end normals are written out. Nothing a supervisor would
+    expect is skipped.
+  independence: none
+- id: IB/electromagnetism/sheet-3/qx14
+  solver: Claude Opus 5.6
+  verdict: agree
+  transcription: ok
+  rework: rework/IB_electromagnetism_sheet-3_qx14.md
+  check: rework/IB_electromagnetism_sheet-3_qx14_check.py
+  check_exit: 0
+  verdict_file: rework/IB_electromagnetism_sheet-3_qx14_verdict.yaml
+  details: ''
+  suggested_fix: ''
+  style_observations: All methods are within the IB Electromagnetism schedule. Both directions are proved,
+    the general transverse field is derived rather than assumed, zero amplitude and n=0 are excluded explicitly,
+    and the explicit mode is checked against Maxwell's equations and the wall conditions. Nothing a supervisor
+    would expect is skipped.
+  independence: No solution content seen before the rework was frozen. The session's automatic git status
+    showed one commit title saying that the first and blind solves of qx14 agreed and needed no changes
+    at comparison; it contained no mathematics. The rework folder listing showed only the file names of
+    other units.
+- id: IB/electromagnetism/sheet-1/qx07
+  solver: Claude Opus 5.6
+  verdict: agree
+  transcription: ok
+  rework: rework/IB_electromagnetism_sheet-1_qx07.md
+  check: rework/IB_electromagnetism_sheet-1_qx07_check.py
+  check_exit: 0
+  verdict_file: rework/IB_electromagnetism_sheet-1_qx07_verdict.yaml
+  details: ''
+  suggested_fix: ''
+  style_observations: 'All methods are within the IB Electromagnetism schedule. Optional: the plane polar
+    radius is called rho, which is also the usual symbol for charge density; r would avoid the clash (sigma
+    is the only density used here, so nothing is ambiguous). The general surface-charge jump condition
+    is quoted only as a consistency remark; the jump itself is computed directly from the field.'
+  independence: none
+- id: IB/electromagnetism/sheet-3/qx09
+  solver: Claude Opus 5.6
+  verdict: agree
+  transcription: ok
+  rework: rework/IB_electromagnetism_sheet-3_qx09.md
+  check: rework/IB_electromagnetism_sheet-3_qx09_check.py
+  check_exit: 0
+  verdict_file: rework/IB_electromagnetism_sheet-3_qx09_verdict.yaml
+  details: 'Same results as the rework: (a) the divergence is d^mu Phi times the wave operator on Phi,
+    hence zero; (b) T_00 = eps0 E^2/2 + B^2/(2 mu0), T_0i = -S_i/c (T^{0i} = +S_i/c), d_nu T^{mu nu} =
+    -F^mu_nu j^nu, and the time component is dw/dt + div S = -E.J. The sourced and homogeneous Maxwell
+    equations are each used where needed and every index sign was re-derived. The statement that the printed
+    signs need eta = diag(-1,1,1,1) is correct. The stored check.py was run and passes.'
+  suggested_fix: none
+  style_observations: Within the schedule; no expected step is skipped. The signature differs from the
+    one used in qx07 (each unit states its own).
+  independence: none
+- id: IB/electromagnetism/sheet-1/qx08
+  solver: Claude Opus 5.6
+  verdict: agree
+  transcription: ok
+  rework: rework/IB_electromagnetism_sheet-1_qx08.md
+  check: rework/IB_electromagnetism_sheet-1_qx08_check.py
+  check_exit: 0
+  verdict_file: rework/IB_electromagnetism_sheet-1_qx08_verdict.yaml
+  details: 'Same result, C = 4 pi eps0 b c/(c-b). The stored argument is valid: symmetry from uniqueness
+    for given total charges, Gauss''s law in every region, surface charges on r=a, b, c, d all determined,
+    sign of V consistent with the charge placement. The rework reached the same result and also confirmed
+    it by the field energy. The stored check.py was run and passes.'
+  suggested_fix: none
+  style_observations: Everything is within the schedule. The potential is written phi, whereas the sheet
+    uses Phi (cosmetic). The uniqueness of the field for given conductor charges is quoted without proof;
+    this is question 9 of the same sheet, so quoting it is acceptable.
+  independence: none
+- id: IB/electromagnetism/sheet-1/qx11
+  solver: Claude Opus 5.6
+  verdict: agree
+  transcription: ok
+  rework: rework/IB_electromagnetism_sheet-1_qx11.md
+  check: rework/IB_electromagnetism_sheet-1_qx11_check.py
+  check_exit: 0
+  verdict_file: rework/IB_electromagnetism_sheet-1_qx11_verdict.yaml
+  details: Same results in every part. (a) The bound |s| <= 7/9 for r >= 3R, the bound |s| <= 3R/r, the
+    terms dropped from s^2 and the uniform O(R^3/r^4) remainder were each checked and are correct. (b)
+    (i) Q=0, p=(-qd,0,0), Q_ij=qd^2 diag(-2,1,1); (ii) Q=0, p=0, only Q_12=Q_21=3qd^2; (iii) all zero.
+    The origin-shift formulas for p and M_ij are correct, and the factorisation argument in (iii) covers
+    every moment needed. The stored check.py was run and passes.
+  suggested_fix: none
+  style_observations: Everything is within the schedule and no expected step is skipped. The label c is
+    used for the origin shift and later c for a corner index in (iii); context separates them (cosmetic).
+  independence: none
+- id: IB/electromagnetism/sheet-3/qx10
+  solver: Claude Opus 5.6
+  verdict: agree
+  transcription: ok
+  rework: rework/IB_electromagnetism_sheet-3_qx10.md
+  check: rework/IB_electromagnetism_sheet-3_qx10_check.py
+  check_exit: 0
+  verdict_file: rework/IB_electromagnetism_sheet-3_qx10_verdict.yaml
+  details: ''
+  suggested_fix: ''
+  style_observations: All methods are within the IB Electromagnetism schedule. The metric and field-tensor
+    conventions are stated, the covariant law is proved as an equivalence using a rest frame that exists
+    because the velocity is uniform, and the non-zero charge density in the moving frame is given. The
+    remark on the opposite signature is correct but not asked for. Nothing a supervisor would expect is
+    skipped.
+  independence: No solution content seen before the rework was frozen. The rework folder listing showed
+    only the file names of other units.

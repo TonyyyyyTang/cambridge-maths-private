@@ -1,0 +1,18 @@
+id: IB/numerical-analysis/sheet-3/qx07
+verdict: agree
+transcription: ok
+details: >-
+  Same Q = (1/7)[[6,-2,-3],[3,6,2],[2,-3,6]] and R = [[7,8,11/7],[0,3,1/7],[0,0,5/7]] as the rework.
+  Every displayed rotation and intermediate matrix agrees with the rework or was recomputed by hand.
+  The three starting types are each justified, including why earlier zeros survive. The sign
+  condition is shown to be attainable by rotations alone (det R = det A = 15 > 0), and the pair used
+  in the third rotation is shown to be nonzero. The uniqueness proof uses det A != 0 to identify the
+  leading elements with the diagonal ones, and the orthogonal and upper triangular argument is
+  complete for both Q and R.
+suggested_fix: none
+style_observations: >-
+  Within the IB Numerical Analysis schedule; the convention for Omega^(p,q) is stated and standard.
+  The other two orders are explained but not computed, which the question does not require.
+independence: >-
+  none. Only the packet, the printed page and the question.tex of sheet-3/qx06 (allowed by the
+  instructions) were read before both reworks were saved.

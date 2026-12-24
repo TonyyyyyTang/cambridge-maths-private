@@ -1,0 +1,25 @@
+id: IB/complex-methods/sheet-1/qx14
+verdict: agree
+transcription: ok
+details: >-
+  Every result matches the blind rework: critical points +-1 with angles doubled,
+  confocal ellipses with foci +-1, unit circle to [-1,1] covered twice, and the
+  symmetric aerofoil with nose at -1-2e^2/(1+2e) and cusp
+  v ~ +-(sqrt2 e/(1+e))(1-u)^(3/2) at w=1. The Kutta circulation, trailing-edge
+  speed U cos(alpha)/(1+e) and lift 2 pi rho U^2 (1+e) sin(alpha) also match, the
+  lift being confirmed by an independent Blasius contour integral. Simplicity of
+  the image curve and the exterior-to-exterior bijection (one-to-one, into, onto)
+  were checked line by line and are valid; the blind rework stated that bijection
+  without a full proof, so for that step this is a check of the stored argument,
+  not a second derivation. The stored figure has the correct shape and labels.
+suggested_fix: none
+style_observations: >-
+  The aerodynamics part uses the Kutta condition and quotes the Kutta-Joukowski
+  theorem without proof. Both belong to fluid dynamics rather than the Complex
+  Methods schedule, but the question asks for a discussion and the theorem is
+  named. This part is longer than a supervisor would expect (the exterior
+  bijection proof especially). Notation is standard.
+independence: >-
+  none. Before the rework was written only the prompt, the two packets, the archive
+  page images, file names in the audit rework and render folders, and the automatic
+  git status and recent commit titles were seen; none describes this unit's solution.

@@ -1,0 +1,20 @@
+id: IB/fluid-dynamics/sheet-3/qx12
+verdict: agree
+transcription: ok
+details: >-
+  Same results as the blind rework: p = p0 + rho g (h(r) - z),
+  h = V/(pi a^2) + (Omega^2/2g)(r^2 - a^2/2), Omega_max = (2/a^2) sqrt(gV/pi). The viscous
+  term is shown to vanish, all three components are integrated, both directions of the
+  condition h(0) >= 0 are proved, and the assumption that nothing spills is stated. The sheet's
+  head note (page 1, "Every answer should include a relevant sketch") is met: the figure was
+  opened and is a real, correct section at Omega < Omega_max and at Omega = Omega_max, with the
+  rest level and the wall depth 2V/(pi a^2) correctly placed. The stored check.py was run and
+  passes.
+suggested_fix: >-
+  None needed. Optional: the closing sentence that the base is dry inside a circle for
+  Omega > Omega_max is asserted; b^2 = a^2 - (2/Omega) sqrt(gV/pi) would support it. The
+  question does not ask for this.
+style_observations: >-
+  Within the IB Fluid Dynamics schedule; standard notation. The check of the normal-flow and
+  viscous-stress conditions at the surface is more than a supervisor would require.
+independence: none

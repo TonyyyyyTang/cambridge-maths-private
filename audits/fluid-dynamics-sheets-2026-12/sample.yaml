@@ -1,0 +1,58 @@
+course: IB/fluid-dynamics
+population: 51
+strata:
+  sheet:
+    population: 51
+    sampled: 11
+  tripos:
+    population: 0
+    sampled: 0
+seed: 20261224
+method: random.Random(seed).sample per stratum (sheet, then tripos), each ceil(20%),
+  population sorted by id; population = ai-draft units with course or also_courses
+  equal to the course
+sample:
+- id: IB/fluid-dynamics/sheet-1/qx08
+  unit_dir: courses/IB/fluid-dynamics/sheets/sheet-1/qx08
+  packet: packets/IB_fluid-dynamics_sheet-1_qx08.md
+  rework: rework/IB_fluid-dynamics_sheet-1_qx08.md
+- id: IB/fluid-dynamics/sheet-2/qx10
+  unit_dir: courses/IB/fluid-dynamics/sheets/sheet-2/qx10
+  packet: packets/IB_fluid-dynamics_sheet-2_qx10.md
+  rework: rework/IB_fluid-dynamics_sheet-2_qx10.md
+- id: IB/fluid-dynamics/sheet-3/qx15
+  unit_dir: courses/IB/fluid-dynamics/sheets/sheet-3/qx15
+  packet: packets/IB_fluid-dynamics_sheet-3_qx15.md
+  rework: rework/IB_fluid-dynamics_sheet-3_qx15.md
+- id: IB/fluid-dynamics/sheet-2/qx16
+  unit_dir: courses/IB/fluid-dynamics/sheets/sheet-2/qx16
+  packet: packets/IB_fluid-dynamics_sheet-2_qx16.md
+  rework: rework/IB_fluid-dynamics_sheet-2_qx16.md
+- id: IB/fluid-dynamics/sheet-3/qx05
+  unit_dir: courses/IB/fluid-dynamics/sheets/sheet-3/qx05
+  packet: packets/IB_fluid-dynamics_sheet-3_qx05.md
+  rework: rework/IB_fluid-dynamics_sheet-3_qx05.md
+- id: IB/fluid-dynamics/sheet-2/qx18
+  unit_dir: courses/IB/fluid-dynamics/sheets/sheet-2/qx18
+  packet: packets/IB_fluid-dynamics_sheet-2_qx18.md
+  rework: rework/IB_fluid-dynamics_sheet-2_qx18.md
+- id: IB/fluid-dynamics/sheet-2/qx02
+  unit_dir: courses/IB/fluid-dynamics/sheets/sheet-2/qx02
+  packet: packets/IB_fluid-dynamics_sheet-2_qx02.md
+  rework: rework/IB_fluid-dynamics_sheet-2_qx02.md
+- id: IB/fluid-dynamics/sheet-1/qx02
+  unit_dir: courses/IB/fluid-dynamics/sheets/sheet-1/qx02
+  packet: packets/IB_fluid-dynamics_sheet-1_qx02.md
+  rework: rework/IB_fluid-dynamics_sheet-1_qx02.md
+- id: IB/fluid-dynamics/sheet-2/qx05
+  unit_dir: courses/IB/fluid-dynamics/sheets/sheet-2/qx05
+  packet: packets/IB_fluid-dynamics_sheet-2_qx05.md
+  rework: rework/IB_fluid-dynamics_sheet-2_qx05.md
+- id: IB/fluid-dynamics/sheet-3/qx12
+  unit_dir: courses/IB/fluid-dynamics/sheets/sheet-3/qx12
+  packet: packets/IB_fluid-dynamics_sheet-3_qx12.md
+  rework: rework/IB_fluid-dynamics_sheet-3_qx12.md
+- id: IB/fluid-dynamics/sheet-1/qx11
+  unit_dir: courses/IB/fluid-dynamics/sheets/sheet-1/qx11
+  packet: packets/IB_fluid-dynamics_sheet-1_qx11.md
+  rework: rework/IB_fluid-dynamics_sheet-1_qx11.md

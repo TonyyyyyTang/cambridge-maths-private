@@ -1,0 +1,20 @@
+id: IB/complex-methods/sheet-2/qx23
+verdict: agree
+transcription: ok
+details: >-
+  Same results as the blind rework: (pi/a) coth(pi a), pi^2/sin^2(pi a), and sum 1/n^2 = pi^2/6 from each.
+  Checked line by line: the bound |cot z| <= coth(pi/2) on all four sides, the residues at n pi, at
+  +-i pi a and at -pi a, the contour estimates, absolute convergence of both two-sided series, removal of
+  the n = 0 term, and both interchange estimates (a^2 sum 1/n^4, and 10|a|/n^3 for |a| <= 1/2). All are
+  correct. The rework uses the Weierstrass M-test where the stored solution uses explicit error bounds;
+  both are valid.
+suggested_fix: none
+style_observations: >-
+  Within the IB Complex Methods schedule. The sums are proved for complex a, while the limit a -> 0 is
+  taken through real a only; this is stated and is enough to deduce the value of the series. The explicit
+  error bounds could be shortened by the M-test, but they are elementary and complete.
+independence: >-
+  No solution, history or evidence for this unit seen before freezing the rework. A listing of the audit
+  folder showed the names, not the contents, of other units' packets and rework files. The page image also
+  shows the neighbouring question. After freezing, one other unit's verdict file (sheet-2/qx17) was read
+  for its format only.

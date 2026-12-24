@@ -1,0 +1,19 @@
+id: IB/numerical-analysis/sheet-3/qx08
+verdict: agree
+transcription: ok
+details: >-
+  Same results and essentially the same argument as the blind rework. Checked line by line: the sign
+  convention and angle choice in (1); the row-by-row induction (a), (b), including k(i) = i-1 and a rotation
+  with two zero elements; the sum of i-1-k(i); the bottom-up order [n-1,n], ..., [2,3] and the claim that rows
+  i-1 and i are zero in columns 2..i-2 just before each rotation; the n = 5 zero patterns; k(i) >= i-2 and the
+  count n-1; and the final Q = (VW)^T. No error or gap found.
+suggested_fix: none
+style_observations: >-
+  Methods are within the IB Numerical Analysis schedule. The solution states A real and n >= 2 for the second
+  part, both reasonable. Notation Omega^{[p,q]} differs from the sheet's Omega^{(p,q)} in question 7, but it is
+  defined before use.
+independence: >-
+  No file in the unit folder was opened before the rework was written. The startup context (git log titles and a
+  pasted progress note) showed that the unit had been solved, that two solutions agreed and that it concerns
+  Givens rotation counts, but no mathematical content beyond the question. A listing of the rework folder showed
+  only other units' file names.

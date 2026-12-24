@@ -1,0 +1,24 @@
+id: IB/complex-methods/sheet-3/qx27
+verdict: agree
+transcription: ok
+details: >-
+  Every part is answered and every result matches the blind rework: f~(0) = 1; <X^n> = i^n f~^(n)(0) when
+  <|X|^n> is finite; the density of X_1 + X_2; g~ = f1~ f2~; h~ = f~^N with the inversion integral;
+  <Z> = N mu and Var Z = N sigma^2. Checked line by line: the min(2|x|, |h|x^2/2) bound and the split at
+  |x| = R; the Cauchy counterexample; the interchange of order for the distribution function and for g~;
+  independence of Z_m and X_{m+1} in the induction; the conditions stated for the inversion theorem;
+  finiteness of <Z^2>; and both derivatives of f~^N at 0. The printed n in "n mu" and "n sigma^2" is a
+  misprint for N in the source; question.tex keeps it and the solution states the correction.
+suggested_fix: none
+style_observations: >-
+  Within the IB Complex Methods schedule together with IA Probability. The epsilon-R argument for
+  differentiating under the integral is fuller than a Methods supervisor would require, but it is correct.
+  Optional: remark that differentiating P(Z <= z), written with H(z - x_1 - x_2), gives the printed
+  delta-function formula directly, which is probably the route the question intends.
+independence: >-
+  The unit's folder was not opened before the rework was frozen. The git log shown automatically in the
+  session context contained the commit subject "qx27 and qx28 (first + blind solve agreed; misprint n for N
+  recorded in qx27; checks pass)", so the misprint and the agreement of the two solvers were known in
+  advance; the misprint is also plain on the page. Listings of the packets and render folders showed the
+  names of other units in the sample. After freezing, one other unit's verdict file (sheet-2/qx25) was read
+  for its format only.

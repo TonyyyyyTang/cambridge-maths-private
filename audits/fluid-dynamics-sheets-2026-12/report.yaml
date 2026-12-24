@@ -1,0 +1,253 @@
+scope: IB Fluid Dynamics example sheets 1 to 3 (51 sheet units; the Tripos units were audited separately)
+date: '2026-12-24'
+auditor: 'Fresh Claude Opus 5.6 auditor subagents (at most two units each, new context). by_solver gives
+  the model that wrote each stored solution: the audit is cross-model only for Codex (GPT) units, and
+  between Claude models or same-model for the rest'
+seed: 20261224
+selector: random.Random(seed).sample per stratum (sheet, then tripos), each ceil(20%), population sorted
+  by id; population = ai-draft units with course or also_courses equal to the course
+population: 51
+sample_size: 11
+sample_fraction: 0.2157
+verdict_counts:
+  agree: 11
+  minor: 0
+  substantive: 0
+  transcription: 0
+  unsure: 0
+substantive_error_rate: 0/11
+minor_rate: 0/11
+transcription_error_rate: 0/11
+full_course_review_triggered: false
+check_scripts: 11/11 exit 0 when re-run by the main agent
+independence: 'Each auditor wrote and froze its blind reworks (packet with exact question text and source
+  locators, rendered source page, and any packet-listed question figure only) before opening the stored
+  solution.tex, check.py or comparison.md. '
+by_solver:
+  Claude Opus 5.6:
+    agree: 11
+units:
+- id: IB/fluid-dynamics/sheet-1/qx08
+  solver: Claude Opus 5.6
+  verdict: agree
+  transcription: ok
+  rework: rework/IB_fluid-dynamics_sheet-1_qx08.md
+  check: rework/IB_fluid-dynamics_sheet-1_qx08_check.py
+  check_exit: 0
+  verdict_file: rework/IB_fluid-dynamics_sheet-1_qx08_verdict.yaml
+  details: 'Same result as the blind rework: F = rho A U^2 = 0.6 N, normal to the wall, in the direction
+    of the jet, as the excess over atmospheric pressure. The momentum integral is evaluated on every part
+    of the control surface; p = p_a on the inflow section is derived from the Euler equation, and the
+    density used is stated. The outflow term is bounded by rho U A max|u_x|, and max|u_x| -> 0 is shown
+    by a thin-sheet estimate. That estimate is an order-of-magnitude argument, not a rigorous bound, but
+    it is more than the usual "the sheet leaves parallel to the wall" and would not lose marks. The figure
+    was opened: a real, correct control-volume sketch, as the note on page 2 of the sheet requires. The
+    stored check.py was run and passes.'
+  suggested_fix: 'None needed. Optional: Bernoulli "on the surface streamlines" gives speed U only at
+    the free surface; one clause could add that the pressure is uniform across the thin sheet, so the
+    speed is U throughout it. The value of F does not depend on this.'
+  style_observations: Methods are within the IB Fluid Dynamics schedule and the notation is standard.
+    The estimate of u_x on the outflow surface is longer than a supervisor would expect.
+  independence: none
+- id: IB/fluid-dynamics/sheet-2/qx10
+  solver: Claude Opus 5.6
+  verdict: agree
+  transcription: ok
+  rework: rework/IB_fluid-dynamics_sheet-2_qx10.md
+  check: rework/IB_fluid-dynamics_sheet-2_qx10_check.py
+  check_exit: 0
+  verdict_file: rework/IB_fluid-dynamics_sheet-2_qx10_verdict.yaml
+  details: 'Every result matches the blind rework: phi = Ux + (q/2 pi) ln r, the single stagnation point
+    (-a, 0), psi = Uy + Ua theta, the dividing streamline y = a(pi - theta), and width 2 pi a. The branch
+    of theta is fixed and the jump in psi is shown to lie inside the body. The curve is shown to be a
+    single one open downstream (dx/dchi > 0), stream and source fluid are shown to stay on their own sides
+    of it, and the conditions for flow past a body are checked: phi harmonic outside, uniform flow at
+    infinity, no normal velocity on C. The figure was opened: it is a real streamline sketch with the
+    correct dividing streamline, stagnation point, source, arrows and asymptotes. The stored check.py
+    was run and passes.'
+  suggested_fix: none needed
+  style_observations: Methods are within the IB Fluid Dynamics schedule and the notation is standard.
+    The substitution chi = pi - theta is defined where it is used. The separate treatment of the streamlines
+    on each side of C is fuller than a supervisor would require. No expected step is skipped.
+  independence: none
+- id: IB/fluid-dynamics/sheet-3/qx15
+  solver: Claude Opus 5.6
+  verdict: agree
+  transcription: ok
+  rework: rework/IB_fluid-dynamics_sheet-3_qx15.md
+  check: rework/IB_fluid-dynamics_sheet-3_qx15_check.py
+  check_exit: 0
+  verdict_file: rework/IB_fluid-dynamics_sheet-3_qx15_verdict.yaml
+  details: 'Same results as the blind rework: the printed relation from uhw = UHW and Bernoulli on the
+    free surface; single maximum (2+F^2)^{3/2}/(3 sqrt3 F) at s_c^2 = (2+F^2)/(3F^2), where u^2 = gh;
+    V = (U/2)(sqrt(1+8/F^2) - 1); downstream depth HU/V = (H/4)(F^2 + F sqrt(F^2+8)). The deduction about
+    W/w is argued in full: 1 and V/U lie on opposite sides of s_c, F = 1 is excluded, the intermediate
+    value theorem gives a point with u/U = s_c, and W/w cannot exceed the maximum, so it attains exactly
+    that value. The remark that W/w need not be monotone on either side of the throat and may be below
+    1 in places is correct. Both figures were opened: they are real plots, with the zeros, maximum, V/U,
+    branch labels and arrow directions correct for F = 0.5 and F = 2, and the throat and downstream depths
+    in the side view correct. The stored check.py was run and passes.'
+  suggested_fix: none needed
+  style_observations: Within the IB Fluid Dynamics schedule; standard notation; no expected step is skipped.
+    The second figure (plan and side view) and the local Froude number discussion go beyond what the question
+    asks but support the deduction.
+  independence: 'Nothing in the unit''s folder was opened before the rework was frozen. The git log supplied
+    automatically in the session context showed the subject line of commit f4b925952, which says of qx15
+    "what the river''s width need not satisfy stated in qx15"; this hints that the stored solution comments
+    on what is not implied about the width. It gives no result, but the rework''s matching remark (w >
+    W is not excluded) is therefore not fully independent. Also seen before the freeze: the file names
+    in rework/. After the freeze, the format of the verdict file for IB/fluid-dynamics/sheet-3/qx12 was
+    read.'
+- id: IB/fluid-dynamics/sheet-2/qx16
+  solver: Claude Opus 5.6
+  verdict: agree
+  transcription: ok
+  rework: rework/IB_fluid-dynamics_sheet-2_qx16.md
+  check: rework/IB_fluid-dynamics_sheet-2_qx16_check.py
+  check_exit: 0
+  verdict_file: rework/IB_fluid-dynamics_sheet-2_qx16_verdict.yaml
+  details: 'Same results in all four cases: (1a) div u = 4C, no streamfunction; (1b) psi = 2Cxy; (2a)
+    vorticity -4C, no potential; (2b) phi = -2Cxy. Non-existence of psi in (1a) and phi in (2a) is justified
+    by mixed partial derivatives, and both conjugate functions are found by integration rather than quoted.
+    The closing claim that (2b) is (1b) turned clockwise through pi/4 was checked and is right. Both figures
+    were opened: all four streamline patterns are drawn, with phi curves in 1a, 1b and 2b, and every arrow
+    direction matches u for C > 0.'
+  suggested_fix: none
+  style_observations: Within the schedule, standard notation. Sign convention for psi and C nonzero are
+    both stated. The orthogonality and rotation remarks are short extras.
+  independence: none
+- id: IB/fluid-dynamics/sheet-3/qx05
+  solver: Claude Opus 5.6
+  verdict: agree
+  transcription: ok
+  rework: rework/IB_fluid-dynamics_sheet-3_qx05.md
+  check: rework/IB_fluid-dynamics_sheet-3_qx05_check.py
+  check_exit: 0
+  verdict_file: rework/IB_fluid-dynamics_sheet-3_qx05_verdict.yaml
+  details: 'Same derivation and result as the blind rework: volume conservation, potentials linear in
+    z in each tube, unsteady Bernoulli at the two free surfaces, and division by 1 + A2/A1 > 0, giving
+    the printed equation. The points most often skipped are all present: irrotationality is justified
+    (inviscid, started from rest), the potential difference across the connecting tube is estimated and
+    shown negligible, and the time derivative of phi is taken at fixed z. The stated range -h < zeta <
+    h A1/A2 and the energy check are correct. The figure was opened and is correct: levels, signs and
+    velocities match the text. The stored check.py was run and passes.'
+  suggested_fix: none needed
+  style_observations: Within the IB Fluid Dynamics schedule; standard notation. The energy check is extra
+    to the question but short and clearly labelled.
+  independence: none
+- id: IB/fluid-dynamics/sheet-2/qx18
+  solver: Claude Opus 5.6
+  verdict: agree
+  transcription: ok
+  rework: rework/IB_fluid-dynamics_sheet-2_qx18.md
+  check: rework/IB_fluid-dynamics_sheet-2_qx18_check.py
+  check_exit: 0
+  verdict_file: rework/IB_fluid-dynamics_sheet-2_qx18_verdict.yaml
+  details: 'Same equation L du/dt + u^2/2 = gh, same solution sqrt(2gh) tanh(t sqrt(2gh)/(2L)), T = 2L/sqrt(2gh)
+    and 3.03 s. The hypotheses are addressed: irrotationality by Kelvin''s theorem from rest, the vessel''s
+    O(ud) share of the potential difference and of its time derivative, negligible surface speed, atmospheric
+    pressure in the jet, u(0) = 0 from the finite pressure drop, and u < V throughout the separation of
+    variables. The neglect of changes in h is taken from the question, as it may be. Both figures were
+    opened and are correct; the dotted initial tangent meets the limiting value at t = 2L/sqrt(2gh), as
+    it should.'
+  suggested_fix: none
+  style_observations: Within the schedule (unsteady irrotational Bernoulli). No expected step is skipped.
+    The constant c in "cu(t)" is a length while V is the limiting speed; this is clear in context.
+  independence: none
+- id: IB/fluid-dynamics/sheet-2/qx02
+  solver: Claude Opus 5.6
+  verdict: agree
+  transcription: ok
+  rework: rework/IB_fluid-dynamics_sheet-2_qx02.md
+  check: rework/IB_fluid-dynamics_sheet-2_qx02_check.py
+  check_exit: 0
+  verdict_file: rework/IB_fluid-dynamics_sheet-2_qx02_verdict.yaml
+  details: Same results, u = g y(2h - y)/(2 nu) and flux g h^3/(3 nu) per unit width, and a valid argument.
+    The pressure is shown to be p_a throughout the film from the y-equation and the normal-stress condition,
+    rather than assumed; no slip and zero tangential stress are both stated and used. figures/falling-film.png
+    was opened and agrees with the text (zero slope at the free surface).
+  suggested_fix: none
+  style_observations: Within the schedule. The parallel-shear-flow equations are taken from question 1
+    of the same sheet, which derives them for this kind of flow. The wall-stress check is a useful extra.
+  independence: none
+- id: IB/fluid-dynamics/sheet-1/qx02
+  solver: Claude Opus 5.6
+  verdict: agree
+  transcription: ok
+  rework: rework/IB_fluid-dynamics_sheet-1_qx02.md
+  check: rework/IB_fluid-dynamics_sheet-1_qx02_check.py
+  check_exit: 0
+  verdict_file: rework/IB_fluid-dynamics_sheet-1_qx02_verdict.yaml
+  details: 'Same results as the blind rework in all three parts: xy = c (each branch of the hyperbola
+    is one streamline; c = 0 gives the four half-axes and the stagnation point), x^2 e^{-2 alpha t} +
+    y^2 e^{2 alpha t} = a^2, and constant area pi a^2 because div u = 0. The "if and only if" for the
+    material curve is justified by inverting the particle map, and dA/dt is derived from the swept area
+    and the divergence theorem. Both figures were opened: hyperbolae in all four quadrants with arrows
+    in along the y-axis and out along the x-axis, and the circle and ellipses at alpha t = 1/2 and 1 to
+    scale. The stored check.py was run and passes.'
+  suggested_fix: none needed
+  style_observations: All methods are within the IB Fluid Dynamics schedule and the notation is standard.
+    The streamfunction psi = alpha x y is not mentioned; it is an optional alternative, not an omission.
+  independence: none
+- id: IB/fluid-dynamics/sheet-2/qx05
+  solver: Claude Opus 5.6
+  verdict: agree
+  transcription: ok
+  rework: rework/IB_fluid-dynamics_sheet-2_qx05.md
+  check: rework/IB_fluid-dynamics_sheet-2_qx05_check.py
+  check_exit: 0
+  verdict_file: rework/IB_fluid-dynamics_sheet-2_qx05_verdict.yaml
+  details: 'Every result matches the blind rework: diffusion equation, initial and boundary conditions,
+    u_inf = U(1 - y/h), b_n = 2U/(n pi), the transient series, and tau = -(mu U/h)[1 + 2 sum exp(-n^2
+    pi^2 nu t/h^2)]. The sign of the separation constant is proved, term-by-term differentiation for t
+    > 0 is justified up to y = 0, and the initial condition is recovered by Abel''s test, whose hypotheses
+    hold. The integral bounds on S(t) are correct and give the divergence as t -> 0+ (tau ~ -mu U/sqrt(pi
+    nu t)); the geometric bound gives finiteness and the limit -mu U/h. The sign convention for the stress
+    on the boundary is stated and right. Both figures were opened and are correct. The stored check.py
+    was run and passes.'
+  suggested_fix: none needed
+  style_observations: Methods are within the IB schedules (separation of variables and Fourier series
+    from IB Methods) and the notation is standard. The Abel's test paragraph is more analysis than a Fluid
+    Dynamics supervisor would expect, but it is correct and short. No expected step is skipped.
+  independence: none
+- id: IB/fluid-dynamics/sheet-3/qx12
+  solver: Claude Opus 5.6
+  verdict: agree
+  transcription: ok
+  rework: rework/IB_fluid-dynamics_sheet-3_qx12.md
+  check: rework/IB_fluid-dynamics_sheet-3_qx12_check.py
+  check_exit: 0
+  verdict_file: rework/IB_fluid-dynamics_sheet-3_qx12_verdict.yaml
+  details: 'Same results as the blind rework: p = p0 + rho g (h(r) - z), h = V/(pi a^2) + (Omega^2/2g)(r^2
+    - a^2/2), Omega_max = (2/a^2) sqrt(gV/pi). The viscous term is shown to vanish, all three components
+    are integrated, both directions of the condition h(0) >= 0 are proved, and the assumption that nothing
+    spills is stated. The sheet''s head note (page 1, "Every answer should include a relevant sketch")
+    is met: the figure was opened and is a real, correct section at Omega < Omega_max and at Omega = Omega_max,
+    with the rest level and the wall depth 2V/(pi a^2) correctly placed. The stored check.py was run and
+    passes.'
+  suggested_fix: 'None needed. Optional: the closing sentence that the base is dry inside a circle for
+    Omega > Omega_max is asserted; b^2 = a^2 - (2/Omega) sqrt(gV/pi) would support it. The question does
+    not ask for this.'
+  style_observations: Within the IB Fluid Dynamics schedule; standard notation. The check of the normal-flow
+    and viscous-stress conditions at the surface is more than a supervisor would require.
+  independence: none
+- id: IB/fluid-dynamics/sheet-1/qx11
+  solver: Claude Opus 5.6
+  verdict: agree
+  transcription: ok
+  rework: rework/IB_fluid-dynamics_sheet-1_qx11.md
+  check: rework/IB_fluid-dynamics_sheet-1_qx11_check.py
+  check_exit: 0
+  verdict_file: rework/IB_fluid-dynamics_sheet-1_qx11_verdict.yaml
+  details: 'Same result (U^2/2g = 0.051 m, about 5 cm) and a valid argument: steady frame of the punt,
+    Bernoulli on a surface streamline with p = p_a, upper bound for every surface streamline coming from
+    upstream, and a proof that the bound is attained at the front of the arm. The stagnation-point argument
+    (velocity in the symmetry plane, perpendicular to two non-parallel normals) is correct under its stated
+    condition that the surface meets the arm at a non-zero angle. The sheet''s note that every answer
+    should include a relevant sketch is met: figures/arm-in-stream.png was opened and is correct (level
+    z = 0, inflow U, stagnation point S, height U^2/2g, exaggerated scale stated).'
+  suggested_fix: none
+  style_observations: Within the schedule. Bernoulli's theorem is quoted with its hypotheses, which is
+    appropriate here because the hint tells the reader to use it. The closing remarks (thrown particle,
+    lower surface at the sides) are correct but not needed.
+  independence: none

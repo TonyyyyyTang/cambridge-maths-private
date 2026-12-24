@@ -1,0 +1,21 @@
+id: IB/fluid-dynamics/sheet-1/qx08
+verdict: agree
+transcription: ok
+details: >-
+  Same result as the blind rework: F = rho A U^2 = 0.6 N, normal to the wall, in the
+  direction of the jet, as the excess over atmospheric pressure. The momentum integral
+  is evaluated on every part of the control surface; p = p_a on the inflow section is
+  derived from the Euler equation, and the density used is stated. The outflow term is
+  bounded by rho U A max|u_x|, and max|u_x| -> 0 is shown by a thin-sheet estimate. That
+  estimate is an order-of-magnitude argument, not a rigorous bound, but it is more than
+  the usual "the sheet leaves parallel to the wall" and would not lose marks. The figure
+  was opened: a real, correct control-volume sketch, as the note on page 2 of the sheet
+  requires. The stored check.py was run and passes.
+suggested_fix: >-
+  None needed. Optional: Bernoulli "on the surface streamlines" gives speed U only at the
+  free surface; one clause could add that the pressure is uniform across the thin sheet,
+  so the speed is U throughout it. The value of F does not depend on this.
+style_observations: >-
+  Methods are within the IB Fluid Dynamics schedule and the notation is standard. The
+  estimate of u_x on the outflow surface is longer than a supervisor would expect.
+independence: none

@@ -1,0 +1,27 @@
+id: IB/fluid-dynamics/sheet-3/qx15
+verdict: agree
+transcription: ok
+details: >-
+  Same results as the blind rework: the printed relation from uhw = UHW and Bernoulli on the
+  free surface; single maximum (2+F^2)^{3/2}/(3 sqrt3 F) at s_c^2 = (2+F^2)/(3F^2), where
+  u^2 = gh; V = (U/2)(sqrt(1+8/F^2) - 1); downstream depth HU/V = (H/4)(F^2 + F sqrt(F^2+8)).
+  The deduction about W/w is argued in full: 1 and V/U lie on opposite sides of s_c, F = 1 is
+  excluded, the intermediate value theorem gives a point with u/U = s_c, and W/w cannot exceed
+  the maximum, so it attains exactly that value. The remark that W/w need not be monotone on
+  either side of the throat and may be below 1 in places is correct. Both figures were opened:
+  they are real plots, with the zeros, maximum, V/U, branch labels and arrow directions correct
+  for F = 0.5 and F = 2, and the throat and downstream depths in the side view correct. The
+  stored check.py was run and passes.
+suggested_fix: none needed
+style_observations: >-
+  Within the IB Fluid Dynamics schedule; standard notation; no expected step is skipped. The
+  second figure (plan and side view) and the local Froude number discussion go beyond what the
+  question asks but support the deduction.
+independence: >-
+  Nothing in the unit's folder was opened before the rework was frozen. The git log supplied
+  automatically in the session context showed the subject line of commit f4b925952, which says of
+  qx15 "what the river's width need not satisfy stated in qx15"; this hints that the stored
+  solution comments on what is not implied about the width. It gives no result, but the rework's
+  matching remark (w > W is not excluded) is therefore not fully independent. Also seen before
+  the freeze: the file names in rework/. After the freeze, the format of the verdict file for
+  IB/fluid-dynamics/sheet-3/qx12 was read.
