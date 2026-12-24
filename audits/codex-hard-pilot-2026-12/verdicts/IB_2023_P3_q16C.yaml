@@ -1,0 +1,9 @@
+id: IB/2023/P3/q16C
+verdict: agree
+details: |
+  Right results and a valid argument. D=a a', b^2-a^2 constant (liquid area conserved), p(a,t), b=b_0+(a_0^2/b_0)epsilon, p(a,t)-p_inf=rho a_0^2 log(b_0/a_0) epsilon'' = -2 p_inf epsilon, and omega^2=2p_inf/(rho a_0^2 log(b_0/a_0)) all agree with the rework. Neglect of surface tension and a_0 as the equilibrium radius with bubble pressure p_inf are stated.
+  Not counted as findings: (a) is terse, since the identity (u.grad)u=grad(|u|^2/2)-u x curl u is used without being written, though irrotationality is named as the reason; the oscillator equation in (v) is described, not displayed.
+suggested_fix: ''
+rework_error: ''
+how_checked: |
+  Statement compared with the text layer of the original page (P3.pdf p.9). Sympy integration of the radial Euler equation from a to b reproduced the stored p(a,t). Numerical integration of the full nonlinear bubble equation (a_0=1, b_0=2.5, p_inf=3, rho=1.7, epsilon=0.001) gave omega=1.962612460 against 1.962612306 from the formula.

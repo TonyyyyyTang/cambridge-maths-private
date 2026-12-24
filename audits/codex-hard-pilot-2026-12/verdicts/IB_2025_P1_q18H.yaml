@@ -1,0 +1,8 @@
+id: IB/2025/P1/q18H
+verdict: agree
+details: |
+  All results match the blind rework (estimators, t_{n-1} interval, c_i = X_i/sum X_j^2, bhat*betahat <= 1), and every step is justified, including independence via an orthonormal basis and the vanishing of both residuals in the equality case of (d).
+suggested_fix: ''
+rework_error: ''
+how_checked: |
+  Question compared with the text extracted from the archived page: no misreading. Stored argument read line by line, including the conditions S>0, n>=2, y nonzero and the Q=0 case. Simulated 90% interval coverage 0.8998 and correlation of betahat with Q about 0; checked numerically that Q/(y.y) and the reverse residual sum divided by x.x both equal 1 - bhat*betahat.

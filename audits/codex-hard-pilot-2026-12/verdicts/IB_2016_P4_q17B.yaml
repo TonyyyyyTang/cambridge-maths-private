@@ -1,0 +1,27 @@
+id: IB/2016/P4/q17B
+verdict: minor
+details: |
+  All results are right: conditions on G, representation formula, image signs, normal derivative, F(x0,y0)+F(y0,x0), boundary values and decay.
+  One step is not justified. The stored text says "Integrating this flux against $e^{-t^2}$ gives exactly $F(a,b)$ in the question. Interchanging coordinates for the vertical axis gives $F(b,a)$, proving the formula in the interior."
+  This applies part (a) to the unbounded quadrant. Part (a) itself says the boundary term at infinity must vanish, but in (b) the only remark is that the "logarithmic far fields cancel"; the arc integral of phi dG/dn - G dphi/dn is never estimated, and nothing is said about dphi/dn there.
+  The later verification could replace that estimate, since it proves the boundary values, the decay and uniqueness. However, it never says that the formula satisfies Laplace's equation, which is the remaining property needed. So neither route is complete as written.
+  One sentence closes the gap: the kernel is Im 1/(s-z^2) with z=a+ib, hence harmonic in (a,b).
+suggested_fix: |
+  Replace the sentence "This Poisson kernel has mass one." by:
+
+  With $z=a+ib$ we have $u+iv=z^2$, and for $a,b>0$ the kernel is
+  \[
+   \frac{v}{(u-s)^2+v^2}=\operatorname{Im}\frac1{s-z^2},
+  \]
+  the imaginary part of a holomorphic function of $z$, so it is harmonic in $(a,b)$. The integral converges locally uniformly together with its derivatives in $a$ and $b$, so $F(a,b)+F(b,a)$ satisfies Laplace's equation in the open quadrant. The kernel, including the factor $1/\pi$, has mass one in $s$.
+
+  At the end add:
+
+  Hence the formula gives a solution of the whole boundary-value problem, and by uniqueness it is the solution; no separate estimate of the arc at infinity in Green's identity is needed.
+rework_error: ""
+how_checked: |
+  Compared the statement with the text layer of page 10 of the archived paper.
+  Rederived the image Green function, its outward normal derivative and the substitution s=t^2, using |t-z|^2 |t+z|^2 = |t^2-z^2|^2.
+  Numerically, F(a,b)+F(b,a) equals the stored Poisson integral at (0.7,0.4), (1.3,2.1) and (2,0.3) to 15 digits; the boundary and corner limits are right.
+  Symbolically, the Laplacian of the kernel in (a,b) is 0.
+  Checked the rework's quarter-disk argument (inverse-point images, sign of the normal derivative, O(x R^-4) correction on the axes): it is valid and supplies the estimate missing from the stored answer.

@@ -1,0 +1,9 @@
+id: IB/2024/P1/q19H
+verdict: agree
+details: |
+  E[N] = 1, P(N=0) = 1-alpha, P(N=k) = alpha^2 (1-alpha)^{k-1} and the proof of (c) all agree with the rework. The stored answer states the tacit assumption (the pair is hit again almost surely from j), treats alpha = 0 and alpha = 1, and gives a correct counterexample without it. In (c) the return probability 1-q is justified by recurrence before symmetry is assumed, so both directions follow from p/q = pi(j)/pi(i).
+suggested_fix: ''
+rework_error: ''
+how_checked: |
+  Read both arguments line by line against the archived page image (P1.pdf p.11).
+  Rederived the tail law of N and the identity E_i N = p/q = pi(j)/pi(i); checked it on 5 random 5-state chains by reducing to the watched chain on {i,j}. Checked the two comparison chains in (b) by hand (means 1 and alpha).

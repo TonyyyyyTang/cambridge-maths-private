@@ -1,0 +1,10 @@
+id: IB/2008/P4/q16A
+verdict: agree
+details: |
+  Periodicity, coefficients c_m = F~(m)/2pi, the summation formula and the sum pi*coth(pi) are right, and the regularity needed for pointwise equality is stated openly and verified for e^{-|x|}.
+rework_error: ""
+how_checked: |
+  Compared the statement with the text layer of page 8 of the archived paper.
+  Checked the interchange of sum and integral, the reindexing, the M-test bounds and the closed form of g on [0,2pi].
+  Both answers note that the printed hypotheses do not give equality at every tau. The stored counterexample (F(0)=1, zero elsewhere) is valid: the series is a finite sum, F~=0 and g(0)=1. The rework's example, built on a continuous function with a divergent Fourier series, is valid too.
+  Numerically, the sum is 3.15334809493716 = pi*coth(pi), and the formula for g holds at tau=0.9 to 15 digits.

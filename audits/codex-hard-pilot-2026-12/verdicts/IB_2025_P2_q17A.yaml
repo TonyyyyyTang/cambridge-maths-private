@@ -1,0 +1,8 @@
+id: IB/2025/P2/q17A
+verdict: agree
+details: |
+  Same results as the rework: both methods have order exactly 2; only (dagger) is A-stable, with stability domain exactly Re z<0. The stored proof gets order at least 2 for general smooth f and excludes order 3 with the test equation (coefficients -1/12 and -5/24), which is enough, since order p needs every smooth f. The pole az=1 is handled and R_{3/4}(-t) -> -infinity validly rules out A-stability of (ddagger).
+suggested_fix: ''
+rework_error: ''
+how_checked: |
+  Statement compared with the text layer of the original page (P2.pdf p.11). R_a(z) in its three stored forms and the z^3 coefficient 1/6-a/2 of e^z-R_a confirmed with sympy and by hand; stage expansion, pole case and modulus identity rederived by hand; stored check.py run.

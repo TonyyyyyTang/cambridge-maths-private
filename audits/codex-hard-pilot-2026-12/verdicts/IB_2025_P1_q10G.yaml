@@ -1,0 +1,8 @@
+id: IB/2025/P1/q10G
+verdict: agree
+details: |
+  Same conclusions as the blind rework (complete, subset, closed, not compact); the epsilon arguments are complete, including the case split for close points inside or outside the ball, and the sequence j*exp(-|x|^2) correctly disproves compactness.
+suggested_fix: ''
+rework_error: ''
+how_checked: |
+  Question compared with the text extracted from the archived page: no misreading. Pure proof, no computation: each epsilon estimate, the restriction delta <= 1, boundedness off the ball and the mutual distances |j-k| rederived by hand.

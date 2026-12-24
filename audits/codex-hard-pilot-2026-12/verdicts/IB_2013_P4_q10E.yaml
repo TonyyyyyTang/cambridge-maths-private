@@ -1,0 +1,8 @@
+id: IB/2013/P4/q10E
+verdict: agree
+details: |
+  Same result as the blind rework, (t-tr A)^2(t^2-2t tr A+4 det A), and the perturbation, conjugation and continuity-of-coefficients steps are all justified.
+suggested_fix: ''
+rework_error: ''
+how_checked: |
+  Transcription compared with the archived original page: no misreading. Stored argument read line by line. Sympy: det(tI-T_A) minus the stated polynomial expands to 0 for a fully symbolic 2x2 matrix A, so non-diagonalisable A is covered.

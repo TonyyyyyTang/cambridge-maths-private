@@ -1,0 +1,11 @@
+id: IB/2012/P1/q20H
+verdict: agree
+details: |
+  All five results agree with the rework and with my derivation: h_i = 1 (i<=0), (q/p)^i (i>0); tail q^k and mean q/p; r_i = h_i/(p-q).
+  The first equation of (ii) is printed with p and q interchanged. The stored proof for the printed system is valid: optional stopping gives x_{-1} >= x_0, the zero row then gives x_{-1} > x_1, hence x >= 1_{0} + Px and the induction runs; q = 0 is correctly vacuous. The corrected system is also proved.
+suggested_fix: ''
+rework_error: ''
+how_checked: |
+  Read both arguments line by line against the archived page image (P1-full.pdf p.12), which does print x_0 = 1 + q x_1 + p x_{-1}.
+  Rederived each part. Tested the intermediate inequalities x_{-1} >= x_0, x_{-1} > x_1 and x_0 >= 1 + p x_1 + q x_{-1} on 3000 random non-negative solutions of the printed system.
+  Evolved the walk numerically for p = 0.7: r_{-3}, r_0, r_1, r_2 agree with h_i/(p-q).

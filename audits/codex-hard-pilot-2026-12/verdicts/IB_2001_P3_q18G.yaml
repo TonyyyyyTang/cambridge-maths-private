@@ -1,0 +1,8 @@
+id: IB/2001/P3/q18G
+verdict: agree
+details: |
+  Right results and a valid argument. phi=-Ua^2 cos(theta)/r, the full pressure field (including the U.grad(phi) term from the moving origin) and the force -pi rho a^2 dU/dt along the motion, with no transverse force, all agree with the rework. Zero circulation, rest at infinity and the fixed-position time derivative are stated.
+suggested_fix: ''
+rework_error: ''
+how_checked: |
+  Statement compared with the text layer of the original page (P3.pdf p.8). Sympy in the laboratory frame with arbitrary X(t): Laplace's equation holds, phi_t+|grad phi|^2/2+p/rho has zero x and y gradients for the stored p, and the surface integrals give -pi rho a^2 dU/dt and 0.

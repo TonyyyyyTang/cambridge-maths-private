@@ -1,0 +1,8 @@
+id: IB/2014/P1/q9G
+verdict: agree
+details: |
+  All four parts are right. (i) handles x=0 and a first dependence; (ii) the cofactor of the last-column entry in row j+1 is indeed t^j; (iii) gives the block form and identifies both blocks; (iv) is a valid induction, with p_D(T)V inside W and p_A(T)W=0, and a sound dimension-zero base case.
+suggested_fix: ''
+rework_error: ''
+how_checked: |
+  Read the stored argument line by line. Compared the packet with a render of original page 5. Checked symbolically for n=1..5 the companion determinant and every last-column cofactor. Checked the sign by hand: (-1)^(j+1+n) t^j (-1)^(n-1-j) = t^j.

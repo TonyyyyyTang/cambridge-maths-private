@@ -1,0 +1,14 @@
+id: IB/2024/P4/q12B
+verdict: minor
+details: |
+  All results are right: e^{-s t_0}/s for Re s>0, G = e^{-m|x|}/(2m), the convolution solution, and u = (1/2) int_{x-t}^{x+t} f.
+  One small gap in (iii). Stored step: "The initial data give $(s^2-\partial_x^2)U=f(x)$. Apply (ii) with $m=s$ and $\operatorname{Re}s>0$".
+  The formula in (ii) is for the solution that tends to 0 as |x| -> infinity. The stored answer never says that U(s,x) -> 0, nor uses the bracketed assumption given for this purpose. Without it the equation for U also allows added terms A e^{sx} + B e^{-sx}.
+  This is at the lenient end of minor: one clause repairs it and no result changes.
+suggested_fix: |
+  The initial data give $(s^2-\partial_x^2)U=f(x)$. Since $u(t,x)$ vanishes for $|x|$ sufficiently large, by assumption, $U(s,x)\to0$ as $|x|\to\infty$, so $U$ is the decaying solution found in (ii) with $m=s$ and $\operatorname{Re}s>0$:
+rework_error: ""
+how_checked: |
+  Read both arguments line by line and compared the statement with the text of the archived page 8.
+  Rederived the residues, the arc estimate, the jump G'(0+)-G'(0-) = -1 and the position of the poles for complex m.
+  For f(y)=(1-y^2)^2 on [-1,1] and s=0.8+1.3i, the numerical Laplace transform of the d'Alembert expression agrees with the Green function convolution at x=0.4 and x=-1.7 to about 1e-17.

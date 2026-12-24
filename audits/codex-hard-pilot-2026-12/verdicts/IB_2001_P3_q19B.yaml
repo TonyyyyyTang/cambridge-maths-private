@@ -1,0 +1,8 @@
+id: IB/2001/P3/q19B
+verdict: agree
+details: |
+  All requested deductions are proved and agree with the blind rework; the first part goes through T^T T commuting with J instead of explicit entries, which is valid, and invertibility of A in the last part is implicit in the question.
+suggested_fix: ''
+rework_error: ''
+how_checked: |
+  Transcription compared with the archived original page: no misreading. Stored argument read line by line; J^T T^T T J = T^T T and the commutant of J in symmetric matrices rederived by hand. Sympy form of J^{-1}TJT^{-1} forces zero off-diagonal entry and equal diagonal entries. Numerical 6x6 A commuting with K: QR factors with positive diagonal both commute with K to 1e-15.

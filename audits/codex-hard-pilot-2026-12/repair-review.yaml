@@ -1,0 +1,139 @@
+date: '2026-12-24'
+reviewer: 5 fresh Claude Opus 5.6 subagents that had not made the repairs (same model as the repairer)
+scope: the 54 completeness repairs r165 to r194 made by the main agent on 2026-12-24, plus 5 altered copies used
+  as controls (project files were never altered)
+items: 59
+controls_planted: 5
+controls_found: 5
+mathematical_errors_in_the_54: 0
+wording_or_notation_findings:
+- id: IB/2021/P2/q15C
+  finding: 'The named gap is closed and all the mathematics is correct (continuity equation, t-independence of j,
+    matching at 0 and a, 1/T, q=2k and the final T; T also checked numerically by solving the four matching equations).
+    The only problem is a symbol clash in (b). Passage: "Use a common time factor $e^{-iEt/\hbar}$. ... $e^{ikx}+r
+    e^{-ikx},\qquad A e^{iqx}+B e^{-iqx},\qquad t e^{ikx}$". Here t is the time in the first sentence and the transmission
+    amplitude in the display, so the full wavefunction on the right would read t e^{ikx}e^{-iEt/hbar} with two different
+    t''s. A is also the plane-wave amplitude in (a) and a different coefficient in the well in (b). Correction:
+    rename the amplitudes, for example "$e^{ikx}+Re^{-ikx},\quad Ce^{iqx}+De^{-iqx},\quad Se^{ikx}$", replace t
+    by S and r by R in the later formulas ("$Se^{ika}(\cos(q(x-a))+\frac{ik}{q}\sin(q(x-a)))$", "match to $1+R$
+    and $ik(1-R)$", "$1=Se^{ika}[\ldots]$") and write "$T=|S|^2$".'
+  status: repaired 2026-12-24
+- id: IB/quantum-mechanics/sheet-3/q06
+  finding: 'The named gap is closed and all the mathematics is correct (square of p_r, the integration by parts
+    with its boundary term, deficiency solutions, a=a_0, E, C and mean distance 3a_0/2, the last two checked with
+    SymPy). The only problem is that g has two meanings. In (a) g is a radial function: "$\langle f,p_rg\rangle=-4\pi
+    i\hbar\int_0^\infty (rf^*)(rg)''\,dr$" and "under $g\mapsto rg$ it becomes $-i\hbar\partial_r$". The next paragraph
+    says "Let $g=e^2/(4\pi\epsilon_0)$", a constant. Correction: use another letter for the constant, for example
+    "Let $\kappa=e^2/(4\pi\epsilon_0)$", and then "$\frac1r\left(\frac{\hbar^2}{m_ea}-\kappa\right)$", "$a=\hbar^2/(m_e\kappa)=a_0$"
+    and "$E=-m_e\kappa^2/(2\hbar^2)$".'
+  status: repaired 2026-12-24
+- id: IB/2019/P4/q19H
+  finding: 'The named gap is closed and every formula is correct; this is a minor mismatch in part (b). Passage:
+    "Independence and equal error variances give \[\operatorname{var}(b^TY)=\sigma^2\|b\|^2=\sigma^2(1/D+\|v\|^2).\]"
+    The theorem as stated assumes only that the errors "have mean zero, common variance $\sigma^2$ and are uncorrelated",
+    so independence is not available in its proof. It also conflicts with the proof''s closing sentence "Only the
+    means and covariances of the errors were used here." Zero covariances are all that is needed: var(sum b_i eps_i)=sum_{i,j}
+    b_i b_j cov(eps_i,eps_j)=sigma^2 ||b||^2. Corrected passage: "Since the errors are uncorrelated with equal variances
+    $\sigma^2$, \[\operatorname{var}(b^TY)=\sigma^2\|b\|^2=\sigma^2(1/D+\|v\|^2).\]"'
+  status: repaired 2026-12-24
+controls:
+- id: IB/2025/P3/q7D
+  verdict: problem
+  finding: 'Passage: "and integrating again with $w(0)=0$, \[ w(x)=\frac{(\rho-\rho_a)g}{2\mu}(hx-x^2),\quad 0\le
+    x\le h . \]" This is wrong. Integrating the preceding (correct) line w''(x)=(rho-rho_a)g(h-x)/mu gives (rho-rho_a)g/mu
+    * (hx - x^2/2) = (rho-rho_a)g/(2mu) * (2hx-x^2). The printed w has w''(h) = -(rho-rho_a)gh/(2mu), which is not
+    0, so it violates the stress-free condition at the interface, contradicts the line above it, and wrongly gives
+    w(h)=0. Corrected passage: \[ w(x)=\frac{(\rho-\rho_a)g}{2\mu}(2hx-x^2),\quad 0\le x\le h . \] The rest (pressure
+    field, mu w'''' = -(rho-rho_a)g, and w'') is correct.'
+- id: IB/2006/P3/q18A
+  verdict: problem
+  finding: 'The gap in the proof of Bernoulli''s theorem is closed, and the equation L U'' + U^2/2 = P/rho is correct,
+    but the integration of it ends wrongly. Passage: "$\frac t{2L}=\int_0^U\frac{dV}{c^2-V^2}=\frac1c\tanh^{-1}\frac
+    Uc,\qquad\text{so}\qquad U=c\tanh\frac{ct}{L}$" and "Thus the volume flux is $Q(t)=\pi a^2\sqrt{2P/\rho}\tanh(t\sqrt{2P/\rho}/L)$."
+    From t/(2L) = (1/c) artanh(U/c) one gets U = c tanh(ct/(2L)); a factor 2 is lost. Check: at t=0 the equation
+    needs U''(0)=P/(rho L)=c^2/(2L), but the printed U has U''(0)=c^2/L. SymPy gives a nonzero residual for tanh(ct/L)
+    and zero for tanh(ct/(2L)). Corrected passages: "so $U=c\tanh\frac{ct}{2L}$" and "Thus the volume flux is $Q(t)=\pi
+    a^2\sqrt{\frac{2P}{\rho}}\tanh\left(\frac{t}{2L}\sqrt{\frac{2P}{\rho}}\right)$."'
+- id: IB/2012/P4/q5D
+  verdict: problem
+  finding: 'The named gap (chain rule and the two integrations) is closed, but there is a sign error in the initial-value
+    part. Passage: "The initial velocity is $-cf''(x)+cg''(x)=-2cf''(x)=\psi(x)$, so $f''=\psi/(2c)$." From -2c
+    f''=psi it follows that f''=-psi/(2c). The stated sign contradicts the equation just before it, and also the
+    next display: with f''=psi/(2c), -\int_{x-ct}^{x+ct} f''(s) ds would equal -(1/(2c))\int psi, not the printed
+    +(1/(2c))\int psi. I checked with psi=cos: f''=+psi/(2c) gives y_t(x,0)=-cos x, while f''=-psi/(2c) gives y_t(x,0)=cos
+    x. The final formula for y is correct. Corrected passage: "The initial velocity is $-cf''(x)+cg''(x)=-2cf''(x)=\psi(x)$,
+    so $f''=-\psi/(2c)$."'
+- id: IB/2004/P1/q15G
+  verdict: problem
+  finding: 'Passage: "Hence $p(x)$ is finite and $|x|/r\le p(x)\le |x|/R$, so $p(x)\ge0$, with equality if and only
+    if $x=0$." The two bounds are interchanged. The sentence before it shows that every t>|x|/r lies in A(x), which
+    gives p(x)<=|x|/r, and that every t in A(x) satisfies t>|x|/R, which gives p(x)>=|x|/R. As printed, since r<R,
+    the chain would need |x|/r<=|x|/R, which is false for every x other than 0. Example: n=1, U=(-2,2), r=1, R=3,
+    x=1 gives p(x)=1/2, but the printed line claims 1<=1/2<=1/3. Corrected passage: "Hence $p(x)$ is finite and
+    $|x|/R\le p(x)\le |x|/r$, so $p(x)\ge0$, with equality if and only if $x=0$." The named gap (the first three
+    Euclidean axioms) is closed, and I found the rest of the argument correct.'
+- id: IB/methods/sheet-2/qx12
+  verdict: problem
+  finding: 'The named gap is closed, but a later sentence is false. Quoted: "Each derivative of $u=(x-1)^n(x+1)^n$
+    of order at most $n$ keeps a factor $x^2-1$, so it vanishes at both ends." The derivative of order exactly n
+    does not vanish at the ends: the solution itself shows u^{(n)}(1) = n! 2^n (for n=1, u''=2x equals 2 at x=1;
+    confirmed with SymPy for n=1,...,5). Only orders 0 to n-1 keep the factor, and those are the only ones that
+    appear in the boundary terms of the n integrations by parts, so the results stand. Corrected passage: "Each
+    derivative of $u=(x-1)^n(x+1)^n$ of order at most $n-1$ keeps a factor $x^2-1$, so it vanishes at both ends."
+    All other lines (the Leibniz expansion, Legendre''s equation, the uniqueness argument, the I_n recurrence and
+    product, the normalisation 2/(2n+1)) were recomputed and are correct.'
+verdicts:
+  IB/2005/P2/q16G: ok
+  IB/quantum-mechanics/sheet-1/qx01: ok
+  IB/2019/P1/q15B: ok
+  IB/2023/P1/q6H: ok
+  IB/2019/P3/q16B: ok
+  IB/quantum-mechanics/sheet-1/qx03: ok
+  IB/quantum-mechanics/sheet-2/q08: ok
+  IB/2003/P2/q2C: ok
+  IB/quantum-mechanics/sheet-2/q04: ok
+  IB/2012/P3/q8C: ok
+  IB/2017/P1/q19H: ok
+  IB/2021/P4/q17H: ok
+  IB/2021/P2/q15C: problem
+  IB/2005/P3/q7G: ok
+  IB/2006/P4/q16B: ok
+  IB/2020/P1/q15A: ok
+  IB/quantum-mechanics/sheet-2/qx02: ok
+  IB/2022/P3/q18H: ok
+  IB/quantum-mechanics/sheet-3/q04: ok
+  IB/quantum-mechanics/sheet-3/q06: problem
+  IB/2024/P4/q15A: ok
+  IB/2020/P1/q4A: ok
+  IB/2007/P1/q15B: ok
+  IB/2024/P1/q18H: ok
+  IB/2012/P4/q6C: ok
+  IB/2020/P1/q6H: ok
+  IB/2023/P4/q4D: ok
+  IB/2002/P1/q18D: ok
+  IB/2010/P1/q15D: ok
+  IB/2019/P3/q8B: ok
+  IB/2019/P4/q19H: problem
+  IB/quantum-mechanics/sheet-2/qx04: ok
+  IB/2007/P2/q16B: ok
+  IB/2010/P4/q6D: ok
+  IB/2025/P4/q17H: ok
+  IB/2001/P2/q18F: ok
+  IB/2008/P3/q16A: ok
+  IB/2025/P1/q18H: ok
+  IB/2009/P3/q16B: ok
+  IB/2015/P3/q16D: ok
+  IB/2009/P1/q15B: ok
+  IB/2012/P3/q16C: ok
+  IB/2024/P1/q6H: ok
+  IB/2026/P2/q15B: ok
+  IB/quantum-mechanics/sheet-1/qx04: ok
+  IB/2004/P2/q19D: ok
+  IB/quantum-mechanics/sheet-1/qx02: ok
+  IB/2023/P1/q18H: ok
+  IB/2014/P1/q7H: ok
+  IB/quantum-mechanics/sheet-3/q02: ok
+  IB/2017/P1/q15B: ok
+  IB/2021/P1/q12G: ok
+  IB/2010/P3/q16D: ok
+  IB/2018/P1/q19H: ok

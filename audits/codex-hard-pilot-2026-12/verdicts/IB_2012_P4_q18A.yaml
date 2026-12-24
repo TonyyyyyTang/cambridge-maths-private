@@ -1,0 +1,9 @@
+id: IB/2012/P4/q18A
+verdict: agree
+details: |
+  Right results and a valid argument. Conservation of q, q_0=(g/f)e^{-2|x|} off x=0, the steady equation, and for a=1 eta=(e^{-2|x|}-2e^{-|x|})/3<0 all agree with the rework.
+  The closing qualification is also right: v jumps by -g/f at x=0, so keeping the sheet -(g/f)delta_0 in q would force [eta_x]=-1 and give e^{-2|x|}/3-e^{-|x|}/6, positive at the origin. The answer to the printed question uses continuous slope, as the question directs.
+suggested_fix: ''
+rework_error: ''
+how_checked: |
+  Own derivation by hand. Sympy confirmed that both profiles satisfy the ODE, that the requested one has zero slope and value -1/3 at 0, and that the other has slope jump -1. The rework's time-dependent simulation was not rerun. The original page was not opened by me; the solver reports having compared it.

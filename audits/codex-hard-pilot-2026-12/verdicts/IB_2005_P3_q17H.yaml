@@ -1,0 +1,8 @@
+id: IB/2005/P3/q17H
+verdict: agree
+details: |
+  Duality, the boundary conditions, the b_z=0 mode with gamma^2 = omega^2/c^2 - k^2 and the e_z=0 mode by duality are correct, and both wall conditions are verified in each case.
+suggested_fix: ''
+rework_error: ''
+how_checked: |
+  Question text compared with the rendered page of the archived PDF: no misreading. Own sympy computation: all eight vacuum Maxwell components vanish for the stored b_z=0 and e_z=0 fields (with their stored constants), for two separable psi; the printed e_z equals -i gamma^2 psi/k. Curls and wall conditions for a general normal rechecked by hand. The rework's e_z=0 fields are the stored ones times -c.

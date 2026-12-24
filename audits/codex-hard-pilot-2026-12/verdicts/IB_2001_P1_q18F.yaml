@@ -1,0 +1,31 @@
+id: IB/2001/P1/q18F
+verdict: minor
+details: |
+  All results are right (E_n, <E>=E_2=pi^2 hbar^2/(2ma^2), a_2=-1/sqrt2, the odd a_n, the series) and no step is invalid.
+  The main calculation of the second method is not shown. The stored text says only "Product-to-sum integration gives a_n = 4 sqrt2 sin(n pi/2)/(pi(4-n^2))". The printed identity is a "show that" which rests entirely on this coefficient, so the integral and the vanishing of cos(n pi/2) at the endpoint need to be written out.
+  Similarly, "Parseval applied in the energy norm" is asserted without the short calculation that makes the two energy expressions agree for a state with a kink. The question itself supplies both formulas, so this second point alone would not cost marks.
+suggested_fix: |
+  Replace the sentence beginning ``Product-to-sum integration gives'' and its display by:
+
+  Since $\cos(n\pi/2)=0$ for odd $n$,
+  \[
+  \int_0^1\sin(\pi u)\cos\frac{n\pi u}2\,du
+  =\frac12\int_0^1\left[\sin\left(\pi+\frac{n\pi}2\right)u+\sin\left(\pi-\frac{n\pi}2\right)u\right]du
+  =\frac12\left[\frac1{\pi+n\pi/2}+\frac1{\pi-n\pi/2}\right]=\frac{4}{\pi(4-n^2)},
+  \]
+  because $\cos(\pi\pm n\pi/2)=-\cos(n\pi/2)=0$ removes the upper-limit terms. Hence
+  \[
+  a_n=\frac{4\sqrt2\sin(n\pi/2)}{\pi(4-n^2)}\qquad(n\text{ odd}).
+  \]
+
+  Replace the last sentence by:
+
+  The two values of $\langle E\rangle$ agree. The functions $\cos(n\pi(x+a)/(2a))/\sqrt a$, $n\ge1$, together with $1/\sqrt{2a}$ form a complete orthonormal set on $(-a,a)$. As $\psi$ is continuous and vanishes at $\pm a$, integration by parts shows that $\psi'$ has coefficients $(n\pi/2a)a_n$ and $0$ in this set. Parseval's identity gives $(\hbar^2/2m)\int_{-a}^a|\psi'|^2dx=\sum_n|a_n|^2E_n$. Equating the two values, dividing by $E_2$ and putting $n=2p+1$ gives
+  \[
+  1=\frac12+\frac8{\pi^2}\sum_{p=0}^\infty\frac{(2p+1)^2}{[(2p+1)^2-4]^2}.
+  \]
+rework_error: ""
+how_checked: |
+  Rederived E_n, the form value of <E>, both coefficient cases and the factor 32/pi^2 * n^2/4 = 8 n^2/pi^2.
+  Quadrature confirms a_n for n=1..9 (a_2=-0.70710678, other even n zero). The right-hand side of the identity, summed over odd numbers below 4 million, is 0.9999999.
+  The odd-n integral in suggested_fix was derived by hand and agrees with the quadrature-checked a_n.

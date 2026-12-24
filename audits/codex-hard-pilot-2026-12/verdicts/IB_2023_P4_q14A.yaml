@@ -1,0 +1,9 @@
+id: IB/2023/P4/q14A
+verdict: agree
+details: |
+  All three results equal the rework's: heat-kernel convolution, retarded kernel integrated over 0<tau<t, and theta_c with the second term present only for t>1, giving theta_c(0,2)=0 exactly when A=sqrt(e/2).
+  Not counted as a finding: in (b) the Green function is written down and verified (homogeneous equation on each side plus the jump from 0 to delta(x-y) in time) rather than derived by Fourier transform. That is a valid construction.
+suggested_fix: ''
+rework_error: ''
+how_checked: |
+  Statement compared with the text layer of the original page (P4.pdf p.10). Transform, distributional jump and exponents (-1/2 and -1) rederived by hand; the equation theta_c(0,2)=0 solved for A with sympy; stored check.py run.

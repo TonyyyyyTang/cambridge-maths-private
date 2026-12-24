@@ -1,0 +1,177 @@
+date: '2026-12-24'
+scope: pilot blind rework of hard Codex-written IB Tripos answers; not a whole-course audit
+population: 102
+sample_size: 40
+units_audited: 40
+seed: 20261224
+solver_model: Codex (GPT)
+auditor: 10 blind solvers and 10 separate comparers, fresh subagents
+auditor_model: Claude Opus 5.6
+substantive_errors: 0
+unsure: 0
+minor: 4
+agree: 36
+counts:
+  agree: 36
+  minor: 4
+transcription_errors:
+- 'IB/2025/P2/q18H: one missing word, meaning unchanged, repaired'
+transcription_scope: original pages were opened only for some of the 40; a word-level comparison with the PDF text
+  layer was then run on all 2002 Tripos questions
+check_scripts:
+  written: 39
+  passed_on_main_agent_rerun: 39
+  not_applicable: 1
+full_course_review_triggered: false
+minor_findings:
+- id: IB/2024/P4/q12B
+  finding: 'All results are right. Stored step in (iii): "The initial data give $(s^2-\partial_x^2)U=f(x)$. Apply
+    (ii) with $m=s$ and $\operatorname{Re}s>0$". The formula in (ii) is for the solution tending to 0 as |x| ->
+    infinity, but the stored answer never says U(s,x) -> 0 and never uses the bracketed assumption given for that;
+    otherwise A e^{sx} + B e^{-sx} could be added. Correct version: "Since u(t,x) vanishes for |x| sufficiently
+    large, by assumption, U(s,x) -> 0 as |x| -> infinity, so U is the decaying solution found in (ii) with m=s,
+    Re s>0." This is a one-clause gap at the lenient end of minor; no result changes.'
+  status: repaired 2026-12-24
+- id: IB/2016/P4/q17B
+  finding: 'All results are right. Stored step: "Integrating this flux against $e^{-t^2}$ gives exactly $F(a,b)$
+    in the question. Interchanging coordinates for the vertical axis gives $F(b,a)$, proving the formula in the
+    interior." This applies part (a) to the unbounded quadrant without estimating the boundary term at infinity;
+    only the cancellation of G''s logarithms is mentioned. The later verification proves boundary values, decay
+    and uniqueness but never says that the formula satisfies Laplace''s equation, so neither route is complete as
+    written. Correct version: add that with z=a+ib the kernel v/((u-s)^2+v^2) = Im 1/(s-z^2) is harmonic in (a,b),
+    and differentiate under the integral. The formula then solves the whole problem and uniqueness finishes it.
+    Replacement LaTeX is in the verdict file.'
+  status: repaired 2026-12-24
+- id: IB/2024/P2/q17D
+  finding: 'Stored step in (a): "Its linear stability domain consists of those z in C for which the numerical propagation
+    stays bounded as the step count increases. For a one-step method ... this is |R(z)|<=1", giving the closed sets
+    |1+z|<=1 and |1-z|>=1. The course (Iserles) definition is D={z=h*lambda : y_n -> 0}, so the expected domains
+    are the open sets |1+z|<1 and |1-z|>1. The stored version is a self-consistent convention from other textbooks
+    and the A-stability conclusions are unchanged, but the definition and boundary circles differ from the expected
+    answer, and from the stored answers to IB/2025/P2/q17A, 2014/P3/q19C, 2013/P2/q19C and 2012/P1/q18D. The same
+    convention gives 0<h<=1/50 in (b), although the text adds that decay needs h<1/50. "It is not A-stable" also
+    has no witness, e.g. z=-3. Eigenvalues, local errors, the Milne estimate and the adaptive scheme in (c) are
+    correct. No lecture notes are archived in the repository, so the attribution of the course definition is from
+    my own knowledge. Corrected LaTeX is in the verdict file.'
+  status: repaired 2026-12-24
+- id: IB/2001/P1/q18F
+  finding: 'Stored step: "Product-to-sum integration gives a_n = 4 sqrt2 sin(n pi/2)/(pi(4-n^2))". All results are
+    right, but this integral is the main calculation behind the printed ''show that'' identity and it is not shown.
+    Correct version: for odd n, int_0^1 sin(pi u)cos(n pi u/2)du = (1/2)[1/(pi+n pi/2)+1/(pi-n pi/2)] = 4/(pi(4-n^2)),
+    where the upper-limit terms vanish because cos(pi +- n pi/2) = -cos(n pi/2) = 0; multiplying by sqrt2 sin(n
+    pi/2) gives a_n. The closing "Parseval applied in the energy norm" is also only asserted; psi'' has coefficients
+    (n pi/2a)a_n in the cosine system, which gives (hbar^2/2m)int psi''^2 = sum|a_n|^2 E_n. That second point alone
+    would not cost marks. The LaTeX fix is in the verdict file.'
+  status: repaired 2026-12-24
+statement_problems:
+- id: IB/2025/P2/q16B
+  note: 'Minor ambiguity: ''clockwise'' has no stated viewpoint. I took it as seen from above; seen from below,
+    the sign of F_2 in terms of I reverses, and the resistive force is unchanged.'
+- id: IB/2025/P1/q16D
+  note: 'Minor ambiguity, original page not opened: ''force on the junction'' is taken as the net force of blood
+    plus surrounding tissue (gauge pressure). The force from the blood alone would involve the tissue pressure,
+    which is not a given parameter. Body force neglected in (i) and (ii).'
+- id: IB/2012/P4/q18A
+  note: Transcription matches the original page, but the printed question has a weakness. The initial v jumps at
+    x=0 from g/(2f) to -g/(2f), so the initial potential vorticity also contains a sheet -(g/f)delta(x), which is
+    conserved. Keeping it gives a slope jump of -1 and eta = e^{-2|x|}/3 - e^{-|x|}/6, which is positive at x=0;
+    a direct simulation converges to this. The question's 'continuous slope' condition ignores the sheet and gives
+    eta = (e^{-2|x|} - 2e^{-|x|})/3, which is negative everywhere but has integral -1, so it does not conserve mass.
+    The requested answer is given as the main result, with this as a remark.
+- id: IB/2023/P3/q16C
+  note: 'Minor, original page not opened: a_0 must be read as the equilibrium radius (bubble pressure p_infinity
+    at epsilon=0) and surface tension neglected; neither is stated explicitly.'
+- id: IB/2001/P3/q19B
+  note: 'Minor: the last part says only ''a 2n x 2n real matrix'' A; invertibility is implicit because the decomposition
+    A=BC exists only for invertible A. Not a misprint that affects the result. The original page was not opened.'
+- id: IB/2013/P2/q20H
+  note: The transcription matches original page 10, but the printed assumed bound 1/2 < 2^{-2n} sqrt(n) C(2n,n)
+    is an equality at n=1, so the strict inequality holds only for n>=2. This does no harm to the proof, which needs
+    only >=. The first run of the check script failed on this strict inequality at n=1; after changing that assertion
+    to >= it passes. The sleepy-monster result (capture probability 1) is proved but not simulated.
+- id: IB/2025/P2/q18H
+  note: Part (d) implicitly needs N>=2, since for N=1 the chain is constantly 0 and no example exists. There is
+    no misprint.
+- id: IB/2012/P1/q20H
+  note: 'Misprint in the original paper (P1-full.pdf p.12; the packet transcribes it faithfully). The first equation
+    of (ii) has p and q swapped: it should read x_0 = 1 + p x_1 + q x_{-1}. The true r_i do not satisfy the printed
+    equation when p<1. The inequality claimed in (ii) still holds for the printed system, but the standard induction
+    fails at i=0, so a separate argument is needed. The rework file proves both versions.'
+- id: IB/2024/P1/q19H
+  note: The transcription matches the page. Parts (a) and (b) tacitly assume recurrence (from j the chain almost
+    surely visits {i,j} again), and (a) also needs alpha>0. Without recurrence, E[N] = alpha/(alpha+delta) < 1,
+    where delta = P_j(T_i=T_j=infinity)>0. If alpha=0, then E[N]=0.
+- id: IB/2008/P4/q16A
+  note: 'Transcription matches the original page (P4.pdf p.8). The printed hypotheses are slightly too weak for
+    pointwise equality at every tau: a continuous 2pi-periodic function p with p(0)=0 and a divergent Fourier series,
+    set to zero outside [0,2pi], satisfies them but the right-hand series diverges at some point. The intended proof
+    assumes g equals its Fourier series (true e.g. if g is continuous and piecewise C^1, or g is continuous and
+    sum |F~(n)| converges). The example e^{-|x|} is unaffected.'
+- id: IB/2010/P3/q15A
+  note: 'No misprint; original page not opened. Tacit assumptions only: the j_n are the positive zeros of J_0, and
+    part (d) needs alpha^2 != beta^2 (automatic for positive alpha != beta).'
+- id: IB/2004/P4/q16C
+  note: 'Not a misprint, but the statement omits a needed hypothesis: sin k must be non-zero. For k = n*pi with
+    n non-zero, neither the Green function nor the solution exists. k = 0 has to be read as a limit, giving y =
+    (x^2-1)/6. I did not open the original page.'
+- id: IB/2025/P3/q17B
+  note: 'Index shift in the original paper (the transcription matches the page). With alpha_n, beta_n as printed
+    in (c), the recurrence in (b) does not generate p_n: the class theorem''s coefficients would be alpha_n=<p_{n-1},x
+    p_{n-1}>/<p_{n-1},p_{n-1}> and beta_n=<p_{n-1},p_{n-1}>/<p_{n-2},p_{n-2}>. Example with w=1: the printed A_2
+    has eigenvalues +-sqrt(4/15), but p_2 has zeros +-1/sqrt(3). The conclusion of (c) is still true under the literal
+    reading, but it needs a separate argument (Rayleigh quotient plus nonzero off-diagonal entries). Both readings
+    are proved in the write-up. An answer that identifies det(xI-A_n) with p_n without addressing the shift has
+    a gap.'
+- id: IB/2009/P1/q15B
+  note: The original paper's claim lim eta_n = 0 is false (the transcription matches the page). For kappa>0 the
+    limit is kappa/a, with 0<eta_n<kappa/a for every n. This is proved from the transcendental equation, and the
+    energy levels were confirmed by independent matrix diagonalisation. What does tend to 0 is the wavenumber shift
+    lambda_n-(2n+1)pi/(2a) and the relative shift eta_n/E_n. Any answer that 'proves' eta_n -> 0 is wrong.
+wording_check:
+  script: wording_check.py
+  questions: 2002
+  control: one random word deleted from each of 399 questions; 384 found (96%)
+  flagged: 38
+  confirmed_missing_words: 0
+  limits: words only, no formulas; Tripos questions only, not example sheets
+verdicts:
+  IB/2008/P3/q13F: agree
+  IB/2024/P2/q12B: agree
+  IB/2024/P4/q12B: minor
+  IB/2025/P2/q12.2A: agree
+  IB/2025/P1/q12.2A: agree
+  IB/2025/P2/q16B: agree
+  IB/2005/P3/q17H: agree
+  IB/2024/P1/q15C: agree
+  IB/2025/P1/q16D: agree
+  IB/2012/P4/q18A: agree
+  IB/2001/P3/q18G: agree
+  IB/2023/P3/q16C: agree
+  IB/2026/P1/q8E: agree
+  IB/2001/P1/q17B: agree
+  IB/2013/P4/q10E: agree
+  IB/2001/P3/q19B: agree
+  IB/2025/P3/q9F: agree
+  IB/2014/P1/q9G: agree
+  IB/2013/P2/q20H: agree
+  IB/2025/P2/q18H: agree
+  IB/2012/P1/q20H: agree
+  IB/2024/P1/q19H: agree
+  IB/2026/P4/q14A: agree
+  IB/2026/P2/q14D: agree
+  IB/2016/P4/q17B: minor
+  IB/2008/P4/q16A: agree
+  IB/2025/P1/q13B: agree
+  IB/2010/P3/q15A: agree
+  IB/2004/P4/q16C: agree
+  IB/2023/P4/q14A: agree
+  IB/2024/P2/q17D: minor
+  IB/2025/P2/q17A: agree
+  IB/2025/P3/q17B: agree
+  IB/2026/P1/q13B: agree
+  IB/2001/P1/q18F: minor
+  IB/2009/P1/q15B: agree
+  IB/2025/P1/q18H: agree
+  IB/2008/P1/q18H: agree
+  IB/2025/P1/q10G: agree
+  IB/2006/P4/q16B: agree

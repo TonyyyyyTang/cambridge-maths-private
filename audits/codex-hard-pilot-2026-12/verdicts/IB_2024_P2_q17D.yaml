@@ -1,0 +1,23 @@
+id: IB/2024/P2/q17D
+verdict: minor
+details: |
+  Eigenvalues, step limits, local error constants, the Milne estimate (B-F)/2 and the adaptive scheme are right. The weak point is the definition in (a).
+  Stored: "Its linear stability domain consists of those z in C for which the numerical propagation stays bounded as the step count increases. For a one-step method ... this is |R(z)|<=1", giving the closed sets |1+z|<=1 and |1-z|>=1.
+  The definition used in this course (Iserles) is D = {z = h lambda : y_n -> 0 as n -> infinity}, so the domains asked for are the open sets |1+z|<1 and |1-z|>1. The stored version is a self-consistent convention found in other textbooks, and the A-stability conclusions do not change, but the definition and both domains (on the boundary circles) differ from the expected answer. It also conflicts with the stored answers to IB/2025/P2/q17A, IB/2014/P3/q19C, IB/2013/P2/q19C and IB/2012/P1/q18D.
+  The same convention gives 0<h<=1/50 in (b); the text does add that decay needs h<1/50, which is the condition matching the course definition.
+  Also thin: "It is not A-stable" has no reason or witness point (for example z=-3, where |1+z|=2).
+suggested_fix: |
+  \item[(a)] Apply the method with constant step $h>0$ to the scalar test equation $y'=\lambda y$, $y(0)=1$, where $\lambda\in\C$, and put $z=h\lambda$. The linear stability domain is
+  \[
+   \mathcal D=\{z=h\lambda\in\C: y_n\to0\text{ as }n\to\infty\}.
+  \]
+  For a one-step method $y_{n+1}=R(z)y_n$ this is $\{z:|R(z)|<1\}$, with poles of $R$ excluded. The method is A-stable if $\{z\in\C:\Re z<0\}\subseteq\mathcal D$.
+
+  Forward Euler has $R_F(z)=1+z$, so its domain is $|1+z|<1$, the open disc of radius one centred at $-1$. It is not A-stable: $z=-3$ has $\Re z<0$ but $|1+z|=2$. Backward Euler has $R_B(z)=1/(1-z)$, so its domain is $|1-z|>1$, the exterior of the closed disc of radius one centred at $1$. If $\Re z<0$ then $|1-z|\ge1-\Re z>1$, so backward Euler is A-stable.
+
+  In (b), replace the passage from "Stability for arbitrary initial data" to "so decay requires $h<1/50$." by:
+
+  Stability for arbitrary initial data requires both modal factors to have modulus less than one. For forward Euler, $|1-h|<1$ and $|1-100h|<1$ give $0<h<1/50$. At $h=1/50$ the fast component alternates in sign without decaying.
+rework_error: ''
+how_checked: |
+  Statement compared with the text layer of the original page (P2.pdf p.11). Spectrum and the h^2 coefficients +1/2 and -1/2 of the local errors confirmed with sympy; stability factors and controller exponents (1/2 per step, 1 per unit step) derived by hand; stored check.py run. The definition was compared with other stored answers in this course. No lecture notes are archived in the repository, so the attribution of the decay definition to the course rests on my knowledge of Iserles's text and course.

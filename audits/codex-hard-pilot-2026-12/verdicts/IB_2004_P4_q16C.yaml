@@ -1,0 +1,8 @@
+id: IB/2004/P4/q16C
+verdict: agree
+details: |
+  Stored G = -xi sin(k m) sin(k(1-M))/(x k sin k) is the same function as the rework's, and both derive the printed y by integrating G over xi. Unit jump in G', H(0)=H(1)=0, the two integrals by parts, the cancellation and uniqueness are all correct, and the exceptional values k=0 (limit) and k=n*pi (no Green function, no solution) are treated.
+suggested_fix: ''
+rework_error: ''
+how_checked: |
+  Statement compared with the text layer of the original page (P4.pdf p.7). Signs, jump and both integrals rederived by hand; the integral of the stored G compared with the printed y at two (k, x) pairs in high precision (difference 0); the k -> 0 limit (x^2-1)/6 confirmed with sympy; stored check.py run.

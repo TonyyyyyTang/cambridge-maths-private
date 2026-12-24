@@ -1,0 +1,8 @@
+id: IB/2026/P1/q13B
+verdict: agree
+details: |
+  omega_n=n pi/(2a), A=1/sqrt(a), E_n=n^2 pi^2 hbar^2/(8ma^2), E_av=2 pi^2 hbar^2/(ma^2)=16E_1 and B=16 are right, and the derivative jump at x=0 and the equality of the two energy expressions are both justified (Parseval for psi').
+rework_error: ""
+how_checked: |
+  Rederived the even coefficients (only c_4=1/sqrt2), the odd-n integral beta/(beta^2-omega_n^2)=8a/(pi(16-n^2)) and the final rearrangement 16=8+(128/pi^2)S.
+  Quadrature confirms c_n for n=1..9. The partial sum over odd numbers below 4 million gives pi^2/S=16.000003, with the excess matching the truncated tail.

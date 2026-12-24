@@ -1,0 +1,8 @@
+id: IB/2026/P1/q8E
+verdict: agree
+details: |
+  Every result matches the blind rework: eigenspace <1, z-w, (z-w)^2>, Jordan blocks 5,3,1, g(X)=a+bX+cX^2+dX^3 and the four eigenvalues of B; the different argument for the block sizes (ker D meets im D^2 in dimension at least 2) is valid.
+suggested_fix: ''
+rework_error: ''
+how_checked: |
+  Transcription compared with the archived original page: no misreading. Stored argument read line by line. Sympy: dim ker D^k = 3,5,7,8,9; Dh, D^2h, D^3h for h=z^2w-zw^2 and D^4(z^2w^2)=24 as stated; B=g(A) and det(xI-B) equals the product over the four stated eigenvalues symbolically.

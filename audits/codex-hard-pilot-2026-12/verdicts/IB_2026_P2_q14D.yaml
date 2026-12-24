@@ -1,0 +1,9 @@
+id: IB/2026/P2/q14D
+verdict: agree
+details: |
+  All results agree: (*), a_1 = 0 and a_k = -a_{k-2}/(k(2m+k)) with p = m, both Bessel recurrences (with the m = 0 convention noted), the general radial expansion, and A_n = 2/(j_n^3 J_1(j_n)^2) * int_0^{j_n} J_0, B_n = 0. The stored series form of A_n equals the integral form.
+suggested_fix: ''
+rework_error: ''
+how_checked: |
+  Read both arguments line by line against the archived page image (P2.pdf p.11).
+  Rederived every index shift, the separation signs and both integrations by parts. For n = 1..4 the direct quadrature of the projection, the stored power series and the stored integral form agree to 12 digits (0.784519..., 0.068688..., 0.053114..., 0.017362...).

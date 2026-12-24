@@ -1,0 +1,9 @@
+id: IB/2009/P1/q15B
+verdict: agree
+details: |
+  Every requested derivation is present, and the stored answer correctly says that the printed limit eta_n -> 0 is false, proves eta_n -> kappa/a, and gives the correct physical statement (wavenumber shift and relative energy shift tend to zero).
+rework_error: ""
+how_checked: |
+  Rederived the jump condition, tan(lambda a)=A/B=-hbar^2 lambda/(m kappa), the unique root in each ((n+1/2)pi,(n+1)pi) and exclusion elsewhere, and q_n tan(delta_n)=beta, which gives eta_n -> (hbar^2/2ma^2)*2beta = kappa/a.
+  With hbar=m=a=1 the roots give eta_n -> 0.5, 3, 40 for kappa=0.5, 3, 40 (n=10000: 0.49999999983, 2.99999999, 39.99998). A separate diagonalisation of H in 3000 cosine modes at kappa=3 gives 1.7816, 2.5889, 2.9883 for n=0,1,10, against 1.7814, 2.5885, 2.9877 from the roots.
+  First-order perturbation theory also gives kappa|psi_n(0)|^2=kappa/a. The degenerate case A=0 is covered: it forces B=0.

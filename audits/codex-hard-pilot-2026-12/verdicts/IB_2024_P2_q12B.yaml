@@ -1,0 +1,10 @@
+id: IB/2024/P2/q12B
+verdict: agree
+details: |
+  The value 5*pi^5/32 is right, and the route through I(s) = (pi/2) sec(pi s/2) is valid: arcs, residue, nonvanishing 1+e^{i pi s} for |s|<1, and domination for four differentiations under the integral all hold.
+rework_error: ""
+how_checked: |
+  Read both arguments line by line and compared the statement with the text of the archived page 7.
+  The two methods differ (parameter integral against direct (log z)^4 contour) and give the same value.
+  Fourth s-derivative of (pi/2) sec(pi s/2) at 0 computed symbolically: 5*pi^5/32; second derivative gives the hint pi^3/8.
+  Numerical quadrature after x=e^t gives 47.8155757477, equal to 5*pi^5/32.

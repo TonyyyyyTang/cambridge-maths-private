@@ -1,0 +1,8 @@
+id: IB/2025/P2/q12.2A
+verdict: agree
+details: |
+  (a) by polarisation and the test polynomial (z-a)^{m-1}, (b)(i) by the Taylor expansion of Im h, and (b)(ii) by the sign of c r^m sin(m theta) on two rays in the upper half-plane are all complete and valid.
+rework_error: ""
+how_checked: |
+  Read both arguments line by line and compared the statement with the text of the archived page 7.
+  Checked by hand: 4q = (q+1)^2-(q-1)^2; the residue of (z-a)^{m-1} f is the leading Laurent coefficient (m=1 included); for m>=2 both pi/(2m) and 3pi/(2m) <= 3pi/4 lie in (0,pi) with sin(m theta) = 1 and -1; the Taylor coefficients are real because h is real on the axis; h is not identically zero.

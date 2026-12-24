@@ -1,0 +1,9 @@
+id: IB/2008/P3/q13F
+verdict: agree
+details: |
+  All requested results and proofs are present and correct: the mean value argument (including h=0 or k=0), D det at I and at invertible A, invertibility of I+K by the Neumann series, and D^2f|_I(K,H) = tr K tr H - tr(KH) with error bounds uniform in H.
+rework_error: ""
+how_checked: |
+  Read both arguments line by line and compared the statement with the text of the archived page 6.
+  Checked the second derivative symbolically as the mixed e,d derivative of det(I+eK+dH) for one integer pair K,H at each of n=1,2,3.
+  Checked that the norm bounds do not assume ||I||=1 and that the remainder is o(||K||) in operator norm.

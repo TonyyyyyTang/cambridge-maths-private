@@ -1,0 +1,8 @@
+id: IB/2013/P2/q20H
+verdict: agree
+details: |
+  All parts are right and match the rework: active capture probability is positive and at most 1/49, sleepy capture probability is 1. The stored text correctly notes that the printed lower bound is an equality at n=1, does not assume the window events are independent, and its Hewitt-Savage argument is valid.
+suggested_fix: ''
+rework_error: ''
+how_checked: |
+  Read the stored argument line by line, including the block-swap proof of the zero-one law (the intersection of the two cylinders differs from the event by at most 2 delta). Compared the packet with a render of original page 10. Checked numerically that 1/2 < sqrt(n) b_n < 1 for 2 <= n <= 200000 with equality 1/2 at n=1, that displaced probabilities are at most b_n, and the active probability: the sum to n=200000 plus its tail gives about 9.1e-6, agreeing with the rework and far below 1/49. The sleepy result was checked by proof, not simulated.

@@ -1,0 +1,9 @@
+id: IB/2025/P3/q17B
+verdict: agree
+details: |
+  All three parts are proved. In (c) the stored answer uses the printed (shifted) indices, identifies A_n as the compression of multiplication by x to span(p_1,...,p_n), and gets location from the Rayleigh quotient and simplicity from the nonzero off-diagonal entries, so it does not make the false identification of det(xI-A_n) with p_n.
+rework_error: ""
+how_checked: |
+  Read line by line and rederived: sign-change argument in (a); last-row expansion, sign and minor in (b), including k=2; entries <u_i,xu_j> of the matrix in (c), with sqrt(beta_{j+1})=||p_{j+1}||/||p_j||, which are exactly the entries of A_n as printed.
+  Numerically (four weights, n=2,5,10) the A_n built from the printed formulas has distinct eigenvalues in (-1,1). For w=1, n=2 they are +-0.516398, not the zeros +-0.577350 of p_2, which confirms the index shift noted by the rework.
+  The stored answer mentions the literal indexing but does not say that the intended reading would give P_n=p_n; this is optional commentary, not a gap.

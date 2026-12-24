@@ -1,0 +1,8 @@
+id: IB/2025/P3/q9F
+verdict: agree
+details: |
+  All parts are right and match the rework: definition, uniqueness, divisibility into the characteristic polynomial, the cyclic-basis minimal polynomial, indecomposability, and the companion matrix with last column c_j = -C(n,j-1)(-alpha)^(n-j+1). The independence and triangular-change argument in (c) is valid, and n=1 is covered.
+suggested_fix: ''
+rework_error: ''
+how_checked: |
+  Read the stored argument line by line. Compared the packet with a render of original page 5. Checked symbolically for n=1..5 that the stated matrix has characteristic polynomial (x-alpha)^n and that (M-alpha I)^(n-1) is non-zero, which fixes the minimal polynomial.

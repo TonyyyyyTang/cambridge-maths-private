@@ -1,0 +1,9 @@
+id: IB/2025/P2/q18H
+verdict: agree
+details: |
+  All parts are right and match the rework: p_{0,j}=q_{j+1}, p_{i,i-1}=1, pi_j=P(T_1>j)/E T_1 (unique even when q_N=0), the period-two example, and the limit 1/sum l q_l independent of epsilon. In (e) the stored text does not say aloud that pi vanishes off the class {0,...,M-1}, but this is immediate from its formula, so it is not counted as a gap.
+  Transcription only: the paper prints "This pattern repeats forever"; question.tex and the packet have "This repeats forever". The mathematics is unaffected.
+suggested_fix: ''
+rework_error: ''
+how_checked: |
+  Read the stored argument line by line. Compared the packet with a render of original page 12. For random q with N=1..6, including zero entries, checked exactly that pi is invariant and that P^T - I has rank N-1, and numerically that the epsilon=0.3 chain started at 0 converges to 1/E T_1. Checked the formula in (a) on random paths up to n=40.

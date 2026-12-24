@@ -1,0 +1,10 @@
+id: IB/2025/P1/q13B
+verdict: agree
+details: |
+  Sturm-Liouville form, self-adjointness with a stated domain, spectral properties, recurrence, degree-l polynomials, P_1, P_3 and Phi = (2/5)[(r/R)P_1 - (r/R)^3 P_3] are all right and justified.
+rework_error: ""
+how_checked: |
+  Compared the statement with the text layer of page 8 of the archived paper.
+  Checked the sign of the boundary form, the Cauchy-Schwarz bound for p y' that gives finite endpoint limits, and the adjoint-domain argument with test functions constant near the endpoints.
+  Checked that the factor n(n+1)-l(l+1) is nonzero for n<l, so the degree is exactly l.
+  Symbolically, Phi satisfies the given equation and equals x(1-x^2) at r=R.

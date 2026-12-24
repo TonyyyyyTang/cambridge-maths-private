@@ -1,0 +1,8 @@
+id: IB/2008/P1/q18H
+verdict: agree
+details: |
+  Both tests, the least favourable point mu_X = A, the equal chi^2_1/chi^2_2 mixture and the comparison of critical regions match the blind rework; monotonicity in mu_X and independence of the sign of W from W^2 are both justified.
+suggested_fix: ''
+rework_error: ''
+how_checked: |
+  Question compared with the text extracted from the archived page: no misreading. Stored argument read line by line. Solved the mixture equation for alpha = 0.01, 0.05, 0.3, 0.9 and simulated the size at mu_X = A (equal to alpha within Monte Carlo error) and at larger mu_X (smaller); c_alpha > z_{alpha/2}^2 in each case.

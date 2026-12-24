@@ -1,0 +1,8 @@
+id: IB/2006/P4/q16B
+verdict: agree
+details: |
+  The variational derivations, the half-arch cycloid with c = x_0/pi, y(x_0) = -2x_0/pi and T = sqrt(pi x_0/g) match the blind rework, and the stored inequality x_0 <= g T^2/pi validly proves global minimality, which also covers later arches.
+suggested_fix: ''
+rework_error: ''
+how_checked: |
+  Question compared with the text extracted from the archived page: no misreading. Stored argument read line by line; rederived xdot^2 = 2g v^2 (1 - 2 vdot^2/g), the Wirtinger constant (2T/pi)^2 after reflection and the maximum g T^2/8 of D(T-2D/g). Numerically, 3000 random descents with g = T = 1 gave x_0 at most 0.3054, below 1/pi = 0.3183, which the cycloid attains.

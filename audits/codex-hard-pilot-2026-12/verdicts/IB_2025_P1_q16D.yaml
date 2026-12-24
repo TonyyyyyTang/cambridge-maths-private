@@ -1,0 +1,10 @@
+id: IB/2025/P1/q16D
+verdict: agree
+details: |
+  Right results and a valid argument. Stored p1-p2 = rho(v^2-U^2)/2 with U=q/A, v=q/(2a), and F = (rho q^2/2)(1/A + A/(4a^2) - cos(alpha)/a) along the inlet axis, equal to the rework's rho q^2 (A^2+4a^2-4aA cos(alpha))/(8a^2 A).
+  The force is taken relative to the uniform tissue pressure and body-potential differences are neglected; both assumptions are stated.
+  Not counted as findings: (i) leaves U and v as defined symbols rather than expanding in q, A, a; (ii) uses without saying so that u.n=0 on the wall and that a constant pressure integrates to zero over a closed surface.
+suggested_fix: ''
+rework_error: ''
+how_checked: |
+  Statement compared with the text layer of the original page (P1.pdf p.10). Own control-volume derivation; sympy confirmed that the stored intermediate and final forms of F agree. Signs, half-flux per branch and the case 2a>A checked by hand.
