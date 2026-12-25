@@ -1,0 +1,1621 @@
+# Risk class of each recorded note (solution.open_issues), by the first 12 hex digits of its SHA256.
+# N needs the lecture notes; A printed question wrong or not provable as printed; B wording open to more than one reading;
+# D reservation about the answer itself; C missing hypothesis or degenerate case. Notes not listed here count as new.
+notes:
+- id: IB/analysis-ii/sheet-2/q01
+  class: C
+  issue_sha: a6c061f0cc69
+  starts: The interval [0,1/n] requires a positive integer n.
+- id: IB/analysis-ii/sheet-2/q11
+  class: C
+  issue_sha: ba2942a32cf1
+  starts: The preliminary expression 1/p is undefined at p=0. The requested theo
+- id: IB/analysis-ii/sheet-2/q15
+  class: C
+  issue_sha: 19396c8abb6d
+  starts: The first series prints j in the summation limit and n in the summand.
+- id: IB/analysis-ii/sheet-2/q16
+  class: C
+  issue_sha: b0bc5b6a802b
+  starts: The finite-dimensional subspace in the separation hint must be proper.
+- id: IB/analysis-ii/sheet-2/qx01
+  class: C
+  issue_sha: e6ba42ecd550
+  starts: On a singleton interval with the zero function, the final strict inequ
+- id: IB/analysis-ii/sheet-2/qx02
+  class: C
+  issue_sha: e8d4f5b20da1
+  starts: The printed definition omits the closing parenthesis after f(y) in the
+- id: IB/analysis-ii/sheet-2/qx11
+  class: A
+  issue_sha: 04fac2cdd7a0
+  starts: The original gives no interior condition on the initial value and prin
+- id: IB/analysis-ii/sheet-2/qx80
+  class: C
+  issue_sha: 2652cfcc21e5
+  starts: In the printed definition, “every open subset” must mean every nonempt
+- id: IB/analysis-ii/sheet-2/qx87
+  class: C
+  issue_sha: 18fab781421f
+  starts: Matrix powers, the identity and the exponential require endomorphisms.
+- id: IB/complex-methods/sheet-3/qx18
+  class: A
+  issue_sha: 68cfef568066
+  starts: 'The printed hypotheses are not sufficient (f(0)=1, f=0 elsewhere is a '
+- id: IB/complex-methods/sheet-3/qx19
+  class: C
+  issue_sha: dbfc923ffb9a
+  starts: The question states no hypotheses. The solution assumes that f is cont
+- id: IB/complex-methods/sheet-3/qx19
+  class: C
+  issue_sha: b11541552e8c
+  starts: 'Misprint in the original sheet, kept in question.tex: ''transfrom'' for '
+- id: IB/complex-methods/sheet-3/qx27
+  class: A
+  issue_sha: 5b9fc3eb2aa1
+  starts: 'Misprint in the original: the last line prints <Z> = n mu and Var Z = '
+- id: IB/electromagnetism/sheet-2/qx08
+  class: A
+  issue_sha: 36fe67c8e3c9
+  starts: 'Misprint in the original: the displayed differential equation has M wh'
+- id: IB/electromagnetism/sheet-2/qx18
+  class: A
+  issue_sha: 3028def8f94f
+  starts: 'Misprint in the original: "carrying a current density I of uniform den'
+- id: IB/fluid-dynamics/sheet-1/qx08
+  class: D
+  issue_sha: 0a516a90dd66
+  starts: The vanishing of the normal momentum flux through the far rim rests on
+- id: IB/fluid-dynamics/sheet-1/qx14
+  class: D
+  issue_sha: d90cb324c0b5
+  starts: The estimate neglects friction in the gap, the end regions of the barg
+- id: IB/markov-chains/sheet-1/q06
+  class: C
+  issue_sha: 9070eea89e80
+  starts: 'Source typo preserved: the phrase occupied vertex of one of appears to'
+- id: IB/markov-chains/sheet-1/qx05
+  class: A
+  issue_sha: 7e1b496a6ebb
+  starts: 'The printed question omits independence of the initial state from the '
+- id: IB/markov-chains/sheet-1/qx08
+  class: C
+  issue_sha: 8b56ecca2907
+  starts: The numerator of the printed answer to (a) ends in an unmatched closin
+- id: IB/markov-chains/sheet-1/qx09
+  class: C
+  issue_sha: 99d15ec1f21c
+  starts: The source leaves the N>3 request open-ended.
+- id: IB/markov-chains/sheet-1/qx12
+  class: C
+  issue_sha: 6b8fa8ea9b86
+  starts: Example 8 refers to question 8 in the same 2006 or 2010 printed sheet.
+- id: IB/markov-chains/sheet-1/qx13
+  class: B
+  issue_sha: d6be24602af4
+  starts: The source specifies non-negative terms and says “the difference” with
+- id: IB/markov-chains/sheet-2/q14
+  class: C
+  issue_sha: deca5a9e0ece
+  starts: Part (d) leaves the size of the state space open. Both finite and coun
+- id: IB/markov-chains/sheet-2/qx02
+  class: C
+  issue_sha: 3f86c3f8722b
+  starts: Reversibility on reducible chains can require a strictly positive prob
+- id: IB/markov-chains/sheet-2/qx05
+  class: C
+  issue_sha: bc5a8d63fa03
+  starts: The timing of flowers is modelled as one gift on a day following an ab
+- id: IB/markov-chains/sheet-2/qx06
+  class: C
+  issue_sha: 8b3ddfa1426a
+  starts: The irreducibility of the proposal kernel alone need not give irreduci
+- id: IB/markov-chains/sheet-2/qx07
+  class: A
+  issue_sha: 5737f91aa4b9
+  starts: With fixed holdings as the stopping rule, the printed general terminat
+- id: IB/markov-chains/sheet-2/qx08
+  class: C
+  issue_sha: 44a563d1b8cb
+  starts: The printed strict improvement has equality when the three retrieval p
+- id: IB/methods/sheet-1/q09
+  class: C
+  issue_sha: 9ac3fb84ef05
+  starts: Source notation m<n in (b)(iii) is interpreted as 0<=m<n with m an int
+- id: IB/methods/sheet-1/q10
+  class: C
+  issue_sha: ee0b0ee33c42
+  starts: Source states alpha!=beta; quotient requires alpha^2!=beta^2. Solution
+- id: IB/methods/sheet-1/q12
+  class: C
+  issue_sha: 455a019927d4
+  starts: Rayleigh quotient is interpreted for nonzero real-valued functions; so
+- id: IB/methods/sheet-1/qx01
+  class: C
+  issue_sha: 2dd41aba570b
+  starts: Part (c) uses the periodic extension from [-pi,pi). Fourier sums at ju
+- id: IB/methods/sheet-1/qx03
+  class: C
+  issue_sha: 94e10c5116f3
+  starts: The original text omits holomorphy in complex x. The theta-series answ
+- id: IB/methods/sheet-1/qx03
+  class: C
+  issue_sha: e1ab33611c9e
+  starts: The initial value is a distribution, not a finite function at integers
+- id: IB/methods/sheet-1/qx05
+  class: C
+  issue_sha: 9c130b65425b
+  starts: The Kummer Sturm-Liouville form uses x>0 and real b for positive coeff
+- id: IB/methods/sheet-1/qx06
+  class: C
+  issue_sha: c59c10a4a6ab
+  starts: The j_n must denote positive zeros.
+- id: IB/methods/sheet-1/qx06
+  class: C
+  issue_sha: 45a1d3419476
+  starts: The product quotient requires alpha^2 != beta^2; beta != alpha alone d
+- id: IB/methods/sheet-1/qx06
+  class: C
+  issue_sha: b3ab72e4addb
+  starts: An eigenfunction expansion requires weighted L2 forcing; continuity is
+- id: IB/methods/sheet-1/qx09
+  class: C
+  issue_sha: ef73e316be49
+  starts: The advertised equivalence is a formal-adjoint statement without smoot
+- id: IB/methods/sheet-1/qx09
+  class: C
+  issue_sha: c6df27a88370
+  starts: An endpoint-degenerate fourth-order counterexample shows why nondegene
+- id: IB/methods/sheet-1/qx15
+  class: C
+  issue_sha: 4ebb4ad55143
+  starts: The fundamental amplitude before impact is unspecified; the answer ret
+- id: IB/methods/sheet-1/qx16
+  class: C
+  issue_sha: b6823a1c52c8
+  starts: The printed substitution needs simple interior zeros. The quadratic ex
+- id: IB/methods/sheet-1/qx19
+  class: B
+  issue_sha: 6a84808bc8b1
+  starts: The last occurrence of f may denote the centred or translated Gaussian
+- id: IB/methods/sheet-1/qx23
+  class: C
+  issue_sha: 894da4fce28b
+  starts: At the jump the interior trace is the mean of the two boundary limits,
+- id: IB/methods/sheet-1/qx27
+  class: B
+  issue_sha: bdc7962d84e3
+  starts: Uniqueness requires a condition on horizontal growth, as in the Fourie
+- id: IB/methods/sheet-2/qx15
+  class: A
+  issue_sha: 59f1ab637645
+  starts: The stated upper and lower bounds require control at infinity or bound
+- id: IB/methods/sheet-2/qx21
+  class: C
+  issue_sha: 058976aadab2
+  starts: The last simple-root calculation requires a nonzero parameter.
+- id: IB/methods/sheet-2/qx25
+  class: B
+  issue_sha: 0f8782a31504
+  starts: The divided Bessel identity requires unequal squared arguments or a re
+- id: IB/methods/sheet-2/qx26
+  class: C
+  issue_sha: 762d5e060135
+  starts: Coefficient conditions determine the formal adjoint. Self-adjoint real
+- id: IB/methods/sheet-3/qx09
+  class: C
+  issue_sha: adb4d0ca905d
+  starts: Vertical rays are straight and form an exception to the unqualified pa
+- id: IB/methods/sheet-3/qx13
+  class: C
+  issue_sha: b5754b02672d
+  starts: For regular positive weights, unrestricted minimisation selects the lo
+- id: IB/methods/sheet-3/qx22
+  class: C
+  issue_sha: 8a284a0cebbf
+  starts: 'Scaling an ordinary point mass before periodic extension differs from '
+- id: IB/methods/sheet-3/qx30
+  class: C
+  issue_sha: 2b8a6ce30720
+  starts: 'The coefficient of the radix-two total-operation count depends on the '
+- id: IB/methods/sheet-4/q05
+  class: C
+  issue_sha: 8d3684de9f87
+  starts: Existence requires a specified class of forcing, for example locally t
+- id: IB/methods/sheet-4/q07
+  class: C
+  issue_sha: 49eec24f9b35
+  starts: 'On an unbounded domain the extra integral at infinity must vanish for '
+- id: IB/methods/sheet-4/q08
+  class: C
+  issue_sha: d7a0fd1e113b
+  starts: Pointwise vertical decay alone does not select a unique harmonic solut
+- id: IB/methods/sheet-4/q12
+  class: C
+  issue_sha: b2a8195876da
+  starts: A condition at infinity selects the Green function on this unbounded d
+- id: IB/methods/sheet-4/qx23
+  class: C
+  issue_sha: a0f2de7005c8
+  starts: 'Ordinary Laplace’s equation requires spatially constant permittivity. '
+- id: IB/methods/sheet-4/qx26
+  class: C
+  issue_sha: 5aeaf844a583
+  starts: Minimization as stated selects only the lowest eigenvalue. A nonzero w
+- id: IB/methods/sheet-4/qx32
+  class: A
+  issue_sha: 5fe29222953b
+  starts: Bounded continuous boundary data need not decay laterally. Constant da
+- id: IB/numerical-analysis/sheet-1/qx14
+  class: C
+  issue_sha: 0bb91df39af1
+  starts: 'Misprint in the original sheet, kept in question.tex: the first b, in '
+- id: IB/numerical-analysis/sheet-2/qx05
+  class: N
+  issue_sha: b820ac126e77
+  starts: The question cites Theorem 8.9 of lecture notes that are not in the ar
+- id: IB/quantum-mechanics/sheet-1/q01
+  class: B
+  issue_sha: a9297b1ebf8b
+  starts: The solution explicitly interprets the quoted electron kinetic energie
+- id: IB/quantum-mechanics/sheet-1/q02
+  class: B
+  issue_sha: 5176dcc08506
+  starts: 'The source specifies no pupil area; a numerical photon-count estimate '
+- id: IB/quantum-mechanics/sheet-1/q03
+  class: C
+  issue_sha: 572b86e5d1cf
+  starts: The maximum photon energy and minimum wavelength in the prompt are una
+- id: IB/quantum-mechanics/sheet-1/q04
+  class: C
+  issue_sha: 11754f81f6df
+  starts: Fixed-proton answer 1/207 and reduced-mass correction are distinguishe
+- id: IB/quantum-mechanics/sheet-1/q05
+  class: C
+  issue_sha: e5d651694833
+  starts: Conceptual answer distinguishes elementary classical models from gener
+- id: IB/quantum-mechanics/sheet-1/q06
+  class: C
+  issue_sha: bcf31f3c5f22
+  starts: Uses the standard complete orthonormal energy-basis and ideal projecti
+- id: IB/quantum-mechanics/sheet-1/q07
+  class: C
+  issue_sha: 835135e40ff7
+  starts: Counts n measurements after the initial time-zero preparation; ideal i
+- id: IB/quantum-mechanics/sheet-1/q08
+  class: C
+  issue_sha: 5c2ab743414a
+  starts: Confining oscillator assumes m>0 and K>0; the sketch uses explicitly n
+- id: IB/quantum-mechanics/sheet-1/q09
+  class: C
+  issue_sha: 1b4c97803423
+  starts: 'Uses normalised oscillator eigenstates from q08; physical equivalence '
+- id: IB/quantum-mechanics/sheet-1/q10
+  class: C
+  issue_sha: ca28e9cb6072
+  starts: 'The necessary-and-sufficient gamma equation applies to nonzero C with '
+- id: IB/quantum-mechanics/sheet-1/q11
+  class: C
+  issue_sha: 32a6fd180ad7
+  starts: The standard regular full-line Hamiltonian domain is assumed. An impen
+- id: IB/quantum-mechanics/sheet-1/qx04
+  class: C
+  issue_sha: ee9bddd6e772
+  starts: The integration identity assumes a suitable operator domain. A general
+- id: IB/quantum-mechanics/sheet-1/qx05
+  class: A
+  issue_sha: b05a31666958
+  starts: The printed lower energy bound compares energy with delta strength, wh
+- id: IB/quantum-mechanics/sheet-2/q04
+  class: C
+  issue_sha: b3734c6034ca
+  starts: The printed integration-by-parts identity needs a state in the operato
+- id: IB/quantum-mechanics/sheet-2/qx03
+  class: C
+  issue_sha: 84bd4d2bc2b1
+  starts: For unbounded operators self-adjointness of a commutator requires doma
+- id: IB/quantum-mechanics/sheet-2/qx05
+  class: C
+  issue_sha: da07d8655a44
+  starts: 'The printed division is valid for n different from -2. Boundary terms '
+- id: IB/quantum-mechanics/sheet-2/qx06
+  class: C
+  issue_sha: a522a964adfe
+  starts: The nondegeneracy result applies to the connected regular one-dimensio
+- id: IB/statistics/sheet-1/qx01
+  class: N
+  issue_sha: 3751b6e13e28
+  starts: The 2025-26 sheet of common distributions on the course website is not
+- id: IB/statistics/sheet-1/qx07
+  class: C
+  issue_sha: 846d6fac07b2
+  starts: 'Misprint in the original sheet, kept in question.tex: the subscript la'
+- id: IB/statistics/sheet-1/qx12
+  class: B
+  issue_sha: c32757671101
+  starts: 'The question does not say whether E_theta(U^2) < infinity is required '
+- id: IB/statistics/sheet-1/qx13
+  class: D
+  issue_sha: 52e0c5354029
+  starts: The proof assumes that T is regular enough for integrals over R^n to s
+- id: IB/statistics/sheet-1/qx19
+  class: C
+  issue_sha: fa2c4ca1dd77
+  starts: 'Slip in the source: the closing remark says theta > 0 in case (c), but'
+- id: IB/statistics/sheet-2/qx20
+  class: D
+  issue_sha: 089830a20e27
+  starts: The chi-squared null distribution is an approximation for large lambda
+- id: IB/2001/P1/q16E
+  class: A
+  issue_sha: b600013a1cfd
+  starts: 'The hypotheses suffice for the displayed coefficient identity, but do '
+- id: IB/2001/P1/q16E
+  class: A
+  issue_sha: 1e96d49095c5
+  starts: 'The printed hypotheses imply the Fourier coefficient identity but are '
+- id: IB/2001/P1/q18F
+  class: C
+  issue_sha: 4a93a1ebac42
+  starts: The half-well initial state has a derivative jump and is outside the o
+- id: IB/2001/P1/q3D
+  class: C
+  issue_sha: e1c26507f94f
+  starts: For the all-zero sample the likelihood is unbounded on the open parame
+- id: IB/2001/P2/q12D
+  class: B
+  issue_sha: 6587b4cd1326
+  starts: The Pearson approximation applies to minus twice the log likelihood ra
+- id: IB/2001/P2/q9F
+  class: C
+  issue_sha: cd772e293be6
+  starts: Integration by parts and differentiating expectations require suitable
+- id: IB/2001/P3/q12H
+  class: C
+  issue_sha: 7e12d969a4e8
+  starts: At the jump points the Fourier series takes midpoint values, which dif
+- id: IB/2001/P3/q17C
+  class: C
+  issue_sha: e0d3b44e0a0c
+  starts: Finite dimensionality of V is implicit in the matrix and integer dimen
+- id: IB/2001/P3/q18G
+  class: C
+  issue_sha: 8ef66378dbce
+  starts: The intended potential flow has quiescent fluid at infinity and zero c
+- id: IB/2001/P3/q2G
+  class: B
+  issue_sha: bc022e0738cf
+  starts: Finiteness of the exterior solution may mean boundedness at infinity o
+- id: IB/2001/P3/q6E
+  class: C
+  issue_sha: 4aa069f7c267
+  starts: The interpolating polynomial has degree at most n; it need not have de
+- id: IB/2001/P3/q8G
+  class: C
+  issue_sha: f8c625648d49
+  starts: The vortex-induced solution presumes no imposed background flow. Its v
+- id: IB/2001/P4/q11H
+  class: C
+  issue_sha: 4f8fa5cbc3eb
+  starts: For the displayed positive k the curve is below the axis in the interi
+- id: IB/2001/P4/q12D
+  class: C
+  issue_sha: 2a69591fcfea
+  starts: The Student pivot and distribution of a positive variance estimator re
+- id: IB/2001/P4/q17F
+  class: C
+  issue_sha: 0008620efb1e
+  starts: At a=0 the displayed right side and the n=0 summand are undefined; use
+- id: IB/2001/P4/q17F
+  class: C
+  issue_sha: eba7240ac392
+  starts: At a=0 the printed n=0 summand and right side require their continuous
+- id: IB/2001/P4/q1A
+  class: C
+  issue_sha: 4082d7940f61
+  starts: The fixed-point conclusion presumes a nonempty compact metric space.
+- id: IB/2001/P4/q2H
+  class: C
+  issue_sha: b4bf527c92b2
+  starts: R_0 is identically zero. Only the nonzero derivative polynomials are e
+- id: IB/2001/P4/q3D
+  class: C
+  issue_sha: 4f528b78d7d0
+  starts: The slope is not identifiable if all design points vanish. Studentizat
+- id: IB/2001/P4/q7G
+  class: C
+  issue_sha: 76c1646a151e
+  starts: The inviscid vorticity argument presumes homogeneous density. Steady v
+- id: IB/2001/P4/q7G
+  class: C
+  issue_sha: 8cd4e61e4921
+  starts: 'The global single-valued f requires compatibility across disconnected '
+- id: IB/2002/P1/q14G
+  class: C
+  issue_sha: a2303052057f
+  starts: In part (b), roots and eigenvalues are taken over the same scalar fiel
+- id: IB/2002/P1/q9D
+  class: C
+  issue_sha: 50831f2fb73c
+  starts: 'A bound ground state exists only when the finite well is sufficiently '
+- id: IB/2002/P1/q9D
+  class: C
+  issue_sha: e88a63e16436
+  starts: A normalisable ground state exists only above the finite-step threshol
+- id: IB/2002/P2/q10E
+  class: C
+  issue_sha: 3e87d6954cdd
+  starts: The fixed-point assertions in parts (a) and (b) assume nonempty spaces
+- id: IB/2002/P2/q12H
+  class: C
+  issue_sha: d4037cf5719e
+  starts: The printed sum is indexed by j but its summand uses i. The supplied t
+- id: IB/2002/P2/q15G
+  class: C
+  issue_sha: df2756314180
+  starts: In part (a) the original does not introduce the name U until the expre
+- id: IB/2002/P2/q17F
+  class: C
+  issue_sha: 02d1055d9d85
+  starts: 'The opening equivalence requires the usual finite-dimensional context '
+- id: IB/2002/P2/q17F
+  class: C
+  issue_sha: ec8e8fca162b
+  starts: 'The initial equivalence uses finite dimension or a closed subspace in '
+- id: IB/2002/P2/q18D
+  class: C
+  issue_sha: 70fdf40fb69b
+  starts: Part (c) uses a normalized Gaussian, requiring positive real part of B
+- id: IB/2002/P2/q18D
+  class: C
+  issue_sha: b48e661a1931
+  starts: The formal Riccati solution allows other phases, but finite normalized
+- id: IB/2002/P2/q3H
+  class: B
+  issue_sha: 064a63777f53
+  starts: The size of the test is unspecified. Express the rule and power as fun
+- id: IB/2002/P3/q12A
+  class: C
+  issue_sha: 37e287b8eeea
+  starts: The special operator y double prime has the opposite leading sign from
+- id: IB/2002/P3/q12A
+  class: C
+  issue_sha: d3fb1df5fb76
+  starts: The final operator y double prime uses the opposite sign to the preced
+- id: IB/2002/P3/q13G
+  class: C
+  issue_sha: a91c8dbf8847
+  starts: Part (c) implicitly takes m and n as nonnegative integers and counts z
+- id: IB/2002/P3/q2A
+  class: C
+  issue_sha: 93c3656eb045
+  starts: A finite conserved energy requires suitable regularity and finite-ener
+- id: IB/2002/P3/q2A
+  class: C
+  issue_sha: 78526459a166
+  starts: The displacement limit alone does not guarantee a finite energy integr
+- id: IB/2002/P3/q6B
+  class: C
+  issue_sha: 2ac33503730a
+  starts: The original says polynomials of degree n. The usual space P_n consist
+- id: IB/2002/P4/q11A
+  class: C
+  issue_sha: f03a44687208
+  starts: The singular conditions at zero call for a solution of the differentia
+- id: IB/2002/P4/q11A
+  class: C
+  issue_sha: 5272ec715c7a
+  starts: The solution of the stationarity equation has a divergent improper ori
+- id: IB/2002/P4/q12H
+  class: C
+  issue_sha: acb5056814fa
+  starts: The posterior formula assumes that the observed sample has positive ma
+- id: IB/2002/P4/q14H
+  class: B
+  issue_sha: faff9a1d0964
+  starts: '''Expected gain'' is ambiguous: solution.tex leads with the net money ga'
+- id: IB/2002/P4/q14H
+  class: C
+  issue_sha: ba4d69651445
+  starts: The question prints s_i >= 0; the solution assumes s_i > 0, as the rat
+- id: IB/2002/P4/q16C
+  class: C
+  issue_sha: d44a64664b55
+  starts: Conservation of planar vorticity requires the usual incompressible hom
+- id: IB/2002/P4/q2A
+  class: B
+  issue_sha: 806edc5f2aac
+  starts: Alignment with the ellipsoid axes is not specified. Justify the orient
+- id: IB/2002/P4/q3H
+  class: B
+  issue_sha: a3653f400ae4
+  starts: Equal marginal failure probabilities alone do not yield a binomial con
+- id: IB/2002/P4/q3H
+  class: C
+  issue_sha: d5fe187b48a3
+  starts: A common marginal failure probability suffices for unbiasedness. Inter
+- id: IB/2002/P4/q8B
+  class: C
+  issue_sha: ad85288f351b
+  starts: Only square integrability is given. Interpret the transform in the Pla
+- id: IB/2003/P1/q12H
+  class: C
+  issue_sha: b18dbd0afc73
+  starts: The usual likelihood and F test assume independent samples from the tw
+- id: IB/2003/P1/q15C
+  class: C
+  issue_sha: ebaba99e9fbf
+  starts: 'The sign of the initial axial vorticity matters when interpreting its '
+- id: IB/2003/P1/q2D
+  class: C
+  issue_sha: a05bd021a01d
+  starts: The speed vanishes at both endpoints when c(y) equals y. Distinguish t
+- id: IB/2003/P1/q3H
+  class: C
+  issue_sha: fc29e47a0c29
+  starts: A unique least-squares slope requires nonconstant design points. The s
+- id: IB/2003/P1/q9A
+  class: C
+  issue_sha: 23cad4638eb6
+  starts: The printed box question relies on the usual infinite-wall, free-inter
+- id: IB/2003/P2/q10F
+  class: C
+  issue_sha: aa5281d09508
+  starts: 'The printed description “matrix of its cofactors” omits the transpose '
+- id: IB/2003/P2/q12H
+  class: B
+  issue_sha: f9ab755772ba
+  starts: The paper supplies two significance levels in the hint and requests th
+- id: IB/2003/P2/q16B
+  class: C
+  issue_sha: f9b5ccb5da78
+  starts: The Fourier identities require appropriate existence and decay hypothe
+- id: IB/2003/P2/q9A
+  class: C
+  issue_sha: d92bb8b9b40c
+  starts: The first sentence prints “than” in place of “that”. Domain and bounda
+- id: IB/2003/P3/q11F
+  class: C
+  issue_sha: e9cd49439da6
+  starts: The fixed-point assertion requires the metric space to be nonempty.
+- id: IB/2003/P3/q12D
+  class: A
+  issue_sha: fbc14acca30f
+  starts: The original places the mode-dependent denominator outside the sum, pr
+- id: IB/2003/P3/q18C
+  class: C
+  issue_sha: 4416a1788ea5
+  starts: 'The displayed depletion time assumes that the balloon starts at rest. '
+- id: IB/2003/P3/q2D
+  class: C
+  issue_sha: 340bb2d5f17a
+  starts: 'A global shortest geodesic needs the relevant branch on the developed '
+- id: IB/2003/P4/q11D
+  class: B
+  issue_sha: 26feba4169c4
+  starts: In part (a)(ii) the phrase finite on the open exterior can mean finite
+- id: IB/2003/P4/q15G
+  class: B
+  issue_sha: 8d39626a3440
+  starts: In part (c), Phi acts on maps from V to U. Interpret it as the corresp
+- id: IB/2003/P4/q16C
+  class: A
+  issue_sha: 6dc40f551591
+  starts: The positive series coefficient is printed. At x=0 it gives m(1-2y) fo
+- id: IB/2003/P4/q2D
+  class: C
+  issue_sha: 98c332f776b6
+  starts: Distinguish a solution regular at the origin with the stated finite va
+- id: IB/2003/P4/q3H
+  class: B
+  issue_sha: 7e457a1f88d6
+  starts: The printed binomial expectation presupposes independent coin outcomes
+- id: IB/2004/P1/q18B
+  class: C
+  issue_sha: a199b8da595e
+  starts: The elementary parallel-plate energy assumes negligible edge fields. T
+- id: IB/2004/P1/q19D
+  class: C
+  issue_sha: 7baa7f27f001
+  starts: The source says any integer n. Negative powers are singular on the axi
+- id: IB/2004/P1/q9C
+  class: C
+  issue_sha: 93cd2a83a280
+  starts: The velocity formula is singular at the origin. The requested divergen
+- id: IB/2004/P2/q19D
+  class: C
+  issue_sha: 3568bb443dfd
+  starts: For the zero mode to give a physical state it must be normalisable. Fo
+- id: IB/2004/P2/q20A
+  class: C
+  issue_sha: 732b161c75ab
+  starts: The equivalence with the normal equations characterises all least-squa
+- id: IB/2004/P2/q4E
+  class: C
+  issue_sha: f005bce9d2f3
+  starts: The printed collection rho (empty set and open rays) omits the whole r
+- id: IB/2004/P3/q10C
+  class: C
+  issue_sha: dce6c2eee312
+  starts: The stated coefficient h uses the long-arm model with total moving liq
+- id: IB/2004/P3/q18D
+  class: C
+  issue_sha: 3bd19678b94b
+  starts: The positive-height ray and the indicated near-threshold sketch assume
+- id: IB/2004/P3/q19B
+  class: A
+  issue_sha: e88e45bd7eab
+  starts: The original prints speed c squared, followed by S = Wc. The propagati
+- id: IB/2004/P3/q20D
+  class: C
+  issue_sha: 1fdf932e3ac5
+  starts: An incoming propagating-wave scattering state with the given transmiss
+- id: IB/2004/P3/q6D
+  class: C
+  issue_sha: fbf69a45b5a1
+  starts: Both displayed boundary-value formulas divide by sin(omega T); resonan
+- id: IB/2004/P3/q7B
+  class: C
+  issue_sha: 88883e674c91
+  starts: The requested moving-wire law uses the resistive circuit approximation
+- id: IB/2004/P4/q15A
+  class: C
+  issue_sha: 56a321791376
+  starts: The two cases both include the endpoints s = plus or minus one and ass
+- id: IB/2004/P4/q16C
+  class: C
+  issue_sha: 3eebeb943287
+  starts: The paper allows all real k. At nonzero multiples of pi the Green inve
+- id: IB/2004/P4/q18C
+  class: B
+  issue_sha: 9bfe8f0e3e8c
+  starts: The printed words call alpha the vertex angle; the diagram and the fac
+- id: IB/2004/P4/q6C
+  class: C
+  issue_sha: 3a3706a1b420
+  starts: The paper calls n an integer. The usual orthogonality statement for di
+- id: IB/2004/P4/q8C
+  class: C
+  issue_sha: 66b07b9f1ea1
+  starts: The printed vorticity magnitude is the signed component unless omega-z
+- id: IB/2004/P4/q9H
+  class: C
+  issue_sha: 485e932f9ac0
+  starts: A unique slope estimate requires some nonzero x_i, and the usual unkno
+- id: IB/2005/P1/q13F
+  class: A
+  issue_sha: 81255392b8c9
+  starts: The printed finite-plane complement of the closed segment is not simpl
+- id: IB/2005/P1/q14E
+  class: C
+  issue_sha: 052a2b007d5b
+  starts: 'The radial-equation hint as written needs n different from 2 (and the '
+- id: IB/2005/P1/q15G
+  class: B
+  issue_sha: 7b5a95ae1bb3
+  starts: The question doubles the well width without specifying which walls mov
+- id: IB/2005/P2/q15E
+  class: C
+  issue_sha: 7dc51cbebef1
+  starts: 'The first paragraph uses h while the two physical ring heights use H. '
+- id: IB/2005/P2/q16G
+  class: B
+  issue_sha: 34c1d2c8ebcf
+  starts: The printed bound on the unscaled energy integral for an arbitrary wav
+- id: IB/2005/P2/q17H
+  class: B
+  issue_sha: cca5740f2680
+  starts: The resistive falling-loop model omits self-inductance. Its small-resi
+- id: IB/2005/P2/q18F
+  class: C
+  issue_sha: c794bb316f42
+  starts: Part (a) uses the usual degree-indexed orthogonal polynomial sequence,
+- id: IB/2005/P2/q8E
+  class: C
+  issue_sha: bd137e3ae47d
+  starts: 'The stated steady-flow identity uses the inviscid Euler equation with '
+- id: IB/2005/P3/q16G
+  class: B
+  issue_sha: 093f51396f90
+  starts: The source asks for conditions at r = 0 and R = a. The latter prints a
+- id: IB/2005/P3/q17H
+  class: C
+  issue_sha: a3a8488afb99
+  starts: For a perfect conductor the magnetic boundary condition applies to the
+- id: IB/2005/P3/q18E
+  class: B
+  issue_sha: 5fd346922cb8
+  starts: 'The displayed pressure integral has a positive outward radial vector. '
+- id: IB/2005/P3/q9D
+  class: B
+  issue_sha: 982f4f3b2599
+  starts: State 5 has no positive-time returns. The period of its singleton clas
+- id: IB/2005/P4/q13B
+  class: C
+  issue_sha: 855430087c31
+  starts: The interval assertion uses positive b and positive a,r. When C or K v
+- id: IB/2005/P4/q16H
+  class: C
+  issue_sha: 4e38277e6efa
+  starts: The alternating third-rank symbol is invariant under proper rotations.
+- id: IB/2005/P4/q18E
+  class: C
+  issue_sha: d0dbff20b854
+  starts: 'The stated dispersion law uses positive wavenumber k. For signed real '
+- id: IB/2005/P4/q19D
+  class: C
+  issue_sha: a553fbf80d5d
+  starts: Identifiability of beta requires at least one nonzero design value; th
+- id: IB/2006/P1/q17A
+  class: C
+  issue_sha: eab8903963fb
+  starts: For the infinite plane, the finite hydrodynamic force is calculated us
+- id: IB/2006/P1/q5A
+  class: C
+  issue_sha: 02b3a3d656ad
+  starts: The printed vorticity equation assumes incompressible homogeneous flow
+- id: IB/2006/P1/q6D
+  class: B
+  issue_sha: ff7e6aba6164
+  starts: The solution gives both standard readings of column pivoting and speci
+- id: IB/2006/P2/q10E
+  class: C
+  issue_sha: 74cf3b954907
+  starts: The basis must contain the evaluation functional e_0. The statement wr
+- id: IB/2006/P2/q6G
+  class: C
+  issue_sha: 241db074d240
+  starts: The electrostatic exterior field at later times uses the initial surfa
+- id: IB/2006/P3/q9C
+  class: B
+  issue_sha: db5718f6150d
+  starts: The stated one-quarter alternatives are the unconditional probabilitie
+- id: IB/2006/P4/q14F
+  class: C
+  issue_sha: d04d6d9d3497
+  starts: Part (b) requires the closed set F to be nonempty for the minimum to b
+- id: IB/2006/P4/q16B
+  class: C
+  issue_sha: 19f55a5ea219
+  starts: The source calls F a functional; in the stated integral it is the inte
+- id: IB/2006/P4/q16B
+  class: C
+  issue_sha: 3689952919f2
+  starts: A prescribed nonzero horizontal displacement is necessary for an admis
+- id: IB/2006/P4/q5G
+  class: B
+  issue_sha: afd35ea392e4
+  starts: The radial derivative is said to be discontinuous by a given increment
+- id: IB/2007/P1/q14D
+  class: C
+  issue_sha: 0fa2d721978b
+  starts: The transform calculation assumes a positive exponential decay rate an
+- id: IB/2007/P1/q18C
+  class: C
+  issue_sha: 6b78fd494d81
+  starts: The stated open interval for the Bernoulli parameter excludes the maxi
+- id: IB/2007/P2/q16B
+  class: C
+  issue_sha: 7215f0496310
+  starts: The eigenfunction assertions refer to nonzero component functions. A c
+- id: IB/2007/P2/q6E
+  class: C
+  issue_sha: a2a249379c7d
+  starts: Uniform current density in a finite straight cylinder also requires ap
+- id: IB/2007/P3/q19F
+  class: C
+  issue_sha: 9c79a9319302
+  starts: Positivity of the norm-ratio recurrence coefficient applies for n at l
+- id: IB/2007/P3/q5F
+  class: C
+  issue_sha: b950ba9502a6
+  starts: 'The inverse tangent expression requires a domain or branch choice. On '
+- id: IB/2007/P3/q8C
+  class: B
+  issue_sha: f5fda12a43a1
+  starts: The test level and the pooling rule are unspecified. Pooling the spars
+- id: IB/2007/P4/q19C
+  class: C
+  issue_sha: 12c92d845e34
+  starts: The slope and usual residual estimator require positive sum of squared
+- id: IB/2007/P4/q5B
+  class: C
+  issue_sha: 826788c072bc
+  starts: 'The displayed travelling-wave representation assumes c is nonzero. If '
+- id: IB/2008/P1/q6D
+  class: C
+  issue_sha: 3a53dd1dc06b
+  starts: 'The printed example is indefinite, although the preceding implication '
+- id: IB/2008/P2/q19H
+  class: C
+  issue_sha: b15b170cd37f
+  starts: A zero sample marginal puts the proposed estimator on the excluded bou
+- id: IB/2008/P3/q12G
+  class: D
+  issue_sha: a08f653bed01
+  starts: (iv) quotes without proof that the geodesics from an interior point to
+- id: IB/2008/P3/q6D
+  class: C
+  issue_sha: 5ac61fec177e
+  starts: The displayed kernel requires nonzero real k, and the convolution requ
+- id: IB/2008/P3/q7A
+  class: C
+  issue_sha: 856b5c086687
+  starts: The ladder images can vanish, for instance for a rotationally invarian
+- id: IB/2008/P4/q16A
+  class: A
+  issue_sha: b83e42baafd5
+  starts: The printed hypotheses alone do not ensure pointwise Fourier-series re
+- id: IB/2008/P4/q18B
+  class: C
+  issue_sha: 7d3f11c0fccb
+  starts: The stated pressure-only expression assumes equal body-force potential
+- id: IB/2009/P1/q11E
+  class: C
+  issue_sha: 8ad09e999f65
+  starts: The printed dyadic hint calls 2^(-n) the denominator. The proof uses d
+- id: IB/2009/P1/q13D
+  class: C
+  issue_sha: e6c018dbe910
+  starts: The branch in the inverse transform is fixed by the printed conclusion
+- id: IB/2009/P1/q15B
+  class: A
+  issue_sha: 8ac775fc5cc9
+  starts: 'Two literal inconsistencies: the printed otherwise row assigns zero at'
+- id: IB/2009/P1/q16A
+  class: C
+  issue_sha: 4f1ad94fd49a
+  starts: The usual nonrelativistic, quasistatic image-force model is used for t
+- id: IB/2009/P1/q17D
+  class: C
+  issue_sha: 9d1e856f81a8
+  starts: The downstream depth at the critical crest uses a smooth transcritical
+- id: IB/2009/P1/q7H
+  class: C
+  issue_sha: a2279ade88c6
+  starts: The statement does not give rank(X)=p. Without full column rank beta i
+- id: IB/2009/P2/q13E
+  class: C
+  issue_sha: 50a693cfc874
+  starts: The final sentence omits the function name before its domain. The quan
+- id: IB/2009/P2/q17A
+  class: A
+  issue_sha: 6f6d391ac66c
+  starts: The printed full magnetic vector is purely longitudinal and has zero d
+- id: IB/2009/P2/q18C
+  class: A
+  issue_sha: d74fc10742c7
+  starts: The chosen angle can depend on j; an entire arbitrary row cannot in ge
+- id: IB/2009/P2/q1G
+  class: C
+  issue_sha: a52c1f9f410b
+  starts: The monomial eigenvalue formula also covers positive characteristic, i
+- id: IB/2009/P3/q11F
+  class: C
+  issue_sha: af22be739c72
+  starts: 'The printed question does not define "multiplicatively closed" or say '
+- id: IB/2009/P3/q16B
+  class: C
+  issue_sha: 83229c06724b
+  starts: The absence of nonzero common L and H' eigenvectors requires a nonzero
+- id: IB/2009/P3/q7B
+  class: C
+  issue_sha: 512e9269d0c5
+  starts: The normalized state can have infinite mean energy because the ordered
+- id: IB/2009/P4/q12G
+  class: D
+  issue_sha: 234895cca076
+  starts: Gauss-Bonnet for compact surfaces and chi(torus)=0 are quoted as lectu
+- id: IB/2009/P4/q15D
+  class: B
+  issue_sha: 7e0758ab9176
+  starts: The printed expression uses a, without a sign condition. It applies to
+- id: IB/2009/P4/q16A
+  class: C
+  issue_sha: 15074062b6f3
+  starts: The final forced problem uses the homogeneous endpoint conditions of t
+- id: IB/2009/P4/q18D
+  class: C
+  issue_sha: 326f7285a4fc
+  starts: Without initial data, free modes may be superposed on the forced parti
+- id: IB/2009/P4/q3E
+  class: C
+  issue_sha: 025c40f7d4ae
+  starts: The prescribed outside value matches at -n when s(-n)=s(n). The chosen
+- id: IB/2009/P4/q7A
+  class: C
+  issue_sha: f68f96b8bb2f
+  starts: The terminal speed is the limiting value of the straddling-regime equa
+- id: IB/2010/P1/q19E
+  class: C
+  issue_sha: 2776cb49de1e
+  starts: Identifiability requires at least one nonzero design value. If noise v
+- id: IB/2010/P1/q6C
+  class: C
+  issue_sha: c9bf57aa5c54
+  starts: Strict positive definiteness gives an unattained infimum.
+- id: IB/2010/P2/q16B
+  class: B
+  issue_sha: ee6dec61f112
+  starts: Data at opposite points on one characteristic must be compatible. A gl
+- id: IB/2010/P2/q17D
+  class: C
+  issue_sha: c8902f864ca1
+  starts: The first well-depth threshold is an unattained infimum for square-int
+- id: IB/2010/P2/q20E
+  class: A
+  issue_sha: f9a1ea569b95
+  starts: The full paper prints X_n inside the maximum. The running-maximum iden
+- id: IB/2010/P3/q15A
+  class: C
+  issue_sha: 4ecf64440292
+  starts: Part (d) excludes equal parameters, but opposite nonzero parameters al
+- id: IB/2010/P3/q17C
+  class: C
+  issue_sha: 82aed2871a2c
+  starts: The displayed parametrisation divides by k; cutoff and possible TEM mo
+- id: IB/2010/P3/q18B
+  class: C
+  issue_sha: 732befd7b1cd
+  starts: The bottom condition specifies a forced response; initial data would b
+- id: IB/2010/P4/q14A
+  class: A
+  issue_sha: f419c59d78a9
+  starts: The given transform in parts (b) and (c) is incompatible with the init
+- id: IB/2010/P4/q17B
+  class: A
+  issue_sha: 77d51ec7f2f2
+  starts: The full paper states half plane and a > 0. The separate Faculty corre
+- id: IB/2010/P4/q19E
+  class: C
+  issue_sha: 84549cb6ea2b
+  starts: The requested variance improvement is strict for n > 1. At n = 1 no un
+- id: IB/2010/P4/q8C
+  class: C
+  issue_sha: ae5b729e9976
+  starts: The data can give degree below k, so the general degree claim is an up
+- id: IB/2011/P1/q19H
+  class: C
+  issue_sha: 69f3b10167a2
+  starts: For one observation strict reduction is impossible. For two or more it
+- id: IB/2011/P2/q15D
+  class: A
+  issue_sha: ddc814e26795
+  starts: The value printed in (v), -(8/15)(2pi^2-5), lacks a factor pi^3 (confi
+- id: IB/2011/P3/q4D
+  class: C
+  issue_sha: 942e59b2d4f4
+  starts: Without a growth condition the strip solution is non-unique. The solut
+- id: IB/2011/P3/q9H
+  class: B
+  issue_sha: 63bea5ebc28e
+  starts: Part (ii) does not specify whether time zero counts. The displayed ide
+- id: IB/2012/P1/q10G
+  class: A
+  issue_sha: 3956a2ee3ca8
+  starts: 'The printed question does not state that p divides |G|; without this, '
+- id: IB/2012/P1/q20H
+  class: A
+  issue_sha: c99d26a76ea3
+  starts: The full paper and the separate Faculty question version have differen
+- id: IB/2012/P1/q5A
+  class: B
+  issue_sha: 144e576cc91a
+  starts: The printed sign convention gives a negative signed velocity while the
+- id: IB/2012/P2/q14G
+  class: B
+  issue_sha: ad6bc433fd21
+  starts: The question does not define a triangulation; the solution uses the co
+- id: IB/2012/P2/q20H
+  class: C
+  issue_sha: 6f3559ff7f06
+  starts: The opening defines the mean hitting time only for distinct states, wh
+- id: IB/2012/P2/q8H
+  class: C
+  issue_sha: 33697d881c4a
+  starts: 'The nonminimality argument is pointwise. Modifications on null sample '
+- id: IB/2012/P3/q14G
+  class: B
+  issue_sha: ae2d6d109dfc
+  starts: The question says only 'smooth surface in R^3'; the solution states an
+- id: IB/2012/P3/q18A
+  class: C
+  issue_sha: 13b2af4213b9
+  starts: The printed pressure difference is signed; the absolute value gives it
+- id: IB/2012/P3/q20H
+  class: B
+  issue_sha: 0ee5ecb2196e
+  starts: Membership of 20 in the interval is undetermined until A(20) is specif
+- id: IB/2012/P3/q9H
+  class: A
+  issue_sha: c8793a815835
+  starts: The separately printed Faculty correction fixes the limit. The solutio
+- id: IB/2012/P4/q14A
+  class: C
+  issue_sha: 5d226292b320
+  starts: The boundary indicator has jumps at both ends. Uniqueness under vertic
+- id: IB/2012/P4/q17D
+  class: C
+  issue_sha: 15a800117f47
+  starts: The inversion identity as printed allows zero vectors, for which its d
+- id: IB/2012/P4/q18A
+  class: A
+  issue_sha: 1888aa2132e2
+  starts: The jump in the initial tangential velocity contributes a point mass t
+- id: IB/2012/P4/q8D
+  class: A
+  issue_sha: a8b964939ec8
+  starts: 'Misprint in the paper: the right-hand side is printed as ha(f_{n+2} - '
+- id: IB/2013/P1/q17A
+  class: C
+  issue_sha: 457dfa255876
+  starts: The emptying-time claim needs an initial flow condition; the paper doe
+- id: IB/2013/P1/q5A
+  class: C
+  issue_sha: 98d92a794558
+  starts: The velocity depends explicitly on time. A stream function for the who
+- id: IB/2013/P1/q7H
+  class: C
+  issue_sha: 33fb39d0b163
+  starts: The problem has no stated lower bound on sample size; existence and fi
+- id: IB/2013/P2/q14F
+  class: A
+  issue_sha: 06d19894bfb6
+  starts: The printed closing claim is false if read literally. It is proved for
+- id: IB/2013/P2/q14F
+  class: B
+  issue_sha: ddcf6143f6e4
+  starts: 'The tangency points can be collinear, so the printed ''circle'' must be '
+- id: IB/2013/P2/q8H
+  class: C
+  issue_sha: 932451b1a23c
+  starts: The first three observations require a sample of at least three. If an
+- id: IB/2013/P3/q5F
+  class: A
+  issue_sha: c2df734110f9
+  starts: The printed conclusion G=1 is proved under the reading that v itself i
+- id: IB/2013/P4/q6B
+  class: C
+  issue_sha: c42e0c84552f
+  starts: The source asks for “the corresponding eigenvalues of psi” after ident
+- id: IB/2014/P1/q14D
+  class: C
+  issue_sha: 27753051408e
+  starts: If only leading far-field growth is prescribed, an additive constant r
+- id: IB/2014/P1/q17B
+  class: B
+  issue_sha: f00831cc151d
+  starts: Specifying the inner speed fixes only the magnitude of circulation. Th
+- id: IB/2014/P1/q19H
+  class: A
+  issue_sha: de20c9089fc2
+  starts: Two unused Poisson probabilities in the printed hint have incorrect nu
+- id: IB/2014/P1/q6C
+  class: C
+  issue_sha: ae3f5864f8b8
+  starts: The printed asymptotic condition describes order at least p. Exact ord
+- id: IB/2014/P1/q7H
+  class: C
+  issue_sha: 4bc94afa5340
+  starts: The strict risk improvement requires a nonzero mean. At zero both risk
+- id: IB/2014/P2/q19C
+  class: C
+  issue_sha: b3bbe105539a
+  starts: The Peano kernel has distinct one-sided limits at the evaluation point
+- id: IB/2014/P3/q12F
+  class: C
+  issue_sha: f995d19b2143
+  starts: The difference quotients are defined on the chosen compact interval fo
+- id: IB/2014/P3/q15D
+  class: C
+  issue_sha: 5799b9be74c1
+  starts: 'Bounded data must be measurable for the Green integral. For such data '
+- id: IB/2014/P3/q20H
+  class: C
+  issue_sha: cd5559be770a
+  starts: With the printed open parameter space, extreme samples have no maximum
+- id: IB/2014/P4/q16C
+  class: D
+  issue_sha: aeba882d956b
+  starts: As the question asks, the solution shows that a minimiser must be a st
+- id: IB/2014/P4/q17D
+  class: C
+  issue_sha: 570300888cd8
+  starts: At half-integers the printed tangent is undefined. The equivalent cota
+- id: IB/2014/P4/q18B
+  class: C
+  issue_sha: beea6f6f880c
+  starts: The ellipse formula uses two nonzero semiaxes. At zero rotation the or
+- id: IB/2014/P4/q19H
+  class: C
+  issue_sha: 4b20144dc32d
+  starts: The unknown-variance interval requires more than two observations. Two
+- id: IB/2014/P4/q9H
+  class: C
+  issue_sha: f372cfe00b1b
+  starts: The non-Markov conclusion from the two histories requires both conditi
+- id: IB/2015/P1/q14C
+  class: B
+  issue_sha: 279d468d2dcc
+  starts: A Green function for the unshifted boundary problem requires absence o
+- id: IB/2015/P1/q5B
+  class: C
+  issue_sha: c545f3410777
+  starts: The positive dipole printed in the question corresponds to velocity eq
+- id: IB/2015/P2/q18A
+  class: B
+  issue_sha: e7571d32bcc0
+  starts: 'The printed list of variables for the limiting height omits the mass. '
+- id: IB/2015/P2/q19D
+  class: N
+  issue_sha: e0774aa1afb0
+  starts: The paper leaves the stability-boundary convention implicit. The solut
+- id: IB/2015/P3/q14F
+  class: A
+  issue_sha: 65b82da9ed49
+  starts: Part (i) as printed is false for the identity transformation, which fi
+- id: IB/2015/P3/q15C
+  class: B
+  issue_sha: 2b7b4827e6a0
+  starts: For a real nonzero wavenumber, uniqueness requires a condition at infi
+- id: IB/2015/P3/q16D
+  class: B
+  issue_sha: 65c34bdca3c1
+  starts: Raising annihilates the zero-angular-momentum state. The eigenstate as
+- id: IB/2015/P3/q18B
+  class: C
+  issue_sha: 8f4368de221a
+  starts: For a signed wavenumber, the resonance condition involves its absolute
+- id: IB/2015/P3/q7C
+  class: A
+  issue_sha: f60af10dd62f
+  starts: The printed two-sided limit does not exist. The stated result holds on
+- id: IB/2015/P3/q8D
+  class: C
+  issue_sha: b91bab6b3b47
+  starts: If the two labels of A denote the same eigenvalue, the measured outcom
+- id: IB/2015/P4/q17C
+  class: A
+  issue_sha: 364ca62404e1
+  starts: The printed derivative J is already nonmonotone for any t>0. The thres
+- id: IB/2015/P4/q18B
+  class: B
+  issue_sha: f345f03fac59
+  starts: The printed width formula uses the angle between the cone generator an
+- id: IB/2015/P4/q8D
+  class: C
+  issue_sha: 325a07471c10
+  starts: The printed degree n means at most n; higher divided differences may v
+- id: IB/2016/P1/q15B
+  class: A
+  issue_sha: 10290e4d3fc7
+  starts: 'The printed upper inequality excludes equality. Including equality is '
+- id: IB/2016/P1/q20H
+  class: A
+  issue_sha: 142077fa26a1
+  starts: The central-binomial limit in the printed hint is the reciprocal of it
+- id: IB/2016/P2/q17B
+  class: C
+  issue_sha: 602e8a20bbb2
+  starts: The lowering assertion applies to nonzero lowered states; the ground s
+- id: IB/2016/P2/q5A
+  class: C
+  issue_sha: 3579286b033b
+  starts: The formula is continuous up to the corner; classical differentiabilit
+- id: IB/2016/P3/q14F
+  class: B
+  issue_sha: 027f29dd33d7
+  starts: The printed question does not fix the cross-ratio convention; the clai
+- id: IB/2016/P3/q16B
+  class: C
+  issue_sha: a0e928365c3e
+  starts: The radial equation on the punctured domain and square integrability a
+- id: IB/2016/P3/q6C
+  class: B
+  issue_sha: 34e7cde25719
+  starts: 'The question does not say how phi_B - phi_A is measured; the pitch is '
+- id: IB/2016/P4/q19H
+  class: C
+  issue_sha: c5dd4880f5a5
+  starts: The design permits n=2, when the full variance likelihood is unbounded
+- id: IB/2017/P1/q11G
+  class: C
+  issue_sha: 954c8e3e76b0
+  starts: The finite closed-interval convention is needed for the compactness as
+- id: IB/2017/P1/q14B
+  class: C
+  issue_sha: 6b42afa5ed3b
+  starts: The printed range includes zero frequency, where the requested decayin
+- id: IB/2017/P1/q20H
+  class: C
+  issue_sha: 743e018c155d
+  starts: The printed formula requires n at least 2. With n=1 and absorption the
+- id: IB/2017/P2/q15D
+  class: D
+  issue_sha: ce4c29545105
+  starts: The required diagram of V_eff is described in words, not drawn; the so
+- id: IB/2017/P2/q16A
+  class: B
+  issue_sha: f854afd834ee
+  starts: 'The lateral data and boundedness leave the base value unspecified and '
+- id: IB/2017/P3/q14G
+  class: C
+  issue_sha: 7dbef03b4917
+  starts: 'The printed surface name is hyperboloid, although the parametrisation '
+- id: IB/2017/P3/q20H
+  class: C
+  issue_sha: 88230ec69aee
+  starts: The estimator and nondegenerate joint law require a nonzero design vec
+- id: IB/2017/P3/q6D
+  class: B
+  issue_sha: f595bd231195
+  starts: (b) assumes the silo has no floor, following the question's costing of
+- id: IB/2017/P4/q14A
+  class: C
+  issue_sha: f99d8e7536d9
+  starts: The example gives incompatible boundary values at the corners. Interpr
+- id: IB/2017/P4/q16D
+  class: D
+  issue_sha: 5f92388f817b
+  starts: Sufficiency (positive second variation implies local minimum) is argue
+- id: IB/2018/P1/q14C
+  class: C
+  issue_sha: 8f456c506e0e
+  starts: 'The singular integral requires the same principal-value convention as '
+- id: IB/2018/P1/q18D
+  class: C
+  issue_sha: 78ebaa9742af
+  starts: The printed a=b case has zero reflector direction. Use identity when n
+- id: IB/2018/P1/q19H
+  class: C
+  issue_sha: c606cbc8919d
+  starts: An unbiased residual variance estimate requires n>p.
+- id: IB/2018/P2/q19D
+  class: C
+  issue_sha: 767ea230d212
+  starts: 'The three-term reduction needs multiplication by x to be symmetric in '
+- id: IB/2018/P2/q6C
+  class: C
+  issue_sha: d24902990f46
+  starts: Free-space magnetostatics and the field produced by the specified curr
+- id: IB/2018/P3/q19D
+  class: C
+  issue_sha: dab3a17b522b
+  starts: The given commutation assumption presupposes the functional is defined
+- id: IB/2018/P3/q21H
+  class: C
+  issue_sha: 7377310e29e7
+  starts: 'The question leaves the sales fractions undefined when x_i=y_i=0; the '
+- id: IB/2018/P4/q12F
+  class: C
+  issue_sha: 2cac8ac408bc
+  starts: The fixed-point existence assertion uses a nonempty complete space. Th
+- id: IB/2019/P1/q9F
+  class: B
+  issue_sha: 767a4be449e7
+  starts: The question does not specify the scalar field. Trace recovery in part
+- id: IB/2019/P3/q20H
+  class: A
+  issue_sha: 9725bb6d563f
+  starts: The printed pivot in (b) uses a product under the square root. The exa
+- id: IB/2019/P3/q6A
+  class: N
+  issue_sha: 0fc3d85b8508
+  starts: 'Domain convention for f* and (f*)*: solution takes the sup over all re'
+- id: IB/2019/P4/q11G
+  class: A
+  issue_sha: 6734ab3b3695
+  starts: 'Probable misprint in (c): the page prints GL_10(Q), but X^7-4X^3 has z'
+- id: IB/2019/P4/q14D
+  class: C
+  issue_sha: 94382d8e7ed1
+  starts: The stated late-time assumption is compatible with a positive heat-tra
+- id: IB/2019/P4/q5D
+  class: B
+  issue_sha: a7b17d857350
+  starts: The statement prints a two-sided limit; the usual positive-width conve
+- id: IB/2020/P1/q13D
+  class: B
+  issue_sha: f57c98099e2b
+  starts: 'Part 2 assumes the total time T is fixed, which the question does not '
+- id: IB/2020/P1/q16D
+  class: A
+  issue_sha: 6887a2acd42e
+  starts: 'The original prints the half-share coefficient for the energy between '
+- id: IB/2020/P1/q20H
+  class: C
+  issue_sha: d834706f794e
+  starts: The simultaneous transition probabilities use conditionally independen
+- id: IB/2020/P2/q13A
+  class: C
+  issue_sha: 17bf5e1a0d1a
+  starts: The stated coefficient assumes a nonnegative strike radius smaller tha
+- id: IB/2020/P2/q14A
+  class: C
+  issue_sha: 442fa0d9f120
+  starts: At k=0 the stationary threshold solution has zero incident flux; the t
+- id: IB/2021/P2/q14A
+  class: C
+  issue_sha: fd1717654a92
+  starts: Boundary values at the isolated jumps are interpreted as prescribed po
+- id: IB/2021/P2/q18H
+  class: C
+  issue_sha: 7d2f194d41de
+  starts: Without irreducibility the recurrence-time statement must use an invar
+- id: IB/2021/P3/q13G
+  class: B
+  issue_sha: e278550ec9bf
+  starts: 'Interpretation: ''overlapping'' is read broadly (one disc inside the oth'
+- id: IB/2021/P4/q16A
+  class: C
+  issue_sha: d09c97145a8a
+  starts: The collapse law uses ambient pressure held at p0 and a vacuum boundar
+- id: IB/2021/P4/q17H
+  class: C
+  issue_sha: edbed5b5db29
+  starts: 'At zero or n successes the maximum likelihood estimate on the printed '
+- id: IB/2022/P1/q13B
+  class: C
+  issue_sha: f26ab846df5d
+  starts: For nonzero forcing the instantaneous total energy has no constant lim
+- id: IB/2022/P1/q6H
+  class: C
+  issue_sha: 26e283ac324d
+  starts: Strict unbiased variance improvement is impossible for n=1 or at the d
+- id: IB/2022/P1/q7H
+  class: C
+  issue_sha: d4312d4408ab
+  starts: The final bracket calls A and B matrices but gives their space as R^n.
+- id: IB/2022/P2/q13D
+  class: B
+  issue_sha: 0e2d29c031e1
+  starts: '(b)(ii): Phi is determined only up to an additive constant and the fac'
+- id: IB/2022/P2/q14A
+  class: C
+  issue_sha: b5e0ddd64f16
+  starts: A regular whole-half-line Green inverse requires lambda greater than m
+- id: IB/2022/P2/q15B
+  class: A
+  issue_sha: 43837432b611
+  starts: The assertion about the earliest time applies uniformly over initial s
+- id: IB/2022/P2/q16D
+  class: B
+  issue_sha: 48abb2629ec6
+  starts: The magnitude for a sideways-moving square depends on its in-plane ori
+- id: IB/2022/P2/q6H
+  class: A
+  issue_sha: a4b2c834a2ee
+  starts: With the printed strict indicator no maximum likelihood estimator exis
+- id: IB/2022/P3/q16C
+  class: C
+  issue_sha: 808bb6cc9df6
+  starts: The printed magnitude need not satisfy the classical diffusion equatio
+- id: IB/2022/P3/q18H
+  class: A
+  issue_sha: 5acbea631694
+  starts: The full rank of the stacked design does not imply full column rank fo
+- id: IB/2022/P4/q18H
+  class: N
+  issue_sha: b543b4ee3785
+  starts: Which convention the examiner meant by 'standard form' in (d) is not c
+- id: IB/2022/P4/q7H
+  class: C
+  issue_sha: a88a98636a7c
+  starts: Under irreducibility alone the visit count may be infinite; a proper g
+- id: IB/2022/P4/q8F
+  class: A
+  issue_sha: 1ae998dcbe10
+  starts: The scalar field is unspecified. Universal attainment fails over the f
+- id: IB/2023/P2/q14A
+  class: B
+  issue_sha: 59c20592ad23
+  starts: Regularity at finite exterior points and boundedness at infinity are d
+- id: IB/2023/P3/q6D
+  class: C
+  issue_sha: d1c11fd3ce43
+  starts: The limit of the potential alone permits an embedded eigenvalue. Const
+- id: IB/2023/P4/q12B
+  class: A
+  issue_sha: 6a2b5804db26
+  starts: The printed noneigenvalue assertion for the integral requires a conver
+- id: IB/2023/P4/q15D
+  class: C
+  issue_sha: 64ad8ce1c7d9
+  starts: Excited bound states have an algebraic prefactor multiplying the decay
+- id: IB/2024/P1/q14A
+  class: C
+  issue_sha: 8302a0a77e96
+  starts: The orbital sequence in the printed hint starts at 1. The physical seq
+- id: IB/2024/P1/q19H
+  class: A
+  issue_sha: d28b0a25af84
+  starts: 'Parts (a) and (b) do not assume a return to the pair. Their requested '
+- id: IB/2024/P1/q4C
+  class: D
+  issue_sha: 9039f09c8202
+  starts: solution.tex text came from an earlier interrupted first-solver run wh
+- id: IB/2024/P2/q13C
+  class: D
+  issue_sha: 9039f09c8202
+  starts: solution.tex text came from an earlier interrupted first-solver run wh
+- id: IB/2024/P2/q3B
+  class: C
+  issue_sha: 5d04d942c674
+  starts: 'The printed integer indices need distinct absolute values if extended '
+- id: IB/2024/P3/q1E
+  class: B
+  issue_sha: f1b5bc9829bf
+  starts: Part (iii) prints "a finite group" after defining indecomposability on
+- id: IB/2024/P3/q4C
+  class: D
+  issue_sha: 9039f09c8202
+  starts: solution.tex text came from an earlier interrupted first-solver run wh
+- id: IB/2024/P4/q13C
+  class: D
+  issue_sha: 9039f09c8202
+  starts: solution.tex text came from an earlier interrupted first-solver run wh
+- id: IB/2024/P4/q18H
+  class: N
+  issue_sha: cda0729cc058
+  starts: The lectured form of the Newton convergence theorem in (a) is unknown;
+- id: IB/2024/P4/q6D
+  class: A
+  issue_sha: d8e30d07ab71
+  starts: The printed twice-differentiable condition permits unbounded second de
+- id: IB/2025/P1/q16D
+  class: B
+  issue_sha: 9faa4effca08
+  starts: The printed boundary integral uses chi as body-force potential per uni
+- id: IB/2025/P1/q18H
+  class: C
+  issue_sha: 5b5dde379ca6
+  starts: 'The t interval needs n at least two and a nonzero design. In an exact '
+- id: IB/2025/P1/q5A
+  class: A
+  issue_sha: d1ab95cd2652
+  starts: The printed function difference contradicts the stated order informati
+- id: IB/2025/P2/q11F
+  class: A
+  issue_sha: a66f2941937e
+  starts: 'Wording of the question: part (b) asks for a local isometry defined on'
+- id: IB/2025/P2/q18H
+  class: C
+  issue_sha: 14fada8cd29e
+  starts: If N is fixed at 1, the nonconvergence example in part (d) cannot exis
+- id: IB/2025/P2/q5D
+  class: C
+  issue_sha: c5f5d880f953
+  starts: The all-time conclusion uses boundary or pressure conditions determini
+- id: IB/2025/P3/q12F
+  class: A
+  issue_sha: 88a64ac9fe78
+  starts: 'Wording of the question: the permitted assumption (Gauss-Bonnet for sm'
+- id: IB/2025/P3/q18H
+  class: C
+  issue_sha: 16a9d855f16c
+  starts: Strict variance improvement requires positive q if the rate-zero distr
+- id: IB/2025/P3/q19H
+  class: B
+  issue_sha: 9d63fc3147f4
+  starts: Part (c) is read with distinct rows i0 != i1; with i0 = i1 the hypothe
+- id: IB/2025/P4/q11E
+  class: A
+  issue_sha: f93f37ef9683
+  starts: 'Printed wording: the final claim (SL_2(R) transitive on triangles with'
+- id: IB/2025/P4/q8F
+  class: C
+  issue_sha: b86aff23f51d
+  starts: The coefficientwise operation uses the unique symmetric matrix represe
+- id: IB/2025/P4/q9E
+  class: A
+  issue_sha: fffbd1e64c40
+  starts: The printed definition of irreducible in (a) does not exclude M = 0, f
+- id: IB/2026/P1/q11.2C
+  class: C
+  issue_sha: c7dd078d6b0a
+  starts: The exterior branch is determined by part (iii). In part (iv) the enti
+- id: IB/2026/P1/q12D
+  class: C
+  issue_sha: 3d993a4756e8
+  starts: Odd extension at zero requires assigning value zero there. The printed
+- id: IB/2026/P1/q13B
+  class: C
+  issue_sha: 82b027d3fd02
+  starts: Use the Dirichlet energy form for the prepared state; its first deriva
+- id: IB/2026/P1/q16C
+  class: A
+  issue_sha: 897f275097aa
+  starts: The hint asks for the subleading coefficient, which vanishes. Part (iv
+- id: IB/2026/P1/q17H
+  class: C
+  issue_sha: dd1bf19b4302
+  starts: 'The size bound carries forward the predictor normalization from (iv). '
+- id: IB/2026/P1/q18H
+  class: C
+  issue_sha: d0e4b46534c6
+  starts: The initial sound and the terminating bark are counted explicitly.
+- id: IB/2026/P1/q5C
+  class: C
+  issue_sha: abfe04ca6873
+  starts: The degree in part (i) can drop without a nonzero top coefficient. Par
+- id: IB/2026/P2/q10F
+  class: B
+  issue_sha: b635b40d44db
+  starts: The auxiliary statement bounds the function on the whole ball. That bo
+- id: IB/2026/P2/q11F
+  class: A
+  issue_sha: 5c49b4c4772e
+  starts: The hint in (b)(ii) is false as printed (it constrains only the images
+- id: IB/2026/P2/q14D
+  class: C
+  issue_sha: cdd993ca0c6e
+  starts: The conical initial displacement has finite energy and a cusp at the o
+- id: IB/2026/P2/q15B
+  class: C
+  issue_sha: a5c62823068a
+  starts: The fixed-proton and reduced-mass models differ slightly in their leng
+- id: IB/2026/P2/q18H
+  class: C
+  issue_sha: 4bbcbdb80df8
+  starts: 'The return cycle includes the initial visit and excludes the terminal '
+- id: IB/2026/P2/q3D
+  class: C
+  issue_sha: f8b2e140d3be
+  starts: 'The original says non-zero integers. Its displayed relations apply to '
+- id: IB/2026/P2/q3D
+  class: C
+  issue_sha: f94b94037945
+  starts: Official comparison pending.
+- id: IB/2026/P3/q10E
+  class: B
+  issue_sha: 2d3ece9fc4ac
+  starts: 'Source wording: the paper defines I.M as the set of single products rm'
+- id: IB/2026/P3/q14A
+  class: A
+  issue_sha: fe016759105b
+  starts: Part (c) prints twice the normalized value. The solution preserves the
+- id: IB/2026/P3/q15D
+  class: C
+  issue_sha: 7e16fef26697
+  starts: The printed circular-plus-drift description is a small-boost approxima
+- id: IB/2026/P3/q4B
+  class: A
+  issue_sha: 3cabcd2fca49
+  starts: The original prints the second boundary condition as u = x^y on C, whi
+- id: IB/2026/P3/q5A
+  class: C
+  issue_sha: 12ce1b32a0b9
+  starts: The displayed Gaussian density requires a nonzero real width.
+- id: IB/2026/P3/q7A
+  class: C
+  issue_sha: 0cdcc5ef25fc
+  starts: The source omits its potential sign and coordinate frame. Impermeabili
+- id: IB/2026/P4/q10F
+  class: A
+  issue_sha: 71395bedd0d6
+  starts: The proposed binary-digit function is discontinuous at 1/4. A continuo
+- id: IB/2026/P4/q11F
+  class: B
+  issue_sha: f95c22485450
+  starts: Parts (ii) and (v) depend on the triangulation chosen in (ii); the sol
+- id: IB/2026/P4/q14A
+  class: C
+  issue_sha: 24bdcbe3eee2
+  starts: On a global domain level sets can have disconnected components. The si
+- id: IB/2026/P4/q3G
+  class: A
+  issue_sha: 1736e9352b74
+  starts: Part (iii) as printed allows any open U; the claim is false for discon
+- id: IB/2026/P4/q4B
+  class: C
+  issue_sha: bb4aa09d7d68
+  starts: The initial width is set to one in the coordinates of the printed ansa
+extra:
+- id: IB/2024/P2/q17D
+  class: N
+  note: The linear stability domain is defined by y_n -> 0 (open sets). Check this convention against the course notes; it fixes the
+    forward Euler step as h < 1/50 instead of h <= 1/50.
+- id: IB/2026/P3/q17C
+  class: N
+  note: A-stability is stated with the same convention (y_n -> 0), so z = 0 is not in the stability domain of BDF2. Check against the
+    course notes.

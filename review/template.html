@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>审核清单 · Cambridge Maths</title>
+<style>
+:root{--paper:#F6F4EE;--ink:#1C2826;--muted:#55625E;--accent:#2E6A58;--tint:#DCE7E0;--rule:#CFD8D3;--rubric:#A2382A;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--paper:#13201D;--ink:#E4ECE8;--muted:#A3B3AD;--accent:#A3C1AD;--tint:#1F332D;--rule:#2C3F3A;--rubric:#E08A7A;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 -apple-system,"PingFang SC","Source Sans 3",sans-serif}
+main{max-width:1000px;margin:auto;padding:28px 20px 80px}
+h1{font-size:28px;margin:0 0 6px;font-weight:600}
+h2{font-size:20px;margin:36px 0 2px;font-weight:600}
+p{margin:0 0 10px}.muted{color:var(--muted)}
+a{color:var(--accent);text-underline-offset:.2em}
+button,input,select,textarea{font:inherit;color:inherit;background:var(--paper);border:1px solid var(--rule);border-radius:4px;padding:6px 10px}
+button{cursor:pointer}button:hover{background:var(--tint)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.bar{position:sticky;top:0;background:var(--paper);border-bottom:1px solid var(--rule);padding:10px 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center;z-index:1}
+.bar input{flex:1 1 180px;min-width:0}
+.q{border-top:1px solid var(--rule);padding:10px 0}
+.top{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline}
+.id{font-weight:600;overflow-wrap:anywhere}
+.meta{color:var(--muted);font-size:14px}
+.set{margin-left:auto;display:flex;gap:6px}
+.set button{padding:2px 10px;font-size:14px}
+.set button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--paper)}
+.set .bad[aria-pressed=true]{background:var(--rubric);border-color:var(--rubric)}
+.note{margin:4px 0 0;font-size:15px;max-width:80ch;overflow-wrap:anywhere}
+.q textarea{width:100%;margin-top:8px;min-height:60px}
+.done .note{display:none}.done .id{font-weight:400}
+.more{margin:12px 0}
+</style>
+</head>
+<body><main>
+<h1>审核清单</h1>
+<p class="muted">生成于 __DATE__。按风险从高到低排列，另有 __PENDING__ 题还没有解答，没有列入。</p>
+<p>点题号看题目和解答，点“原卷”看原 PDF。看完选“通过”或“有问题”；有问题的可以写备注，最后用“复制问题”一起发给 Claude。</p>
+<p class="muted">进度只存在这个浏览器里，隔一段时间请点“导出”备份。“通过”只是你的审核记录，不会把解答改成 final。</p>
+<div class="bar">
+<input id="find" type="search" placeholder="题号或关键词，如 2012/P4" aria-label="搜索">
+<select id="course" aria-label="课程"><option value="">全部课程</option></select>
+<select id="state" aria-label="状态"><option value="todo">没看的</option><option value="">全部</option><option value="bad">有问题</option><option value="ok">通过</option></select>
+<button id="copy">复制问题</button><button id="save">导出</button><button id="load">导入</button>
+<input id="file" type="file" accept="application/json" hidden>
+<span id="count" class="muted" role="status"></span>
+</div>
+<div id="list"></div>
+</main>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+const G=[
+['N','需要对照讲义','答案取决于课程用的定义或定理，项目里没有讲义，只有你能确认。'],
+['A','原题印错，或按原文不成立','答案改了题目或加了条件才成立。请看改法是否合理，说明是否清楚。'],
+['B','题意可以有几种读法','答案选了一种读法，或把几种都写了。请确认选得对。'],
+['D','答案本身有保留','用了近似，引用了定理，证明只写到题目要求的程度，或有一次解题的来源记录不全。'],
+['C','原题漏写条件，或有退化情形','通常不影响主要答案，看一眼说明即可。'],
+['H','没有盲审过的高难度题','难度在 4 以上。解题时独立做过两遍，但之后没有另外盲审。'],
+['M','没有盲审过的中等题','Section II，或难度为 3。'],
+['L','没有盲审过的较易题','可以抽查。'],
+['Z','已经盲审过，没有保留','另有审核者只看题目重做过，没有发现实质错误。风险最低。']];
+const D=JSON.parse(document.getElementById('data').textContent),KEY='cambridge-maths-review-v1',root='../../';
+let st={};try{st=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const $=x=>document.getElementById(x),el=(t,c,s)=>{const e=document.createElement(t);if(c)e.className=c;if(s!=null)e.textContent=s;return e};
+const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){alert('浏览器没能保存进度，请先导出。')}};
+const url=p=>root+p.split('#').map((x,k)=>k?x:x.split('/').map(encodeURIComponent).join('/')).join('#');
+const name=c=>c.split('/')[1].split('-').map(w=>w[0].toUpperCase()+w.slice(1)).join(' ').replace(/\bIi\b/,'II').replace(/ And /g,' and ');
+[...new Set(D.map(r=>r.c))].sort().forEach(c=>{const o=el('option','',name(c));o.value=c;$('course').append(o)});
+const shown={};
+function count(){const v=D.map(r=>(st[r.i]||{}).s);$('count').textContent=`通过 ${v.filter(x=>x=='ok').length} · 有问题 ${v.filter(x=>x=='bad').length} · 共 ${D.length}`}
+function row(r){
+ const q=el('div','q'),t=el('div','top');
+ const a=el(r.h?'a':'span','id',r.i);if(r.h){a.href=url('site/private/questions/'+r.i+'/index.html');a.target='_blank'}t.append(a);
+ if(r.p){const p=el('a','meta','原卷');p.href=url(r.p);p.target='_blank';t.append(p)}
+ t.append(el('span','meta',[name(r.c),r.s&&'Section '+r.s,r.d&&'难度 '+r.d,r.b?'已盲审':'未盲审'].filter(Boolean).join(' · ')));
+ const s=el('div','set'),mk=(k,l)=>{const b=el('button',k,l);b.onclick=()=>{const c=st[r.i]||{};c.s=c.s==k?'':k;c.t=new Date().toISOString().slice(0,10);st[r.i]=c;keep();paint();count()};s.append(b);return b};
+ const ok=mk('ok','通过'),bad=mk('bad','有问题');t.append(s);q.append(t);
+ r.n.forEach(n=>{const p=el('p','note',n[1]);p.lang='en';q.append(p)});
+ let ta;function paint(){const c=st[r.i]||{};ok.setAttribute('aria-pressed',c.s=='ok');bad.setAttribute('aria-pressed',c.s=='bad');q.classList.toggle('done',c.s=='ok');
+  if(c.s=='bad'&&!ta){ta=el('textarea');ta.placeholder='哪里有问题？';ta.setAttribute('aria-label','备注 '+r.i);ta.value=c.m||'';ta.oninput=()=>{st[r.i].m=ta.value;keep()};q.append(ta)}
+  if(ta)ta.hidden=c.s!='bad'}
+ paint();return q}
+function draw(){
+ const f=$('find').value.trim().toLowerCase(),c=$('course').value,s=$('state').value,L=$('list');L.textContent='';let any=0;
+ for(const [g,h,d] of G){
+  const R=D.filter(r=>r.g==g&&(!c||r.c==c)&&(!f||(r.i+' '+r.n.map(n=>n[1]).join(' ')).toLowerCase().includes(f))&&(!s||(s=='todo'?!(st[r.i]||{}).s:(st[r.i]||{}).s==s)));
+  if(!R.length)continue;any=1;const k=shown[g]||40;
+  const x=el('section');x.append(el('h2','',`${h}（${R.length}）`),el('p','muted',d));R.slice(0,k).forEach(r=>x.append(row(r)));
+  if(R.length>k){const b=el('button','more',`再显示 ${Math.min(100,R.length-k)} 题`);b.onclick=()=>{shown[g]=k+100;const y=scrollY;draw();scrollTo(0,y)};x.append(b)}
+  L.append(x)}
+ if(!any)L.append(el('p','muted','没有符合条件的题。'));count()}
+$('find').oninput=$('course').onchange=$('state').onchange=()=>{for(const k in shown)delete shown[k];draw()};
+$('copy').onclick=async()=>{const B=D.filter(r=>(st[r.i]||{}).s=='bad');if(!B.length)return alert('还没有标为“有问题”的题。');
+ const t='我审核时发现这些题有问题，请逐一核实并修改：\n'+B.map(r=>`- ${r.i}：${st[r.i].m||'（没写备注）'}`).join('\n');
+ try{await navigator.clipboard.writeText(t);alert(`已复制 ${B.length} 题。`)}catch(e){prompt('请手动复制：',t)}};
+$('save').onclick=()=>{const a=el('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(st,null,1)],{type:'application/json'}));a.download='review-progress.json';a.click()};
+$('load').onclick=()=>$('file').click();
+$('file').onchange=async e=>{try{const n=JSON.parse(await e.target.files[0].text());if(!n||typeof n!='object'||Array.isArray(n))throw 0;st={...st,...n};keep();draw()}catch(x){alert('这个文件读不了，进度没有改动。')}e.target.value=''};
+draw();
+</script>
+</body></html>
