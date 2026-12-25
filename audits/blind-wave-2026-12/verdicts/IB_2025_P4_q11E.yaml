@@ -1,0 +1,9 @@
+id: IB/2025/P4/q11E
+verdict: agree
+details: |
+  The isometry, the matrix (1/2)[[a+d+i(b-c), a-d-i(b+c)],[a-d+i(b+c), a+d-i(b-c)]], the zero angles and area pi of the ideal triangle, the area pi-(alpha+beta+gamma) and the transitivity argument are all correct, and the stored answer rightly proves that the last claim needs a fixed orientation (or two equal angles), with a valid counterexample.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Read against page 6 at 130 dpi. Matrix product and determinant verified symbolically. Angle formulas psi=beta, theta=pi-alpha rederived; area formula tested on 300 random triangles by a boundary integral (error below 1e-10); the angles were confirmed to determine the side AB. Both cases r<r', s<=s' and s>s' of the uniqueness proof, the case r=r', the mixed ideal cases and the counterexample i, e^{i pi/3}, infinity were read line by line.

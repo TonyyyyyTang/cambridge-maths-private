@@ -1,0 +1,22 @@
+id: IB/2017/P2/q15D
+verdict: minor
+details: |
+  All results are right: equations of motion, E and p_phi with Noether, H, Hamilton's equations, r_0^4 = h^2/(2km^2), V_eff''(r_0) = 8km, orbital rate phidot^2 = 2k and radial frequency 2 sqrt(2k).
+  1. The question asks for an explanation "with the aid of a diagram". The answer has no diagram, only the description "A sketch of V_eff against r is therefore a single potential well: the curve comes down from +infinity near the axis r=0, ...". The requested sketch of V_eff, with r_0 and an energy level marked, should be drawn.
+  2. Small gap in the stability argument: "If the motion is perturbed slightly, H exceeds V_eff(r_0) only slightly" keeps h fixed. A general small perturbation also changes h. The conclusion survives, since r_0 and the well depend continuously on h, but this needs a sentence.
+suggested_fix: |
+  Replace the sentence "A sketch of $V_{\mathrm{eff}}$ against $r$ is therefore a single potential well: ..." by the following (the figure has to be drawn: $V_{\mathrm{eff}}$ against $r>0$, its dashed components $h^2/(2mr^2)$ and $kmr^2$, the minimum at $r_0$, a horizontal line at level $H$ and its intersections $r_-$, $r_+$).
+
+  The graph of $V_{\mathrm{eff}}$ against $r$ is therefore a single potential well.
+
+  \diagram{effective-potential}{Graph of the effective potential for r greater than 0: it falls from plus infinity near r=0 to a single minimum at r0 and then rises like k m r squared. A horizontal line at level H slightly above the minimum meets the curve at r- and r+ on either side of r0.}
+
+  A horizontal line at a level $H$ slightly above $V_{\mathrm{eff}}(r_0)$ cuts the curve at two points $r_-<r_0<r_+$ close to $r_0$.
+
+  After "so the circular orbit is stable." add:
+
+  If the perturbation also changes $h$ slightly, the same argument applies with the new value of $h$: the minimum $r_0=(h^2/(2km^2))^{1/4}$ depends continuously on $h$, so the radius still stays close to the original one.
+rework_error: ''
+transcription: same
+how_checked: |
+  Read against page 7. V_eff', V_eff''(r_0) = 8km, h^2/(m^2 r_0^4) = 2k and the energy identity rederived, the first three also in sympy. The radial equation integrated with a simultaneous small change of r, rdot and h: r/r_0 stays in [1.006, 1.014].

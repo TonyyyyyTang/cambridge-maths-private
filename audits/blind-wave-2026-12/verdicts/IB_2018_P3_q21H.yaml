@@ -1,0 +1,9 @@
+id: IB/2018/P3/q21H
+verdict: agree
+details: |
+  The theorem and proof, the water-filling reply with its rule for k, the treatment of y_i = 0, and the unique proportional strategies with value U(X-Y)/(X+Y) are correct and equal the rework's (the halving argument is meant for allocations already positive where y_i = 0, the other case being excluded just before it).
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Compared with page 11. Checked the equivalence S(2u_k/y_k) < X iff lambda* < 2u_k/y_k and the saddle-point inequalities by hand. In 400 random instances the explicit reply is feasible and satisfies the KKT conditions (sufficient by concavity), and x*, y* satisfy F(x,y*) <= V <= F(x*,y).

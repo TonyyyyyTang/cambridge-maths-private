@@ -1,0 +1,9 @@
+id: IB/methods/sheet-4/q08
+verdict: agree
+details: |
+  Green's function, outward derivative, arc estimate, Poisson formula, Fourier derivation, arctan solution, edge trace, figure and psi=psi_0 for constant data are all correct, and the conflict of part (v) with the decay condition is stated and resolved correctly.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Original page 1 viewed, and the figure inspected (peaks 0.949, 0.758, 0.374 at y/a=0.08, 0.4, 1.5 and edge value 0.352 at y/a=1 match the formula). All derivatives and the transform inversion recomputed by hand; the Poisson integral compared numerically with the arctan form at three points including the edge. The unbounded example built from the integral of exp(w^2) checked: value psi_0 at y=0, harmonic, tends to 0 for fixed x; Im exp((x+iy)^2)=exp(x^2-y^2) sin 2xy confirmed.

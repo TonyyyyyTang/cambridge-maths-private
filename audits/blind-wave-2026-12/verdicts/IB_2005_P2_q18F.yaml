@@ -1,0 +1,9 @@
+id: IB/2005/P2/q18F
+verdict: agree
+details: |
+  The projection formula with its coefficients and the Chebyshev expansion 2/pi + (4/pi) sum T_{2k}/(1-4k^2) up to floor(n/2) are correct; the j = 0 norm, odd j and n = 0, 1 are all covered.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Original page 9 viewed. Change of variable, norms and coefficients re-derived by hand; the integrals of sin(t) cos(jt) over [0,pi] checked numerically for j = 0 to 6.

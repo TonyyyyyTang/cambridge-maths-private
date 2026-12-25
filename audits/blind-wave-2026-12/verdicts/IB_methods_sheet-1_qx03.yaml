@@ -1,0 +1,16 @@
+id: IB/methods/sheet-1/qx03
+verdict: minor
+details: |
+  All results are right: c_n = e^{-pi n^2 t}, convergence exactly for t>0 (Re t>0), the heat equation, and the Dirac comb as initial value. The counterexample without analyticity is also right.
+  One finding, in (d*). Stored step: "Its $n$th Fourier coefficient is the integral over the real line, equal to $e^{-\pi n^2t}$. The Gaussian Fourier integral follows by differentiating its transform with respect to frequency and integrating by parts, obtaining $I'(\xi)=-2\pi\xi I(\xi)$, with $I(0)=1$".
+  I is never defined. The function under discussion is t^{-1/2}e^{-pi x^2/t}, and its transform satisfies I'(xi) = -2 pi t xi I(xi). The equation as written belongs to the case t=1 and gives e^{-pi xi^2}, not the claimed e^{-pi n^2 t}. The factor t, or the substitution x = sqrt(t) v leading to xi = n sqrt(t), is missing. The conclusion is unaffected.
+suggested_fix: |
+  To derive it, periodize $t^{-1/2}e^{-\pi x^2/t}$. Its $n$th Fourier coefficient is $I(n)$, where
+  \[
+  I(\xi)=\int_{\mathbb R}t^{-1/2}e^{-\pi x^2/t}e^{-2\pi i\xi x}\,dx .
+  \]
+  Differentiating with respect to $\xi$ and integrating by parts gives $I'(\xi)=-2\pi t\,\xi I(\xi)$, and $I(0)=1$ by the Gaussian integral. Hence $I(\xi)=e^{-\pi t\xi^2}$ and $I(n)=e^{-\pi n^2t}$. Fourier uniqueness then proves the displayed representation.
+rework_error: ''
+transcription: same
+how_checked: |
+  Read against page 1. Recurrence, tail behaviour, majorants, the t<=1 bound and the weak limit rederived by hand. Numerically at t=0.3: the shift relation and the Poisson form hold to 1e-14; I'(xi)/(-2 pi xi I(xi)) = 0.3 = t, which shows the missing factor; the counterexample F satisfies the shift relation, has integral 1 and first Fourier coefficient 1.

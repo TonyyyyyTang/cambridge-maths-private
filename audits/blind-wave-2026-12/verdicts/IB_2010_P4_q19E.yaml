@@ -1,0 +1,9 @@
+id: IB/2010/P4/q19E
+verdict: agree
+details: |
+  The sufficiency proof is valid, including the null sets where R is 0 or infinite, and (n+2)M^2/n is unbiased with variance 4 theta^2/(n(n+4)) < 4 theta^2/5 for n > 1; it differs from the rework's Rao-Blackwell estimator, but 'or otherwise' allows it, and n = 1 is correctly treated.
+suggested_fix: ""
+rework_error: ""
+transcription: same
+how_checked: |
+  Compared with page 11 of the original. Followed each equality of the change-of-measure proof by hand; rederived the moments and the n = 1 even/odd argument; checked the variance identity with sympy and simulated both estimators for n = 2, 3, 6 (the stored one has the smaller variance).

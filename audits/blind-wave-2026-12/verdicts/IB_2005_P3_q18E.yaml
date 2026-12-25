@@ -1,0 +1,18 @@
+id: IB/2005/P3/q18E
+verdict: minor
+details: |
+  Results are right: velocity, surface pressure, the printed integral (0, rho U kappa), and the true force (0, -rho U kappa); the missing minus sign in the paper is handled correctly.
+  One gap. Stored step: "Thus there is no penetration at $a$, the far velocity tends to $U\mathbf e_x$, and the counterclockwise circulation on any surrounding circle is ... $=\kappa$." This is offered as the proof that phi represents the flow, but incompressibility (Laplace's equation for phi) is never checked, and rho is never said to be constant although Bernoulli is used.
+  The three stated checks do not suffice: U(r+a^3/(2r^2))cos(theta)+kappa theta/(2 pi) passes all of them but has non-zero divergence. The potential given is harmonic, so one sentence repairs this.
+suggested_fix: |
+  Insert after the formulas for $u_r$ and $u_\theta$:
+
+  The functions $r\cos\theta$, $r^{-1}\cos\theta$ and $\theta$ are harmonic in $r>0$, so $\nabla^2\phi=0$ and $\nabla\cdot\mathbf u=0$: this is an incompressible irrotational flow in $r>a$. The potential is multivalued, but $\mathbf u$ is single-valued.
+
+  and begin the pressure paragraph with:
+
+  Let the fluid have constant density $\rho$, and let $p_\infty$ be the pressure at infinity.
+rework_error: ''
+transcription: same
+how_checked: |
+  Re-derived the velocity, circulation, surface pressure and both force integrals; checked the force numerically, and with sympy that the Laplacian of phi is 0 and that the non-harmonic variant has zero radial velocity at r=a but non-zero divergence. Direction checked from the faster flow below the cylinder when U, kappa>0.

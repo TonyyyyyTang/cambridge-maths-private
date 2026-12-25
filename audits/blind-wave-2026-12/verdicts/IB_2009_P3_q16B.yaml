@@ -1,0 +1,9 @@
+id: IB/2009/P3/q16B
+verdict: agree
+details: |
+  All results (energies hbar, 2hbar, 2hbar; lambda = +-hbar; shifted energies 2hbar - (e E)^2/2; L' = L - e E p_y) are right, and every step holds, including the d != 0 condition for the no-common-eigenstate claim.
+suggested_fix: ""
+rework_error: ""
+transcription: same
+how_checked: |
+  Compared with page 9 of the original. Recomputed every commutator and sign by hand; checked with sympy all H and L actions, [L,H]=0 and [L,H'] on a generic function, and the shifted eigenstates of H' and L'.

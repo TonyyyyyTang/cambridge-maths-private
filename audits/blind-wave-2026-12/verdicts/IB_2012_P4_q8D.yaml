@@ -1,0 +1,9 @@
+id: IB/2012/P4/q8D
+verdict: agree
+details: |-
+  The theorem, the diagnosis of the misprinted sign, the order computation with defect (6-a)h^3, the root condition 0<a<2 and the order of convergence 2 are all correct and justified.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |-
+  Original page 3 opened: it prints f_{n+2}-f_{n+1}, as in the packet. Sympy: factorisation of rho, rho'(1)=2a, h^3 coefficient (6-a)/6 with the plus sign and 2ah with the minus sign. Root moduli computed for a=-0.1,0,0.1,1,1.9,2,2.1,6. The plus-sign method run on y'=-y+sin t gave observed orders 2.03, 2.02, 2.03 for a=0.3, 1, 1.7.

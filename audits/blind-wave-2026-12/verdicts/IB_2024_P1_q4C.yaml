@@ -1,0 +1,9 @@
+id: IB/2024/P1/q4C
+verdict: agree
+details: |
+  The description of the method and the result, 2 by 1 base with height 3/2 (lambda = 4, C = 18), are correct, and AM-GM proves the global minimum.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Original page 2 viewed. The multiplier equations were solved with sympy: the only positive solution is a = 2, b = 1, h = 3/2, lambda = 4. The minimum of C over 10^6 random feasible boxes is 18.000008, so 18 is not beaten; the AM-GM constant 24*9 = 216 recomputed.

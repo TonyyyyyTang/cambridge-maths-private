@@ -1,0 +1,9 @@
+id: IB/2009/P4/q7A
+verdict: agree
+details: |
+  Faraday's law, the force law, the induced current, the upward force on the top edge, the equation of motion, its solution and the terminal velocity -mgR/(B^2w^2) are all correct, with signs consistent.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Original page 3 viewed. Current sense and top-edge force recomputed with the cross product, giving -B^2w^2 zdot/R along +z. Sympy: the stored velocity satisfies the equation of motion, the stored z is its integral, and the initial values are u_0 and z_0.

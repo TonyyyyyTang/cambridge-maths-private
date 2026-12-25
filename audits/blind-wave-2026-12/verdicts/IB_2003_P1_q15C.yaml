@@ -1,0 +1,9 @@
+id: IB/2003/P1/q15C
+verdict: agree
+details: |
+  The vorticity equation, omega = 2 Omega(0) e^{2 beta t} k, a = e^{-beta t} and the constant circulation 2 pi Omega(0) (= pi omega_0) are correct, with the sign of Omega(0) handled. Optional remark, not a finding: one could say that the strain part of u is radial and vertical, so it adds nothing to the circulation.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Read against page 7. Vector identities and signs rederived by hand; sympy confirms div u = 0, curl u = 2 Omega k, curl of the acceleration = 0 for Omega = Omega(0)e^{2 beta t}, and the line integral of the full velocity round C(t) = 2 pi Omega(0).

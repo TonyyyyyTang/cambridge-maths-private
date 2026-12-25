@@ -1,0 +1,9 @@
+id: IB/2009/P4/q18D
+verdict: agree
+details: |
+  Governing equations, separation of variables, exclusion of m=n=0, the forced response eps h omega^2/(Omega^2-omega^2) and the resonance explanation, including the secular solution (eps h omega/2) t cos(omega t), are correct and agree with the rework.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Original page 10 viewed. Elimination redone by hand, including the sign (hydrostatic limit eta to -p/(rho g) as Omega to 0). The forced solution substituted numerically in the dynamic condition (residual 1e-17) and the secular solution in H''+omega^2 H=-eps h omega^2 sin(omega t) (residual 0). Threshold |Omega^2-omega^2| of order eps omega^2 for amplitude h confirmed.

@@ -1,0 +1,9 @@
+id: IB/2019/P4/q11G
+verdict: agree
+details: |
+  All parts are right: Smith Normal Form over a Euclidean domain or PID, existence and uniqueness in the classification, and in (c) the literal count 0 for GL_10(Q) together with the count 5 for M_10(Q), each correctly labelled.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Read against page 5, which does print GL_10(Q) and X^7-4X^3. Existence argument rechecked (N=BZ^m, QN=DZ^m, including N=0 and r<n). Uniqueness rechecked: |p^{k-1}C/p^kC| = gcd(d,p^k)/gcd(d,p^{k-1}), and the recovery of s, t and each d_i. Chains of divisors of X^3(X^2-2)(X^2+2) of total degree 3 enumerated by program: 5. The literal answer 0 follows from cancelling A^3. Which count the examiner wanted cannot be read off the page; the stored answer gives both.

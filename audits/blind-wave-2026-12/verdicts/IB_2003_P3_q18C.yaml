@@ -1,0 +1,9 @@
+id: IB/2003/P3/q18C
+verdict: agree
+details: |
+  Unsteady Bernoulli, the tube momentum balance, volume conservation, the first integral, the quoted t(theta) and the emptying time (pi R_0^2/4)(2 rho L/(gamma a^2))^(1/2) are correct, and the unstated condition of water initially at rest is declared.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Read against page 8. Every sign and factor was rederived by hand. Numerical integration of (dagger) from rest with K = 0.7, R_0 = 1.3 reproduces t(theta) to about 1e-11 at three times, and R reaches 0.05 at t = 1.58642 against the predicted emptying time 1.58645.

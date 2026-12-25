@@ -1,0 +1,9 @@
+id: IB/markov-chains/sheet-1/q06
+verdict: agree
+details: |
+  Both probabilities are correct, 1/3 + (2/3)(-1/2)^n and 1/3 + (2/3) 3^{-n/2} cos(5 pi n/6), and the recurrence and roots-of-unity arguments are complete.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Compared the packet with the page image. Rederived lambda = 2w/3 + w^{-1}/3 (modulus 1/sqrt3, argument 5 pi/6) and the equivalent form with (-1/sqrt3)^n cos(n pi/6). Iterated the exact chain for n = 0..29 in both cases against the stored formulas. Confirmed the side remark: the hint number without the minus sign gives 2/3, not 0, at n = 1.

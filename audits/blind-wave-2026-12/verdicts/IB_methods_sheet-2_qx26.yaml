@@ -1,0 +1,9 @@
+id: IB/methods/sheet-2/qx26
+verdict: agree
+details: |
+  The formal adjoint coefficients, necessity and sufficiency of both conditions, positivity, the determinant 2(1 - cosh k cos k), the root count on each lobe and lambda_n ~ [(n+1/2)pi]^4 are all correct and justified.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Original page rendered at 130 dpi and compared with the packet; stored text read line by line and each displayed formula rederived by hand; adjoint coefficients and sufficiency recomputed in sympy; first nine roots computed, each near (n+1/2)pi with error about 2 exp(-(n+1/2)pi), none below 4.73.

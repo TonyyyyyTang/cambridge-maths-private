@@ -1,0 +1,9 @@
+id: IB/2019/P1/q11E
+verdict: agree
+details: |
+  Definition, uniqueness, chain rule (with the case k=0 covered), Df(I)(h) = -h, the conjugation identity and Df(C)(h) = -C^{-1} h C^{-1} are all correct and justified.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Page 5 rendered and compared word for word. Checked the bound ||(I+h)^{-1}|| <= 2 for ||h|| < 1/2, the identity (I+h)^{-1} = I - h + (I+h)^{-1} h^2, and the use of the identity with C^{-1} in place of C by hand; numerically the remainder over the step falls linearly for a random 4x4 matrix.

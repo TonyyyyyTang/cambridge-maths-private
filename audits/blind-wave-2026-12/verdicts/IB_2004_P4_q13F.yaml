@@ -1,0 +1,9 @@
+id: IB/2004/P4/q13F
+verdict: agree
+details: |
+  Right results and a valid argument: the inverse matrix, the critical points y^3(y^3-2)=0, the two genuine exceptions, and the existence and uniqueness of y in J are all correct.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Compared the packet with P4 page 5. Read the stored text line by line. Sympy: Df times the stated inverse is the identity; substituting x=y^2 gives y^3(y^3-2); (x,0) and (x,sqrt(3x)) have the same image. Rechecked the interval argument by hand (I inside I_0, g(x,0) in I_0 x J, injectivity on V).

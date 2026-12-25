@@ -1,0 +1,9 @@
+id: IB/markov-chains/sheet-2/q06
+verdict: agree
+details: |
+  Probability 1 for alpha>1 (so for Exercise 1.12, alpha=2) and 0 for 0<alpha<=1 is correct with a valid argument; optional polish only: part (a) states finiteness of visits for a start at the state itself, and one clause (strong Markov property at the first hit) would extend it to any start, as is used later.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Page image compared with the packet. Exercise 1.12 read in the 2025-26 sheet 1 of the same course: it is the chain on {0,1,2,...} with p_01=1, p_{i,i+1}+p_{i,i-1}=1 and p_{i,i+1}=((i+1)/i)^2 p_{i,i-1}, as both answers assume. h_1=1/sum_{j<=M} j^-alpha rederived and checked exactly for M=30, alpha=1,2,3; the limit and the two cases rederived by hand.

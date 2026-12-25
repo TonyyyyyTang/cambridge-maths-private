@@ -1,0 +1,9 @@
+id: IB/2009/P1/q7H
+verdict: agree
+details: |
+  The definition, the reduction of maximum likelihood to least squares, beta-hat = (X^T X)^{-1} X^T Y and its unbiasedness are correct; the unstated full-rank hypothesis is named and the rank-deficient case is treated correctly.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Original page 5 viewed. Likelihood, normal equations and expectation (E Y = X beta) rederived by hand; the non-identifiability argument for rank X < p checked: beta + t v gives the same law, so no estimator is unbiased for beta.

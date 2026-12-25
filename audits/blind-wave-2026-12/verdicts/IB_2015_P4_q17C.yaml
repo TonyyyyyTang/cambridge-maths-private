@@ -1,0 +1,10 @@
+id: IB/2015/P4/q17C
+verdict: agree
+details: |
+  The characteristics x = a + t e^{-a^2}, the Jacobian, the threshold sqrt(e/2) at a = 1/sqrt2, x = sqrt2, the breaking interpretation and both sketches are correct, and the misworded clause about the derivative is identified.
+  Not counted as a finding: the sign pattern of J for t > t_* is stated without its one-line reason (2a e^{-a^2} rises to its maximum at 1/sqrt2 and then falls to 0, and that maximum exceeds 1/t).
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Read the packet against P4-full.pdf p.8 and looked at the figure (peak positions, breaking point (sqrt2, sqrt(e/2)), height e^{-1/2} all right). Rederived J, its minimum 1 - t sqrt(2/e) and u_x. Numerically J has no sign change for t <= sqrt(e/2) and exactly two just above it and at t = 2, 5.

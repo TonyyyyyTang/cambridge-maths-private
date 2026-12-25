@@ -1,0 +1,9 @@
+id: IB/methods/sheet-1/qx09
+verdict: agree
+details: |
+  Adjoint coefficients, both directions of the criterion, the Green boundary form, the adjoint domain, the degenerate example (x^4 y'')'', the equation cosh k cos k = 1, the count of two roots per positive cosine lobe and the asymptotics lambda_n ~ ((n+1/2) pi)^4 are all correct.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Read against page 2. The identity Ly = (a y'')'' + (b y')' + p_0 y and the derivative of the Green boundary form were confirmed symbolically. Roots k_1 to k_6 were computed: k_1 to k_3 match the quoted decimals, k_n - alpha_n divided by 2(-1)^(n+1) e^(-alpha_n) tends to 1, and the remainder is about -4 e^(-2 alpha_n), as the stated error term allows. The root count, the energy argument and the example with v = (1-x)^2 were rederived by hand.

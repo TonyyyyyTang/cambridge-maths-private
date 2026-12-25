@@ -1,0 +1,9 @@
+id: IB/complex-methods/sheet-3/qx18
+verdict: agree
+details: |
+  Periodicity, the coefficients c_n = fhat(n)/2pi, pointwise convergence under the stated Dirichlet condition, Poisson's formula and pi coth pi are correct; the stored answer states the extra regularity that the printed hypotheses lack, gives valid counterexamples, and checks the condition for exp(-|x|).
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Read against page 2, question 6. Both counterexamples checked by hand (tent functions sum to 1; the one-point function has zero transform). g(x)=cosh(pi-x)/sinh(pi) compared numerically with the periodised sum at x=0,1,5; the final sum with its tail correction gives 3.1533480949 = pi coth pi.

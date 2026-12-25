@@ -1,0 +1,21 @@
+id: IB/2011/P3/q9H
+verdict: minor
+details: |
+  The results are right (positive-time visits, r^k, and r^(k-1) if time zero is counted) and the argument is sound, but both parts are thin where the marks lie.
+  1. Part (i): "The strong Markov property says that on $T<\infty$, conditionally on $\mathcal F_T$, the chain $(X_{T+m})_{m\ge0}$ has the original transition law started at $X_T$." The sigma-algebra F_T is never defined, and it is not said that the property holds for every stopping time T. Either define F_T (events A with A and {T<=n} in F_n for all n) or condition on T<infinity, X_T=j and state independence of X_0,...,X_T.
+  2. Part (ii): "On $\{T_j<\infty\}$ the strong Markov property gives conditional probability $r$ of another return. Iteration gives $\mathbb P_i(T_k<\infty)=r^k$". This is the whole proof, and it does not say that X_{T_j}=i on this event, which is why the restarted chain has the law P_i and the return probability is again r. The identification of {at least k visits} with {T_k<infinity} and the recursion P_i(T_{j+1}<infinity)=r P_i(T_j<infinity) are also left unstated.
+  No statement in the stored answer is false.
+suggested_fix: |
+  For the natural filtration $\mathcal F_n=\sigma(X_0,\ldots,X_n)$, a stopping time is a random variable $T$ with values in $\{0,1,\ldots,\infty\}$ such that $\{T\le n\}\in\mathcal F_n$ for every $n$. The strong Markov property says that for every stopping time $T$ and every state $j$ with $\mathbb P(T<\infty,X_T=j)>0$, conditionally on $T<\infty$ and $X_T=j$ the process $(X_{T+m})_{m\ge0}$ is a Markov chain with the same transition matrix started from $j$, and it is independent of $X_0,\ldots,X_T$.
+
+  Start at $i$ and count the visits to $i$ at times $n\ge1$. Let $T_0=0$, and let $T_{j+1}$ be the first time strictly after $T_j$ at which $X=i$, with value infinity if there is none. Then $\{X_n=i\text{ at least }k\text{ times}\}=\{T_k<\infty\}$. Each $T_j$ is a stopping time, since $T_j\le n$ exactly when at least $j$ of $X_1,\ldots,X_n$ equal $i$. Put $r=\mathbb P_i(T_1<\infty)$, the probability of at least one visit.
+
+  If $\mathbb P_i(T_j<\infty)>0$, then on $\{T_j<\infty\}$ we have $X_{T_j}=i$, so by the strong Markov property $(X_{T_j+m})_{m\ge0}$ has, conditionally on $T_j<\infty$, the law of the original chain started from $i$. The event $T_{j+1}<\infty$ says that this chain visits $i$ at some time $m\ge1$, so $\mathbb P_i(T_{j+1}<\infty\mid T_j<\infty)=r$. Since $\{T_{j+1}<\infty\}\subseteq\{T_j<\infty\}$,
+  \[
+  \mathbb P_i(T_{j+1}<\infty)=r\,\mathbb P_i(T_j<\infty),
+  \]
+  which also holds, with both sides zero, if $\mathbb P_i(T_j<\infty)=0$. By induction $\mathbb P_i(T_k<\infty)=r^k$, which is the required identity. (If time zero were counted as a visit, the probability of at least $k\ge1$ visits would be $r^{k-1}$ instead.)
+rework_error: ''
+transcription: same
+how_checked: |-
+  Read against page 4 of the paper. Proof rederived by induction with the null case P_i(T_j<infinity)=0 checked; for a three-state transient chain with r=0.4222 a simulation of 200000 paths gives P(at least k returns) = 0.4222, 0.1792, 0.0750, 0.0320 against r^k = 0.4222, 0.1783, 0.0753, 0.0318.

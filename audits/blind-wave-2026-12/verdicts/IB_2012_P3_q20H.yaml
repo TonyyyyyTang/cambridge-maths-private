@@ -1,0 +1,9 @@
+id: IB/2012/P3/q20H
+verdict: agree
+details: |
+  The size, the coverage of both sets, C_1(0) = [-8,20) with the undefined point theta = 20 handled explicitly, the expected-length identity, the best-test inequality for every theta_0, and the values 16.2 < 18 are all correct.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Read the packet against P3-full.pdf p.10. Rederived the inversion for x < 12, 12 <= x <= 28 and x > 28, the completion A(20) = [11,29], and the power bound in both ranges theta_0 <= 38 and > 38. Numerical integration gives E L_1 = 16.2; a linear programme over randomised tests of size 0.10 reproduces beta(theta_0) = max(0, 18 - |theta_0 - 20|)/20 at eight values of theta_0 on both sides of 20.

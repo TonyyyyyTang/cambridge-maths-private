@@ -1,0 +1,9 @@
+id: IB/2013/P3/q13E
+verdict: agree
+details: |-
+  Analyticity by power series about each w_0, the extension by the non-negative part of the Laurent series, the coefficient formula and the three cases (w^n or 0; 0 or w^{-n}; 1/2+w^2/4) are correct.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |-
+  Compared the packet with the rendered original page. Rederived the series bound M q^n/delta and the radius of convergence argument. The solver extends by integrals over larger circles instead of Laurent; both are valid and agree. All three cases checked by numerical integration at w=0.3+0.4i for n from -4 to 4.

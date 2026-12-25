@@ -1,0 +1,9 @@
+id: IB/2021/P2/q14A
+verdict: agree
+details: |
+  Parts (a) to (c) are correct with a valid odd-extension argument, and w(x,y) = u(x,y) + u(y,x) answers (d), as in the rework.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Compared with page 9. Rederived the transform, the Poisson integral and the algebra (x+v)^2 - (x-v)^2 = 4xv. Numerically, u agrees with the sine-transform representation at three points; w has the right boundary values on both axes, decays in both directions and has zero discrete Laplacian to discretisation error; u(1, 0+) = 1/2 as stated.

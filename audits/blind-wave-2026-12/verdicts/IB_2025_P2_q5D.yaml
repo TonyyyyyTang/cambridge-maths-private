@@ -1,0 +1,9 @@
+id: IB/2025/P2/q5D
+verdict: agree
+details: |
+  The Euler and vorticity equations, curl u = u, the vanishing of the vorticity's time derivative and the uniformity of H are all correct, with persistence in time obtained from uniqueness of the periodic solution and a correct example of what fails without a pressure condition.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Original page 3 viewed. Symbolically: curl U = U, div U = 0; the vorticity identity for a general divergence-free field; the shifted field U(x-b)+b' with the stated pressure satisfies the Euler equations with the same initial data, and grad H = (-6 rho t, 0, 3 A rho t^2 cos z), non-zero for t>0. The step div(du/dt)=0, so H is harmonic and periodic, hence constant, read and accepted.

@@ -1,0 +1,9 @@
+id: IB/markov-chains/sheet-2/qx08
+verdict: agree
+details: |
+  Detailed balance, the pair-precedence ratio, the move-to-front pair probability and the pairwise cost comparison are correct, and the stored answer rightly notes that both rules cost exactly 2 when the alphas are all equal, so the printed strict claim fails there.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Read against page 3 (printed Question 16). Fluxes, the ratio and the cost of a pair were rederived by hand. In exact rational arithmetic, detailed balance holds and the two costs are 2 and 2 for equal alphas, 265/144 < 337/180 for (1,2,3)/6, 338/217 < 34/21 for (1,1,5)/7 and 1469/940 < 583/360 for (7,2,1)/10, with the move-to-front law found from the null space of its transition matrix.

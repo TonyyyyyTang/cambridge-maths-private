@@ -1,0 +1,9 @@
+id: IB/methods/sheet-1/qx23
+verdict: agree
+details: |
+  The transform argument, Poisson kernel, closed form, edge trace (psi_0/pi) arctan(2a/y) and both sketches are correct.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Original page 2 viewed. Harmonicity of the arctan form checked in SymPy; Poisson integral against the closed form at three points and the kernel integral checked by quadrature. The figure was opened: peak heights 0.924, 0.705, 0.374 at y/a = 0.12, 0.5, 1.5 and the trace from 1/2 to 0.078 at y/a = 8 match the formula. The rework's table of values recomputed by hand.

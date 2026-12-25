@@ -1,0 +1,9 @@
+id: IB/2001/P2/q12D
+verdict: agree
+details: |
+  The description of the test, 2 sum x_i log(x_i/xbar), the quadratic expansion and the rejection of H_0 against chi-squared with 6 degrees of freedom (tail 0.000127) are correct, with zero counts and the need for large means addressed.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Original page 5 viewed. The expansion was redone by hand (linear terms cancel, remainder O(|d|^3/xbar^2)); the chi-squared tail recomputed as 0.0001272. Exact conditional multinomial tail of the statistic at 27.3 enumerated for totals 1 to 30: at most 0.000416 (total 5), so rejection does not depend on the approximation.

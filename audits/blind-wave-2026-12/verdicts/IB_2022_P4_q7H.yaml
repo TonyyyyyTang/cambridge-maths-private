@@ -1,0 +1,9 @@
+id: IB/2022/P4/q7H
+verdict: agree
+details: |
+  The tail P_i(V_i>=k)=r^(k-1), the law (1-r)r^(k-1) on k>=1, the degenerate case r=1, and the bound sum_n P^n(i,j)=P_i(H_j<infinity)/(1-r_j)<infinity are correct, justified, and equal the rework's.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Read against page 3. Rederived the tail from the Markov property at successive visits and the first-hit identity by hand. Numerically, for the walk on Z with up-probability 0.7, 1495 terms of sum_n P^n(0,j) match P(hit j)/(1-r) for j=0,1,-1,-3.

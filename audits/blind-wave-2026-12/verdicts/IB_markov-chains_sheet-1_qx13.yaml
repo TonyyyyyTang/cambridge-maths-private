@@ -1,0 +1,8 @@
+id: IB/markov-chains/sheet-1/qx13
+verdict: agree
+details: |
+  All results are right (not Markov, 3/7, (3-sqrt5)/2, F_n to infinity almost surely); the depth recursion, the choice of root and the escape bound are valid.
+rework_error: ''
+transcription: same
+how_checked: |
+  Read line by line and viewed the figure. Re-derived the recursion h_d=(2-h_{d-1})^{-2}, the cubic and its root, the parent rule and the delta bound. Numerically: 3/7 by evolving the pair chain, the limit of h_d, and the parent rule for all unequal pairs with entries below 40.

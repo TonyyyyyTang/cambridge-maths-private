@@ -1,0 +1,9 @@
+id: IB/2014/P3/q20H
+verdict: agree
+details: |-
+  The MLE, both Beta posteriors and means, c = nk/(nk+alpha+1), the prior means, the difference (alpha-1)/(nk+alpha+1), and both derivatives in alpha are correct, and every requested description is given.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |-
+  Checked the decomposition, the difference of the means and both alpha-derivatives with sympy; derived the posteriors and the tail probabilities t^alpha by hand. Compared the packet with the page image at 130 dpi.

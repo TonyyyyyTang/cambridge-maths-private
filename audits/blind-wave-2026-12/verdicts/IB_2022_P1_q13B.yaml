@@ -1,0 +1,10 @@
+id: IB/2022/P1/q13B
+verdict: agree
+details: |
+  The equation of motion, the critically damped solution, the forced third mode with its initial conditions, the long-time behaviour, and the periodic energy with mean 5 mu l alpha^2/(272 k^2) are all correct.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Read against page 7. sympy: the stored q satisfies its equation and q(0) = q'(0) = 0; B cos(kt - delta) equals q_p; direct integration of the energy density reproduces the stored E(t) and its period average. Part (b) checked by hand.
+  Process note: while looking for the file layout, the comparer opened one unrelated verdict, IB/2003/P1/q15C. It has no bearing on this question.

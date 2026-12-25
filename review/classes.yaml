@@ -1619,3 +1619,24 @@ extra:
   class: N
   note: A-stability is stated with the same convention (y_n -> 0), so z = 0 is not in the stability domain of BDF2. Check against the
     course notes.
+- id: IB/2026/P1/q5C
+  class: N
+  note: The linear stability domain is defined by y_n -> 0, so the end points and z = 0 are not counted; the result for the closed
+    convention is also stated. Check against the course notes.
+- id: IB/2008/P3/q14E
+  class: A
+  note: The paper claims zeros z_{i,n} for every n >= 1, but early polynomials may be nonzero constants; the claim holds only for
+    all sufficiently large n.
+- id: IB/2009/P3/q14E
+  class: A
+  note: The capital W in psi_{W,R} is a misprint for w, and the formula with F(0) needs F(0) nonzero, which the paper does not
+    state.
+- id: IB/2006/P2/q13F
+  class: C
+  note: The curve t -> (t, alpha(t)) cannot in general be defined for all real t; it has to be read as defined on an open interval.
+- id: IB/2016/P4/q15F
+  class: C
+  note: In (c) the parameter interval must be open (or the curve closed), otherwise the surface has a boundary.
+- id: IB/markov-chains/sheet-2/q06
+  class: C
+  note: The question refers to Exercise 1.12, which is not on the sheet; the standard chain from Norris is assumed.

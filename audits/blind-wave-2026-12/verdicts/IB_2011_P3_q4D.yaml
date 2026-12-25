@@ -1,0 +1,9 @@
+id: IB/2011/P3/q4D
+verdict: agree
+details: |
+  psi=2u and phi=2x/(x^2+y^2) are correct, harmonicity and both boundary values are verified, and the remark on non-uniqueness without a growth condition is true.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Original page 3 viewed. SymPy: Laplacian of 2x/(x^2+y^2) is zero, values -1 and +1 on the two circles, and cos(pi u)cosh(pi v) is harmonic and zero on u=+-1/2.

@@ -1,0 +1,9 @@
+id: IB/2005/P2/q16G
+verdict: agree
+details: |
+  The commutator, x and p in terms of a and a-dagger, H, the bound for normalised wave functions with its equality case, the ground state, and the ladder argument including non-vanishing of the states are all correct.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Read the packet against P2.pdf p.8. Rederived every displayed formula, and checked with SymPy on a general function: [a,a^dagger] = 1, H = (a^dagger a + 1/2) hbar omega, the expressions for x and p; a Psi_0 = 0, the norm of Psi_0, and H on (a^dagger)^n Psi_0 for n = 0 to 3.

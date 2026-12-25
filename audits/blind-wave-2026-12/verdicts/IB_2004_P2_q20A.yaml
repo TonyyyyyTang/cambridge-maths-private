@@ -1,0 +1,9 @@
+id: IB/2004/P2/q20A
+verdict: agree
+details: |
+  The expansion of the squared loss proves both directions, including deficient rank, and the normal equations give the unique solution (40/123, 25/123).
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Original page 8 viewed. The expansion with its cross term 2t h^T A^T r was redone by hand; A^T A = [[27,6],[6,15]], A^T b = (10,5), determinant 369 and x = (40/123, 25/123) recomputed exactly (sympy), minimum squared residual 399/41.

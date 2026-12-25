@@ -1,0 +1,10 @@
+id: IB/2014/P1/q17B
+verdict: agree
+details: |
+  Both identities, the velocity field, omega = -2V/(3a) and the outer minus inner pressure difference are derived correctly, and the orientation convention for V is stated.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Original page 10 viewed. Signs of u x omega = -omega grad psi and p'/rho = b(omega - b') = b^2/r rederived by hand.
+  sympy: vorticity of the stated field is -2V/(3a), b(a)=V, b(2a)=0; the pressure difference computed separately from the first integral with psi equals (15-16 ln 2) rho V^2/18.

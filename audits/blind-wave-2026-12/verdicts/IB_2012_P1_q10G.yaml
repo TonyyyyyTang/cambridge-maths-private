@@ -1,0 +1,9 @@
+id: IB/2012/P1/q10G
+verdict: agree
+details: |
+  The Sylow conjugacy proof, n_p = |G:N_G(H)|, the simple-group embedding (with the needed hypothesis p | |G| stated and shown to be necessary) and the order 10^6 deduction (n_5 in {1,16}, v_5(16!) = 3 < 6) are all correct.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Read the packet against P1-full.pdf p.5. Checked each step by hand: orbit sizes, the order of KH', the kernel cases, the case p not dividing |G|. Computed the divisors of 10^6 congruent to 1 mod 5 (1 and 16) and that 10^6 divides neither 1! nor 16!.

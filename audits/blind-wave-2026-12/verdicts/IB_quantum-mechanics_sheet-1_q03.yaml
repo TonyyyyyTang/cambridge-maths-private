@@ -1,0 +1,15 @@
+id: IB/quantum-mechanics/sheet-1/q03
+verdict: minor
+details: |
+  The derivation, E_n, r_0=lambda_C/alpha, v=alpha c, the maximum photon energy (as a series limit) and lambda_min=4 pi r_0/alpha are right. One rounded number is off in the last digit.
+  Stored: "$=\frac{4\pi}{\alpha}r_0\simeq1722r_0\simeq91.2\,\mathrm{nm}$".
+  1722 r_0 = 1722 x 0.0529177 nm = 91.13 nm, so the value is 91.1 nm (the constants printed on the sheet give 91.0 to 91.1 nm). The figure 91.2 comes from hc/(13.6 eV) with the energy already rounded. The conclusion lambda_min >> r_0 is unaffected.
+suggested_fix: |
+  \[
+   \lambda_{\min}=\frac{hc}{R}=\frac{4\pi\hbar}{m_ec\alpha^2}
+   =\frac{4\pi}{\alpha}r_0\simeq1722r_0\simeq91.1\,\mathrm{nm}.
+  \]
+rework_error: ''
+transcription: same
+how_checked: |
+  Original page 1 viewed. Orbit radius, speed, energy and wavelength redone by hand; lambda_min evaluated with CODATA constants (91.127 nm), with the sheet's constants, and as hc/(13.6 eV)=91.165 nm.

@@ -1,0 +1,9 @@
+id: IB/quantum-mechanics/sheet-1/q10
+verdict: agree
+details: |
+  The condition gamma' = i hbar/m, gamma = alpha + i hbar t/m, the density, C = (alpha/pi)^{1/4}, the variance, the spreading comment and the units are all correct and match the rework.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Original page 2 viewed. Logarithmic derivatives and necessity argument recomputed by hand; sympy gives zero Schroedinger residual, total probability 1 and variance (alpha^2 + hbar^2 t^2/m^2)/(2 alpha); |psi|^2 compared numerically with the simplified density at one generic point.

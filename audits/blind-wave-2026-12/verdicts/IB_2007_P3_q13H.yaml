@@ -1,0 +1,9 @@
+id: IB/2007/P3/q13H
+verdict: agree
+details: |-
+  The norm axioms, including definiteness from continuity, and the L2 lower bound showing that (f_n) is neither Cauchy nor convergent are correct.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |-
+  Page 5 of the archived paper read against the packet. Expanded h_n^2 = 1 - cos(2nx)/2 - cos(4nx)/2 - cos(nx) + cos(3nx) by hand and numerically, so the integral is 1+O(1/n); the numerical norm of f_n - f_{2n} stays above zero for n<200. |h| >= h^2/2 follows from |h| <= 2.

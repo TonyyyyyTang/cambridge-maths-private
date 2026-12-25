@@ -1,0 +1,9 @@
+id: IB/2014/P4/q19H
+verdict: agree
+details: |-
+  The least squares estimator and its law, RSS/(n-p), the design matrix, the four estimates, the law of b-hat minus d-hat and the interval with 2m-4 degrees of freedom are all correct and justified, including the remark on m = 2.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |-
+  Rederived by hand; for m=3 computed X^T X = diag(3,2,3,6), simulated interval coverage 0.9506 and variance of the slope difference 1.923 (formula 1.927). Page compared with the packet.

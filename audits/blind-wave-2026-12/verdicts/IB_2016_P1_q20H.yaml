@@ -1,0 +1,11 @@
+id: IB/2016/P1/q20H
+verdict: agree
+details: |
+  Definitions, irreducibility, the renewal identity U=1+FU, recurrence, infinite mean return time and E[s^T]=1-sqrt(1-s^2) are correct.
+  The printed hint is wrong (the limit is 1/sqrt(pi)); the stored proof does not use it, so it is unaffected.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Original page 11 viewed; the misprinted limit sqrt(pi) is on the original page. Exact first-return probabilities for n<=40 computed
+  by dynamic programming agree with the Taylor coefficients of 1-sqrt(1-s^2). Both monotone-convergence steps checked by hand.

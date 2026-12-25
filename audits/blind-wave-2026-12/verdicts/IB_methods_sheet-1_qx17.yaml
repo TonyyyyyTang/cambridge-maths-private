@@ -1,0 +1,9 @@
+id: IB/methods/sheet-1/qx17
+verdict: agree
+details: |
+  The stored polar-coordinate derivation is correct: the angular integral is 4*(1/2)=2, dr/r=du/(2u), and -(f(u)/u)' at u=1 equals f(1)-f'(1); the behaviour at the origin is dealt with by a cutoff.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Read the packet against sheet-1.pdf p.2 (a 400 dpi crop was needed, since at 130 dpi plus signs render as minus). Rederived every factor by hand. Direct 2D quadrature with Gaussian mollifiers, Richardson extrapolated: f=exp(-3s) gives 0.19914 (exact 0.19915); f=cos gives 1.38175 (exact 1.38177).

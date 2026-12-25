@@ -1,0 +1,22 @@
+id: IB/2011/P1/q11E
+verdict: minor
+details: |-
+  All results are right, and both rest on a valid method. Two thin places.
+  1. Stored: "The fundamental theorem gives f'=g and ||f_n-f||_oo <= |f_n(x_0)-c|+(b-a)||f_n'-g||_oo -> 0." The bound is asserted without its key step f_n(x)=f_n(x_0)+int_{x_0}^x f_n'(t)dt, and the answer never says that this (and the continuity of g) uses the hypothesis that each f_n' is continuous. This is the main step of the bookwork proof.
+  2. Stored: "bounded by n^{-1-eps}, summable by integral comparison." The question asks to show convergence for s>1, and no integral or bound is given. One line is enough: sum_{n<=N} n^{-s} <= 1 + int_1^N t^{-s}dt <= 1+1/(s-1).
+suggested_fix: |
+  The $f_n'$ are continuous and converge uniformly to $g$, so $g$ is continuous. Set $f(x)=c+\int_{x_0}^x g(t)\,dt$. By the fundamental theorem of calculus $f$ is differentiable with $f'=g$. Since $f_n'$ is continuous, the fundamental theorem also gives $f_n(x)=f_n(x_0)+\int_{x_0}^x f_n'(t)\,dt$. Subtracting, for every $x\in[a,b]$,
+  \[
+  |f_n(x)-f(x)|\le|f_n(x_0)-c|+\left|\int_{x_0}^x|f_n'(t)-g(t)|\,dt\right|\le|f_n(x_0)-c|+(b-a)\|f_n'-g\|_\infty .
+  \]
+  The right side does not depend on $x$ and tends to $0$, so $f_n\to f$ uniformly on $[a,b]$.
+
+  For $s>1$ the function $t^{-s}$ is decreasing on $[1,\infty)$, so
+  \[
+  \sum_{n=1}^N\frac1{n^s}\le1+\int_1^N\frac{dt}{t^s}\le1+\frac1{s-1}.
+  \]
+  The partial sums are increasing and bounded, so the series converges for every $s>1$. On $[1+\varepsilon,\infty)$ the terms are at most $M_n=n^{-1-\varepsilon}$, and $\sum M_n$ converges by the case $s=1+\varepsilon$, so the $M$-test gives uniform convergence there.
+rework_error: ''
+transcription: same
+how_checked: |-
+  Page 6 of the archived paper read against the packet. Theorem and majorants re-derived; log n <= (2/eps) n^{eps/2} confirms the stored C_eps bound; each s>1 is interior to a compact subinterval of (1,oo). zeta'(1.7) compared numerically with the series.

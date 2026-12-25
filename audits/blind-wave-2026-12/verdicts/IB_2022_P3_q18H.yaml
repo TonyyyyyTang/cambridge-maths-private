@@ -1,0 +1,9 @@
+id: IB/2022/P3/q18H
+verdict: agree
+details: |
+  The estimators, the law of beta-hat, the Gauss-Markov argument and the lower-tail F test on (n/2-p, n/2-p) degrees of freedom are all correct, and the missing assumption that X_1 and X_2 each have rank p is stated with a valid counterexample.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Original page 11 viewed. Recomputed by hand: score equations, sign change of the sigma^2 derivative, Cov = sigma^2 M^{-1}, cross term B Sigma_0 D^T = M^{-1}(DX)^T = 0, rank n/2-p of I-P_j, direction of the critical region, and the degrees of freedom in the rank-deficient extension. Simulation (n=10, p=2, 200000 draws): covariance ratio within 1% of 1; T against F_{3,3} KS distance 0.0014; size 0.0494 at nominal 0.05.

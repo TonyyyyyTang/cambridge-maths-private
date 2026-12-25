@@ -1,0 +1,10 @@
+id: IB/markov-chains/sheet-2/qx07
+verdict: agree
+details: |
+  The three rounds, the invariant distribution (2/5,1/5,2/5), and the proof that only finitely many rounds need a hand-out are right; the periodic counterexample to literal fixed-point termination, and the aperiodic case, are also right.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Original page 3 (question 15) viewed: irreducible, no aperiodicity hypothesis. The domination argument m <= w was checked line by line.
+  The example was run exactly: (3,3,3)->(3,2,4)->(5,2,5)->(6,3,6), then fixed. For 300 random irreducible rational chains with 2 to 4 states: every run reached a cycle with no hand-out on it, and the cycle average was invariant.

@@ -1,0 +1,9 @@
+id: IB/2006/P2/q13F
+verdict: agree
+details: |-
+  Rank argument, e=g_y/f_y, the equation alpha'=-f_x/f_y, its converse for both components, and the local existence argument with the smooth (hence locally Lipschitz) right side are all correct; the curves are rightly taken on intervals, which is the only tenable reading of the printed c: R -> U.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |-
+  Compared with the page image. Rederived g_x=e f_x from J=0 and both component derivatives along the graph. Checked symbolically for one f with g=f exp(f), and integrated the ODE numerically through three points near 0: F constant to 1e-8. Checked the rework's choice of delta and its circle example by hand.

@@ -1,0 +1,11 @@
+id: IB/methods/sheet-3/qx08
+verdict: agree
+details: |
+  The minor arc with sin(alpha)/alpha = a/l, R = l/(2 alpha), area R^2(alpha - sin alpha cos alpha) is right, and the isoperimetric comparison with the completed circle, with its Wirtinger proof and equality case, is valid.
+  Remark, not a finding: the bound is for signed area, which is the enclosed area because fence and fencing bound a region, i.e. form a simple closed curve. A fencing that crosses the fence is reduced to this case by reflecting the pieces beyond the fence line.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Original page 2 viewed. Monotonicity of sin(alpha)/alpha, the constants in Cauchy-Schwarz and Wirtinger (2|A| <= S^2/(2 pi)) and both equality cases rederived by hand.
+  Numerical optimisation over 60-segment polylines with free directions for (a,l) = (1,1.1), (1,1.5), (2,3): best areas 0.134956, 0.357190, 1.428763, just below the formula values 0.134977, 0.357269, 1.429075.

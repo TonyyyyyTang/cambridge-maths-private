@@ -1,0 +1,9 @@
+id: IB/2019/P1/q9F
+verdict: agree
+details: |
+  The adjugate identity, B_i = A B_{i-1} + c_i I with c_n I = -A B_{n-1}, the derivative identity and k c_k = -sum c_{k-i} Tr(A^i) for 1 <= k <= n are correct, as is the characteristic p <= n counterexample.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Read the packet against P1.pdf p.4. Rederived the coefficient comparisons, including the ends k = 0 and k = n. SymPy check with random integer matrices, n = 1 to 5, of the recursion, the trace identity and the c_k formula; characteristic polynomial of the counterexample checked for p = 3, n = 5.

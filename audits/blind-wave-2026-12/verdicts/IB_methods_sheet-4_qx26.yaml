@@ -1,0 +1,9 @@
+id: IB/methods/sheet-4/qx26
+verdict: agree
+details: |
+  The equivalence as stationary problems, lambda = Q[y] as multiplier and stationary value, the lowest-eigenvalue qualification for a true minimum, and the boundary-term correction for Robin conditions are all correct and justified.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Read against page 2, question 12. First variation, multiplier condition (delta N = 2N for eta=y), quotient variation, scaling argument and the sign of the Robin correction rederived by hand. For p=1+x, q=x, w=1, y(0)=0 the finite-element stationary values of Q (natural end, and the corrected form with py'=-y at x=1) match the first three eigenvalues found by shooting to about 1e-6 relative.

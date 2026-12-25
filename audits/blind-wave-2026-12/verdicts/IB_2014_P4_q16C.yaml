@@ -1,0 +1,9 @@
+id: IB/2014/P4/q16C
+verdict: agree
+details: |
+  First integral, catenary, exactly two k for r/l > sinh u_0 = 1.5089 and the second variation are all correct, and every step of the stored argument holds.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Compared with page 9 of the original. Recomputed the partial derivatives, the first integral and sinh u_0 symbolically/numerically. For r/l=2 and both roots k (1.6967, 0.4702) compared the epsilon^2 coefficient of the area, by finite differences, with the stated formula: agreement to about 1e-6. Read the argument line by line, including b=0, the sign of a, the monotonicity of u tanh u and the boundary terms.

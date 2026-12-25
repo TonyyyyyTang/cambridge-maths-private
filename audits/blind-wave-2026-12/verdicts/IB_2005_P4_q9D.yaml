@@ -1,0 +1,11 @@
+id: IB/2005/P4/q9D
+verdict: agree
+details: |
+  The characteristic-function proof is valid: the maxima of |phi| are at 0 and (pi,pi,pi) only, the Gaussian bound gives O(n^{-3/2}), and a finite expected number of visits gives f<1.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Original page 5 viewed. phi = 1-|u|^2/6+O(|u|^4) near 0 and minus this near (pi,pi,pi); (1-c|u|^2)^{2n} <= exp(-2cn|u|^2).
+  The torus integral of phi^{2n} was compared numerically with the exact combinatorial return probabilities for n=1,2,5,15,30:
+  equal, and n^{3/2} p_{2n} stays bounded (0.167 to 0.230). Geometric-sum identity for expected visits checked.

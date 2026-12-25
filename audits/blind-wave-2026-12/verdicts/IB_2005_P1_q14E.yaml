@@ -1,0 +1,9 @@
+id: IB/2005/P1/q14E
+verdict: agree
+details: |
+  Fourier coefficients, the radial functions, phi, the uniform convergence used for term-by-term integration and the final sum with factor -4/pi are correct and agree with the rework.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Packet compared with the rendered original page (no difference). Recomputed b_n, the radial equation, its boundary conditions and pi*b_n^2 times the radial integral by hand; sympy confirms the radial equation for general n and the integral -1/(4(n+2)^2) for n = 1, 3, 5, 7.

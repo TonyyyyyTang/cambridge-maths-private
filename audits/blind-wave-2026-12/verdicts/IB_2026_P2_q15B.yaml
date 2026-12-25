@@ -1,0 +1,16 @@
+id: IB/2026/P2/q15B
+verdict: minor
+details: |
+  Parts (i) to (v) are right: the equation, E = -hbar^2 alpha^2/(8 mu), alpha = mu e^2/(4 pi eps_0 hbar^2), and the verification at all r>0 including the node.
+  Finding, part (vi): the submitted sketch shows a false feature. The stored text says "Its horizontal scale is linear near zero and logarithmic at larger radii". On that axis the muon curve has a visible sharp corner at r = 0.005 electronic Bohr radii (height about 0.29), where the scale switches from linear to logarithmic and the horizontal stretch jumps by a factor of about 2.6. The true psi/A = (1-alpha r/2)exp(-alpha r/2) is smooth there. The question asks for a sketch of psi/A against r, and on this axis the curves also lose their relation as horizontal stretches of one another. The text neither warns about the corner nor gives the initial slopes (-alpha for the muon, -alpha_e for the electron), so the graph as drawn could lose a mark. The labels, common height 1, nodes, minima -e^{-2} and approach to zero from below are all correct.
+suggested_fix: |
+  With $s=\alpha r$ the muon curve is $f(s)=(1-s/2)e^{-s/2}$. It is smooth, starts at $1$ with slope $-\alpha$ in $r$, crosses zero once at $r=2/\alpha$, reaches its minimum $-e^{-2}\approx-0.135$ at $r=4/\alpha$, and then rises to zero from below. The electron curve is $f(\alpha_e r)$ with $\alpha_e=(m_e/m_\mu)\alpha<\alpha$ in the fixed-proton approximation. It is the muon curve stretched horizontally by $m_\mu/m_e$: the same starting height and minimum value, the shallower initial slope $-\alpha_e$, its node at $r=2/\alpha_e$ and its minimum at $r=4/\alpha_e$.
+
+  The sketch has a linear radius axis. For legibility it is drawn with $m_\mu/m_e=4$; for the true ratio of about $207$ the muon curve is squeezed much closer to the vertical axis.
+
+  % Redraw the figure on a linear axis with the ratio 4 (or as two linear panels) before using this text.
+  \diagram{hydrogen-profiles}{Electronic and muonic 2s profiles on a common linear radius axis, drawn with mass ratio 4}
+rework_error: ''
+transcription: same
+how_checked: |
+  Compared the packet with the page image. Verified symbolically the stored R', the identity for R''+2R'/r, the full equation with the stored alpha and E, and the initial slope. Checked the minimum -e^{-2} at s=4 numerically. Looked at the figure: node and minimum positions (2/207, 4/207, 2, 4 in electronic Bohr radii) are right; the corner sits at the scale switch, where psi/A = 0.288, and a matplotlib symlog transform with linear threshold 0.005 (assumed from the picture) reproduces the slope jump of 2.56.

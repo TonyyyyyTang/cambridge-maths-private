@@ -1,0 +1,20 @@
+id: IB/quantum-mechanics/sheet-2/qx03
+verdict: minor
+details: |
+  All results are right: the Hermitian condition, the reality of the expectation, and (i[A_1,A_2])^\dagger = i[A_1,A_2] with every sign correct.
+  Finding: the third part is proved only for matrices. The stored text says "For Hermitian matrices, reversing the order under the adjoint gives ..." and then "For unbounded operators the same inner-product calculation gives the Hermitian identity on a common invariant domain". No inner-product calculation for the commutator is shown, only the matrix adjoint algebra. The question is about operators on wavefunctions (x, p and so on), and the answer's own definition is <u,Av> = <Au,v>, so the general case is asserted and not derived. The assertion is true; two applications of the definition prove it.
+suggested_fix: |
+  Let $A_1,A_2$ be Hermitian and let $u,v$ lie in a common domain on which both products are defined. Using the Hermitian condition twice,
+  \[
+  \langle u,A_1A_2v\rangle=\langle A_1u,A_2v\rangle=\langle A_2A_1u,v\rangle,\qquad
+  \langle u,A_2A_1v\rangle=\langle A_1A_2u,v\rangle .
+  \]
+  Subtracting, $\langle u,[A_1,A_2]v\rangle=-\langle[A_1,A_2]u,v\rangle$. The inner product is conjugate-linear in its first argument, so $-i\langle w,v\rangle=\langle iw,v\rangle$, and hence
+  \[
+  \langle u,i[A_1,A_2]v\rangle=-i\langle[A_1,A_2]u,v\rangle=\langle i[A_1,A_2]u,v\rangle .
+  \]
+  So $i[A_1,A_2]$ is Hermitian. For matrices this is the statement $(i[A_1,A_2])^\dagger=i[A_1,A_2]$.
+rework_error: ''
+transcription: same
+how_checked: |
+  Compared the packet with question 5 on the page image. Recomputed the adjoint algebra by hand and on random 5 by 5 Hermitian matrices, including the middle expression. Derived the operator version by hand and checked it exactly for i[x^3,p] on two complex Gaussian test functions.

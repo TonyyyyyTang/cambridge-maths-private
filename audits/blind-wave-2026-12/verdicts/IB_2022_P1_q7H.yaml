@@ -1,0 +1,9 @@
+id: IB/2022/P1/q7H
+verdict: agree
+details: |
+  The description of the method, the rate factor 1-alpha/beta with about kappa log(1/epsilon) iterations, the condition number 10^4 and A=diag(1,1/10,1/100) are correct, fully derived, and match the rework.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Read against page 3. Rederived the two quadratic bounds, the existence of a minimiser, the descent step and the gradient lower bound by hand (Lagrange remainder needs only twice differentiability). On a non-quadratic example with kappa=10 the largest per-step gap ratio over 20000 points was 0.775, below 0.9. Verified A^T Hess A=2I symbolically.

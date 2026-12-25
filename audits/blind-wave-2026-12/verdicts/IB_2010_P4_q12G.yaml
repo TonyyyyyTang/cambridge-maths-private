@@ -1,0 +1,9 @@
+id: IB/2010/P4/q12G
+verdict: agree
+details: |
+  The definition, the Bolzano-Weierstrass proof, the finite-limits argument, the linear bound |f(x)| <= |f(0)|+1+|x|/delta and the counterexample sin(x^2) are all correct.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Read page 6 of the archive PDF against the packet. Checked by hand the overlap of the compact interval [-R-1,R+1] with the tails for delta <= 1. Confirmed numerically that floor(|x|/delta)+1 pieces have length below delta, and the gaps and values 0, 1 of sin(x^2) at x_n, y_n.

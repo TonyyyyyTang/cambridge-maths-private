@@ -1,0 +1,9 @@
+id: IB/2004/P3/q10C
+verdict: agree
+details: |
+  Unsteady Bernoulli is stated correctly and its difference between the two free surfaces gives 2h zeta''+2g zeta=0, with the neglect of the bend length stated and the general factor L correct.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Original page 4 viewed. Signs redone by hand with s_R-s_L=(h+zeta)+(h-zeta)=2h. Independent energy derivation in SymPy with total length 2h+b gives (2h+b)zeta''+2g zeta=0, which is the stored L zeta''+2g zeta=0 and reduces to the required equation for b<<h.

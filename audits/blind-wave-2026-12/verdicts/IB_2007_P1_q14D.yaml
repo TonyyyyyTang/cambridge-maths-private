@@ -1,0 +1,10 @@
+id: IB/2007/P1/q14D
+verdict: agree
+details: |
+  The definition, inversion, convolution proof, both transforms and the integral in all three ranges x >= b, |x| <= b, x <= -b are correct and equal the rework's, with integrability and continuity checked before inversion.
+suggested_fix: ''
+rework_error: |
+  Small imprecision, no effect on the result: the inversion theorem is stated for absolutely integrable f at points of continuity, which is not sufficient in general; one also needs the transform integrable, or f piecewise smooth. The application does check integrability of the product.
+transcription: same
+how_checked: |
+  Compared with page 5. Recomputed every displayed integral by hand; numerical quadrature of the k-integral at seven x, including x = b and x = -b, agrees with the stored formulae to about 1e-8.

@@ -1,0 +1,16 @@
+id: IB/2024/P3/q11F
+verdict: minor
+details: |
+  All results and examples are correct. One small gap, in the last item of (b).
+
+  Stored: "For fixed $n$, the $d_4$ error at positive $x$ is $3x^2/n+3x/n^2+1/n^3$, unbounded as $x\to\infty$. This disproves the asserted equivalence."
+
+  The error is measured only against f(x)=x, so this shows that f_n does not converge uniformly to f with respect to d_4. The claim to be refuted is that the sequence "converges uniformly with respect to d_4", with no limit named, so a different d_4-limit h must also be excluded. That takes one sentence: uniform d_4-convergence to h gives pointwise d_4-convergence, hence pointwise d_3-convergence (equivalent metrics have the same convergent sequences), so h=f. The counterexample itself is valid.
+suggested_fix: |
+  Replace the last sentence of (b), "This disproves the asserted equivalence.", by:
+
+  So $(f_n)$ does not converge to $f$ uniformly with respect to $d_4$. Nor does it converge uniformly with respect to $d_4$ to any other function $h$: that would give $f_n(x)\to h(x)$ in $d_4$ for each $x$, hence also in $d_3$ because the metrics are equivalent, and so $h(x)=x=f(x)$ by uniqueness of limits. Thus $(f_n)$ converges uniformly with respect to $d_3$ but not with respect to $d_4$, and the answer is no.
+rework_error: ''
+transcription: same
+how_checked: |-
+  Compared the packet with the rendered original page. Read line by line; the cubic error was expanded symbolically and agrees. Checked that d_4 is a metric equivalent to d_3. The solver uses a different counterexample (arctan metric) and does exclude other limits. The converse counterexample min(1,|x-y|) is the same in both and is correct.

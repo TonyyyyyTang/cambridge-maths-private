@@ -1,0 +1,9 @@
+id: IB/markov-chains/sheet-2/qx04
+verdict: agree
+details: |
+  Markov property, irreducibility on {j : P(Y_1>j)>0}, aperiodicity, mean return time mu, invariant law P(Y_1>j)/mu and the limit 1/mu (also for mu infinite, by the standard null-recurrent limit theorem) are all correct and justified.
+rework_error: ""
+transcription: |
+  same
+how_checked: |
+  Rendered the archive page at 130 dpi and compared it word by word. Rederived the transition law and the cycle-visit count (j is visited in a cycle exactly when Y > j), verified the invariance equation numerically, and compared the renewal recursion at n = 2999 with 1/mu for a three-point law.

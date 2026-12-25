@@ -1,0 +1,9 @@
+id: IB/2008/P4/q18B
+verdict: agree
+details: |
+  Euler to the unsteady Bernoulli equation, and m from Bernoulli at the two ends plus mass conservation, are correct, with equal end potentials, uniform end speeds, unequal areas and the sign of Delta p all stated.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Original page 9 viewed. The identity (u.grad)u = grad(u^2/2) rederived in components from the symmetry of d_i d_j phi. Bernoulli at the ends times rho gives (m^2/(2 rho))(S2^-2 - S1^-2) = Delta p + rho(V1-V2); substituting the quoted m returned Delta p exactly (sympy).

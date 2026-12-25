@@ -1,0 +1,17 @@
+id: IB/quantum-mechanics/sheet-1/q05
+verdict: minor
+details: |-
+  The physics and both displayed formulas are correct, and the arguments against the particle and wave pictures are valid. The thin part is the last request, other simple models and their problems (the question says that appreciating the problems is the aim).
+  Stored step: "Qualitatively, this can supply both a detection position and sensitivity to the two-slit geometry, but it needs a definite guidance law, initial statistical law and detector dynamics to make predictions."
+  What is lacking: a definite guidance law and initial law are known (de Broglie-Bohm: velocity (hbar/m) Im(psi'/psi), initial density |psi|^2), so their absence is not the real difficulty of this model. The real difficulties are not stated: the |psi|^2 initial law is an extra postulate, the wave is not acted on by the particle, and for several electrons the velocity of one depends instantaneously on the positions of the others. Likewise the answer adopts the probability-amplitude rule without stating its own difficulty: a single localised outcome does not follow from the linear Schroedinger evolution, and the theory does not say what counts as a measurement.
+  Correct version: add these difficulties as in the suggested fix. Nothing in the stored text is false. This is a judgement about completeness in an open-ended discussion question, not a mathematical error.
+suggested_fix: |-
+  One possible hybrid idea is a localised particle guided by a wave which passes through both slits. This supplies both a detection position and sensitivity to the two-slit geometry, and it can be made precise: the particle is given the velocity $\dot x=\frac{\hbar}{m}\operatorname{Im}(\psi'/\psi)$, and the initial positions are distributed with density $|\psi|^2$. The density then remains $|\psi|^2$, so the fringes are reproduced. The problems are that the initial distribution is an extra postulate, that the wave acts on the particle but is not acted on by it, and that for several electrons the wave depends on all their positions jointly, so the velocity of one electron depends instantaneously on where distant ones are.
+
+  Another proposal is that the electron randomly switches between wave-like and particle-like behaviour; without a rule specifying when and how, this is only a description of the observations.
+
+  The rule of quantum mechanics, that $|\psi|^2$ is a probability density, agrees with the experiments but has a problem of its own. The Schr\"odinger equation is linear and deterministic, so by itself it never selects one localised outcome. The replacement of $\psi$ by a localised state at detection is a separate rule, and the theory does not say exactly which physical processes count as a measurement.
+rework_error: ''
+transcription: same
+how_checked: |-
+  Read line by line against the page image. Recomputed the interference expansion and the path-marker density (the latter also numerically with random complex amplitudes and a random unit marker). Compared the discussion of alternative models with the rework.

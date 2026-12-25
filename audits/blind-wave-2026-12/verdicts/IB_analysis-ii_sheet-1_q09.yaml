@@ -1,0 +1,10 @@
+id: IB/analysis-ii/sheet-1/q09
+verdict: agree
+details: |
+  Termwise differentiation, Abel's theorem through the hinted identity, uniform convergence by partial summation and the counterexample a_n=1/(n(n+1)) are all correct; f'(1) need not exist, as in the rework.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Original page 2, question 9 viewed. The summation by parts was recomputed: its weights are nonnegative with sum x^p.
+  Counterexample: a_n(1+...+x^{n-1}) -> n a_n = 1/(n+1). In closed form f(x)=1+(1-x)log(1-x)/x, so the quotient is -log(1-x)/x -> infinity (numerically 4.65, 9.21, 13.82 at 1-x=1e-2, 1e-4, 1e-6).

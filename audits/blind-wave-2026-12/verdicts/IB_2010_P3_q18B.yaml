@@ -1,0 +1,9 @@
+id: IB/2010/P3/q18B
+verdict: agree
+details: |
+  Exact and linearised surface conditions, the forced response eta = eps*omega*sin(omega t)*cos(kx)/(cosh(kh)[omega^2 - gk tanh(kh)]) and the resonance explanation are correct and agree with the rework; the remarks on k = 0 and on free waves are also correct.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Packet compared with the rendered original page (no difference). Recomputed H, kB and the bed condition by hand; sympy gives zero residuals for Laplace's equation, both linearised surface conditions and the bed condition. Limit k = 0 checked separately (eta_t equals the bed velocity).

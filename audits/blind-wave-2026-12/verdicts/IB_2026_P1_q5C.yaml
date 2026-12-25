@@ -1,0 +1,22 @@
+id: IB/2026/P1/q5C
+verdict: minor
+details: |
+  Parts (i) and (ii) are correct, and so are both formulas for |r(iy)|^2 in (iii).
+  Finding (convention at the boundary, part (iii)). Stored: "For $z=iy$ with $y$ real the usual linear stability condition is $|r(iy)|\le1$. ... allowing only $y=0$. ... Thus the closed segment $-\sqrt3\le y\le\sqrt3$ qualifies, with equality at zero and at both endpoints."
+  The answer is right for the closed definition {|r| <= 1}, which it states. The definition used in the IB Numerical Analysis lectures is the set of z = h lambda for which y_n -> 0, that is |r(z)| < 1. With it no part of the imaginary axis belongs to the domain for nu = 2, and for nu = 3 the part is 0 < |y| < sqrt(3), with 0 and +-i sqrt(3) excluded. The stored text never gives this answer, so the end points and the nu = 2 conclusion could lose a mark.
+  The course definition is quoted from general knowledge: the archived papers and sheets use the term (for example 2024 Paper 2 17D asks for its definition) but do not print it.
+suggested_fix: |
+  The linear stability domain is the set of $z=h\lambda$ for which $y_n\to0$ as $n\to\infty$, that is $|r(z)|<1$. Put $z=iy$ with $y$ real. For $\nu=2$,
+  \[
+  |r(iy)|^2=\left(1-\tfrac12y^2\right)^2+y^2=1+\tfrac14y^4\ge1,
+  \]
+  so no part of the imaginary axis belongs to the domain. For $\nu=3$,
+  \[
+  |r(iy)|^2=\left(1-\tfrac12y^2\right)^2+\left(y-\tfrac16y^3\right)^2=1+\tfrac1{36}y^4(y^2-3),
+  \]
+  which is less than $1$ exactly when $0<|y|<\sqrt3$. So the part in the domain is $\{iy:0<|y|<\sqrt3\}$. At $y=0$, and for $\nu=3$ at $y=\pm\sqrt3$, we have $|r|=1$. If the domain is instead defined by $|r|\le1$, these points are included: only $z=0$ for $\nu=2$, and $|y|\le\sqrt3$ for $\nu=3$.
+rework_error: ''
+transcription: |
+  In the lines for k_1, k_2, k_3 and k_nu the page prints an ordinary italic f; the packet has bold \boldsymbol f there. (The page has bold f only in dy/dt = f(t,y).) The meaning is unchanged. Otherwise the same.
+how_checked: |
+  Original page 4 viewed at 130 and 300 dpi. |r(iy)|^2 - 1 recomputed symbolically as y^4/4 and y^4(y^2-3)/36; r(z) for a general three-stage explicit method expanded and compared with the stored formula; the example r = 1+z and the order argument checked by hand. Archived IB papers and numerical analysis sheets searched for a printed definition of the linear stability domain: none found.

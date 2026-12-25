@@ -1,0 +1,9 @@
+id: IB/2018/P1/q19H
+verdict: agree
+details: |
+  The normal equations with strict convexity, the sigma^2 chi^2_{n-p} law, the design matrix, the estimates Z_j - D/4 and the estimator D^2/4 distributed as sigma^2 chi^2_1 are all correct and justified, with n = p noted.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Original page 10 viewed. (X^T X)^{-1} X^T Y and the residual sum of squares computed symbolically for the stored X: they equal Z_j - D/4 and D^2/4 exactly. Projection argument and the law of D checked by hand.

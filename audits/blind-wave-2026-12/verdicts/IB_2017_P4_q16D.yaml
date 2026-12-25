@@ -1,0 +1,11 @@
+id: IB/2017/P4/q16D
+verdict: agree
+details: |
+  The second-variation formula, the first integral and catenary, f_yy, f_yy', f_y'y' on the catenary and the change of variable to 2 pi int (xi'^2 - xi^2) sech^2 z dz are all correct, with boundary terms and the xi not identically zero proviso stated.
+  Remark, not a fault at this level: the local minimum is shown along each direction xi (the size of epsilon may depend on xi), which is the sense of the course and of the question.
+suggested_fix: ''
+rework_error: |
+  Only in an unasked remark: it says the Jacobi equation (sech^2 z xi')' + sech^2 z xi = 0 has solutions tanh z and 1 - z tanh z. These do not satisfy it. The solutions are sinh z and cosh z - z sinh z (the quoted functions are these multiplied by sech z). The critical value z0 tanh z0 = 1 is still right.
+transcription: same
+how_checked: |
+  Read against page 8. Every displayed formula rederived by hand; Euler-Lagrange, first integral, d/dx f_yy' and f_y'y' on the catenary also evaluated with sympy. Jacobi solutions of the rework tested with sympy.

@@ -1,0 +1,9 @@
+id: IB/2026/P2/q3D
+verdict: agree
+details: |-
+  Parseval's identity with constant term a_0^2/2 is validly derived from orthogonality and the quoted mean-square convergence for f in L^2, and 2/5=2/9+(16/pi^4) sum n^{-4} gives pi^4/90; the remark on signed indices is also correct.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |-
+  Recomputed the norm of the partial sum including the constant mode, the case m=-n, the coefficients for x^2, and the final value numerically (1.0823232337).

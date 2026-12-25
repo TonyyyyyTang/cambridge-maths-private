@@ -1,0 +1,9 @@
+id: IB/2013/P4/q12F
+verdict: agree
+details: |
+  Right results and a valid argument: finiteness and axioms of delta, completeness with a continuous limit, the counterexample (1-1/n)x on [0,1], and d(tau f,tau g)<=delta(f,g)/(1-q) with q depending only on f are correct. The stored text notes that X must be non-empty and says only that the contractions "need not be" complete, which is the correct reading.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Compared the packet with P4 page 5. Read the stored text line by line; rederived by hand the uniform limit, the epsilon/3 argument, delta(f_n,id)=1/n, and the inequality d(f(p),g(z))<=d(f(p),f(z))+d(f(z),g(z)).

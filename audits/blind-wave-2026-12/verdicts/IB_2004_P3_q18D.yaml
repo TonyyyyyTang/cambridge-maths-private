@@ -1,0 +1,9 @@
+id: IB/2004/P3/q18D
+verdict: agree
+details: |-
+  The first integral, the ray equation, u'^2 = lambda^2(1-u^2), the exclusion of constant branches by y'' = -lambda(1+y'^2), the ray, the sketch and the time 2 sin(lambda a)/lambda are all correct.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |-
+  Rederived by hand and with sympy (Euler-Lagrange equation, first integral, k = cos(lambda a)); integrated the travel time numerically for (lambda,a) = (1,1.54) and (0.7,1), matching the formula. The sketch was viewed at the path named in the stored copy (tripos/IB/2004/P3/q18D/figures/ray.png, the only file opened there); its height 3.48 equals -log cos 1.54. Page compared with the packet.

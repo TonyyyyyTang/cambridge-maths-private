@@ -1,0 +1,15 @@
+id: IB/markov-chains/sheet-2/q04
+verdict: minor
+details: |
+  All results and the argument are right: recurrent class {0,...,J}, transient i>J, positive or null according to E A, m_0=1+E A/d, m_i=dL/P(A>=i).
+  Finding: the classification never mentions the period. "Classify the states" normally includes it (the rework gives it), and the hypothesis r>0 is needed only for this: the rest of the stored answer holds also for r=0. The stored text stops at "every $i>J$ is transient: a downward move on the first step has probability $d$ and precludes any later return to $i$".
+  Missing: all states are aperiodic, since p_{ii}=r>0 for i>=1, and 0 communicates with 1 if J>=1 or is absorbing if J=0. It should also say that each i>J is a class by itself.
+suggested_fix: |
+  Add after the sentence on transient states $i>J$:
+
+  Each state $i>J$ is a communicating class by itself. Every state is aperiodic. Indeed $p_{i,i}=r>0$ for $i\ge1$. If $J\ge1$, state $0$ communicates with $1$ and so has the same period, one. If $J=0$, then $p_{0,0}=a_0=1$.
+rework_error: ''
+transcription: same
+how_checked: |
+  Original page 1, question 4 viewed. Mean return times computed exactly from the first-step equations for three finite chains and equal to the stored formula at every state 0<=i<=J.
+  Invariant measure pi_0=1/L, pi_i=P(A>=i)/(dL) verified by hand, with total mass 1. Cases J=0, J infinite and infinite mean checked.

@@ -1,0 +1,9 @@
+id: IB/2003/P4/q3H
+verdict: agree
+details: |
+  X^2 = 451/50 = 9.02 on 6 degrees of freedom is below the critical value 12.59 (p about 0.172), so fairness is not rejected; the statistic, degrees of freedom, critical value and conclusion are all right.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Read against page 2; both figures match the printed table and hint. Expected counts 320 C(6,j)/64, the statistic, the 95% point 12.592 and the tail probability 0.1725 recomputed with scipy.

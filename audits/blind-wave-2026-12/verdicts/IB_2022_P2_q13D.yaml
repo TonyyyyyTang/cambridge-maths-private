@@ -1,0 +1,9 @@
+id: IB/2022/P2/q13D
+verdict: agree
+details: |
+  The first integral, the multiplier rule, z_0 = B cosh(a/B), L = 2B sinh(a/B) with B<0 for the hanging rope, and Phi = const - k/z (z<0, k>0) are all correct, with the sign of B, the k=0 case and the singular end points treated.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Page 6 of P2.pdf viewed. The Euler-Lagrange expression, w w'' = 1 + w'^2, 4PQ = k^2 and the end conditions redone by hand; sympy confirms the catenary for both signs of B and the lower semicircle for Phi = -k/z.

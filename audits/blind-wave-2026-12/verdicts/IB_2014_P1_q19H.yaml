@@ -1,0 +1,9 @@
+id: IB/2014/P1/q19H
+verdict: agree
+details: |
+  The likelihood ratio and its monotonicity, size 1-F_3(5)=0.084, the power, Lambda=(3S/N)^S(3T/2N)^T, the chi-squared comparison on one degree of freedom and the conclusion that mean counts are not proportional to area are all correct.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Read against page 12, including the four hint values. Poisson sums recomputed: F_1(3)=0.9810, F_3(5)=0.9161, F_3(6)=0.9665, F_5(3)=0.2650, so the stored remark that two unused printed values are wrong is right. Closed form of log Lambda agrees with the difference of maximised log-likelihoods at a numerical example. Upper tail of chi^2_1 at 15.67 is 7.54e-5. Conditional law Binomial(N,1/3) and the zero-count cases checked by hand.

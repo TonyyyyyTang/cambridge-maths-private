@@ -1,0 +1,9 @@
+id: IB/2013/P2/q12F
+verdict: agree
+details: |
+  The double-difference proof, the maximum m+1 attained by exp(x+2y), the discontinuity of f, and for g derivative zero with D_1D_2 g(0,0) = 1 and D_2D_1 g(0,0) = -1 are all correct.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Read page 6 of the archive PDF against the packet. Derived by hand which mixed derivative goes with which order of integration, and tested the identity numerically on one function. Recomputed D_2 g(x,0) = x and D_1 g(0,y) = -y with sympy, and f = 1/2 on the diagonal.

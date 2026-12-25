@@ -1,0 +1,10 @@
+id: IB/methods/sheet-4/qx18
+verdict: agree
+details: |
+  The global lower bound T >= sqrt(2 pi l/g) by Cauchy-Schwarz and the Wirtinger inequality is valid, equality is attained by the stated cycloid, and the ends are vertical.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Original page 1 (question 4) viewed. Each step rederived: xdot^2 = g^2 q^2 (1-qdot^2), I(T-I) <= T^2/4, cycloid parameter R = gT^2/(4 pi^2), 2 pi R = l.
+  Numerical check: the energy law and y=gq^2/2 hold along the cycloid; for 3000 random q with |q'|<=1 the horizontal distance never exceeded gT^2/(2 pi) (largest 0.1540 against the bound 0.1592).

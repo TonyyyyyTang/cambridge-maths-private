@@ -1,0 +1,9 @@
+id: IB/2009/P1/q17D
+verdict: agree
+details: |
+  The depth equation, branch structure, all three qualitative cases and the downstream depth h_1(F + sqrt(F^2+8F))/4 are correct; wording remark only, not affecting the argument: returning on the same branch gives a corner (finite unequal one-sided slopes), not strictly a 'cusp'.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Original page rendered at 130 dpi and compared with the packet; stored text read line by line and each displayed formula rederived by hand; maximum D*/h_1, the factorisation (s-1)(2s^2-Fs-F) and the root checked in sympy; one-sided slopes at the crest derived from the quadratic expansions.

@@ -1,0 +1,8 @@
+id: IB/2001/P3/q6E
+verdict: agree
+details: |
+  The error formula, its sign and constant, the node case and the Rolle argument with n+2 distinct zeros are correct; the last step is terse but its two ingredients (p^(n+1)=0 and omega monic of degree n+1, so omega^(n+1)=(n+1)!) are stated.
+rework_error: ""
+transcription: same
+how_checked: |
+  Page 3 of the original viewed at 130 dpi. Proof redone by hand (g^(n+1)(xi) = f^(n+1)(xi) - K(n+1)! = 0). For f = exp, 300 random node sets with n = 0..6 in 40-digit arithmetic: the xi solved from the formula always lay strictly between the least and greatest of the points.

@@ -1,0 +1,9 @@
+id: IB/2001/P3/q2G
+verdict: agree
+details: |
+  Both general solutions (bounded at infinity in case (ii)) and the annulus solution 1 + log(r/a)/log(b/a) are correct and equal the rework's; the note on the reading of 'finite' and the maximum-principle uniqueness argument are valid.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Compared with page 2 of the paper. Rederived the radial equation and its solutions for n = 0 and n >= 1; sympy confirms that the annulus function satisfies (r f')' = 0 with values 1 and 2 at r = a and r = b.

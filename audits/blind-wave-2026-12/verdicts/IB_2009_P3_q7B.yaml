@@ -1,0 +1,35 @@
+id: IB/2009/P3/q7B
+verdict: minor
+details: |
+  All results are right: the orthonormality argument, Psi(x,t), norm 1, <H> = sum E_n/2^(n+1) (when finite) and P(E_m) = 2^-(m+1). Two requested "show/derive" items are too thin.
+
+  1. Time independence of the probability is asserted, not shown. Stored: "The probability of observing $E_m$ is the modulus squared of the corresponding projection, $2^{-(m+1)}$. All probabilities are constant." The projection at time t is never written down, and the reason (it is c_m e^{-iE_m t/hbar}, and the phase has modulus 1 because E_m is real) is not given. The same reason is missing from the statement that the squared norm is sum 2^-(n+1) at every t.
+
+  2. The question says "Derive an expression for the expectation value of the energy". Stored: "Thus the mean energy is $\sum_{n\ge0}2^{-(n+1)}E_n$". This is a valid consequence of the probabilities, but the expectation value int Psi* H Psi dx is never mentioned, nor why the cross terms with their time-dependent phases drop out.
+
+  The remarks on a divergent mean (E_n = 2^n) and on the mean being unambiguous because the spectrum is bounded below are correct.
+suggested_fix: |
+  Replace the text after the displayed formula for $\Psi(x,t)$ by:
+
+  Write $c_n=2^{-(n+1)/2}$. The energies are real, so $|e^{-iE_nt/\hbar}|=1$. Since the $\psi_n$ are orthonormal and $\sum|c_n|^2<\infty$, the series converges in mean square and inner products may be taken term by term. Hence, for every $t$,
+  \[
+  \int_{-\infty}^\infty|\Psi|^2\,dx=\sum_{m,n}c_mc_ne^{i(E_m-E_n)t/\hbar}\delta_{mn}=\sum_{n=0}^\infty\frac1{2^{n+1}}=1.
+  \]
+  Since $H\psi_n=E_n\psi_n$, the expectation value of the energy is
+  \[
+  \langle H\rangle=\int_{-\infty}^\infty\Psi^*H\Psi\,dx=\sum_{m,n}c_mc_nE_ne^{i(E_m-E_n)t/\hbar}\delta_{mn}=\sum_{n=0}^\infty\frac{E_n}{2^{n+1}},
+  \]
+  provided that this series converges. Only the terms with $m=n$ survive, and their phases cancel, so $\langle H\rangle$ does not depend on $t$.
+
+  The energies are distinct, so the probability of $E_m$ is the squared modulus of the component of $\Psi$ along $\psi_m$:
+  \[
+  \int_{-\infty}^\infty\psi_m^*\Psi\,dx=c_me^{-iE_mt/\hbar},\qquad
+  P(E_m)=\left|c_me^{-iE_mt/\hbar}\right|^2=\frac1{2^{m+1}},
+  \]
+  which is independent of $t$ because the phase has modulus $1$.
+
+  The remark that the mean may be infinite (for example $E_n=2^n$) can be kept after this.
+rework_error: ""
+transcription: same
+how_checked: |
+  Page 3 of the original viewed at 130 dpi. Each result rederived by hand; the sums for the norm (1) and for the harmonic-oscillator mean (3/2) evaluated with sympy; divergence for E_n = 2^n checked by hand (every term is 1/2).

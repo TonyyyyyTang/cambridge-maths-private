@@ -1,0 +1,10 @@
+id: IB/2008/P1/q6D
+verdict: agree
+details: |
+  The positivity proof is valid, L and D = diag(1, 2, -11/2) are correct, and the remark that no factorisation with positive D exists (det A = -11 < 0) is right.
+  Not a finding, optional: the answer does not say that A = LDL^T is symmetric (A^T = LD^T L^T = A). This is immediate from the form and would only matter if symmetry is made part of the definition of positive definite.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Compared the packet, including every matrix entry, with the page image. Recomputed the elimination by hand; verified L D L^T = A and det A = -11 exactly with sympy.

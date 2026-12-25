@@ -1,0 +1,19 @@
+id: IB/2002/P3/q12A
+verdict: minor
+details: |
+  All results are right. Two steps lack justification.
+
+  1. Stored: "Expand $G(\cdot,\xi)$ in this basis using completeness of regular Sturm--Liouville eigenfunctions in weighted $L^2$", and later "Set $x=\xi=\pi/2$: the value is $-\pi/4$, while the series gives ...". Completeness in L^2 gives equality only for almost every x, so it does not justify equating the two sides at one point. It is enough to add that the terms are O(1/n^2) uniformly in x, so the series is uniformly convergent with a continuous sum; G is continuous too, so the two agree at every x.
+
+  2. Stored: "For the indicated operator $y''$, take weight one, $\lambda_n=-n^2$". The series was obtained for p, q > 0, but y'' has p = -1, q = 0, so that hypothesis fails and this is not mentioned. The formula still holds: apply the expansion to -y'', which has the same eigenfunctions (its q = 0 causes no difficulty), or note that the coefficient calculation uses only symmetry and completeness of the sines.
+suggested_fix: |
+  After "take weight one, $\lambda_n=-n^2$ and $y_n=\sqrt{2/\pi}\sin(nx)$." insert:
+  Here $p=-1$ and $q=0$, so the positivity assumed above fails. However, the $y_n$ are also the eigenfunctions of $-y''$, so they are complete, and the calculation of $c_n$ used only the symmetry of the operator under the Dirichlet conditions. The series for $G$ therefore still holds.
+
+  Replace "Set $x=\xi=\pi/2$: the value is" by:
+  Here $\mu=0$ is not an eigenvalue. The terms of the series are bounded by $1/n^2$, so it converges uniformly in $x$ to a continuous function. This function equals the continuous function $G(\cdot,\xi)$ in $L^2$, hence at every point. Set $x=\xi=\pi/2$: the value is
+rework_error: ''
+transcription: same
+how_checked: |
+  Read against page 6, which does print Ly = y''. Boundary term, Wronskian -k sin(k pi), jump +1 and the mu = 0 limit rederived by hand; closed form and series compared numerically at k = 0.6, x = 1, xi = 2 (both -0.62599616), and the value -pi/4 at the midpoint confirmed.
+  Process note: while looking for the file layout, the comparer opened one unrelated verdict, IB/2003/P1/q15C. It has no bearing on this question.

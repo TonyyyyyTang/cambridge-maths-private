@@ -1,0 +1,19 @@
+id: IB/2015/P3/q16D
+verdict: minor
+details: |
+  All results are right: eigenvalues hbar and hbar^2 l(l+1) (zero vector if l=0), and A=3, B=0 with eigenvalue 6 hbar^2 (also the degenerate A=B=0 with eigenvalue 0).
+  One step lacks justification. Stored: "Each angular generator kills $f(r)$ since ... the $y^2$ term yields $-2i\hbar Bxy$ and hence $B=0$. Now the polynomial splits as ...".
+  From here the argument treats only the polynomial Az^2+By^2-r^2 and never says why the factor e^{-r} of phi may be dropped. This needs the
+  product rule for the first-order operators L_i together with L_i e^{-r}=0, giving L_i(e^{-r}g)=e^{-r}L_i g and so L^2(e^{-r}g)=e^{-r}L^2 g.
+  This is the purpose of the hint. Also, L_z phi = -2i hbar B xy e^{-r}, not -2i hbar B xy, if the sentence is read as a statement about phi.
+suggested_fix: |
+  Each $\hat L_i$ is a first-order differential operator with no zeroth-order term, so it obeys the product rule, and it kills $f(r)$ since $\mathbf x\times\nabla f(r)=0$. Hence, for any function $g$,
+  \[
+  \hat L_i\big(e^{-r}g\big)=e^{-r}\hat L_i g,\qquad \hat L^2\big(e^{-r}g\big)=e^{-r}\hat L^2g,
+  \]
+  and it suffices to consider the polynomial factor $Az^2+By^2-r^2$ of $\phi$. Since $\hat L_z=-i\hbar(x\partial_y-y\partial_x)$ kills $z^2$ and $r^2$, we get $\hat L_z\phi=-2i\hbar Bxy\,e^{-r}$, and hence $B=0$.
+rework_error: ''
+transcription: same
+how_checked: |
+  Original page 8 viewed. Symbolic computation of L_z phi and of L^2 phi = E phi with B=0: solutions (A,E)=(0,0),(3,6 hbar^2) only.
+  L^2 H = 6 hbar^2 H for H=z^2-r^2/3, L_-L_+ = L^2-L_z^2-hbar L_z and [L_z,L_+]=hbar L_+ verified on a generic function.

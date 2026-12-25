@@ -1,0 +1,9 @@
+id: IB/2007/P1/q18C
+verdict: agree
+details: |-
+  The estimate S(n-S)/n^2, the conditional expectation S(n-S)/(n(n-1)), the strict variance inequality (conditional variance (n-1)/n^2 given S = 1) and the Bayes estimate (S+1)(n-S+1)/((n+2)(n+3)) are all correct, including S = 0 and S = n.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |-
+  Enumerated all samples for n = 2 to 5 with sympy: both estimators unbiased, variance difference positive on a grid of 500 values of theta, Bayes estimate exact for every S. Read the general argument line by line. Compared the packet with the page image at 130 dpi.

@@ -1,0 +1,9 @@
+id: IB/2024/P4/q13C
+verdict: agree
+details: |
+  The three Euler-Lagrange equations, their form in u, and f = -phi_t - beta alpha_t agree with the rework and with a direct symbolic computation; the stored argument is valid at each step.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Compared with page 9 of the original. With general functions in sympy: Euler-Lagrange equations match, and Du_i/Dt + d_i p equals (D beta/Dt) d_i alpha - (D alpha/Dt) d_i beta identically for the stated p, so vanishes on solutions. Checked the commutator of d_i and D/Dt and the substitution for u.grad phi by hand.

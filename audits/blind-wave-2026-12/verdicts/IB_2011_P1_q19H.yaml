@@ -1,0 +1,9 @@
+id: IB/2011/P1/q19H
+verdict: agree
+details: |
+  The definitions, the Rao-Blackwell statement and proof with its equality case, T = sum X_i, and (1-1/n)^T with strict variance reduction for n>=2 are correct; the n=1 case is also treated correctly.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Compared with page 10. Rederived the conditional probability; summed the Poisson series for n=2,4 and theta=0.2,0.7: mean theta and variance theta^(2-1/n)-theta^2, below theta-theta^2.

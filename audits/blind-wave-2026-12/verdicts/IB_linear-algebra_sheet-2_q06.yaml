@@ -1,0 +1,13 @@
+id: IB/linear-algebra/sheet-2/q06
+verdict: minor
+details: |
+  All results are right and the F(t) argument for singular matrices is valid over every field, including n = 2 with exponent zero.
+
+  One step lacks justification, in the rank formula, which is a requested proof. Stored: "If rk A = n-1, this kernel is one-dimensional and a nonzero minor of size n-1 supplies a nonzero entry of the adjugate" and "If rk A <= n-2 then all minors of size n-1 vanish". Both facts (existence of a nonzero (n-1)-minor for rank n-1, vanishing of all (n-1)-minors for rank <= n-2) are true, but they are only asserted: no reason is given and no theorem is named, although they carry the cases rank 1 and rank 0. One line each, from independence of columns and equality of row and column rank, closes the gap.
+suggested_fix: |
+  If $\operatorname{rk}A=n-1$, this kernel is one-dimensional, so $\operatorname{rk}(\operatorname{adj}A)\le1$. Moreover $A$ has $n-1$ linearly independent columns. The $n\times(n-1)$ matrix which they form has rank $n-1$, so it has $n-1$ linearly independent rows, and these give an invertible $(n-1)\times(n-1)$ submatrix of $A$. Its determinant is, up to sign, an entry of $\operatorname{adj}A$, so $\operatorname{adj}A\ne0$ and its rank is one. If $\operatorname{rk}A\le n-2$, then any $n-1$ columns of $A$ are linearly dependent, and they remain so when a row is deleted. So all minors of size $n-1$ vanish and the adjugate is zero.
+rework_error: ""
+transcription: |
+  same
+how_checked: |
+  Rendered the archive page at 130 dpi and compared it word by word. Rederived all identities by hand; checked (i)-(iii) and the rank formula on random matrices over F_2 and F_3 for n = 2, 3, 4 (1500 pairs each; every rank occurred except rank 0 for n = 4).

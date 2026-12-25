@@ -1,0 +1,9 @@
+id: IB/2013/P1/q17A
+verdict: agree
+details: |
+  Unsteady Bernoulli, T = (pi/2)sqrt(rho L/(kA)) and u_max = V0 sqrt(k/(rho L A)) with A = pi a^2 are correct and equal the rework's; the inlet gauge pressure kV (entry head rho u^2/2 neglected, as the printed claim requires) is stated as the model but not commented on, which is an optional remark and not an error.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Compared with page 9. Rederived L du/dt = kV/rho from Bernoulli between the tube ends. Integrated the ODE numerically for two values of V0 from rest and for one nonzero initial speed: the emptying time and maximum speed agree with the stored formulae to 1e-11.

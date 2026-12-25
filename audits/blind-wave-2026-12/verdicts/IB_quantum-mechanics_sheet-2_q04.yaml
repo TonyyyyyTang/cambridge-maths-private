@@ -1,0 +1,10 @@
+id: IB/quantum-mechanics/sheet-2/q04
+verdict: agree
+details: |
+  The factorisation, integration by parts with its boundary term, the bound E-script >= -1, both directions of the iff, and chi_0 = sech x / sqrt 2 are correct, and the figure shows both requested sketches correctly.
+suggested_fix: ''
+rework_error: |
+  One loose sentence: chi -> 0 with chi' bounded is said to be 'required of a normalisable wavefunction', but normalisability alone does not imply it. The rework proves the boundary term vanishes for eigenfunctions immediately afterwards, so no result is affected.
+transcription: same
+how_checked: |
+  Original page 1 and the stored figure viewed. A-dagger A = -d^2 + 1 - 2 sech^2 and A sech = 0 were confirmed symbolically; the sign of the boundary term, the domain argument, the norm integral 2 and E = -hbar^2/(2m) were checked by hand. The second solution sinh x + x sech x has A of it = 2 cosh x, so the iff needs normalisability, which the stored answer uses explicitly.

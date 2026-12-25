@@ -1,0 +1,9 @@
+id: IB/2016/P2/q12G
+verdict: agree
+details: |
+  The norm and submultiplicativity proofs, openness of U, V inside U, the Neumann series, Df(X)[H]=AHA with A=f(X), Df(0)[H]=H and D^2f(0)[K,H]=KH+HK are all correct, with the second derivative justified in operator norm.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Rendered page 6 and compared. Rederived the expansions by hand; numerically, for random 3x3 matrices, the remainders of f(X+H) and of Df(K)[H] divided by the squared scale stay bounded for scales 1e-2 to 1e-4. Also tested |X_ij|<=||X||, the Cauchy-Schwarz bound and submultiplicativity on 1000 random matrices (Euclidean norm).

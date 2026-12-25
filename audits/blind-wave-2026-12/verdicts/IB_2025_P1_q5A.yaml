@@ -1,0 +1,9 @@
+id: IB/2025/P1/q5A
+verdict: agree
+details: |
+  Both readings are settled correctly: the printed minus sign gives rho'(1)=2 alpha but sigma(1)=0, hence no convergent method, and with the plus sign (the reading consistent with the given order) convergence holds exactly for 0<alpha<2 with order 2, as in the rework.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Compared with page 4 of the original; the minus sign is really printed there. Verified the factorisation of rho, its discriminant, rho'(1)=2 alpha and the expansions symbolically: plus sign (1-alpha/6)s^3+O(s^4), minus sign 2 alpha s+O(s^2). Checked the root condition case by case including alpha=0 and alpha=2, and the residual 2 alpha h for y=t.

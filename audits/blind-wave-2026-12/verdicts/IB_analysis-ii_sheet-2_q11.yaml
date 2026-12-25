@@ -1,0 +1,9 @@
+id: IB/analysis-ii/sheet-2/q11
+verdict: agree
+details: |
+  The vector space, norm and completeness arguments are valid for all 1 <= p < infinity, with (a) covered by p = 1; the finite Holder inequality is quoted by name rather than proved, which is acceptable for a standard result.
+suggested_fix: ""
+rework_error: ""
+transcription: same
+how_checked: |
+  Compared with question 7 on page 1 of the original. Checked by hand the Holder exponents ((p-1)q = p, p - p/q = 1), the zero case and the order of limits in the completeness proof; tested the intermediate and final inequalities on 20000 random pairs with p in [1,6].

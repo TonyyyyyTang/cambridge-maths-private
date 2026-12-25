@@ -1,0 +1,9 @@
+id: IB/2014/P4/q17D
+verdict: agree
+details: |
+  The coefficients, the sum in (iv), the Parseval sum and the value 2 pi^2/25 are correct, and equality at x = pi is justified by continuity and absolute convergence. Observation only, not a finding: the divisions by alpha sin(pi alpha) in (iv) and (v) do not say that this is nonzero, which holds because all complex zeros of sin(pi z) are integers.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Original page 9 viewed. All formulas re-derived by hand. Numerically: c_n by quadrature for n = 0, 1, 4 and the sum in (iv) at alpha = 0.4+0.6i; the sum in (v) at alpha = 2.5, 0.3, -1.7; all agree to about 1e-19 or better.

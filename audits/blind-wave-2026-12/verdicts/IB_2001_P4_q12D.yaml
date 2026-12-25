@@ -1,0 +1,9 @@
+id: IB/2001/P4/q12D
+verdict: agree
+details: |-
+  The estimators, their independence and laws, the t_{n-1} variable and gamma = sqrt(n/(n-1)) t_{n-1,1-alpha/2} are all correct, and the n >= 2 and Q = 0 cases are treated properly.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |-
+  Rederived each line by hand; simulated coverage 0.9003 (n=2, target 0.9) and 0.9501 (n=5, target 0.95) with 400000 samples each. Page compared with the packet.

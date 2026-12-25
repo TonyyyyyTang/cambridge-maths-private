@@ -1,0 +1,9 @@
+id: IB/analysis-ii/sheet-2/qx47
+verdict: agree
+details: |
+  All parts are proved: limit of norms, C_0 as kernel of a seminorm, well-defined norm on the quotient, isometric dense embedding, completeness by approximating with constant classes, and uniqueness by a surjective linear isometry fixing V.
+rework_error: ""
+transcription: |
+  The page prints C_0 = {(v_n) |, ||(v_n)|| = 0} with a stray comma after the bar; the packet omits that comma. No change of meaning; otherwise the same.
+how_checked: |
+  Rendered the archive page at 130 dpi and compared it word by word. Rederived each step by hand, in particular the density estimate ||z - i(v_m)|| = lim_j ||v_j - v_m||, its reuse in the completeness proof, and well-definedness, linearity and surjectivity of the map to W.

@@ -1,0 +1,9 @@
+id: IB/2008/P2/q19H
+verdict: agree
+details: |-
+  E(X)=alpha/(1-alpha-beta), the mass function, the global maximum by strict concavity, the zero-total boundary case, strict Jensen for the bias (also for each component) and almost sure convergence by the strong law are all correct and justified.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |-
+  Compared the packet with the rendered original page. Rederived each line by hand; computed E(alpha-hat+beta-hat) and E(alpha-hat) as series for n=1,2,4 (both below the true values, component formula confirmed); random search of the likelihood agrees with the MLE formula.

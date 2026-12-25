@@ -1,0 +1,9 @@
+id: IB/methods/sheet-3/qx10
+verdict: agree
+details: |
+  The first integral, the catenary with c nonzero, c sinh(a/c)=L, the uniqueness by monotonicity of sinh(u)/u, and the Cauchy-Schwarz proof that the positive branch minimises are all correct.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Read the packet against sheet-3.pdf p.2 (400 dpi crop, since at 130 dpi plus signs render as minus). Rederived the full Euler-Lagrange equation (y-y0)y''=1+y'^2 and each integration step. For a=1, b=2, L=1.5: c=0.616473, y0=0.378261, energy 4.1838637 equals the stored lower bound 2Lb+2ac-int sqrt(c^2+s^2) ds; 151 random admissible curves all had larger energy (least 4.18804).

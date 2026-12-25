@@ -1,0 +1,10 @@
+id: IB/linear-algebra/sheet-2/q05
+verdict: agree
+details: |
+  Both the scalar-map argument with the induction on the complement and the commutator construction with a diagonal matrix of distinct entries are correct, including dimensions zero and one.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Original page 1 viewed. Induction checked: alpha(v) in W gives top left entry 0, tr T = tr alpha, and the other
+  diagonal entries in the new basis are those of T. Commutator identity (h_i-h_j)K_ij = a_ij checked by hand and on a random 5x5 matrix.

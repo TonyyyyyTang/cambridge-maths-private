@@ -1,0 +1,9 @@
+id: IB/methods/sheet-1/qx22
+verdict: agree
+details: |
+  The transform, the absence of endpoint deltas, both Parseval identities (pi^2/2) and the rescaling by 4q are correct, and both integrals equal pi/4 as in the rework.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Read against page 2, question 10. Every formula rederived by hand: F(k)=2cos(qk)/(1-k^2), norms pi/2, prefactor 4q=2pi. Transform checked by quadrature; both target integrals computed numerically (0.785398163) against pi/4.

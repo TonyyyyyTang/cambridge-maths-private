@@ -1,0 +1,20 @@
+id: IB/markov-chains/sheet-1/qx05
+verdict: minor
+details: |-
+  Results right: p_ij = Leb{u : G(i,u)=j}, realisation in law by cumulative row sums, simulation, and the counterexample showing that X_0 must be independent of the uniforms.
+
+  Finding: the main 'show that' is asserted rather than proved. Stored text: "the next uniform is independent of $X_0,\ldots,X_n$. Thus $P(X_{n+1}=j\mid X_0,\ldots,X_n)=p_{X_nj}$". Missing are (a) the reason for the independence, namely that by induction X_n is a function of X_0,Y_1,...,Y_n, and (b) the computation that replaces X_n by i on the conditioning event and then uses independence. This is the requested proof of the Markov property, so it would lose a mark.
+suggested_fix: |-
+  Under the usual additional hypothesis that the entire sequence of uniforms is independent of $X_0$, and that $u\mapsto G(i,u)$ is measurable for each $i$, put
+  \[
+  p_{ij}=P(G(i,Y_1)=j)=\int_0^1\mathbf 1_{\{G(i,u)=j\}}\,\mathrm du .
+  \]
+  The sets $\{u:G(i,u)=j\}$, $j\in I$, partition $[0,1]$, so $p_{ij}\geqslant0$ and $\sum_jp_{ij}=1$. By induction $X_n$ is a function of $X_0,Y_1,\ldots,Y_n$ only. Hence the event $A=\{X_0=i_0,\ldots,X_{n-1}=i_{n-1},X_n=i\}$ is determined by $X_0,Y_1,\ldots,Y_n$ and is independent of $Y_{n+1}$. If $P(A)>0$, then, since $X_n=i$ on $A$,
+  \[
+  P(X_{n+1}=j\mid A)=\frac{P(\{G(i,Y_{n+1})=j\}\cap A)}{P(A)}=P(G(i,Y_{n+1})=j)=p_{ij}.
+  \]
+  This depends only on $i$ and $j$, so $(X_n)_{n\geqslant0}$ is a Markov chain with transition matrix $P=(p_{ij})$.
+rework_error: ''
+transcription: same
+how_checked: |-
+  Original sheet page 1 (question 3) opened and compared with the packet. Counterexample enumerated: (X_0,X_1,X_2)=(B_2,B_1,B_2) takes each of 000, 010, 101, 111 with probability 1/4, so the chain fails the Markov property as claimed. Interval construction and the simulation rule checked by hand, including the null endpoint u=1.

@@ -1,0 +1,9 @@
+id: IB/markov-chains/sheet-2/qx02
+verdict: agree
+details: |
+  (a) always reversible, (b) exactly for p=1/2, (c) always reversible by the cut argument, (d) reversible for p<1/2 with pi_0=(1-2p)/(2(1-p)); the stated convention and all degenerate cases (p=0, p=1, reducible chains) are treated correctly.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Read against page 2, question 10. Detailed balance equations, irreducibility in (b) at p=0,1, the cut identity and the geometric normalisation rederived by hand. Normalisation in (d) confirmed exactly at p=3/10; 300 random tridiagonal matrices with zero entries (reducible ones included) all had invariant laws in detailed balance.

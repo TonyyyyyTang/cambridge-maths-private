@@ -1,0 +1,9 @@
+id: IB/2001/P3/q17C
+verdict: agree
+details: |
+  The kernel-flag basis, alpha^n = 0, the shift example, the eigenvalues of I+A and the counterexample with trace 3 are all correct and justified; the inclusion K_{j-1} in K_j used in extending the bases is immediate.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Original page 7 viewed. Proof read line by line: a vector added at stage j maps into K_{j-1}, which is spanned by earlier vectors. M^4 = 0, M^3 != 0 and the product [[2,1],[1,1]] with eigenvalues (3 +- sqrt 5)/2 recomputed in sympy.

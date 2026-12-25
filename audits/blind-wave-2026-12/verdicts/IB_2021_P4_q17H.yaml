@@ -1,0 +1,9 @@
+id: IB/2021/P4/q17H
+verdict: agree
+details: |
+  All parts are right: X/n; theta(1-theta)/n with supremum 1/(4n); (X+1)/(n+2); w = n/(n+alpha+beta), theta_0 = alpha/(alpha+beta); the mean squared error; and 1 - 1/sqrt(n) <= w <= 1, with a correct remark on the attainable weights.
+suggested_fix: ""
+rework_error: ""
+transcription: same
+how_checked: |
+  Compared with page 10 of the original. Rederived every part by hand; confirmed the range of w on a grid for n = 1, 2, 5, 16, 40 (w from -1.5 to 2.5) and the weighted posterior mean by quadrature in one case.

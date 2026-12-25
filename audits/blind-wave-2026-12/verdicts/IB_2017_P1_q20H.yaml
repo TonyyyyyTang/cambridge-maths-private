@@ -1,0 +1,9 @@
+id: IB/2017/P1/q20H
+verdict: agree
+details: |
+  The Markov property, the transition matrix, the recurrence and its telescoping to the sum of 1/j for j=1..n-1 are correct, finiteness of h_x is justified, and the n=1 convention is treated correctly.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Original page 12 viewed. Difference of consecutive equations redone by hand: (x-1)h_x-(x-2)h_{x-1}=1+h_{x-1}. The exact law of tau was computed by propagating the chain in rational arithmetic; its mean equals the harmonic sum for n=2..15.

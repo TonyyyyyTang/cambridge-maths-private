@@ -1,0 +1,9 @@
+id: IB/2005/P3/q9D
+verdict: agree
+details: |
+  The divisibility proof is valid and the classes {1,3,4} (open, period 3), {2,7} (closed, period 2), {6} (closed, period 1) and {5} (open, no return, period undefined or 0 by convention) are all correct.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Original page 4 viewed, matrix compared entry by entry. Proof checked line by line: a+b and a+n+b are return lengths at i, so d(i) divides every return length n at j, and symmetry finishes. Classes and periods recomputed from powers of the incidence matrix up to 59 steps: periods 3,2,3,3,none,1,2 for states 1 to 7.

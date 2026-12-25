@@ -1,0 +1,9 @@
+id: IB/2013/P1/q11F
+verdict: agree
+details: |-
+  The definition, the counterexample on [-1,1], the integral formula for k with its error bound, k'=h (one-sided at included endpoints) and the majorant 2n/(n^3+1)<=2/n^2 for the differentiated series are all correct; the only quoted facts are standard (uniform limits of continuous functions, the fundamental theorem, the Weierstrass test).
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |-
+  Compared with the page image. Rederived the bound for |k_n-k| by hand, also for unbounded A; checked the term derivative symbolically and the majorant numerically for n<60 on [-1,1]. Checked the rework's extra claim that sqrt(n)cos(nx) converges nowhere by hand.

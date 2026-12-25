@@ -1,0 +1,9 @@
+id: IB/2019/P4/q5D
+verdict: agree
+details: |
+  The integral tends to -phi'(0) for epsilon to 0 from above, so the limit is delta'; the dominated convergence, the cutoff argument for non-compact phi and the sign reversal for negative epsilon are correct.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Original page 3 viewed. Integration by parts and the scaling rederived; the integral of |g_epsilon| over |x|>d is 2 epsilon/(pi(d^2+epsilon^2)), which confirms the stated tail bound. Numerical integrals with phi'(0) = 3 at epsilon = 0.1, 0.01, 0.001 tend to -3, and have the opposite sign for epsilon = -0.001. Remark, not a finding: the defining property (delta', phi) = -phi'(0) is used without being written out.

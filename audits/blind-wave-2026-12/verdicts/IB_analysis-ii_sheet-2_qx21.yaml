@@ -1,0 +1,11 @@
+id: IB/analysis-ii/sheet-2/qx21
+verdict: agree
+details: |
+  The bounded-orbit step, the Ramsey extraction with a fixed offset, the diagonal choice and the final continuity argument are all valid for h=2 and h=3, so f has a (unique) fixed point in both parts, matching the rework.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Original page 2, question 12 viewed (the misprint "at least on of" is on the sheet).
+  Read line by line. Advance t+s with 0<=s<h uses at least t/h steps, so the factor K^{t/h} is right for 0<K<1; the orbit bound KB+R=B holds;
+  t-u>=1 since t>h>u, and K^{(t-u)/h}<K^{(t-h)/h}, so the diameter bound is strict; the tail of (n_k) lies in A_{j_k} by nesting; m_k>=1 and m_k->infinity.

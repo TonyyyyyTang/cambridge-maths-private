@@ -1,0 +1,22 @@
+id: IB/2008/P1/q11F
+verdict: minor
+details: |
+  No false statement; all requested results are obtained. Two places are too thin.
+
+  1. Last sentence: "Its unique fixed point for F solves the displayed equation." This records only that the fixed point is a solution. The question asks for a unique continuous solution, so the converse is needed: every continuous solution f satisfies F(f)=f, hence is that fixed point. The use of the iterate result to pass from F^n to F is also left implicit.
+
+  2. Bookwork proof of the theorem: "summing consecutive distances gives d(x_m,x_n)<=c^n d(x_1,x_0)/(1-c). The iterates converge by completeness". The estimate d(x_{j+1},x_j)<=c^j d(x_1,x_0) that is being summed is not stated, and it is never said that the bound tends to 0, so that (x_n) is Cauchy, which is the hypothesis completeness needs.
+suggested_fix: |
+  Replace the sentences from "Starting from $x_0$" to "make their limit fixed." by:
+
+  Starting from $x_0$, iterate $x_{j+1}=Tx_j$. By induction $d(x_{j+1},x_j)\le c^jd(x_1,x_0)$, so for $m>n$
+  \[d(x_m,x_n)\le\sum_{j=n}^{m-1}c^jd(x_1,x_0)\le\frac{c^n}{1-c}d(x_1,x_0)\to0\qquad(n\to\infty).\]
+  Thus $(x_n)$ is Cauchy and converges to some $z\in X$ by completeness. As $T$ is continuous, $Tz=\lim Tx_n=\lim x_{n+1}=z$.
+
+  Replace the last two sentences by:
+
+  Since $M^n/n!\to0$ (successive ratio $M/(n+1)$), there is $n\ge1$ with $M^n/n!<1$. Taking the supremum over $t\in[0,1]$ in the bound gives $\|F^n(h)-F^n(k)\|_\infty\le(M^n/n!)\|h-k\|_\infty$, so $F^n$ is a contraction. By the result on iterates $F$ has a unique fixed point in the space. A continuous function $f$ on $[0,1]$ satisfies the integral equation if and only if $F(f)=f$, so the equation has exactly one continuous solution.
+rework_error: ''
+transcription: same
+how_checked: |
+  Compared the packet with P1 page 5. Read the stored text line by line and rederived the geometric bound, the commutation step, the base case n=0 (F^0 the identity), the induction step and M^n/n! -> 0 by hand.

@@ -1,0 +1,9 @@
+id: IB/2014/P1/q7H
+verdict: agree
+details: |-
+  Definitions, the variance plus squared bias decomposition, k=1 with error theta^2/n, and the range (n-1)/(n+1)<k<1 for theta nonzero are all correct; the degenerate case theta=0 is treated.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |-
+  Expanded the factorisation with sympy; tested the strict inequality against the interval for 200 random pairs (n,k), including n=1.

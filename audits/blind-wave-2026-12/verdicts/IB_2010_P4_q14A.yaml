@@ -1,0 +1,9 @@
+id: IB/2010/P4/q14A
+verdict: agree
+details: |
+  y_1 = e^t - 1, y_2 = 2 + t + (t-2)e^t and g = 2 + 2t - e^t for t>0 are right, and the inconsistency of (b),(c) with the stated initial data, with the extra term -delta'(t) if those data are kept, is treated correctly.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Original page 7 viewed. sympy: y_1 satisfies the equation and data 0,1,1; the transform of y_2 is 1/(s^2(s-1)^2) with y_2(0)=y_2'(0)=y_2''(0)=0; the operator applied to y_2 gives 2+2t-e^t; the partial fractions of g~, including -s, confirmed.

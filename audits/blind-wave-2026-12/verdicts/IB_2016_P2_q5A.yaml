@@ -1,0 +1,9 @@
+id: IB/2016/P2/q5A
+verdict: agree
+details: |
+  The solution u = sin x + cos sqrt(x^2+y) - sin sqrt(x^2+y) is correct, with the right foot s = sqrt(x^2+y) >= 0, and the remark on the corner (0,0) is true.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Compared the packet with the page image. Integrated du/dx = cos x along y + x^2 = s^2 by hand; checked the PDE and u(x,0) = cos x symbolically for x, y > 0. Corner: u(x,0) = cos x gives a one-sided u_x(0,0) = 0, while the PDE at x = 0 gives u_x = 1, so the stated non-existence of a classical solution at the corner holds.

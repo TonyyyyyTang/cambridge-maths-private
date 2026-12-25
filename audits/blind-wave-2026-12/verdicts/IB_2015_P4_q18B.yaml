@@ -1,0 +1,9 @@
+id: IB/2015/P4/q18B
+verdict: agree
+details: |
+  Bernoulli, the mass balance, the divergence-theorem identity and the force rho A U^2 (1-cos alpha) along the jet are correct, with the semi-vertical meaning of alpha and the ambient-pressure cancellation stated.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Read the packet against P4-full.pdf p.9. Rederived (iii) in index notation and the signs in (iv) with the normal out of the fluid. SymPy integration of the outlet momentum flux over the ring of width d(r) gives force (rho A U^2 (1-cos alpha),0,0). Limits alpha->0, pi/2, pi give 0, rho A U^2, 2 rho A U^2.

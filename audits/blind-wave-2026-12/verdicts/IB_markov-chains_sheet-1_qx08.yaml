@@ -1,0 +1,9 @@
+id: IB/markov-chains/sheet-1/qx08
+verdict: agree
+details: |
+  All four parts are right: timid (r^3-1)/(r^8-1), bold p^2(1+q), 608/6305 against 32/125 at p = 2/5, bold strictly better for every 0<p<1/2 by a valid submartingale argument, and the modified strategy equal to bold; the tie at p = 0 is covered.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Original page 3 viewed. The one-bet drift formula was derived by hand and verified in exact arithmetic for every legal stake at every fortune and p = 0.01,...,0.49; bold and modified probabilities computed exactly by recursion at p = 2/5 (both 32/125) and bold > timid confirmed at the same 49 values. The polynomial inequality in the rework was also re-expanded by hand.

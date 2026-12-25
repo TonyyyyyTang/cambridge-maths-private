@@ -1,0 +1,9 @@
+id: IB/2021/P2/q10F
+verdict: agree
+details: |-
+  The uniform bound eps/2+2M*tail on a compact set, the kernel properties, the tail bound (2/delta)((1-delta^2)/(1-delta^2/4))^n and the proof that the convolution is a polynomial on [0,1] are all correct.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |-
+  Compared the packet with the rendered original page. Rederived each estimate, including delta<R so that x and x-t lie in K+[-R,R], and continuity of k_n at +-1 for n>=1. Lower bound for c_n and tail bound checked numerically for several delta and n.

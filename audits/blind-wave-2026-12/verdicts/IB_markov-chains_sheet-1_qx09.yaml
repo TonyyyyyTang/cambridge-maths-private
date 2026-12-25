@@ -1,0 +1,9 @@
+id: IB/markov-chains/sheet-1/qx09
+verdict: agree
+details: |
+  The N=2 and N=3 formulas, finiteness, uniqueness and the drift computation (decrease 1, respectively S-2) are correct; for N>=4 the linear system, the value 4/3 at (1,2,3,4) and the counterexample (3,1,...,1) against (2,2,1,...,1) to any product/g(S) formula are correct and agree with the rework.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Original page 3 viewed. Degree expansion of the one-step mean redone by hand. First-step system solved in exact rationals: k=n1n2 for all starts up to 6, k=n1n2n3/(S-2) for all starts up to 5, k(1,2,3,4)=4/3, k=1 at both counterexample states for N=4 and 5. Rework values 5/4, 2, 3, 128/29 and its constant D also confirmed.

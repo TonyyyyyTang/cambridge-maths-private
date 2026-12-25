@@ -1,0 +1,9 @@
+id: IB/2001/P1/q3D
+verdict: agree
+details: |-
+  The sufficient statistic (sum X_i, sum X_i^2), the quoted direction of the factorisation theorem, the score (Q-S mu-n mu^2)/mu^3, its single sign change and the estimator (sqrt(S^2+4nQ)-S)/(2n) are all correct, including the null case of all-zero data.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |-
+  Derived the density and score by hand and with sympy; compared the closed form with a grid maximiser for 200 random samples, n from 1 to 8.

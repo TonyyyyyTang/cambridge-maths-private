@@ -1,0 +1,9 @@
+id: IB/2024/P4/q6D
+verdict: agree
+details: |
+  Second order with constant 1/24 and y_n=((n+1/2)/N)^2 are correct and justified, and the additional counterexample for a merely twice differentiable f is also correct.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Read against page 4. Taylor bound, the o(h) bound h*omega(h/2)/4 and both sharpness constants (1/12, 1/6) rederived and checked numerically. The counterexample was checked line by line (differentiability at 0 and at block joins, aliasing on earlier blocks, zeros on later blocks) and its error formula matched a direct sum for (m,k)=(4,1),(4,2),(5,2).

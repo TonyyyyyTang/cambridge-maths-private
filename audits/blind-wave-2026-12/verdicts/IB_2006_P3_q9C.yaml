@@ -1,0 +1,9 @@
+id: IB/2006/P3/q9C
+verdict: agree
+details: |
+  The stored value 3/14 + (5/42)(-1/6)^59 equals the rework value 3/14 - (5/7)6^(-60), and the recurrence and its starting value are right.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Page 4 rendered and read. Recurrence h_{n+1} = (1-2h_n)/4 + h_n/3, fixed point and h_1 - 3/14 = 5/42 rederived by hand; both closed forms compared with the exact rational entry of P^60 (sympy), equal.

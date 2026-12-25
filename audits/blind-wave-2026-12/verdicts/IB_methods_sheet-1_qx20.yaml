@@ -1,0 +1,10 @@
+id: IB/methods/sheet-1/qx20
+verdict: agree
+details: |
+  Both convolution theorems, the alternative form (iii) and the parity conditions (f,h odd; g,m,j even) are right, and the argument by odd/even extension and the whole-line convolution theorem is valid.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Original page 2 (question 7) viewed. Factors rederived: whole-line transforms -2i f_s, 2 g_c, 2 m_c; halves of the products give -2i f_s g_c and 2 m_c g_c, as stored. The splits at u=0 were redone by hand.
+  Numerical check with f=x e^{-x}, g=(1+x)e^{-2x}, m=(2-x)e^{-1.5x} at k=0.5, 1.7, 3: (i) and (ii) hold to 1e-14; (iii) equals (i) at x=0, 0.3, 2.

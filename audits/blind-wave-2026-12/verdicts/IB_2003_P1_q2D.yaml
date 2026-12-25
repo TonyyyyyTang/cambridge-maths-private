@@ -1,0 +1,9 @@
+id: IB/2003/P1/q2D
+verdict: agree
+details: |-
+  The Euler-Lagrange derivation, the straight line, the semicircle y=sqrt(x(1-x)), the sketch and the remark on infinite travel time from the zero-speed boundary are correct and agree with the rework.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |-
+  Compared with page 2 of the archive. Recomputed F_{y'}, its derivative and F_y by hand; sympy confirmed the Euler-Lagrange expression equals (cy''+c'(1+y'^2))/(c^2(1+y'^2)^{3/2}) and that the semicircle solves the c=y equation. Inspected the figure.

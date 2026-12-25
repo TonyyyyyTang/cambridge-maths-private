@@ -1,0 +1,9 @@
+id: IB/2002/P3/q6B
+verdict: agree
+details: |
+  Both directions are valid: w r is integrated exactly and vanishes at the nodes, giving orthogonality; division by p_{n+1} (degree exactly n+1, as it has n+1 distinct zeros) with exactness on P_n gives the converse; the extra argument for distinct zeros is also correct.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Read against page 3. Checked the degree counts, the division step and the sign-change argument, including repeated and odd-multiplicity zeros, by hand. For n=2 on [0,1], computed w from orthogonality: the interpolatory rule at its zeros is exact for degrees 0 to 5 and fails at 6.

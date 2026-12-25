@@ -1,0 +1,9 @@
+id: IB/2005/P4/q19D
+verdict: agree
+details: |
+  The estimates, the N(beta, sigma^2/D) law, the independence with n sigma-hat^2/sigma^2 ~ chi^2_{n-1}, the t_{n-1} test of exact size alpha and the likelihood ratio identity are all correct and proved, with D>0 and n>=2 stated.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Compared with page 11. Rederived every formula by hand; simulation with n=5 and 400000 samples matched the variance, chi-squared moments, zero correlation and size 0.05, and the likelihood ratio identity held to rounding.

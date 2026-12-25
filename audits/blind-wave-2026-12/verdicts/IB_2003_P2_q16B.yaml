@@ -1,0 +1,12 @@
+id: IB/2003/P2/q16B
+verdict: minor
+details: |
+  Results are right. One unchecked hypothesis in (c).
+  Stored step: "The transform is $p_n(i\partial_\lambda)(c e^{-\lambda^2/2})$, a degree-$n$ polynomial times the Gaussian: its leading term is $c(-i)^n a_n\lambda^n$".
+  The question asks for degree exactly $n$ and gives only that $\widehat g=cg$ for some constant $c$. The degree is $n$ only if $c\ne0$, which the stored answer never says. It follows at once from $c=\widehat g(0)=\int e^{-x^2/2}dx=\sqrt{2\pi}>0$.
+suggested_fix: |
+  The transform is $p_n(i\partial_\lambda)(c e^{-\lambda^2/2})$, where $c=\hat g(0)=\int_{-\infty}^\infty e^{-x^2/2}\,dx=\sqrt{2\pi}\ne0$. This is a polynomial times the Gaussian. Each derivative raises the degree by one and multiplies the leading coefficient by $-1$, so the leading term is $c(-i)^n a_n\lambda^n$. Since $c\ne0$ and $a_n\ne0$, the polynomial has degree exactly $n$.
+rework_error: ''
+transcription: same
+how_checked: |
+  Page image compared with the packet. ODE for p, recurrence, forced mu, leading coefficient and the counterexample e^{x^2/2} (mu=1) rederived by hand; recurrence and the transform c(-i)^n f_n verified symbolically for n=0..5.

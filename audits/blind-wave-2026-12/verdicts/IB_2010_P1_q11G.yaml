@@ -1,0 +1,9 @@
+id: IB/2010/P1/q11G
+verdict: agree
+details: |
+  The theorem and its proof, the contraction constant b on C[0,b], the equivalence with the integral equation, the patching over b<1, uniqueness on [0,1) and f'(0)=1 are all correct and justified.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Rendered page 4 and compared. Rederived the geometric tail bound, the estimate for T and the patching by hand. Sympy Picard iterates give 1+x+x^3/3+x^7/21+x^15/315+..., with only the single truncation term as residual in the equation.

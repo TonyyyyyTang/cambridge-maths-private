@@ -1,0 +1,9 @@
+id: IB/analysis-ii/sheet-2/qx87
+verdict: agree
+details: |
+  Convergence by the norm bound and completeness, the absolutely convergent double series in (ii), and the 2 x 2 counterexample in (iii) are correct; the restriction to n = m is stated. The bound ||A^r|| <= ||A||^r is quoted as a standard property of the operator norm, which is acceptable here.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Original page 3 (question 15) viewed. Sympy on the stored A and B: AB = 0, BA = A, A + B idempotent, upper-right entries e - 1 for exp(A+B) and 1 for exp A exp B. The rework's fixed-pair example and its Campbell-Hausdorff terms were also confirmed numerically (remainder of fourth order).

@@ -1,0 +1,9 @@
+id: IB/2001/P2/q10A
+verdict: agree
+details: |
+  The definition and both directions are correct: the Cauchy subsequence argument, the r-separated sequence, and the nested index sets with pairwise distances below 2^{1-j} followed by completeness.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Compared the packet with the page image. Read each step against my own proof: the first point exists because the empty space has a finite (empty) cover, the jth and all later indices lie in the jth retained set by nesting, two points in a ball of radius 2^{-j} are less than 2^{1-j} apart, and the sequential form of the property is the standard one for this course.

@@ -1,0 +1,21 @@
+id: IB/2023/P3/q6D
+verdict: minor
+details: |
+  Results are right and every displayed formula is correct. Two places are narrower than the question.
+  1. Part (c): "With the finite potential limit above, $\chi_j\to0$ gives $\chi_j''\to0$." Part (c) asks about bound states of the equation in general, and part (b) defines them only by chi -> 0. The stored proof that W = 0 covers only potentials with a finite limit, so it omits confining potentials such as the harmonic oscillator, where the spectrum is also non-degenerate. The step W = 0 works whenever U is bounded below. Some hypothesis is needed: for U = -x^4 all solutions decay like 1/x, so chi -> 0 alone would give a two-dimensional space.
+  2. Part (b): "If the tails are constant outside a finite region, $E>U_0$ gives oscillatory exterior solutions, so no nonzero state can decay there." This treats only exactly constant tails, so it does not cover the sech^2 well that the same answer uses as its example. The conclusion holds whenever U - U_0 is integrable at infinity, by a short energy estimate.
+suggested_fix: |
+  In (b), after the constant-tail sentence:
+  The same holds if $V=\frac{2m}{\hbar^2}(U-U_0)$ is integrable at $\pm\infty$. Put $k^2=2m(E-U_0)/\hbar^2$ and, for real nonzero $\chi$, $S=\chi'^2+k^2\chi^2>0$. Then $S'=2V\chi\chi'$, so $|S'|\le|V|S/k$ and $S\ge c>0$ for large $x$. If $\chi\to0$, then eventually $\chi'^2\ge c/2$, so $\chi'$ keeps one sign and $\chi$ is unbounded, a contradiction.
+
+  In (c), replacing the finite-limit argument for $W=0$:
+  Suppose $U\ge -M$ for large $x$, which includes both a finite limit and $U\to\infty$. The real and imaginary parts of a decaying solution are decaying solutions, so take $\chi_1,\chi_2$ real. Let $\varphi$ be the piecewise linear function equal to $1$ on $[x,x+1]$ and $0$ outside $[x-1,x+2]$, and choose $M$ so large that $K=2m(E+M)/\hbar^2\ge0$. Multiplying the equation for $\chi=\chi_j$ by $\varphi^2\chi$ and integrating by parts,
+  \[
+  \int\varphi^2\chi'^2=-2\int\varphi\varphi'\chi\chi'+\frac{2m}{\hbar^2}\int\varphi^2(E-U)\chi^2
+  \le\frac12\int\varphi^2\chi'^2+2\int\varphi'^2\chi^2+K\int\varphi^2\chi^2 .
+  \]
+  Hence $\int_x^{x+1}\chi_j'^2\,\mathrm ds\le(4+2K)\int_{x-1}^{x+2}\chi_j^2\,\mathrm ds\to0$ as $x\to\infty$. Since $W$ is constant, $W=\int_x^{x+1}(\chi_1\chi_2'-\chi_1'\chi_2)\,\mathrm ds\to0$ by the Cauchy--Schwarz inequality, so $W=0$.
+rework_error: ''
+transcription: same
+how_checked: |
+  Read against page 3. The example chi = sin x / d(|x|) with the stated U satisfies the equation at energy U_0 + 1 (derived by hand, residual about 1e-16 at four points) and is twice differentiable at 0; the sech x state at U_0 - 1 was confirmed symbolically. The Taylor identity and the uniqueness step in (c) are valid under the stated hypothesis. The cutoff estimate in the suggested fix was derived by hand. For U = -x^4, numerical integration shows x|chi| bounded near 1.15 out to x = 14, which confirms that decay alone does not force W = 0.

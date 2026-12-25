@@ -1,0 +1,11 @@
+id: IB/methods/sheet-1/qx19
+verdict: agree
+details: |
+  The Gaussian transform by differentiation in k, the phase e^{-ik mu}, the inverse (4 pi D t)^{-1/2} exp(-x^2/4Dt), the unit integral, the sketches for small and large n and the delta-function limit are all correct and present.
+  Optional wording only: the last paragraph could say outright that delta_n tends to delta(x); it proves exactly this through test functions.
+suggested_fix: ''
+rework_error: ''
+transcription: |
+  Question text: same. Outside it, the sheet defines the convention just above the question, \tilde f(k)=\int_{-\infty}^{\infty}f(x)e^{-ikx}dx, and the packet does not carry it. The stored answer uses this convention.
+how_checked: |
+  Read against page 2, question 6. Signs in the k-differentiation recomputed; shifted transform and inverse transform compared with numerical quadrature. Figure (n=0.5 and n=3) inspected: heights n/sqrt(pi) = 0.28 and 1.69, transforms of height 1 with 1/e half-widths 1 and 6.

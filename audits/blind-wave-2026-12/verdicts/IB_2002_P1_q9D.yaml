@@ -1,0 +1,18 @@
+id: IB/2002/P1/q9D
+verdict: minor
+details: |
+  All results are right: the matching equations, tan(ka)=-k/kappa, pi/2<ka<pi, the existence condition a sqrt(2mV_0)/hbar>pi/2 and the sketch. The gap is in the 'show that' part.
+  Stored: "For a bound state $0<E<V_0$, the solution is zero to the left of the wall, $C\sin(kx)$ inside with $k^2=2mE/\hbar^2$, and $D e^{-\kappa(x-a)}$ outside ... Matching at the finite step gives $D=C\sin(ka)$ and $-\kappa D=Ck\cos(ka)$".
+  The reasons that carry the marks are not given: the Schrodinger equation is never written, chi(0)=0 is not cited to discard cos(kx), normalisability is not cited to discard e^{+kappa x} or to exclude E>=V_0 (only E>0 is argued), and continuity of chi and chi' at x=a is not stated as the matching condition. Nothing stored is false.
+suggested_fix: |
+  The eigenfunction satisfies $-\frac{\hbar^2}{2m}\chi''+V\chi=E\chi$, with $\chi=0$ for $x\leqslant0$ and with $\chi$, $\chi'$ continuous at $x=a$, where $V$ has only a finite jump. The kinetic and potential terms in the energy are nonnegative, so $E\geqslant0$. If $E=0$ both terms vanish, which forces $\chi'\equiv0$ and hence $\chi\equiv0$; so $E>0$. For $x>a$ we have $\chi''=\frac{2m}{\hbar^2}(V_0-E)\chi$. If $E\geqslant V_0$ its nonzero solutions are oscillatory or linear and are not normalisable, while $\chi\equiv0$ for $x>a$ would give $\chi(a)=\chi'(a)=0$ and so $\chi\equiv0$. Hence a bound state has $0<E<V_0$, and we may put $k^2=2mE/\hbar^2$ and $\kappa^2=2mV_0/\hbar^2-k^2>0$.
+
+  For $0<x<a$, $\chi''=-k^2\chi$ and $\chi(0)=0$ give $\chi=C\sin kx$. For $x>a$, $\chi''=\kappa^2\chi$, and normalisability excludes $e^{\kappa x}$, so $\chi=De^{-\kappa(x-a)}$. Continuity of $\chi$ and $\chi'$ at $x=a$ gives
+  \[
+  C\sin ka=D,\qquad Ck\cos ka=-\kappa D.
+  \]
+  Here $D\ne0$, since otherwise $\sin ka=\cos ka=0$. Dividing, $\tan ka=-k/\kappa$, which is the stated equation, with $E=\hbar^2k^2/2m$.
+rework_error: ''
+transcription: same
+how_checked: |
+  Original page 4 viewed. Matching and the graphical root argument redone by hand; the root in (pi/2, min(K,pi)) found numerically for K=1.6, 2, 3, 3.2, 8. The figure was opened: maximum at x=0.75a, value 0.866 at a and tail values agree with the exact state for ka=2pi/3, including the kink at x=0.

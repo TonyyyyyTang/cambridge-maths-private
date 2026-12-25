@@ -1,0 +1,10 @@
+id: IB/2009/P4/q16A
+verdict: agree
+details: |
+  The general form, its uniqueness, W = (e-1)e^{-3x}, both branches of G and the integral for x < x0 are correct; the assumed conditions y(0) = y(1) = 0 are stated.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Read against page 9. Elimination for A, B and the endpoint Wronskians redone by hand; W confirmed in sympy. The integral was compared with a direct solution of the forced equation, matched in value and slope at x0 = 0.5: both give -0.0988056 at x = 0.2.
+  Process note: while looking for the file layout, the comparer opened one unrelated verdict, IB/2003/P1/q15C. It has no bearing on this question.

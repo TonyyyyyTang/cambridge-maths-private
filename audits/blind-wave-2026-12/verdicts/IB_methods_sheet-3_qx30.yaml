@@ -1,0 +1,9 @@
+id: IB/methods/sheet-3/qx30
+verdict: agree
+details: |
+  The decomposition and the exact count T(N) = (3/2) N log2 N in the stated convention are correct, and the answer rightly says that the printed leading coefficient 1 does not follow when each addition and multiplication is counted; the rework's 2N log2 N + N differs only in convention (twiddle product computed twice, T(1)=1).
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Original page 6 viewed. An instrumented radix-two transform for N = 1 to 512, checked against a library transform, gives exactly the three stored formulas 3Nm/2, 3Nm/2-N+1 and 3Nm/2-3N/2+2. The rework's recurrence T(N)=2T(N/2)+2N, T(1)=1 solved by hand.

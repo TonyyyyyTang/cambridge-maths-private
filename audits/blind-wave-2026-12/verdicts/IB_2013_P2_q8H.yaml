@@ -1,0 +1,9 @@
+id: IB/2013/P2/q8H
+verdict: agree
+details: |
+  The theorem and proof are complete, and theta* = n_0 n_1 n_2/(n(n-1)(n-2)) is derived correctly, with strictness proved when all p_i>0 and the unstated conditions n>=3 and p_i>0 made explicit.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Compared the packet with the page image. Rechecked the zero covariance, the variance decomposition, the equality condition and the without-replacement product (also when some n_i=0). Exact enumeration over all 3^n samples for n=3,...,6 and three choices of p: the conditional mean equals the formula in every count class, the mean is theta, and the variance is strictly below theta(1-theta) except when some p_i=0, where both are 0. Also rederived the exact variance formula in the rework.

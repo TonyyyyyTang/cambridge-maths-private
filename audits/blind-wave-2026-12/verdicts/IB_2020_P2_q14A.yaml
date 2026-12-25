@@ -1,0 +1,11 @@
+id: IB/2020/P2/q14A
+verdict: minor
+details: |
+  All results are right: E = hbar^2 k^2/2m, P_ref = 0, P_tr = 1, lambda = a, bound energy -hbar^2 a^2/2m, normalised sqrt(a/2) sech(ax).
+  One gap. Stored: "Substitution gives $E=\hbar^2k^2/(2m)$ for every real $k$." and later, for $k=i\lambda$, "Its energy is $-\hbar^2 a^2/(2m)$". The solution property was asserted only for real k, and the answer never says that it also holds at the imaginary value k = ia. This is needed to show that the function is a bound state (a solution, not only a decaying function). The displayed identity is purely algebraic in k, so it does hold for complex k; one sentence repairs it.
+suggested_fix: |
+  For $k=i\lambda$, $\lambda>0$, the calculation above still applies, since it is an algebraic identity in $k$ and nowhere uses that $k$ is real. So $\psi=Ne^{-\lambda x}(a\tanh(ax)+\lambda)$ solves the Schrödinger equation with $E=-\hbar^2\lambda^2/(2m)$. The right tail decays. At the left $e^{-\lambda x}$ grows unless the constant coefficient $\lambda-a$ vanishes.
+rework_error: ''
+transcription: same
+how_checked: |
+  Compared with page 8. Recomputed F', F'' and the residual by hand and in sympy for symbolic complex k (zero); checked end coefficients, the k<0 and k=0 remarks and the normalisation integral.

@@ -1,0 +1,9 @@
+id: IB/2019/P4/q14D
+verdict: agree
+details: |
+  The inverse transform t, the formula for U(r,s) and the Laurent expansion giving u_0 - t + a/(3k) + a^2/6 are correct, as is the remark on negative k.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Original page 7 viewed. SymPy confirms that the stored U satisfies the transformed equation and edge condition, and that the pole part of U(0,s) at s=0 is as stated. Numerical Talbot inversion at a=1, k=2, u_0=5, t=4 gives 1.3333333. The arc estimate R/(R-c)^2 was checked by hand, and the positive pole for negative k confirmed numerically (k=-2, a=1: root x=2.985).

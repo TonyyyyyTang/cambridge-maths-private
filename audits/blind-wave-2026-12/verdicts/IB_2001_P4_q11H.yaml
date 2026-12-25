@@ -1,0 +1,9 @@
+id: IB/2001/P4/q11H
+verdict: agree
+details: |-
+  The area with |y|, the Euler-Lagrange equation (lambda-y)y'' = -(1+y'^2) with lambda = -cosh(ka)/k, the length condition and the uniqueness of k are correct; the unproved remark about the endpoint zeros is true, because the slopes there are +-sinh(ka), not zero, so nearby curves keep one sign inside.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |-
+  Derived the Euler-Lagrange equation by hand and confirmed with sympy that the stated curve satisfies it; for a = 1, l = 2.6 computed the area (with |y|) along a family of curves of exactly fixed length: the first difference quotient tends to 0 like the square of the parameter. Checked the monotonicity of sinh(s)/s by hand. Compared the packet with the page image at 130 dpi.

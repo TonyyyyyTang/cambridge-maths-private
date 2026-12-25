@@ -1,0 +1,9 @@
+id: IB/2002/P4/q12H
+verdict: agree
+details: |
+  The definitions, the posterior mean and median results, the truncated posterior U(max(20, max x_i - 1), min(50, min x_i + 1)) and its midpoint as the estimate under both losses are correct and justified.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Original page 5 viewed. The two loss calculations rederived by hand. Posterior mean and median computed on a fine grid of theta for four simulated samples, including ones truncated at 20 and at 50; all match the stored midpoint.

@@ -1,0 +1,11 @@
+id: IB/analysis-ii/sheet-2/qx13
+verdict: agree
+details: |
+  The reduction, both directions of the equivalence and the subsequence deduction are correct, and the comparison with sheet 1 question 13 (diagonal argument on N, base-3 counterexample on R) matches the actual question and is valid.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Original page 3 viewed, and sheet 1 page 2 for its question 13 (pointwise bounded sequence on N, then on R).
+  Each epsilon/3 estimate recomputed, including strictness of the supremum and the epsilon/2-net for the closure.
+  Tail of the base-3 encoding: sum_{j>k} 2*3^{-j} = 3^{-k} < 2*3^{-k}, so the encoding is injective as claimed.

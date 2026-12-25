@@ -1,0 +1,15 @@
+id: IB/2010/P2/q20E
+verdict: minor
+details: |
+  All results are right, including P(M_n=a)=P(X_n=a)+P(X_n=a+1) and both binomial forms. The remark on the misprinted maximum is also right: the page prints max X_n over 0<=i<=n.
+  1. "Show that (Y_n) is also a simple, symmetric random walk" is too thin. Stored step: "it is an involution on paths of length $n$ starting at zero, since first hitting is unchanged, and each path has probability $2^{-n}$." An unchanged hitting time shows that reflecting twice gives the identity, but not that the reflected sequence is a nearest-neighbour path from 0. That needs the value a=2a-a at the hitting time, so that the two formulas agree there and the later steps are just negated, and a>=1, so that the start is unchanged. This is the main point of the requested proof and it is never stated.
+  2. "nearest-neighbour paths reach or exceed $a$ by time $n$ exactly when they have hit $a$" does not say that the walk starts at 0<=a, which the claim needs.
+suggested_fix: |
+  Fix $a\ge1$ and $n$. Given a path $(x_0,\dots,x_n)$ with $x_0=0$ and steps $\pm1$, let $t$ be its first hitting time of $a$, if $t\le n$, and replace $x_i$ by $2a-x_i$ for $i\ge t$. Since $2a-x_t=a=x_t$, the new sequence agrees with the old one up to and including time $t$, and its later steps are the negatives of the old ones, so they are again $\pm1$. It still starts at $0$ because $t\ge1$. So it is a nearest-neighbour path from $0$, and its first hitting time of $a$ is again $t$. Reflecting twice therefore gives the original path, and the map is a bijection of the $2^n$ paths of length $n$. Each of these has probability $2^{-n}$ under $X$, so $(Y_0,\dots,Y_n)$ is uniform on them. As this holds for every $n$, $(Y_n)$ is a simple symmetric random walk.
+
+  For the event identity: the walk starts at $0\le a$ and rises by at most $1$ at each step, so it cannot exceed $a$ without first taking the value $a$. Hence $M_n\ge a$ if and only if $T_a\le n$.
+rework_error: ''
+transcription: |
+  Page 9 prints $M_n=\max_{0\leqslant i\leqslant n}X_n$ (subscript n on X). The packet has $M_n=\max_{0\leqslant i\leqslant n}X_i$. The packet has silently corrected a misprint. The stored answer discusses the printed form, so question and answer no longer match unless the printed subscript is restored or the correction is noted. Everything else is the same.
+how_checked: |
+  Read against page 9. All paths with n<=10 enumerated: the law of Y for each a>=1, the event identity, both probability identities for a>=0 and both binomial formulas hold. The literal-definition remarks (path 0,1,0; only P(X_n=a) remains) were checked by hand.

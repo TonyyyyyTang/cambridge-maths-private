@@ -1,0 +1,10 @@
+id: IB/2014/P4/q18B
+verdict: agree
+details: |
+  Mass conservation, potential vorticity, the equation for eta, c^2 = g h0 + f^2/k^2, the clockwise ellipses with axis ratio f/(kc) < 1 and the four velocity vectors, including the figure, are all correct.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Read against page 10. sympy: the stored eta, u, v satisfy continuity, both momentum equations and zeta = f eta/h0; X, Y differentiate to the velocities; X Y' - Y X' = -f eta0^2/(h0^2 k^2) < 0, so clockwise. Figure viewed: right, up, left, down, with shorter transverse arrows.
+  Process note: while looking for the file layout, the comparer opened one unrelated verdict, IB/2003/P1/q15C. It has no bearing on this question.

@@ -1,0 +1,9 @@
+id: IB/2015/P4/q12G
+verdict: agree
+details: |
+  Right results and a valid argument: the diagonal indices do strictly increase, the unit sequences are at mutual distance 1, the truncated harmonic sequences have error 1/(n+1), and both duality arguments are correct (sum of |y_i| at most sum 2^{-j}, infinitely many terms equal to 1).
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Compared the packet with P4-full page 6. Read the stored text line by line and rederived each part by hand, including that the (j+1)th term of the (j+1)th nested subsequence comes after the jth term of the jth.

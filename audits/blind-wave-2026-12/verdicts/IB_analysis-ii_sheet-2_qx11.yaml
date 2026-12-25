@@ -1,0 +1,9 @@
+id: IB/analysis-ii/sheet-2/qx11
+verdict: agree
+details: |
+  The counterexample in (a), the Lipschitz approximations on a common interval in (b), the Arzela-Ascoli limit in (c) and the example of a non-convergent whole sequence are all valid; the need for |y_0|<b and the printed [b,b] are correctly pointed out.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Read the packet against sheet-2.pdf p.2, and problems 12 and 13(d) on p.3. Checked by hand the bound M|x|<b-|y_0| on [-eta,eta], the Lipschitz and clamping claims, the uniform convergence of the integrands and the differentiability at 0 in (a). Checked with SymPy that x^2+2x sqrt(delta) solves y'=2 sqrt(y+delta), and numerically that both approximating families have sup error at most 2 sqrt(delta).

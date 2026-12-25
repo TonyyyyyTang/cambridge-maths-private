@@ -1,0 +1,9 @@
+id: IB/2004/P1/q15G
+verdict: agree
+details: |
+  All four axioms, their proof for the Euclidean norm (Cauchy-Schwarz quoted as a standard result) and the gauge construction with U = {p < 1} are correct, with openness, boundedness, convexity and symmetry each used where needed.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Read page 5 of the archive PDF against the packet. Checked line by line: the bounds |x|/R <= p(x) <= |x|/r, A(lambda x) = lambda A(x), upward closure of A(x), the convex weights s/(s+t), t/(s+t), and both inclusions of U = {p < 1}. Numerical test of the norm axioms and of U = {p < 1} for one symmetric convex open set in the plane.

@@ -1,0 +1,11 @@
+id: IB/markov-chains/sheet-2/q13
+verdict: agree
+details: |
+  The convergence by coupling, pi_123 = alpha_1 alpha_2/(alpha_2+alpha_3), the precedence probability and the product formula for n books are all correct and justified.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Original page 2 (printed question 9) viewed. Coupling bound and backward construction read line by line.
+  Exact rational computation for 4 books with unequal probabilities: the product formula sums to 1, is invariant under the
+  move-to-front chain, and gives alpha_i/(alpha_i+alpha_j) for every pair.

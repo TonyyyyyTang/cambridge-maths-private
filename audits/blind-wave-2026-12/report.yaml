@@ -1,0 +1,1247 @@
+date: '2026-12-25'
+scope: 'blind rework of 350 IB answers without an earlier blind audit, in the risk order of private/review: all remaining
+  hard ones, all with a recorded reservation, and 52 medium ones; not a whole-course audit'
+units_audited: 350
+groups:
+  H: 33
+  B: 45
+  A: 30
+  D: 12
+  N: 5
+  C: 173
+  M: 52
+solver_model: Codex (GPT) for 292, Claude for 58 (same-model audit for those)
+auditor: 70 blind solvers and 70 separate comparers, fresh subagents
+auditor_model: Claude Opus 5.6
+substantive_errors: 1
+minor: 29
+unsure: 0
+agree: 320
+by_solver:
+  Claude agree: 57
+  Claude minor: 1
+  Codex agree: 263
+  Codex minor: 28
+  Codex substantive: 1
+controls: none planted in this wave; the same procedure found 5 of 5 planted errors in codex-hard-rest-2026-12
+transcription:
+  method: each packet compared with an image of the original page, formulas included
+  errors:
+  - 'IB/2019/P3/q20H: n printed with a tilde, transcribed without'
+  typographic:
+  - 'IB/2026/P1/q5C: italic f printed, transcribed bold (corrected)'
+  - 'IB/analysis-ii/sheet-2/qx47: stray printed comma omitted'
+  - 'IB/fluid-dynamics/sheet-1/qx14: star on the question number omitted'
+  - 'IB/methods/sheet-1/qx19: the Fourier convention printed above the question is not in the unit'
+  rejected:
+  - 'IB/2010/P2/q20E: the comparer reported X_i in the packet, but packet and question.tex have the printed X_n'
+check_scripts:
+  written: 343
+  passed_on_main_agent_rerun: 343
+  not_passed: []
+process_note: Five comparers of the first run stopped responding when the usage window was reset; they were stopped and
+  only their 25 comparisons were run again, from the frozen reworks.
+full_course_review_triggered: Statistics (rule in AGENTS.md). The error was one of transcription, so the review compares
+  every Statistics question not yet compared with an image of its original page.
+findings:
+- id: IB/linear-algebra/sheet-2/q06
+  verdict: minor
+  finding: 'All results are right and the F(t) argument for singular matrices is valid over every field, including n
+    = 2 with exponent zero. One step lacks justification, in the rank formula, which is a requested proof. Stored: "If
+    rk A = n-1, this kernel is one-dimensional and a nonzero minor of size n-1 supplies a nonzero entry of the adjugate"
+    and "If rk A <= n-2 then all minors of size n-1 vanish". Both facts (existence of a nonzero (n-1)-minor for rank
+    n-1, vanishing of all (n-1)-minors for rank <= n-2) are true, but they are only asserted: no reason is given and
+    no theorem is named, although they carry the cases rank 1 and rank 0. One line each, from independence of columns
+    and equality of row and column rank, closes the gap.'
+  status: repaired 2026-12-25
+- id: IB/markov-chains/sheet-2/q04
+  verdict: minor
+  finding: 'All results and the argument are right: recurrent class {0,...,J}, transient i>J, positive or null according
+    to E A, m_0=1+E A/d, m_i=dL/P(A>=i). Finding: the classification never mentions the period. "Classify the states"
+    normally includes it (the rework gives it), and the hypothesis r>0 is needed only for this: the rest of the stored
+    answer holds also for r=0. The stored text stops at "every $i>J$ is transient: a downward move on the first step
+    has probability $d$ and precludes any later return to $i$". Missing: all states are aperiodic, since p_{ii}=r>0 for
+    i>=1, and 0 communicates with 1 if J>=1 or is absorbing if J=0. It should also say that each i>J is a class by itself.'
+  status: repaired 2026-12-25
+- id: IB/2005/P3/q18E
+  verdict: minor
+  finding: 'Results are right: velocity, surface pressure, the printed integral (0, rho U kappa), and the true force
+    (0, -rho U kappa); the missing minus sign in the paper is handled correctly. One gap. Stored step: "Thus there is
+    no penetration at $a$, the far velocity tends to $U\mathbf e_x$, and the counterclockwise circulation on any surrounding
+    circle is ... $=\kappa$." This is offered as the proof that phi represents the flow, but incompressibility (Laplace''s
+    equation for phi) is never checked, and rho is never said to be constant although Bernoulli is used. The three stated
+    checks do not suffice: U(r+a^3/(2r^2))cos(theta)+kappa theta/(2 pi) passes all of them but has non-zero divergence.
+    The potential given is harmonic, so one sentence repairs this.'
+  status: repaired 2026-12-25
+- id: IB/2010/P2/q20E
+  verdict: minor
+  finding: 'All results are right, including P(M_n=a)=P(X_n=a)+P(X_n=a+1) and both binomial forms. The remark on the
+    misprinted maximum is also right: the page prints max X_n over 0<=i<=n. 1. "Show that (Y_n) is also a simple, symmetric
+    random walk" is too thin. Stored step: "it is an involution on paths of length $n$ starting at zero, since first
+    hitting is unchanged, and each path has probability $2^{-n}$." An unchanged hitting time shows that reflecting twice
+    gives the identity, but not that the reflected sequence is a nearest-neighbour path from 0. That needs the value
+    a=2a-a at the hitting time, so that the two formulas agree there and the later steps are just negated, and a>=1,
+    so that the start is unchanged. This is the main point of the requested proof and it is never stated. 2. "nearest-neighbour
+    paths reach or exceed $a$ by time $n$ exactly when they have hit $a$" does not say that the walk starts at 0<=a,
+    which the claim needs.'
+  status: repaired 2026-12-25
+- id: IB/2015/P2/q19D
+  verdict: minor
+  finding: 'Order, amplification factor, the inequality, the three shapes of the domain and A-stability for 0<=theta<=1/2
+    are all right for the definition the answer uses. 1. Definition. Stored: "the set for which perturbations of the
+    numerical solution stay bounded under repeated steps. For a one-step scheme ... this is $|R(z)|\le1$". The usual
+    definition of the linear stability domain is the set of z=h lambda with y_n -> 0, that is |R(z)|<1. With it the domain
+    is the open set 2Re z+(2theta-1)|z|^2<0, so the stored closed sets wrongly include the boundary circle or line. The
+    bounded version is another convention in use, and A-stability is unaffected, but the answer should give the standard
+    definition or say which convention it follows. 2. The explanation of relevance omits its central points: the exact
+    solution e^{lambda t} decays when Re lambda<0, the lambda stand for eigenvalues of the Jacobian of a general system,
+    and h lambda must lie in the domain for the numerical solution to decay as well. Stored text gives only "This avoids
+    a stability-imposed step restriction for strongly damped modes in stiff problems".'
+  status: repaired 2026-12-25
+- id: IB/2015/P3/q16D
+  verdict: minor
+  finding: 'All results are right: eigenvalues hbar and hbar^2 l(l+1) (zero vector if l=0), and A=3, B=0 with eigenvalue
+    6 hbar^2 (also the degenerate A=B=0 with eigenvalue 0). One step lacks justification. Stored: "Each angular generator
+    kills $f(r)$ since ... the $y^2$ term yields $-2i\hbar Bxy$ and hence $B=0$. Now the polynomial splits as ...". From
+    here the argument treats only the polynomial Az^2+By^2-r^2 and never says why the factor e^{-r} of phi may be dropped.
+    This needs the product rule for the first-order operators L_i together with L_i e^{-r}=0, giving L_i(e^{-r}g)=e^{-r}L_i
+    g and so L^2(e^{-r}g)=e^{-r}L^2 g. This is the purpose of the hint. Also, L_z phi = -2i hbar B xy e^{-r}, not -2i
+    hbar B xy, if the sentence is read as a statement about phi.'
+  status: repaired 2026-12-25
+- id: IB/2019/P3/q20H
+  verdict: substantive
+  finding: 'Part (d) answers a changed question. The original page gives the second sample its own size: \widetilde X_1,...,\widetilde
+    X_{\widetilde n}. The stored answer takes both samples of size n. Stored: "Let $S_{\widetilde X\widetilde X}=\sum_{i=1}^n(\widetilde
+    X_i-\overline{\widetilde X})^2$ ... F=\frac{S_{XX}/d}{S_{\widetilde X\widetilde X}/d}=\frac{S_{XX}}{S_{\widetilde
+    X\widetilde X}}" and "we reject $H_0$ ... when $F$ exceeds the $(1-\alpha)$ quantile of $F_{d,d}$", later "an $F_{n,n}$
+    ratio after dividing each by $n$". Correct for the printed question: F = {S_XX/(n-1)}/{S~/(ntilde-1)}, null law F_{n-1,ntilde-1},
+    reject above its upper alpha point; with known means the ratio of the mean squares about the true means is F_{n,ntilde}.
+    The stored version is right only in the special case ntilde=n. The cause is the transcription in question.tex, and
+    the reasoning is otherwise sound. Parts (a), (b), (c) are correct. In (b) the printed root is S_XX(n-1), a misprint
+    for S_XX/(n-1); the stored answer gives both the t_{n-1} law of the intended statistic and the t_{n-1}/(n-1) law
+    of the printed one.'
+  status: repaired 2026-12-25
+- id: IB/markov-chains/sheet-1/qx05
+  verdict: minor
+  finding: 'Results right: p_ij = Leb{u : G(i,u)=j}, realisation in law by cumulative row sums, simulation, and the counterexample
+    showing that X_0 must be independent of the uniforms. Finding: the main ''show that'' is asserted rather than proved.
+    Stored text: "the next uniform is independent of $X_0,\ldots,X_n$. Thus $P(X_{n+1}=j\mid X_0,\ldots,X_n)=p_{X_nj}$".
+    Missing are (a) the reason for the independence, namely that by induction X_n is a function of X_0,Y_1,...,Y_n, and
+    (b) the computation that replaces X_n by i on the conditioning event and then uses independence. This is the requested
+    proof of the Markov property, so it would lose a mark.'
+  status: repaired 2026-12-25
+- id: IB/2004/P3/q19B
+  verdict: minor
+  finding: 'All results right: conservation law, omega=ck, B_0=E_0/c, W=epsilon_0 E_0^2 cos^2 s, S=cW e_z. Findings,
+    both of thin requested work: 1. The question says ''Starting from Maxwell''s equations'', but the stored answer never
+    writes them. It only says "together with Faraday and Ampere--Maxwell", so the substitutions curl E=-dB/dt and curl
+    B=mu_0 J+epsilon_0 mu_0 dE/dt are left to the reader. 2. The relations between E_0, B_0, omega and k ''should be
+    determined'', but the stored answer only states "The two curl equations in vacuum give $k E_0=\omega B_0$ and $kB_0=\epsilon_0\mu_0\omega
+    E_0$" without evaluating either curl. It also says "the divergence equations hold" without a reason. The relations
+    are correct, but the working is what is asked for.'
+  status: repaired 2026-12-25
+- id: IB/2017/P2/q15D
+  verdict: minor
+  finding: 'All results are right: equations of motion, E and p_phi with Noether, H, Hamilton''s equations, r_0^4 = h^2/(2km^2),
+    V_eff''''(r_0) = 8km, orbital rate phidot^2 = 2k and radial frequency 2 sqrt(2k). 1. The question asks for an explanation
+    "with the aid of a diagram". The answer has no diagram, only the description "A sketch of V_eff against r is therefore
+    a single potential well: the curve comes down from +infinity near the axis r=0, ...". The requested sketch of V_eff,
+    with r_0 and an energy level marked, should be drawn. 2. Small gap in the stability argument: "If the motion is perturbed
+    slightly, H exceeds V_eff(r_0) only slightly" keeps h fixed. A general small perturbation also changes h. The conclusion
+    survives, since r_0 and the well depend continuously on h, but this needs a sentence.'
+  status: repaired 2026-12-25
+- id: IB/2011/P3/q9H
+  verdict: minor
+  finding: 'The results are right (positive-time visits, r^k, and r^(k-1) if time zero is counted) and the argument is
+    sound, but both parts are thin where the marks lie. 1. Part (i): "The strong Markov property says that on $T<\infty$,
+    conditionally on $\mathcal F_T$, the chain $(X_{T+m})_{m\ge0}$ has the original transition law started at $X_T$."
+    The sigma-algebra F_T is never defined, and it is not said that the property holds for every stopping time T. Either
+    define F_T (events A with A and {T<=n} in F_n for all n) or condition on T<infinity, X_T=j and state independence
+    of X_0,...,X_T. 2. Part (ii): "On $\{T_j<\infty\}$ the strong Markov property gives conditional probability $r$ of
+    another return. Iteration gives $\mathbb P_i(T_k<\infty)=r^k$". This is the whole proof, and it does not say that
+    X_{T_j}=i on this event, which is why the restarted chain has the law P_i and the return probability is again r.
+    The identification of {at least k visits} with {T_k<infinity} and the recursion P_i(T_{j+1}<infinity)=r P_i(T_j<infinity)
+    are also left unstated. No statement in the stored answer is false.'
+  status: repaired 2026-12-25
+- id: IB/methods/sheet-1/qx03
+  verdict: minor
+  finding: 'All results are right: c_n = e^{-pi n^2 t}, convergence exactly for t>0 (Re t>0), the heat equation, and
+    the Dirac comb as initial value. The counterexample without analyticity is also right. One finding, in (d*). Stored
+    step: "Its $n$th Fourier coefficient is the integral over the real line, equal to $e^{-\pi n^2t}$. The Gaussian Fourier
+    integral follows by differentiating its transform with respect to frequency and integrating by parts, obtaining $I''(\xi)=-2\pi\xi
+    I(\xi)$, with $I(0)=1$". I is never defined. The function under discussion is t^{-1/2}e^{-pi x^2/t}, and its transform
+    satisfies I''(xi) = -2 pi t xi I(xi). The equation as written belongs to the case t=1 and gives e^{-pi xi^2}, not
+    the claimed e^{-pi n^2 t}. The factor t, or the substitution x = sqrt(t) v leading to xi = n sqrt(t), is missing.
+    The conclusion is unaffected.'
+  status: repaired 2026-12-25
+- id: IB/2023/P3/q6D
+  verdict: minor
+  finding: 'Results are right and every displayed formula is correct. Two places are narrower than the question. 1. Part
+    (c): "With the finite potential limit above, $\chi_j\to0$ gives $\chi_j''''\to0$." Part (c) asks about bound states
+    of the equation in general, and part (b) defines them only by chi -> 0. The stored proof that W = 0 covers only potentials
+    with a finite limit, so it omits confining potentials such as the harmonic oscillator, where the spectrum is also
+    non-degenerate. The step W = 0 works whenever U is bounded below. Some hypothesis is needed: for U = -x^4 all solutions
+    decay like 1/x, so chi -> 0 alone would give a two-dimensional space. 2. Part (b): "If the tails are constant outside
+    a finite region, $E>U_0$ gives oscillatory exterior solutions, so no nonzero state can decay there." This treats
+    only exactly constant tails, so it does not cover the sech^2 well that the same answer uses as its example. The conclusion
+    holds whenever U - U_0 is integrable at infinity, by a short energy estimate.'
+  status: repaired 2026-12-25
+- id: IB/2002/P3/q12A
+  verdict: minor
+  finding: 'All results are right. Two steps lack justification. 1. Stored: "Expand $G(\cdot,\xi)$ in this basis using
+    completeness of regular Sturm--Liouville eigenfunctions in weighted $L^2$", and later "Set $x=\xi=\pi/2$: the value
+    is $-\pi/4$, while the series gives ...". Completeness in L^2 gives equality only for almost every x, so it does
+    not justify equating the two sides at one point. It is enough to add that the terms are O(1/n^2) uniformly in x,
+    so the series is uniformly convergent with a continuous sum; G is continuous too, so the two agree at every x. 2.
+    Stored: "For the indicated operator $y''''$, take weight one, $\lambda_n=-n^2$". The series was obtained for p, q
+    > 0, but y'''' has p = -1, q = 0, so that hypothesis fails and this is not mentioned. The formula still holds: apply
+    the expansion to -y'''', which has the same eigenfunctions (its q = 0 causes no difficulty), or note that the coefficient
+    calculation uses only symmetry and completeness of the sines.'
+  status: repaired 2026-12-25
+- id: IB/2003/P2/q16B
+  verdict: minor
+  finding: 'Results are right. One unchecked hypothesis in (c). Stored step: "The transform is $p_n(i\partial_\lambda)(c
+    e^{-\lambda^2/2})$, a degree-$n$ polynomial times the Gaussian: its leading term is $c(-i)^n a_n\lambda^n$". The
+    question asks for degree exactly $n$ and gives only that $\widehat g=cg$ for some constant $c$. The degree is $n$
+    only if $c\ne0$, which the stored answer never says. It follows at once from $c=\widehat g(0)=\int e^{-x^2/2}dx=\sqrt{2\pi}>0$.'
+  status: repaired 2026-12-25
+- id: IB/2007/P3/q19F
+  verdict: minor
+  finding: 'The recurrence, a_n = <xQ_n,Q_n>/h_n, b_n = h_n/h_{n-1} for n >= 1 and the remark on b_0 are right, but two
+    steps the question asks to be proved are only asserted. 1. Stored: "For $j\le n-2$ its coefficient is zero because
+    $\langle xQ_n,Q_j\rangle=\langle Q_n,xQ_j\rangle=0$". No reason is given for the last equality, which is the central
+    step of the proof. It holds because Q_0,...,Q_{n-1} span the polynomials of degree at most n-1, so Q_n is orthogonal
+    to all of them, and deg(xQ_j) = j+1 <= n-1. The same fact is used silently in $\langle Q_n,xQ_{n-1}\rangle=h_n$.
+    2. Stored: "$h_n=\langle Q_n,Q_n\rangle>0$". No reason is given, although "show that b_n > 0" rests entirely on it.
+    It holds because w > 0 and Q_n is monic, hence not identically zero, so wQ_n^2 is non-negative and vanishes at only
+    finitely many points. Also, orthogonality of Q_{n+1} is mentioned only for Q_j with j <= n-2, but it is needed for
+    the coefficients at Q_n and Q_{n-1} too.'
+  status: repaired 2026-12-25
+- id: IB/2020/P2/q14A
+  verdict: minor
+  finding: 'All results are right: E = hbar^2 k^2/2m, P_ref = 0, P_tr = 1, lambda = a, bound energy -hbar^2 a^2/2m, normalised
+    sqrt(a/2) sech(ax). One gap. Stored: "Substitution gives $E=\hbar^2k^2/(2m)$ for every real $k$." and later, for
+    $k=i\lambda$, "Its energy is $-\hbar^2 a^2/(2m)$". The solution property was asserted only for real k, and the answer
+    never says that it also holds at the imaginary value k = ia. This is needed to show that the function is a bound
+    state (a solution, not only a decaying function). The displayed identity is purely algebraic in k, so it does hold
+    for complex k; one sentence repairs it.'
+  status: repaired 2026-12-25
+- id: IB/2007/P4/q19C
+  verdict: minor
+  finding: 'All results are right: the estimators, R/n, the multiple n/(n-2), the mutually independent joint law, and
+    the t test with n-2 degrees of freedom. Two requested explanations are too thin. 1. Part (iv) says "Explain carefully",
+    but the stored text is only: "Under the null, $T=\sqrt n(\bar Y-\alpha_0)/s\sim t_{n-2}$. At size $\gamma$ reject
+    when $|T|>t_{n-2,1-\gamma/2}$." It does not say why T has this law (a standard normal over the root of an independent
+    chi-squared divided by n-2, with the unknown sigma cancelling), why large |T| counts against H_0, or what the symbol
+    t_{n-2,1-gamma/2} means. 2. Part (i) asks why the two estimates coincide. The stored reason, "For any variance the
+    Gaussian likelihood is maximized by minimizing $R$", is asserted without the likelihood, and R has just been defined
+    as the already minimized sum, not as a function of (alpha, beta).'
+  status: repaired 2026-12-25
+- id: IB/2003/P4/q2D
+  verdict: minor
+  finding: 'Results right. Part (b), u = A sin(kr)/(kr) sin(omega t) with k = omega/c, agrees with the rework, and the
+    remarks on the outgoing wave and on transients for t >= 0 are correct. Finding, part (a): the stored text is "For
+    $r>0$, $v_{tt}=c^2v_{rr}$, whose characteristic factors give $v=f(r+ct)+g(r-ct)$." The question says "Show that the
+    general solution ... is" this form, and the step that shows it is only asserted: no change to characteristic variables,
+    no integration of v_{xi eta} = 0, and no check that every such f, g gives a solution. This is thin enough to lose
+    a mark. Nothing stated is false.'
+  status: repaired 2026-12-25
+- id: IB/quantum-mechanics/sheet-1/qx04
+  verdict: minor
+  finding: 'All results are right (factorization, non-negativity, E>=-1, both directions of the iff, psi_0=sech(x)/sqrt2,
+    both sketches). One step lacks its reason. Stored step: "For bound eigenfunctions the boundary term vanishes; the
+    identity also follows by closure from smooth compactly supported test functions on the associated form domain." The
+    vanishing of [-psi^* A psi] is only asserted, although the inequality lambda>=0 and the ''only if'' direction rest
+    on it, and the condition used (psi, psi'' -> 0 at infinity) is never stated. Correct version: state that psi, psi''
+    -> 0 for a normalized wavefunction, so psi^* A psi -> 0 as tanh is bounded; for a normalized eigenfunction this follows
+    from psi'''' = -(E+2sech^2 x)psi being square integrable.'
+  status: repaired 2026-12-25
+- id: IB/2026/P1/q5C
+  verdict: minor
+  finding: 'Parts (i) and (ii) are correct, and so are both formulas for |r(iy)|^2 in (iii). Finding (convention at the
+    boundary, part (iii)). Stored: "For $z=iy$ with $y$ real the usual linear stability condition is $|r(iy)|\le1$. ...
+    allowing only $y=0$. ... Thus the closed segment $-\sqrt3\le y\le\sqrt3$ qualifies, with equality at zero and at
+    both endpoints." The answer is right for the closed definition {|r| <= 1}, which it states. The definition used in
+    the IB Numerical Analysis lectures is the set of z = h lambda for which y_n -> 0, that is |r(z)| < 1. With it no
+    part of the imaginary axis belongs to the domain for nu = 2, and for nu = 3 the part is 0 < |y| < sqrt(3), with 0
+    and +-i sqrt(3) excluded. The stored text never gives this answer, so the end points and the nu = 2 conclusion could
+    lose a mark. The course definition is quoted from general knowledge: the archived papers and sheets use the term
+    (for example 2024 Paper 2 17D asks for its definition) but do not print it.'
+  status: repaired 2026-12-25
+- id: IB/2002/P1/q9D
+  verdict: minor
+  finding: 'All results are right: the matching equations, tan(ka)=-k/kappa, pi/2<ka<pi, the existence condition a sqrt(2mV_0)/hbar>pi/2
+    and the sketch. The gap is in the ''show that'' part. Stored: "For a bound state $0<E<V_0$, the solution is zero
+    to the left of the wall, $C\sin(kx)$ inside with $k^2=2mE/\hbar^2$, and $D e^{-\kappa(x-a)}$ outside ... Matching
+    at the finite step gives $D=C\sin(ka)$ and $-\kappa D=Ck\cos(ka)$". The reasons that carry the marks are not given:
+    the Schrodinger equation is never written, chi(0)=0 is not cited to discard cos(kx), normalisability is not cited
+    to discard e^{+kappa x} or to exclude E>=V_0 (only E>0 is argued), and continuity of chi and chi'' at x=a is not
+    stated as the matching condition. Nothing stored is false.'
+  status: repaired 2026-12-25
+- id: IB/2009/P3/q7B
+  verdict: minor
+  finding: 'All results are right: the orthonormality argument, Psi(x,t), norm 1, <H> = sum E_n/2^(n+1) (when finite)
+    and P(E_m) = 2^-(m+1). Two requested "show/derive" items are too thin. 1. Time independence of the probability is
+    asserted, not shown. Stored: "The probability of observing $E_m$ is the modulus squared of the corresponding projection,
+    $2^{-(m+1)}$. All probabilities are constant." The projection at time t is never written down, and the reason (it
+    is c_m e^{-iE_m t/hbar}, and the phase has modulus 1 because E_m is real) is not given. The same reason is missing
+    from the statement that the squared norm is sum 2^-(n+1) at every t. 2. The question says "Derive an expression for
+    the expectation value of the energy". Stored: "Thus the mean energy is $\sum_{n\ge0}2^{-(n+1)}E_n$". This is a valid
+    consequence of the probabilities, but the expectation value int Psi* H Psi dx is never mentioned, nor why the cross
+    terms with their time-dependent phases drop out. The remarks on a divergent mean (E_n = 2^n) and on the mean being
+    unambiguous because the spectrum is bounded below are correct.'
+  status: repaired 2026-12-25
+- id: IB/quantum-mechanics/sheet-1/q03
+  verdict: minor
+  finding: 'The derivation, E_n, r_0=lambda_C/alpha, v=alpha c, the maximum photon energy (as a series limit) and lambda_min=4
+    pi r_0/alpha are right. One rounded number is off in the last digit. Stored: "$=\frac{4\pi}{\alpha}r_0\simeq1722r_0\simeq91.2\,\mathrm{nm}$".
+    1722 r_0 = 1722 x 0.0529177 nm = 91.13 nm, so the value is 91.1 nm (the constants printed on the sheet give 91.0
+    to 91.1 nm). The figure 91.2 comes from hc/(13.6 eV) with the energy already rounded. The conclusion lambda_min >>
+    r_0 is unaffected.'
+  status: repaired 2026-12-25
+- id: IB/quantum-mechanics/sheet-1/q05
+  verdict: minor
+  finding: 'The physics and both displayed formulas are correct, and the arguments against the particle and wave pictures
+    are valid. The thin part is the last request, other simple models and their problems (the question says that appreciating
+    the problems is the aim). Stored step: "Qualitatively, this can supply both a detection position and sensitivity
+    to the two-slit geometry, but it needs a definite guidance law, initial statistical law and detector dynamics to
+    make predictions." What is lacking: a definite guidance law and initial law are known (de Broglie-Bohm: velocity
+    (hbar/m) Im(psi''/psi), initial density |psi|^2), so their absence is not the real difficulty of this model. The
+    real difficulties are not stated: the |psi|^2 initial law is an extra postulate, the wave is not acted on by the
+    particle, and for several electrons the velocity of one depends instantaneously on the positions of the others. Likewise
+    the answer adopts the probability-amplitude rule without stating its own difficulty: a single localised outcome does
+    not follow from the linear Schroedinger evolution, and the theory does not say what counts as a measurement. Correct
+    version: add these difficulties as in the suggested fix. Nothing in the stored text is false. This is a judgement
+    about completeness in an open-ended discussion question, not a mathematical error.'
+  status: repaired 2026-12-25
+- id: IB/quantum-mechanics/sheet-2/qx03
+  verdict: minor
+  finding: 'All results are right: the Hermitian condition, the reality of the expectation, and (i[A_1,A_2])^\dagger
+    = i[A_1,A_2] with every sign correct. Finding: the third part is proved only for matrices. The stored text says "For
+    Hermitian matrices, reversing the order under the adjoint gives ..." and then "For unbounded operators the same inner-product
+    calculation gives the Hermitian identity on a common invariant domain". No inner-product calculation for the commutator
+    is shown, only the matrix adjoint algebra. The question is about operators on wavefunctions (x, p and so on), and
+    the answer''s own definition is <u,Av> = <Au,v>, so the general case is asserted and not derived. The assertion is
+    true; two applications of the definition prove it.'
+  status: repaired 2026-12-25
+- id: IB/2026/P2/q15B
+  verdict: minor
+  finding: 'Parts (i) to (v) are right: the equation, E = -hbar^2 alpha^2/(8 mu), alpha = mu e^2/(4 pi eps_0 hbar^2),
+    and the verification at all r>0 including the node. Finding, part (vi): the submitted sketch shows a false feature.
+    The stored text says "Its horizontal scale is linear near zero and logarithmic at larger radii". On that axis the
+    muon curve has a visible sharp corner at r = 0.005 electronic Bohr radii (height about 0.29), where the scale switches
+    from linear to logarithmic and the horizontal stretch jumps by a factor of about 2.6. The true psi/A = (1-alpha r/2)exp(-alpha
+    r/2) is smooth there. The question asks for a sketch of psi/A against r, and on this axis the curves also lose their
+    relation as horizontal stretches of one another. The text neither warns about the corner nor gives the initial slopes
+    (-alpha for the muon, -alpha_e for the electron), so the graph as drawn could lose a mark. The labels, common height
+    1, nodes, minima -e^{-2} and approach to zero from below are all correct.'
+  status: repaired 2026-12-25
+- id: IB/2008/P1/q11F
+  verdict: minor
+  finding: 'No false statement; all requested results are obtained. Two places are too thin. 1. Last sentence: "Its unique
+    fixed point for F solves the displayed equation." This records only that the fixed point is a solution. The question
+    asks for a unique continuous solution, so the converse is needed: every continuous solution f satisfies F(f)=f, hence
+    is that fixed point. The use of the iterate result to pass from F^n to F is also left implicit. 2. Bookwork proof
+    of the theorem: "summing consecutive distances gives d(x_m,x_n)<=c^n d(x_1,x_0)/(1-c). The iterates converge by completeness".
+    The estimate d(x_{j+1},x_j)<=c^j d(x_1,x_0) that is being summed is not stated, and it is never said that the bound
+    tends to 0, so that (x_n) is Cauchy, which is the hypothesis completeness needs.'
+  status: repaired 2026-12-25
+- id: IB/2011/P1/q11E
+  verdict: minor
+  finding: 'All results are right, and both rest on a valid method. Two thin places. 1. Stored: "The fundamental theorem
+    gives f''=g and ||f_n-f||_oo <= |f_n(x_0)-c|+(b-a)||f_n''-g||_oo -> 0." The bound is asserted without its key step
+    f_n(x)=f_n(x_0)+int_{x_0}^x f_n''(t)dt, and the answer never says that this (and the continuity of g) uses the hypothesis
+    that each f_n'' is continuous. This is the main step of the bookwork proof. 2. Stored: "bounded by n^{-1-eps}, summable
+    by integral comparison." The question asks to show convergence for s>1, and no integral or bound is given. One line
+    is enough: sum_{n<=N} n^{-s} <= 1 + int_1^N t^{-s}dt <= 1+1/(s-1).'
+  status: repaired 2026-12-25
+- id: IB/2024/P3/q11F
+  verdict: minor
+  finding: 'All results and examples are correct. One small gap, in the last item of (b). Stored: "For fixed $n$, the
+    $d_4$ error at positive $x$ is $3x^2/n+3x/n^2+1/n^3$, unbounded as $x\to\infty$. This disproves the asserted equivalence."
+    The error is measured only against f(x)=x, so this shows that f_n does not converge uniformly to f with respect to
+    d_4. The claim to be refuted is that the sequence "converges uniformly with respect to d_4", with no limit named,
+    so a different d_4-limit h must also be excluded. That takes one sentence: uniform d_4-convergence to h gives pointwise
+    d_4-convergence, hence pointwise d_3-convergence (equivalent metrics have the same convergent sequences), so h=f.
+    The counterexample itself is valid.'
+  status: repaired 2026-12-25
+rework_errors:
+- id: IB/2003/P4/q11D
+  note: No mathematical error. The rework says 'finite' in (a)(ii) must mean bounded as r tends to infinity; that is
+    an interpretation, not forced by the wording, and the stored answer covers both readings.
+- id: IB/2017/P4/q16D
+  note: 'Only in an unasked remark: it says the Jacobi equation (sech^2 z xi'')'' + sech^2 z xi = 0 has solutions tanh
+    z and 1 - z tanh z. These do not satisfy it. The solutions are sinh z and cosh z - z sinh z (the quoted functions
+    are these multiplied by sech z). The critical value z0 tanh z0 = 1 is still right.'
+- id: IB/2007/P1/q14D
+  note: 'Small imprecision, no effect on the result: the inversion theorem is stated for absolutely integrable f at points
+    of continuity, which is not sufficient in general; one also needs the transform integrable, or f piecewise smooth.
+    The application does check integrability of the product.'
+- id: IB/quantum-mechanics/sheet-2/q04
+  note: 'One loose sentence: chi -> 0 with chi'' bounded is said to be ''required of a normalisable wavefunction'', but
+    normalisability alone does not imply it. The rework proves the boundary term vanishes for eigenfunctions immediately
+    afterwards, so no result is affected.'
+exposure:
+- id: IB/2001/P4/q7G
+  note: No stored answer seen. A loose shell glob (*q7G_check.py, *qx22_check.py, *sheet-2_q04_check.py) also ran two
+    other check scripts in the rework folder, IB_methods_sheet-1_qx22_check.py and IB_markov-chains_sheet-2_q04_check.py,
+    and showed their printed output; neither concerns my five questions.
+- id: IB/2004/P2/q14G
+  note: No stored answer seen. An over-broad glob (*q14G_check.py in the rework folder) also ran four other blind check
+    scripts (IB_2002_P1, IB_2012_P2, IB_2012_P3, IB_2017_P3, all q14G) and showed their short outputs; those are different
+    questions, unrelated to this one.
+statement_problems:
+- id: IB/analysis-ii/sheet-2/qx21
+  note: 'Only a typo on the original sheet: ''at least on of'' for ''at least one of''. Mathematics unaffected.'
+- id: IB/2016/P4/q15F
+  note: 'Unstated convention in (c): the parameter interval must be open (otherwise S has boundary) or the curve closed;
+    the closed case is excluded in the solution. No misprint.'
+- id: IB/2025/P1/q11F
+  note: 'Transcription matches the page image. Two implicit assumptions: ''admits a parametrization'' must mean a local
+    one, since a global one would make a ruled surface simply connected and the last part vacuous. ''Embedded smooth
+    curve'' for b must include b'' != 0, otherwise the plane z=0 with b constant is a counterexample; the horizontal-line
+    case has to be excluded using this.'
+- id: IB/analysis-ii/sheet-1/q09
+  note: The original sheet prints the first sum in (a) from n=1 and then uses n=0; probably a slip, immaterial for convergence.
+    'f'(1) exist' is read as a finite one-sided derivative (in the counterexample the quotient tends to +infinity).
+- id: IB/analysis-ii/sheet-2/qx13
+  note: 'Trivial slip: ''if every x in X'' should read ''if for every x in X''; epsilon and varepsilon are mixed. The
+    comparison with sheet 1 question 13 cannot be resolved from the packet, so that remark is answered only generically.
+    The check only illustrates the net construction; the result rests on the proof.'
+- id: IB/analysis-ii/sheet-2/qx47
+  note: 'Minor: the ''norm'' on C_V is only a seminorm, and ''W contains V'' must mean that the norm of W restricts to
+    that of V.'
+- id: IB/linear-algebra/sheet-2/q06
+  note: 'Minor: the hint (A + lambda I, lambda in F) works directly only for infinite F; finite fields need F(t) or an
+    extension field. For n=2 with A singular, (iii) needs the convention 0^0 = 1.'
+- id: IB/linear-algebra/sheet-3/q04
+  note: 'Not a misprint, but the sheet does not state the theorem (''stated in lectures''; checked on the original page).
+    I proved the standard version: finite-dimensional complex V, minimal polynomial prod (t-lambda_i)^{c_i}, V = direct
+    sum of ker(alpha-lambda_j)^{c_j}. I also proved the equivalent descriptions ker(alpha-lambda_j)^n and dimension equal
+    to the algebraic multiplicity.'
+- id: IB/markov-chains/sheet-1/qx10
+  note: Not a misprint, but the diagram shows the honeycomb with every edge replaced by a path of three grid edges, so
+    the theorem gives recurrence of that subdivided graph; a further embedded-chain step is needed. Recurrence of simple
+    random walk on Z^2 is assumed as known.
+- id: IB/markov-chains/sheet-2/q04
+  note: 'Unstated: the a_j sum to 1; J may be 0, finite or infinite, and sum j a_j may be infinite, so the answer needs
+    cases.'
+- id: IB/markov-chains/sheet-2/q06
+  note: The question depends on Exercise 1.12, which is not reproduced in the packet or on the original page (page image
+    inspected; the transcription matches). I assumed the standard chain on {0,1,2,...} with p_{01}=1, p_{i,i+1}+p_{i,i-1}=1
+    and p_{i,i+1}=((i+1)/i)^2 p_{i,i-1} for i>=1.
+- id: IB/markov-chains/sheet-2/q13
+  note: 'Implicit assumptions only: the alpha_i sum to 1, and all alpha_i > 0 in the n-book part.'
+- id: IB/markov-chains/sheet-2/qx04
+  note: Whether mu is finite is not stated; both cases are treated, with 1/mu = 0 if mu is infinite.
+- id: IB/methods/sheet-1/qx14
+  note: 'Unstated assumptions only: omega > 0, gravity neglected, small slopes. The page scan agrees with the transcription.'
+- id: IB/methods/sheet-2/qx13
+  note: No misprint. For n<0, j_{nk} must be read as j_{|n|k}. Reducing the admissible initial conditions to a single
+    mode uses the unstated fact that Bessel functions of different orders share no positive zeros (Bourget/Siegel).
+- id: IB/methods/sheet-3/qx10
+  note: No misprint. The equation c sinh(a/c)=L is even in c, so -c is also a root; the positive root is the minimiser,
+    the negative root is an inverted arch (maximum).
+- id: IB/methods/sheet-4/qx33
+  note: '"Arbitrary function f(lambda)" needs an unstated condition: the integral must converge and allow differentiation
+    under the integral sign, e.g. f locally integrable with at most polynomial growth. The uniqueness/plausibility argument
+    also has a singular boundary point at r=0 (z/r^3 is a decaying harmonic function vanishing on the rest of z=0); the
+    values on the axis rule this out.'
+- id: IB/markov-chains/sheet-1/qx13
+  note: No misprint. 'Difference' must mean absolute difference, and 'F_n tends to infinity' means almost surely. Transience
+    of (1,1) alone does not give F_n tending to infinity, because infinitely many pairs contain a given small number;
+    a short extra argument is needed and is supplied.
+- id: IB/2013/P2/q14F
+  note: 'Transcription matches the original page, but the printed statement is loose in three ways. (1) The tangency
+    points lie on a circle only if lines count as circles: A,B: |z-2|=1, |z+2|=1 with X: |z|=3, |z-1.5i|=1.5, |z+1.5i|=1.5
+    has collinear tangency points 3i, 0, -3i. (2) The closing-up claim needs unstated conventions: Y_i differs from Y_{i-2},
+    and Y_0 lies between A and B rather than separating them. (3) n=2 is degenerate: a genuine closed ring of 2 would
+    need radius ratio infinity. A 2-circle constellation exists only by the literal definition (any two adjacent tangent
+    circles, for any pair A,B), and the closing-up claim is then trivial (turning back) or false (continuing onward).'
+- id: IB/analysis-ii/sheet-2/qx11
+  note: 'The original page really prints [-a,a]x[b,b]; it should be [-a,a]x[-b,b]. |y_0|<b is needed but not stated:
+    with y_0=b and f=1 there is no solution on a neighbourhood of 0, so (b) and (c) fail.'
+- id: IB/markov-chains/sheet-2/qx07
+  note: 'The packet matches the original page, but ''always terminates'' needs care. For every irreducible P the teacher
+    eventually stops handing out gumdrops. The numbers held become constant in general only if P is also aperiodic, which
+    the question does not state. Counterexample: the 2-state swap chain started from (1,2) alternates for ever; with
+    equal starts, rows (0,1/2,1/2),(1,0,0),(1,0,0) from (2,2,2) alternates with (4,1,1). The proof written covers both
+    readings.'
+- id: IB/2024/P4/q6D
+  note: '"At least twice differentiable" does not strictly give O(N^-2) unless f'''' is bounded; I read it as f'''' continuous.'
+- id: IB/2010/P4/q14A
+  note: Transcription matches the original page. The response in (b) and (c), with transform 1/(s^2(s-1)^2), has y(0)=y'(0)=y''(0)=0,
+    which is inconsistent with the stated initial data 0,1,1. With its own zero data, g=2+2t-e^t. Insisting on the stated
+    data would add a distributional term -delta'(t).
+- id: IB/2015/P2/q18A
+  note: 'The final position also depends on m, which the printed list ''a,b,R,v(0)'' omits (confirmed on the original
+    page). ''Clockwise about the z-axis'' is ambiguous: I took it as seen from above, giving F=+2 pi a^2 b I z-hat; the
+    other sense reverses this sign only and does not affect the motion.'
+- id: IB/2022/P2/q16D
+  note: 'Minor: the loop moves, so the current in (ii) depends on time through Y=d+vt; the answer is given for general
+    t and at the initial position Y=d. Self-inductance of the loop is neglected, which the question does not say.'
+- id: IB/2004/P4/q18C
+  note: '"Vertex angle alpha" is ambiguous. The figure on the original page shows alpha as the half-angle, between axis
+    and sheet, and the printed formula for d agrees only with that reading. It is also assumed, unstated, that the air
+    inside the cone is at the same atmospheric pressure as outside.'
+- id: IB/2005/P3/q18E
+  note: Sign misprint in the original paper (page image checked; the transcription is faithful). The printed formula
+    for the force on the cylinder lacks a minus sign, since (cos, sin) is the outward normal. The integral as printed
+    gives (0, +rho U kappa); the true force on the cylinder is (0, -rho U kappa).
+- id: IB/2014/P1/q17B
+  note: 'Minor unstated convention: V is given as a speed, and the sign of omega assumes the flow at r=a is in the direction
+    of increasing phi. The pressure difference does not depend on this.'
+- id: IB/2015/P4/q18B
+  note: '''Vertex angle alpha'' must mean the semi-vertical angle, measured from the forward jet axis, for the formula
+    in (ii) to hold. Uniform ambient pressure around the jet and on the dry part of the sphere is assumed but not stated.
+    The check confirms (iii) on exact Euler flows and the flux bookkeeping in (ii) and (iv), not a full free-surface
+    simulation.'
+- id: IB/2008/P3/q12G
+  note: 'Minor: the formula in (iii) needs 0<2*alpha<pi; at 2*alpha=pi it is 0/0, with limit 0, which is the correct
+    distance.'
+- id: IB/2012/P2/q14G
+  note: The bound needs the usual definition of triangulation (two faces meet in at most one vertex or one edge), which
+    gives V>=4 and excludes the lower root. With only the stated 'tidy' condition, two triangles glued along their boundary
+    (sphere, V=3, E=3, F=2) violate the bound of 4. The RP^2 answer, 6, is unaffected.
+- id: IB/2012/P3/q14G
+  note: 'Minor unstated assumption: C must be given its constant-speed parametrisation to be a geodesic. ''Cuts in a
+    smooth curve'' is used to exclude Sigma being locally contained in the plane.'
+- id: IB/2016/P3/q14F
+  note: The cross-ratio convention is not stated. Part (c) forces one with [z2,z1,z3,z4]=1-[z1,z2,z3,z4], e.g. (z4-z1)(z2-z3)/((z4-z3)(z2-z1)).
+    Under (z1-z3)(z2-z4)/((z1-z4)(z2-z3)) part (c) is false.
+- id: IB/2025/P3/q12F
+  note: 'The bracketed assumption is false read literally: a cube is a union of flat smooth faces, with total curvature
+    0 but 2*pi*chi = 4*pi. It needs the tangent planes to agree along the joins, which holds for the capped outer half
+    torus. The transcription matches original page 6.'
+- id: IB/2025/P4/q11E
+  note: The final claim is false if read literally when alpha, beta, gamma are distinct. SL_2(R) preserves orientation,
+    so a scalene triangle is not equivalent to its mirror image (explicit counterexample in the write-up). It is true
+    for triangles with a fixed cyclic order of the angles, when two angles are equal, or for the full isometry group.
+    The condition alpha+beta+gamma<pi is also needed for the set to be non-empty. The packet matches the original page.
+- id: IB/2012/P1/q10G
+  note: 'Unstated assumption: the simple-group claim (G=H or |G| divides n_p!) needs p to divide |G|. If p does not divide
+    |G|, then H=1, n_p=1 and the claim fails for non-trivial G.'
+- id: IB/2019/P4/q11G
+  note: Original page confirms the wording GL_10(Q). X divides X^7-4X^3, so any such matrix is singular and the literal
+    answer is 0. If M_10(Q) was intended, the count of similarity classes is 5. The write-up gives both; the page does
+    not show which the examiner wanted.
+- id: IB/2025/P4/q9E
+  note: 'Unstated assumptions: R is commutative with 1, and M is nonzero in (a)(ii). The printed definition makes M=0
+    irreducible, and then R/I=0 is not a field. The prime ideal (0) gives an infinite-dimensional module, so it has no
+    finite matrix (only the infinite shift).'
+- id: IB/2026/P3/q10E
+  note: 'The printed I.M is the set of single products rm'', which is not a submodule in general (example: I = M = (x,y)
+    in Q[x,y]). The usual definition uses finite sums. My proofs assume only the finite-sum version, so they hold under
+    both readings. The transcription matches original page 7.'
+- id: IB/2003/P4/q15G
+  note: 'Minor: in (c), Phi means the duality map on L(V,U), not the map on L(U,V) defined in (b). In (d), the case dim
+    U = 0 must be handled separately (trivial).'
+- id: IB/2019/P1/q9F
+  note: The field is not stated. Part (c) needs characteristic 0 (or greater than n), because the recursion divides by
+    j; real or complex matrices were assumed.
+- id: IB/2010/P2/q20E
+  note: 'Minor: T_a and Y_n are defined only for a>=1, but the identities are asked for a>=0. They also hold for a=0,
+    which the write-up covers.'
+- id: IB/2016/P1/q20H
+  note: 'The hint is misprinted on the original page: the limit is 1/sqrt(pi), not sqrt(pi). The recurrence argument
+    needs only a finite positive limit, so it is unaffected.'
+- id: IB/2003/P4/q11D
+  note: In (a)(ii), 'finite' must mean bounded as r tends to infinity. The solution in (b) grows like r, so it needs
+    the general annular solution rather than the form found in (a)(ii). Original page not opened.
+- id: IB/2010/P2/q16B
+  note: 'Minor: alpha is tacitly real; for alpha = 2+ik with k an integer the solution is also single-valued away from
+    the origin.'
+- id: IB/2015/P4/q17C
+  note: 'Misworded in the original paper (page checked; the packet matches it): it says the derivative d(x~)/d(x~_0)
+    becomes non-monotonic for t>sqrt(e/2), but that derivative is non-monotonic for every t>0. The function meant is
+    x~(x~_0) itself, as the ''i.e.'' clause shows, and that is what was proved. The sketches are given in words and tabulated
+    values, not drawn.'
+- id: IB/2002/P4/q14H
+  note: 'The statement allows s_i=0, but p_i/s_i is then undefined and the maximum in (1) may not be attained, so s_i>0
+    is needed. ''Expected gain'' is ambiguous: with P and S the sums of p_i and s_i over the best horses, it could be
+    the pool share bP/(b+S), the payout (b+sum of all s_j) times that share, or the payout minus b. All three are given.
+    If best horses tie, the stake must be split in proportion to s_i.'
+- id: IB/2024/P4/q18H
+  note: 'Part (a) is stated for f on R^d, but the f in (b) is strongly convex only on [1,infinity). The bound still applies
+    because that convex set contains all iterates and the minimiser. The range of x_0 is not unique: part (a) gives x_0
+    >= 1 with |x_0^2 - a| < 4, while a direct argument gives every x_0 >= 1. Original page not opened.'
+- id: IB/2005/P1/q15G
+  note: The question does not say how the well is doubled. Symmetric widening to |x|<=2a gives 64/(9 pi^2), about 0.7205,
+    which is taken as the answer. Moving one wall only would give 32/(9 pi^2), about 0.360.
+- id: IB/2005/P2/q16G
+  note: 'Unstated assumption: the wave function must be normalised (and decay at infinity) for the bound integral Psi*
+    H Psi >= hbar omega/2.'
+- id: IB/2005/P3/q16G
+  note: The original page prints 'at r=0 and R=a'; this should read r=a. Harmless.
+- id: IB/2015/P3/q16D
+  note: 'The constants are not strictly unique: A=B=0 also works (l=0, eigenvalue 0), besides the intended A=3, B=0 with
+    eigenvalue 6 hbar^2. The claim that (Lx+iLy)psi is an eigenstate needs l nonzero, since it vanishes for l=0.'
+- id: IB/2001/P2/q12D
+  note: The question does not say that the Poisson means are large, which both the quadratic approximation and the chi-squared
+    distribution with n-1 degrees of freedom need when n is fixed. Exact conditional enumeration for totals up to 60
+    gives a tail probability of at most 0.00042, so H_0 is still rejected. Original page not opened.
+- id: IB/2003/P2/q12H
+  note: No significance level is specified. X^2 = 7.57 on 2 degrees of freedom rejects at 5% but not at 1%.
+- id: IB/2012/P3/q20H
+  note: 'A(theta) is undefined at theta=20 (original page checked; the packet matches it), so whether 20 belongs to C_1(X)
+    is a matter of convention: C_1(0) is [-8,20) or [-8,20]. Taking A(20)=[12,infinity) gives exact 90% coverage at theta=20
+    and makes C_1 an interval for every X. Lengths are unaffected.'
+- id: IB/2014/P1/q19H
+  note: 'Two unused hint values are wrong on the original page: F_1(3) is 0.981 (printed 0.998), and F_5(3) is 0.265
+    (printed 0.433, which is F_4(3)). The needed value F_3(5)=0.916 is correct.'
+- id: IB/2019/P3/q20H
+  note: '(1) Transcription error in question.tex: at 500 dpi, original page 11 prints the second sample in (d) as \widetilde
+    X_1,...,\widetilde X_{\widetilde n}, with its own size \widetilde n; the packet has \widetilde X_n. The F degrees
+    of freedom should therefore be (n-1, \widetilde n-1), or (n, \widetilde n) with known means. (2) Misprint in the
+    original itself: (b) prints sqrt(S_XX(n-1)) where sqrt(S_XX/(n-1)) is intended. The intended statistic is t_{n-1};
+    the printed expression is distributed as t_{n-1}/(n-1). (3) Unstated in (d): the two samples are independent, and
+    n, \widetilde n >= 2.'
+- id: IB/2022/P3/q18H
+  note: Part (d) tacitly assumes X_1 and X_2 each have rank p (needed for the inverses in T and for n/2-p degrees of
+    freedom); this does not follow from rank X = p.
+- id: IB/2026/P2/q11F
+  note: 'The assumed fact in (b)(ii) is false if read literally: F(x,y)=exp(i*pi*(x-y-1/2)) is continuous on Q and maps
+    gamma (bottom+right) onto the closed right semicircle and delta (left+top) onto the left one. The fact needs F(0,0)
+    and F(1,1) to be different (opposite) points. That holds in the application, where they are (0,-1) and (0,1). The
+    rework proves the corrected fact. The transcription matches the page.'
+- id: IB/2011/P2/q15D
+  note: 'Misprint in the original paper (page opened, packet matches it): the quoted value I[x(2pi-x)] = -(8/15)(2pi^2-5)
+    lacks a factor pi^3; the correct value is -(8 pi^3/15)(2 pi^2-5), about -243.7. The sign, which is all the argument
+    uses, is unaffected.'
+- id: IB/2014/P4/q16C
+  note: 'Minor convention only: the stated second variation is the full second-order term, including the factor 1/2.'
+- id: IB/2017/P4/q16D
+  note: 'No misprint; the packet agrees with the original page. Implicit conventions: delta^2 F is the coefficient of
+    epsilon^2/2, and the positivity condition is for xi not identically zero.'
+- id: IB/2020/P1/q13D
+  note: 'No misprint (original page checked). Unstated: T is fixed in the second part, and alpha is taken in (-pi, pi]
+    so that the path does not wind the long way round the origin.'
+- id: IB/2022/P2/q13D
+  note: No misprint, but the printed form z-z0=-B cosh(x/B) describes a hanging rope (energy minimum) only for B<0. B>0
+    gives the arch, which is the energy maximum. The relations z0=B cosh(a/B) and L=2B sinh(a/B) hold for both signs.
+    In (ii) the potential Phi0-K/z (z<0, K>0) is singular at the support level z=0, so the energy integral diverges logarithmically
+    there.
+- id: IB/2024/P2/q13C
+  note: 'Minor ambiguity: ''for which x_0 are there solutions'' must mean nontrivial solutions, since y=z=0 works for
+    every x_0. ''Extremise'' means ''make stationary''.'
+- id: IB/complex-methods/sheet-3/qx18
+  note: 'The packet agrees with the original page, but the printed hypotheses do not suffice for pointwise equality of
+    g with its Fourier series. Counterexample: f = G*tent, where G is continuous and 2pi-periodic with a Fourier series
+    diverging at 0. An extra regularity assumption is needed, e.g. f continuous with sum |fhat(n)| finite, or g continuous
+    and piecewise C^1. It holds for f = e^{-|x|}.'
+- id: IB/2005/P3/q9D
+  note: The question asks for the period of every class, but state 5 can never be re-entered (p_55^(n)=0 for all n>=1),
+    so the period of {5} is undefined under the usual definition (conventionally infinity or 0).
+- id: IB/2012/P3/q9H
+  note: The printed value 1/2k is wrong; the limit is 1/(2k+1). The page image does print 1/2k. For k=1 the limit is
+    1/3. The printed value would follow from wrongly taking p_{k,k-1}=1/2 instead of 1/4. The expected number of days,
+    2k^2, is unaffected.
+- id: IB/markov-chains/sheet-1/qx05
+  note: 'Unstated assumptions: X_0 must be independent of (Y_n) (a counterexample without this is in the write-up), and
+    G(i,.) must be measurable. ''Realized'' must mean equality in law, or the probability space must be enlarged.'
+- id: IB/2006/P4/q5G
+  note: The sign convention for the discontinuity is not stated; taken as the value at r=1+ minus the value at r=1-.
+    The opposite convention replaces A by -A.
+- id: IB/methods/sheet-1/qx19
+  note: No misprint in the question text. The sheet defines the transform convention, ftilde(k) = int f(x) e^{-ikx} dx,
+    just above the question, and the packet omits it. It fixes the sign of the phase e^{-ik mu}. n>0 and Dt>0 are implicit.
+- id: IB/methods/sheet-2/qx15
+  note: 'Packet matches the original print. Unstated assumptions: Omega is bounded and connected, and psi is continuous
+    on the closure of Omega (continuity on the boundary alone is not enough: Poisson kernel; boundedness is needed: psi=x_n
+    on a half-space). In (b) the integrand psi(x)-M uses x both as centre and as integration variable; it should be read
+    as psi(y)-M integrated over y.'
+- id: IB/methods/sheet-4/qx32
+  note: 'Unstated assumption: u->0 as x^2+y^2->infinity fails for h that is only bounded and continuous (h=1 gives u=1).
+    It needs h->0 at infinity, which the condition itself implies on z=0. The domain z>0 is also not stated.'
+- id: IB/2012/P4/q8D
+  note: 'Misprint in the original paper (page opened, packet matches it): the right side should be ha(f_{n+2}+f_{n+1}),
+    not minus. With the printed minus the method is inconsistent for a != 0 and fails the root condition at a=0, so it
+    converges for no a. With plus, the stated orders hold (a=6 in fact gives order 4), and the answer is: convergent
+    iff 0<a<2, order 2.'
+- id: IB/2025/P1/q5A
+  note: 'Misprint in the original paper (the printed page 4 was checked and the transcription is faithful): the right-hand
+    side h*alpha*(f_{n+2} - f_{n+1}) should be h*alpha*(f_{n+2} + f_{n+1}). With the minus sign, sigma(1)=0 but rho''(1)=2*alpha,
+    so the method is inconsistent for alpha != 0, contradicting the given order of at least 2; read literally, no alpha
+    gives a convergent method. With the plus sign the given facts hold (the order at alpha=6 is in fact 4), and the answer
+    is 0<alpha<2 with order 2.'
+- id: IB/2007/P3/q8C
+  note: No significance level is given; the conclusion (do not reject) holds at both 5% and 10% with chi-squared on 2
+    degrees of freedom. The last expected count is 4, slightly below the usual rule of 5; if the last two cells are pooled,
+    X^2=3.31 on 1 degree of freedom, not rejected at 5% but above the 10% point 2.71.
+- id: IB/statistics/sheet-1/qx12
+  note: 'The packet refers to Question 4 without stating it, so I read it on page 1 of the archived sheet (Unif(theta,2theta),
+    n>=2). Question 4 has Theta=(0,infinity), not R, which does not affect the proof. The condition E_theta(U^2)<infinity
+    is ambiguous: it should be read separately for each theta, with U unbiased for 0 at all theta. Otherwise competitors
+    with finite variance only at some theta are not covered.'
+- id: IB/2004/P3/q19B
+  note: 'Only loose wording: ''speed c^2=1/(eps0 mu0)'' means speed c with that value of c^2. E_0=cB_0 and omega=ck assume
+    omega/k>0 (propagation along +z).'
+- id: IB/2025/P3/q19H
+  note: Part (c) needs i_0 different from i_1, which is not stated. The convention that A is the payoff to Player I,
+    the row player and maximiser, is also implicit.
+- id: IB/2017/P2/q15D
+  note: 'Unstated assumptions: k>0 and h nonzero are needed for a stable circular orbit; the paper says only that k is
+    constant.'
+- id: IB/electromagnetism/sheet-2/qx08
+  note: The bar's mass is m in the text but M in the displayed equation; the original page has the same misprint, so
+    M = m was used. x(0) and x'(0) are taken as values once B is steady, since switching B on abruptly would give a velocity
+    jump.
+- id: IB/electromagnetism/sheet-2/qx18
+  note: The original page prints 'carrying a current density I of uniform density J'; it should read 'a current I of
+    uniform density J', since I = pi a^2 J. The transcription matches the page. An infinitely long conductor with a steady
+    current and no external field is assumed. The results are not affected.
+- id: IB/2012/P1/q5A
+  note: 'Printed ''pressure gradient -G>0'' (confirmed on the original page) is a sign slip: the given equation means
+    dp/dz=-G, and u is a positive magnitude only if G>0. Solved with G>0. Wall stress mu u''(R) = -GR/2, magnitude GR/2.'
+- id: IB/fluid-dynamics/sheet-1/qx14
+  note: 'No misprint; matches the original page. Unstated assumptions: inviscid flow (the sheet says so generally), g
+    not given, sinkage measured from the undisturbed level ahead, barge speed V much less than U.'
+- id: IB/2013/P3/q5F
+  note: 'Ambiguity (the original page has the same wording): ''u=0 is a geodesic when parametrised by arc-length'' must
+    mean that v itself is arc length on u=0, i.e. G(0,v)=1. Otherwise G=e^{2v} is flat with u=0 a geodesic but G is not
+    1. The chart must also be such that each line v=const meets it in an interval containing u=0.'
+- id: IB/2024/P3/q1E
+  note: Part (iii) says 'a finite group' where a finite abelian group is meant; the original page has the same wording.
+    The trivial group is indecomposable under the stated definition, so p^0 = 1 must count as a prime power, or the group
+    must be assumed non-trivial.
+- id: IB/2006/P3/q9C
+  note: 'Minor ambiguity: the ''equal probability 1/4'' must be read as unconditional (1/2+1/4+1/4=1), and ''60 days
+    later'' as 60 steps after the first day. The original page was checked and matches the packet.'
+- id: IB/2011/P3/q9H
+  note: The range of n is not stated (confirmed on the original page). The identity holds only if visits are counted
+    at n>=1; counting time 0 makes the right side 1, which is false for transient i. Time-homogeneity is assumed.
+- id: IB/2001/P3/q2G
+  note: 'Minor ambiguity: ''finite'' in case (ii) must mean bounded as r tends to infinity, otherwise ln r and r^n terms
+    would be allowed.'
+- id: IB/2015/P3/q7C
+  note: The original page prints s->0, but the limit must be s->0+; for s->0- the expression tends to -delta(x). 'Any
+    function f' must be read as suitable test functions (e.g. continuous at 0 and bounded).
+- id: IB/2019/P4/q5D
+  note: The limit must be taken with epsilon -> 0 from above, which the question does not say; from below the sign reverses.
+- id: IB/2006/P1/q6D
+  note: 'The convention is left implicit: LU-factorization with column pivoting means PA=LU, with rows exchanged so that
+    the pivot is the largest entry in its column.'
+- id: IB/numerical-analysis/sheet-2/qx05
+  note: '''Theorem 8.9'' refers to lecture notes not supplied; assumed to be the Dahlquist first barrier.'
+- id: IB/2002/P4/q3H
+  note: Independence of the 600 blocks is needed for the confidence interval but is not stated; only equal failure probability
+    is. The table matches the original page.
+- id: IB/statistics/sheet-1/qx13
+  note: The question does not say that T = T(X) is a statistic, or that the factorisation holds only for almost every
+    x; both were assumed. The check tests examples only, because the claim is a general theorem.
+- id: IB/statistics/sheet-2/qx20
+  note: Independence of the observations and the convention 0 log 0 = 0 are not stated. The quadratic approximation needs
+    (x_i - xbar)/xbar small, which is also not stated.
+- id: IB/2016/P3/q6C
+  note: 'Unstated: phi_B-phi_A is defined only mod 2 pi. The global minimum needs the representative with |phi_B-phi_A|<=pi
+    (two equal helices if it is exactly pi). Pitch is 2 pi (z_B-z_A)/(phi_B-phi_A), in modulus.'
+- id: IB/2017/P3/q6D
+  note: Part (b) gives no cost for a floor of the silo; taken as not costed.
+- id: IB/2019/P3/q6A
+  note: 'Convention-dependent domain: with the sup definition f* is finite on all of R (f*=0 for p<=0, supremum not attained);
+    with the stationary-point or attained-maximum definition the domain is p>0. Both are stated in the solution.'
+- id: IB/2024/P1/q4C
+  note: The question does not say that 'amount of cardboard' means the volume of cardboard, with thickness small compared
+    with the box dimensions; this was assumed.
+- id: IB/2024/P3/q4C
+  note: The condition xdot != 0 is needed for p to be defined and is not stated.
+- id: IB/quantum-mechanics/sheet-1/q02
+  note: Pupil area is not given. Assumed 6 mm dark-adapted diameter, giving about 7e3, i.e. order 10^4 photons per second;
+    5-8 mm gives 5e3 to 1.3e4.
+- id: IB/statistics/sheet-1/qx01
+  note: 'Not a mathematical question: it is an instruction to be tested orally on a separate course sheet that the packet
+    does not include, so there is no unique answer. I wrote a reference table with derivations; the choice of distributions
+    is mine and the parametrisations are stated.'
+- id: IB/methods/sheet-1/qx03
+  note: 'Minor unstated assumption: theta must be analytic in complex x, because the second condition evaluates it at
+    x+it.'
+- id: IB/methods/sheet-1/qx09
+  note: 'No misprint. Unstated assumptions: weight-1 inner product and p_r sufficiently differentiable.'
+- id: IB/analysis-ii/sheet-2/qx01
+  note: 'Minor: the definition of E_j omits the condition I ⊂ [a,b] (needed for sup_I f to make sense); harmless. No
+    misprint. The check tests the inequalities on examples only; the proof is the argument in the write-up.'
+- id: IB/2026/P3/q7A
+  note: 'Sign: the original page prints phi = +a^3/(2r^3) V.x, as in the packet. With u = grad(phi) this gives u.n =
+    -V.n on r = a, so it needs the convention u = -grad(phi) or a minus sign in phi. With the consistent sign, F = -(2/3)
+    pi rho a^3 dV/dt and m* = m + (2/3) pi rho a^3. Taking the printed sign literally with u = +grad(phi) would give
+    m* = m - (2/3) pi rho a^3, which is unphysical. Also unstated: x is measured from the moving bubble centre, and the
+    fluid is at rest at infinity with pressure p_infinity(t).'
+- id: IB/markov-chains/sheet-1/qx09
+  note: '''What about N>3?'' is open-ended. My answer: the pattern fails, no formula of the form product/g(S) exists
+    for any N>=4 (proved), and k is the unique solution of a finite linear system; bounds are given. I know of no simple
+    closed form.'
+- id: IB/markov-chains/sheet-2/qx02
+  note: The transcription matches the original page. The sheet does not say P is irreducible, or whether 'reversible'
+    needs an invariant probability distribution. I took it to need one, so (d) is reversible iff p<1/2. For 1/2<=p<1
+    only a non-normalisable measure is in detailed balance. The conclusions for (a) to (c) hold without irreducibility.
+- id: IB/markov-chains/sheet-2/qx08
+  note: 'The claim that the transposition rule has smaller cost ''for all alpha_1, alpha_2, alpha_3'' is not strictly
+    true: when alpha_1=alpha_2=alpha_3=1/3 both rules cost exactly 2. The inequality is strict in every other case with
+    all alpha_i>0. The page image has the same wording, so this is not a transcription error. alpha_i>0 and independent
+    requests are assumed from Question 9, which is not in the packet.'
+- id: IB/methods/sheet-2/qx26
+  note: No misprint. 'Self-adjoint' must be read as formal self-adjointness, i.e. up to boundary terms.
+- id: IB/methods/sheet-4/q08
+  note: 'Part (v), f constant for all x, is inconsistent with the header condition that psi tends to 0 as y tends to
+    infinity: the Poisson formula gives psi = psi_0 everywhere. I read the condition there as ''bounded solution''.'
+- id: IB/methods/sheet-4/qx26
+  note: 'The transcription matches the original page, but the statement is loose in two ways. (1) ''Minimise'' must be
+    read as ''make stationary'': only the lowest eigenfunction is a true minimiser. (2) The equivalence needs the boundary
+    term [p eta y''] to vanish (Dirichlet, Neumann, p=0 at an end, or periodic). With Robin conditions the printed functional
+    fails unless a boundary term is added; a counterexample is in the write-up.'
+- id: IB/2023/P3/q6D
+  note: Part (b) is loosely worded. For 0<E<U_0 bound states can exist but need not (U=U_0 constant has none). The answer
+    'none' for E>U_0 needs U to approach U_0 fast enough, e.g. U-U_0 integrable, because von Neumann-Wigner potentials
+    are exceptions.
+- id: IB/2005/P4/q16H
+  note: 'Minor: tacitly assumes the radial integral of f converges; only the rank-4 general isotropic form is quoted
+    (rank 2 is proved in the write-up). No misprint.'
+- id: IB/2003/P2/q10F
+  note: The original page calls adj A 'the matrix of its cofactors'. It must be the transpose of the cofactor matrix
+    for the hinted identity (adj A)A = det A I and for the stated result to hold when n >= 2.
+- id: IB/2003/P3/q11F
+  note: X non-empty is tacitly assumed (needed for the theorem and for the supremum); no misprint.
+- id: IB/2005/P4/q13B
+  note: 'Trivial conventions only: b>0 is assumed, and r/C or 1/K is read as infinity when C=0 or K=0. The numerical
+    check only illustrates the proof on one example.'
+- id: IB/2002/P3/q13G
+  note: No misprint. Zeros in (a) and (c) must be counted with multiplicity, which is not stated (e.g. a=0 in (c) gives
+    z^(m+n)).
+- id: IB/2019/P4/q14D
+  note: 'Minor: k>0 is tacitly assumed (needed for the other poles to decay). No misprint.'
+- id: IB/2004/P1/q18B
+  note: 'Unstated assumption: edge effects, and any field outside the outer plates, are neglected (plate radius much
+    larger than H). The minimum at a=0 is at fixed potential V.'
+- id: IB/2009/P1/q16A
+  note: Part (c) needs the unstated quasi-static assumption (non-relativistic motion, radiation neglected); no misprint.
+- id: IB/2003/P1/q15C
+  note: 'Trivial: ''initial magnitude'' omega_0 is really the signed z-component 2*Omega(0), and it equals the magnitude
+    only if Omega(0)>=0. Constant density is assumed.'
+- id: IB/2003/P3/q18C
+  note: The initial condition dR/dt=0 at t=0 (water initially at rest) is needed for the quoted t(theta) but is not stated.
+    The page image agrees with the transcription.
+- id: IB/2005/P4/q18E
+  note: 'Minor: k>0, infinite depth, no surface tension and gravity along -z are tacit. No misprint.'
+- id: IB/2009/P1/q17D
+  note: No misprint. Case (iii) needs h(x) to be smooth at the crest to select the transitional solution, since a return
+    to h1 on the original branch, with a corner at the crest, also satisfies the algebraic equation. A hump with a single
+    maximum is assumed.
+- id: IB/2009/P4/q18D
+  note: Initial conditions are not specified in (ii), so the answer is the forced response at frequency Omega, to which
+    free modes may be added; no misprint.
+- id: IB/2010/P3/q18B
+  note: No misprint. Epsilon is implicitly real, and the forced response at frequency omega is implicitly meant (free
+    waves could be added).
+- id: IB/2013/P1/q17A
+  note: 'Unstated assumption: the balloon pressure must act at the tube inlet, with the entry drop rho u^2/2 neglected
+    (valid for V0 << pi a^2 L). If that head is kept, the equation is nonlinear and the emptying time depends on V0,
+    so the printed claim fails. Start from rest is also not stated. Original page checked: transcription matches.'
+- id: IB/2021/P4/q16A
+  note: 'Unstated assumption: the far-field pressure stays p_0 for t>0 (only the initial pressure is given); also p=0
+    in the cavity with no surface tension. No misprint found.'
+- id: IB/2002/P2/q17F
+  note: The first sentence takes V to be any complex inner-product space, but the 'if' direction of the invariance equivalence
+    needs W^{perp perp}=W (e.g. V finite-dimensional). A counterexample in l^2 is in the write-up. V was taken finite-dimensional
+    throughout.
+- id: IB/2020/P1/q20H
+  note: Both stated results are correct. Independence of the porter's and student's steps is needed but not stated explicitly.
+    Finiteness of the expectations does not follow from the given a.s. finiteness and needs a short proof, which is supplied.
+- id: IB/2002/P3/q12A
+  note: The original page does print Ly = y''. This conflicts with the earlier definition L = -(py')' + qy with p, q
+    positive (it needs p = -1, q = 0); the intended operator is probably -y''. Solved literally (eigenvalues -n^2, G
+    = -sin(k x_<) sin(k(pi - x_>))/(k sin k pi), k^2 = -mu), with the -y'' version (opposite sign, k^2 = mu) also given.
+    The deduced sum is the same either way.
+- id: IB/2003/P2/q16B
+  note: Part (a) tacitly assumes f has a Fourier transform with enough decay (e.g. f and x^2 f integrable); the Fourier
+    convention is not specified, so c_n depends on normalisation and sign. No misprint found.
+- id: IB/2004/P4/q15A
+  note: 'Unstated sign convention: the printed g is correct only for the inverse transform (1/2pi) int ghat(s) e^{-isx}
+    ds. With the common e^{+isx} inverse, the result is minus the printed g. The original page matches the packet. Part
+    (ii) uses the printed g, so its answer does not depend on the convention. The solution in (ii) is unique only with
+    decay (or similar) as |x| tends to infinity. The two definitions of ghat conflict at |s|=1, which is harmless.'
+- id: IB/2005/P1/q14E
+  note: No error. Regularity at r=0 is implied but not stated; the sum is over positive odd n.
+- id: IB/2007/P1/q14D
+  note: 'Minor: a>0 and b>0 are assumed but not stated.'
+- id: IB/2009/P4/q16A
+  note: No boundary conditions are stated for y in the final part; y(0) = y(1) = 0 was assumed, as for G.
+- id: IB/2014/P3/q15D
+  note: 'Minor: for general L, existence of the Green''s function needs the homogeneous boundary value problem to have
+    only the zero solution, which is not stated; it holds for the given equation.'
+- id: IB/2017/P1/q14B
+  note: The question excludes only omega = +1 and -1, but omega = 0 must also be excluded because no decaying solution
+    exists then. Omega may be negative, so the answer needs |omega|. In (b), f and g are assumed to decay enough for
+    the transforms to exist.
+- id: IB/2022/P1/q13B
+  note: 'Part (c) does not restate k = pi c/l; it was assumed to carry over from (b). The energy as t tends to infinity
+    does not converge to a constant: it oscillates at frequency 2k, so both the time-dependent form and the mean are
+    given.'
+- id: IB/2022/P2/q14A
+  note: Unstated assumption lambda > -1, needed so the coefficients are regular on x>=0; at lambda=-1, e^{-x} satisfies
+    both boundary conditions.
+- id: IB/2005/P2/q18F
+  note: '''nth degree'' must be read as degree at most n: for odd n the best approximation has degree n-1.'
+- id: IB/2007/P3/q19F
+  note: b_0 is undetermined because Q_{-1} is identically 0, so the formula for b_n and the claim b_n>0 only have content
+    for n>=1.
+- id: IB/2018/P3/q21H
+  note: 'Minor: the payoff is undefined (0/0) when x_i=y_i=0. In part (i), if some y_i=0, A''s supremum is not attained,
+    so y_i>0 is needed for an optimum to exist. u_i>0 and full use of the budgets are assumed.'
+- id: IB/2002/P2/q18D
+  note: phi is called an arbitrary real constant, but a normalisable state (Re B > 0), and hence part (c), requires sin
+    2phi > 0, e.g. 0 < phi < pi/2.
+- id: IB/2004/P1/q19D
+  note: For n=0, L_- f(r)=0, so it is the zero function and not strictly an eigenfunction. For n<0 the function is singular
+    on the axis x1=x2=0, so the identities hold only away from it.
+- id: IB/2004/P2/q19D
+  note: 'No misprint. ''n odd'' is necessary but not sufficient for psi_0 to be normalisable: the leading coefficient
+    of f must also be positive (so k=+m*omega is chosen for the oscillator).'
+- id: IB/2007/P2/q16B
+  note: 'No misprint. Tacit assumption: Psi_0 is not constant, otherwise Phi is identically zero and its components are
+    not eigenfunctions.'
+- id: IB/2009/P3/q16B
+  note: 'Unstated assumption only: e*E must be nonzero for the claim that L and H'' have no common eigenstate.'
+- id: IB/2020/P2/q14A
+  note: 'No misprint. Unstated: the scattering interpretation needs k nonzero (k>0 for incidence from the left).'
+- id: IB/2024/P1/q14A
+  note: The hint, as printed on the original page, says l = 1, 2, ...; it should include l = 0. This does not affect
+    the answer. The words 'consistent with such solutions' are needed to exclude the l = 0, 1 states of the same energy
+    level. In (iv), hbar is never a possible value of total L, so the probability is 0 on either reading.
+- id: IB/2001/P4/q12D
+  note: n >= 2 is assumed implicitly; no misprint found
+- id: IB/2002/P2/q12H
+  note: 'Trivial misprint on the original page, reproduced in the packet: the sum in S_XX has index j=1..n but summand
+    X_i. The given value 12.824 agrees with the data.'
+- id: IB/2003/P1/q12H
+  note: 'Unstated assumption only: the X and Y samples are independent of each other.'
+- id: IB/2005/P4/q19D
+  note: 'No misprint. Unstated assumptions: sum x_i^2 > 0 and n >= 2.'
+- id: IB/2007/P4/q19C
+  note: 'Implicit assumptions only: the x_i are not all zero, and n >= 3'
+- id: IB/2008/P2/q19H
+  note: 'No misprint. Unstated edge case: if the sample mean of X or of Y is 0 (positive probability), the likelihood
+    supremum is not attained in the open parameter set alpha, beta > 0; the formula then gives the maximiser over the
+    set with alpha, beta >= 0.'
+- id: IB/2010/P4/q19E
+  note: 'Unstated assumptions: theta > 0 and n >= 2. For n = 1, Rao-Blackwell with T = (min, max) returns 3X_1^2 itself,
+    so the variance is not strictly smaller. The answer is not unique: ((n+1)(T1^2+T2^2)+(n-2)T1T2)/n and ((n+2)/n)max(-T1,T2)^2
+    are both valid.'
+- id: IB/2011/P1/q19H
+  note: No misprint. Part (v) tacitly needs n >= 2; for n = 1 no unbiased function of T has smaller variance.
+- id: IB/2014/P4/q19H
+  note: m >= 3 is needed (from p < n) but not stated; m = 2 leaves no residual degrees of freedom
+- id: IB/2016/P4/q19H
+  note: 'No misprint. Unstated assumption n >= 3 in part (b): for n = 2 the residual sum of squares is 0 and the t test
+    does not exist.'
+- id: IB/2021/P4/q17H
+  note: Part (d) does not restate the prior; the uniform prior from (c) is assumed to remain in force.
+- id: IB/2006/P4/q14F
+  note: The nearest-point claim in (b) needs F non-empty, which is not stated. Transcription agrees with the original
+    page.
+- id: IB/2001/P4/q11H
+  note: As printed on the original page, the stated y is negative on (-a,a) for the positive k, so the area formula needs
+    |y| (or the reflected curve, k -> -k). The condition l < pi a is not needed; only l > 2a is used.
+- id: IB/2004/P3/q18D
+  note: lambda > 0 is implicit. The first integral also admits the constant solution y = 0, which is spurious because
+    it fails the Euler-Lagrange equation
+- id: IB/2009/P4/q3E
+  note: 'Unstated assumption, checked against the original page: s_n uses s(n) on both tails, so s_n is continuous at
+    x = -n only if s(-n) = s(n). The claimed continuity is false for a general non-even s; the question must be read
+    with an even s, such as 1/(1+|x|). Uniform convergence and finiteness of the integrals do not need evenness.'
+- id: IB/analysis-ii/sheet-2/q11
+  note: The original page also prints 0 <= p < infinity, but at p = 0 the exponent 1/p is undefined, so 0 < p must be
+    meant. Harmless, since the question only asks about 1 <= p < infinity.
+- id: IB/analysis-ii/sheet-2/q15
+  note: 'Index misprint: the sum of ||x_n|| is printed with lower limit j=1 and should be n=1. The slip is on the original
+    sheet (page 2), not a transcription error.'
+- id: IB/analysis-ii/sheet-2/q16
+  note: The hint, as printed on the original page, says 'every finite-dimensional subspace V_0', but it is false for
+    V_0 = V (take y = -x). It needs V_0 to be a proper subspace, which is automatic when V is assumed infinite-dimensional.
+- id: IB/2001/P4/q7G
+  note: 'Uniform density is assumed but not stated (variable density adds a baroclinic term). The single f in lap psi
+    = f(psi) is strictly only regional: if one psi value labels several disconnected streamlines, f may differ between
+    them (example of two disjoint circular eddies given).'
+- id: IB/2025/P2/q5D
+  note: 'Minor unstated assumption: d(omega)/dt = 0 follows directly only at the initial instant. ''Independent of time''
+    for all later times needs uniqueness of the Euler solution (periodic velocity and pressure, no imposed uniform pressure
+    gradient).'
+- id: IB/markov-chains/sheet-1/qx08
+  note: The answer printed in (a) has an unbalanced closing bracket in the numerator, (q/p)^3-1). This is in the original
+    page, not a transcription error. 'Wins 8 pounds' means his fortune reaches 8. The strict comparison in (c) needs
+    p>0.
+- id: IB/2003/P4/q2D
+  note: No misprint (original page checked). 'Source at the origin' is given as a finite value u(0,t)=A sin(omega t),
+    which forces the regular standing wave; a purely outgoing wave would be singular at r=0 and cannot satisfy the condition.
+- id: IB/methods/sheet-1/q12
+  note: 'Minor: R[y] and eigenfunctions need y nonzero in V (part (a) says only y in V). Part (c) uses existence of a
+    minimiser, which part (b) only supposes; proved directly in the write-up.'
+- id: IB/methods/sheet-1/qx01
+  note: Part (c) does not restate the interval; taken as [-pi,pi) with 2pi-periodic extension, as in (a) and (b).
+- id: IB/methods/sheet-1/qx15
+  note: The amplitude of the initial fundamental oscillation is not given, so the answer contains an arbitrary constant
+    B. Equation (*) is not in the packet; the original page (question 8) shows it is y_tt = c^2 y_xx with c constant.
+- id: IB/methods/sheet-3/qx09
+  note: 'Minor: vertical rays x = const are a degenerate exception to ''the paths are parabolic''; they do not affect
+    the second part.'
+- id: IB/methods/sheet-3/qx22
+  note: 'p is not specified: it must be a real non-zero constant. Answer is yes for the ordinary delta function on [-pi,pi];
+    it would be no for integer |p|>=2 only if delta were read as the 2pi-periodic comb before rescaling its argument.
+    Original page checked: transcription is correct.'
+- id: IB/methods/sheet-3/qx30
+  note: The original page matches the transcription, but 'leading term N log_2 N' is not consistent with the counting
+    convention of part (a). Counting every addition and multiplication gives T(N)=2T(N/2)+2N, T(1)=1, so T(N)=2N log_2
+    N + N (or 2N log_2 N if DFT_1 is free, or (3/2)N log_2 N if the products are reused). Coefficient 1 arises only if
+    a multiply-and-add counts as one operation, or if only additions are counted. The mathematics is certain; the setter's
+    intended convention is not.
+- id: IB/methods/sheet-4/q07
+  note: 'Unstated assumptions: the domain is bounded with a smooth enough boundary, u is C^1 up to the boundary, and
+    n is the outward normal.'
+- id: IB/quantum-mechanics/sheet-1/qx04
+  note: 'Minor unstated assumption: ''wavefunction'' must mean normalisable, with psi and psi'' tending to 0, for the
+    by-parts identity and for the ''iff'' at curly-E = -1 (a growing non-normalisable solution exists there with A psi
+    nonzero).'
+- id: IB/quantum-mechanics/sheet-2/q04
+  note: 'Minor: the integration by parts needs the boundary term chi* A chi to vanish (chi, chi'' suitably decaying),
+    and the ''iff'' needs chi_0 normalisable, since sinh x + x sech x also solves the equation with eigenvalue -1.'
+- id: IB/quantum-mechanics/sheet-2/qx06
+  note: 'Unstated assumption: the Wronskian must vanish at infinity. V bounded below near one end is sufficient (proved).
+    The claim fails for potentials such as V=-x^4, or for wells separated by an impenetrable barrier.'
+- id: IB/2012/P2/q8H
+  note: 'Unstated assumption: x and y are samples that can occur, so the constant ratio f(x)/f(y) is strictly positive.
+    If the ratio is identically 0, T_1 can fail to be sufficient (counterexample in the write-up and check). For continuous
+    data, ''function of'' in the minimality part must be read pointwise, because T_1 differs from T only on a null set.'
+- id: IB/2013/P1/q7H
+  note: Unstated assumption n >= 2 (for n = 1 the likelihood is unbounded and no MLE exists). For n = 2 the expectation
+    of lambda-hat is infinite.
+- id: IB/2003/P1/q2D
+  note: 'Minor: for c(y)=y the end points lie where c=0, so the travel time is infinite for every path from the boundary;
+    the semicircle is least-time only between its interior points. The intended answer is unaffected.'
+- id: IB/2002/P2/q10E
+  note: 'Minor: X is tacitly assumed non-empty in (a) and (b).'
+- id: IB/2009/P2/q13E
+  note: 'Misprint confirmed on the original page: the last sentence reads ''if V -> {0,1} is a continuous function then
+    f is constant'', with ''f:'' missing. Openness of U in the second part is implicit.'
+- id: IB/2014/P3/q12F
+  note: g_n is defined on all of [alpha,beta] only once beta+1/n<b, so the uniform convergence claim is for large n.
+- id: IB/2017/P1/q11G
+  note: '''Closed interval'' must mean a closed bounded interval [a,b]; the claim fails for unbounded closed intervals
+    such as [0,infinity).'
+- id: IB/2012/P4/q14A
+  note: 'Minor: at x = +-1, y = 0 the solution tends to 1/2, not the prescribed value 1; the formulae hold for y>0 and
+    the boundary data are recovered as y->0+ away from the jumps. Existence of the x-transform and its decay are unstated
+    assumptions.'
+- id: IB/2008/P4/q18B
+  note: 'No misprint (original page checked). Unstated assumptions in (ii): body-force potential equal at the two ends
+    (V1=V2), uniform velocity over each end section, S1 != S2 with Delta p of the same sign as S1-S2.'
+- id: IB/2012/P3/q18A
+  note: 'Unstated assumption: no circulation about the inner cylinder (motion generated from rest), needed for the potential
+    to be unique. No misprint found; the original page was not opened.'
+- id: IB/2017/P3/q14G
+  note: The paper itself prints 'hyperboloid' for z=xy, which is a hyperbolic paraboloid; the mathematics is unaffected.
+    Regularity (sigma_x x sigma_y nonzero) is implicit in 'parametrised surface'. The vanishing criterion is pointwise
+    in x.
+- id: IB/2009/P3/q11F
+  note: 'Minor convention: S must be nonempty (normally 1 is in S); for empty S the first claim fails because I = R.'
+- id: IB/2001/P3/q17C
+  note: 'Unstated assumption: V is finite-dimensional (implicit in ''matrix'' and ''n is the dimension of V''). Harmless.'
+- id: IB/2002/P2/q15G
+  note: 'Trivial slip in the original, confirmed on the page: the definition says ''A complex n x n matrix is said to
+    be unipotent if U-I ...'' without naming the matrix U. The packet matches the page.'
+- id: IB/2006/P2/q10E
+  note: N must include 0, otherwise the e_k all kill constants and cannot span V*.
+- id: IB/2017/P1/q20H
+  note: 'Unstated assumption n >= 2: for n = 1 the definition with i >= 1 gives tau = 1 but the sum is empty. Also ''independent''
+    choices can only mean conditionally independent given the current fortune, since the ranges depend on the past.'
+- id: IB/2012/P4/q17D
+  note: 'Minor: the vector identity is stated for all r, r0 in R^2 but needs both non-zero; the image formula for G at
+    r0=0 is understood as the limit (1/2pi) log|r|.'
+- id: IB/2004/P2/q20A
+  note: 'Minor: ''the solution'' is unique only when A has rank n; the equivalence holds for every minimiser regardless.'
+- id: IB/2002/P4/q12H
+  note: 'No misprint. The answer needs the truncation at the prior end points: posterior U(max(20, max x_i - 1), min(50,
+    min x_i + 1)). The estimate is the midrange only when max x_i >= 21 and min x_i <= 49.'
+- id: IB/2010/P1/q19E
+  note: 'Unstated assumption: not all x_i are zero. Repeated word ''the the'' in the packet text (original page not opened
+    for this one).'
+- id: IB/2018/P1/q19H
+  note: 'Minor wording: ''unknown variances sigma^2'' means one common unknown variance; n>p is needed for the unbiased
+    estimator.'
+- id: IB/2001/P4/q1A
+  note: 'Minor: X must be assumed non-empty.'
+- id: IB/analysis-ii/sheet-2/qx87
+  note: The powers A^r and the products need square matrices, so m = n is assumed although the statement writes L(R^n,R^m).
+    The original page reads the same. Part (iii) is open-ended.
+- id: IB/2007/P3/q5F
+  note: Branch of arctan and domain (x nonzero, or a cut plane) are not stated; the conjugate is unique only up to a
+    real additive constant.
+- id: IB/2011/P3/q4D
+  note: 'Unstated assumption: the solution psi = 2u is unique only among bounded solutions (e.g. sin(2 pi u) e^{2 pi
+    v} can be added).'
+- id: IB/2004/P3/q7B
+  note: 'Unstated assumption: the circuit''s self-inductance is neglected. The printed equation is correct as given.'
+- id: IB/2006/P2/q6G
+  note: The cylinder's radius is needed for the exterior field but is not named (original page checked; I call it a).
+    Zero initial surface charge is assumed implicitly.
+- id: IB/2009/P4/q7A
+  note: 'Unstated: z is measured upwards, z_0 > 0, self-inductance is neglected, and the initial velocity is not given
+    (not needed for the equation of motion or the terminal velocity).'
+- id: IB/2018/P2/q6C
+  note: dV means integration over r'. Steady E (no displacement current) and decay of the fields at infinity are assumed
+    but not stated.
+- id: IB/2004/P3/q10C
+  note: The stated equation neglects the length b of the base (exactly (h + b/2) zeta'' + g zeta = 0); 'long' must be
+    read as h much greater than b. The body force -grad chi may be per unit mass or per unit volume; per unit mass was
+    used and the other form noted.
+- id: IB/2006/P1/q5A
+  note: 'Unstated assumptions: incompressible fluid of uniform density, conservative body force, and no inflow of new
+    fluid for the plane-flow part.'
+- id: IB/2013/P1/q5A
+  note: 'Minor: psi is written psi(x,y) but must depend on t as a parameter; the pathline form y=f(x,x0,y0) requires
+    x0 != 0.'
+- id: IB/2022/P4/q7H
+  note: 'Part (a) does not assume transience: if i is recurrent, V_i is infinite almost surely, so ''geometric'' holds
+    only in the degenerate sense (parameter 0). The original page was checked and matches the transcription.'
+- id: IB/2002/P3/q2A
+  note: Finite energy (decay of y_t, y_x at infinity) is implicit; y->0 alone does not make E finite or the boundary
+    term vanish.
+- id: IB/2004/P4/q6C
+  note: 'Minor: n is ''an integer'', but T_{-n}=T_n, so orthogonality for n != m tacitly needs n,m >= 0 (n^2 != m^2).'
+- id: IB/2007/P4/q5B
+  note: 'Unstated assumptions only: c nonzero, whole real line, psi in C^1 for a classical solution.'
+- id: IB/2008/P3/q6D
+  note: 'Unstated assumptions: k is real and non-zero (no decaying Green''s function exists for k=0), and S must decay
+    suitably for the boundary conditions to hold (S=1 gives y=-1/k^2). The original page was not opened.'
+- id: IB/2024/P2/q3B
+  note: 'Minor: ''integer n'' should be read as n,m>=0 (n and -n give the same equation, so n != m must mean n^2 != m^2).'
+- id: IB/methods/sheet-2/qx21
+  note: 'Minor: the last integral equals 1 only for a != 0 (not restated there); for a=0 the zero is double and the value
+    is ambiguous (1/2 for an even regularisation).'
+- id: IB/2008/P1/q6D
+  note: 'Not a misprint: the given A has D = diag(1, 2, -11/2), so it is not positive definite and the first part does
+    not apply to it. The matrix was compared with the original page and matches.'
+- id: IB/2010/P1/q6C
+  note: '''Minimum value of lambda'' is strictly an infimum: H_4 is positive definite iff lambda > 57/400, and at 57/400
+    it is singular.'
+- id: IB/2026/P1/q5C
+  note: 'Minor: in (i) r(z) has degree at most nu for arbitrary coefficients; exactly nu needs b_nu a_{nu,nu-1}...a_{3,2}
+    c_2 != 0 (automatic at order nu). In (iii) the answer at the end points depends on the convention: with |r|<1, none
+    for nu=2 and 0<|Y|<sqrt(3) for nu=3; with |r|<=1, {0} and |Y|<=sqrt(3).'
+- id: IB/numerical-analysis/sheet-1/qx14
+  note: 'First b in the iteration is non-bold in the packet and appears so on the original page (viewed); it is the vector
+    b. The case alpha=beta is allowed by the hypotheses and needs a separate formula. Note on the check: a first double-precision
+    run failed an absolute 1e-6 tolerance through rounding; the 40-digit version passes.'
+- id: IB/2022/P1/q7H
+  note: The bracketed note prints 'A,B in R^n' where R^{n x n} (symmetric matrices) is meant. The original page was checked
+    and has the same misprint; it does not affect the answer.
+- id: IB/2001/P2/q9F
+  note: 'Unstated assumptions: V is real, and psi and its derivatives decay fast enough for all boundary terms to vanish
+    (psi -> 0 alone is not strictly sufficient).'
+- id: IB/2002/P1/q9D
+  note: 'Unstated assumption that a bound state exists: requires V_0 > pi^2 hbar^2/(8 m a^2).'
+- id: IB/2003/P2/q9A
+  note: Printed typo 'the statement than an operator' (should be 'that'); confirmed on the original page, no mathematical
+    effect. Decay of wavefunctions at infinity is tacitly assumed.
+- id: IB/2009/P3/q7B
+  note: 'Unstated assumption: the series sum E_n/2^(n+1) converges, so that the energy expectation is finite.'
+- id: IB/2015/P3/q8D
+  note: 'Implicit assumptions: a_1 differs from a_2, and A is measured on the undisturbed state with no earlier energy
+    measurement.'
+- id: IB/quantum-mechanics/sheet-1/q03
+  note: Ambiguous whether the maximum photon energy is for a fixed n or over all n; over all n it is a supremum (n->infinity),
+    not attained. Both are given.
+- id: IB/quantum-mechanics/sheet-1/q04
+  note: 'Minor: it is not stated whether the proton is treated as fixed (ratio 207) or the reduced mass is used (ratio
+    about 186); both are given.'
+- id: IB/quantum-mechanics/sheet-1/q06
+  note: Orthogonality of the eigenstates chi_n is assumed but not stated (it matters only if energies are degenerate).
+    No misprint found; original page not opened.
+- id: IB/quantum-mechanics/sheet-1/q07
+  note: No misprint. The question depends on question 6 (definitions of Q, chi_+/-, and T = pi*hbar/(E2-E1)), which the
+    packet does not include; I read it on page 1 of the archived sheet. P_n is implicitly conditional on the result +1
+    at time zero.
+- id: IB/2001/P4/q3D
+  note: 'Unstated assumptions: n >= 2 and the x_i not all zero. No misprint found; original page not opened.'
+- id: IB/2003/P1/q3H
+  note: 'No misprint; the hint S_xy = -257.4 is correct. Unstated assumption: the x_i are not all equal, so S_xx > 0.'
+- id: IB/2009/P1/q7H
+  note: 'Unstated assumption: X must have full column rank p. Without it the MLE is not unique, beta is not identifiable
+    and no estimator of beta is unbiased.'
+- id: IB/2013/P2/q8H
+  note: 'Unstated assumptions: n>=3, and all p_i>0. If some p_i=0 then theta=0 and both sides of the claimed strict inequality
+    are 0, so it fails for every unbiased estimator.'
+- id: IB/2014/P1/q7H
+  note: 'Unstated assumption: part (ii) needs theta nonzero; if theta = 0 all mean squared errors are 0 and no k is strictly
+    better.'
+- id: IB/2002/P4/q8B
+  note: 'The Fourier transform convention is not stated. The result holds for kernel e^{+-itx} with any prefactor, but
+    fails as written for e^{-2 pi i t x} (counterexample: indicator of [0,1)). Original page not opened.'
+- id: IB/2004/P1/q9C
+  note: No misprint. The flow is undefined at the origin, which the question does not say; the results hold for (x,y)
+    != (0,0).
+- id: IB/2004/P4/q8C
+  note: 'Minor: uniform density is implicit, and calling omega(t) the magnitude presumes omega_0 >= 0. Neither affects
+    the result.'
+- id: IB/statistics/sheet-1/qx07
+  note: 'Misprint in the original (confirmed on the page image): the first posterior formula has subscript lambda|Z,
+    which should be lambda|X. The numbers are correct.'
+- id: IB/statistics/sheet-1/qx19
+  note: The closing remark says 'we know theta>0' in case (c), but theta=(1-3p)^2 is 0 at p=1/3, so it should be theta>=0.
+    The original page prints the same; the question itself is unaffected.
+- id: IB/2004/P2/q4E
+  note: 'Small slip in the printed original (confirmed on Paper 2, page 2): rho as listed omits R itself, which is not
+    of the form (x,infinity) for real x, so rho is a topology only once R is added. Neither part is affected, since the
+    preimage of R is N.'
+- id: IB/2026/P2/q3D
+  note: The original page (confirmed on the page image) says n, m are non-zero integers, but the relations hold as stated
+    only for positive integers (n=1, m=-1 gives 1, not 0). The integrals involving the constant term are not among the
+    given relations and must be computed. The result is unaffected.
+- id: IB/2026/P3/q5A
+  note: 'Wording only: ''the convolution g_{sigma_1}(x) and g_{sigma_2}(x)'' lacks ''of''; the original page has the
+    same wording. sigma>0 is implicit.'
+- id: IB/2026/P4/q4B
+  note: 'No misprint. Implicit convention: x is measured in units of a fixed length (initial width parameter 1), since
+    x^2 is compared with 1 and hbar*t/m has dimension length^2.'
+- id: IB/2001/P2/q10A
+  note: The Bolzano-Weierstrass property is not defined in the question. The sequential form was used, and the limit-point
+    form was shown to be equivalent.
+- id: IB/2006/P2/q13F
+  note: 'The original page agrees with the packet, but the curve c: R -> U, t -> (t, alpha(t)), cannot be defined for
+    all real t when U is bounded, and global curves need not exist (f = y + x^2 + y^2, g = 0 has circular level sets
+    near the origin). The curves must be read as defined on an open interval of t; the final claim is proved in that
+    local sense.'
+- id: IB/2008/P1/q11F
+  note: 'Minor only: ''some k>0'' must mean a positive integer k, and the letter k is reused later for a function. No
+    misprint.'
+- id: IB/2010/P2/q12G
+  note: 'Unstated assumption, minor: in the second paragraph f_n -> f (at least pointwise) must still be assumed from
+    the first paragraph. Convergence of the derivatives alone is not enough.'
+- id: IB/2013/P2/q12F
+  note: 'Minor: ''infinitely differentiable at the origin'' is not defined; the answers are the same under every usual
+    reading.'
+- id: IB/2013/P4/q12F
+  note: Unstated assumption that X is non-empty (needed for tau). Whether the contractions form a complete subspace depends
+    on X (complete for a one-point X), so the question is read as 'in general'; the answer is no, with X=[0,1] as counterexample.
+- id: IB/2015/P2/q12G
+  note: 'Minor: the last parts do not say A and B are non-empty; the empty case is trivial and does not change the answers.'
+- id: IB/2015/P3/q12G
+  note: 'Trivial only: for the chain rule the question names g as differentiable but leaves unstated that f must be differentiable
+    at x; the solution states this hypothesis.'
+- id: IB/2016/P2/q12G
+  note: 'Minor: the norm on R^m, R^n is not specified; Euclidean assumed, and the argument works for any fixed norms.'
+- id: IB/2019/P3/q12E
+  note: b>1 is implicit (unstated); no misprint
+- id: IB/2022/P2/q10G
+  note: 'Minor wording: ''local inverse around p'' is read with p in the domain of F, as is usual. ''Is F(R^n) closed?''
+    is read as ''must it be closed?''; the answer is no in general, although it is closed for some F.'
+- id: IB/2007/P3/q14H
+  note: The zeros-equals-poles part tacitly assumes f is not identically zero.
+- id: IB/2008/P3/q14E
+  note: 'Last part, checked against the original page (same wording, so not a transcription error): the sequence z_{i,n}
+    with p_n(z_{i,n})=0 is claimed for all n>=1, but early p_n may be nonzero constants with no roots (d=1, p_1=1, p_n=z
+    for n>=2). It holds only for all sufficiently large n. It also needs the unstated assumption that p is not identically
+    zero (p_n=1/n is a counterexample otherwise).'
+- id: IB/2009/P3/q14E
+  note: I opened the original page and the packet matches it. (1) The capital W in psi_{W,R} is a misprint for w. (2)
+    The formula in terms of F(0) assumes F(0) != 0, which is not stated; I also give the F(0)=0 version. (3) Part 1 assumes
+    that F1 and F2 are not identically zero; zeros on |z|=R make the integral improper but convergent. (4) The last part
+    assumes F is not identically zero, carried over from the previous paragraph.

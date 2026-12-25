@@ -1,0 +1,9 @@
+id: IB/numerical-analysis/sheet-2/qx05
+verdict: agree
+details: |-
+  The five order conditions, their elimination to a_1=-9 and a_0+a_2=8, the factorisation of rho, the bound 9<=3 that contradicts the root condition, the explicit one-parameter family and the stated Dahlquist barrier are all correct (that Theorem 8.9 is this barrier is an openly stated assumption).
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |-
+  Read against page 1 of the sheet. All five conditions, the elimination, the factorisation and the family of b_m were recomputed symbolically; the order-5 residual is 24-4a_2/3, so the order is at least 4 throughout; over a_2 in [-60,60] the largest zero of rho has modulus at least 3.

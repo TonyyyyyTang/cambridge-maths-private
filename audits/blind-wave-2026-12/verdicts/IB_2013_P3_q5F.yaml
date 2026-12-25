@@ -1,0 +1,9 @@
+id: IB/2013/P3/q5F
+verdict: agree
+details: |
+  The curvature formula, G(0,v) = 1 from unit speed, G_u(0,v) = 0 from the u geodesic equation and the linearity of sqrt(G) in u are correct and give G = 1; the reading that v is arc length on u=0, the chart assumption and the reduction in the other case are stated and right.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Read against page 3. K = -(sqrt G)_uu/sqrt G and Gamma^u_vv = -G_u/2 recomputed from the metric in sympy. Case where v is not arc length checked by hand: G_u(0,v) = 2A(v)B(v) = 0 with B > 0, so G = B(v)^2 and w = int B dv gives du^2 + dw^2.

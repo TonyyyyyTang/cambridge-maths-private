@@ -1,0 +1,9 @@
+id: IB/2017/P1/q14B
+verdict: agree
+details: |
+  Both transforms, u for |omega| not 0 or 1, the non-existence for omega = 0, and the derivation of v-tilde and d'Alembert's formula are correct, with the transform properties stated.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Packet compared with the rendered original page (no difference). Recomputed the partial fractions, the derivative at 0, the omega = 0 argument and the box-function transform by hand; sympy confirms the partial fractions, the differential equation for x > 0 and u'(0+) = 0.

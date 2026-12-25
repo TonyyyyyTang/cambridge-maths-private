@@ -1,0 +1,9 @@
+id: IB/2025/P1/q11F
+verdict: agree
+details: |
+  Definition, local parametrization (including the point with angle pi), the condition psi_s x psi_t != 0, the exclusion of horizontal lines using b' != 0, and the identification Sigma = H with an explicit affine map are all correct and justified.
+rework_error: ""
+transcription: |
+  same
+how_checked: |
+  Rendered the archive page at 130 dpi and compared it word by word. Recomputed sigma_u x sigma_v with sympy, the implicit function step, the horizontal-line contradiction (alpha + beta t never zero forces beta = 0, then b' perpendicular and parallel to b gives b' = 0), the completed square and the map A by hand; checked the plane counterexample.

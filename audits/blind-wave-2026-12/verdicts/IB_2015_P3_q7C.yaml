@@ -1,0 +1,9 @@
+id: IB/2015/P3/q7C
+verdict: agree
+details: |
+  The three identities are proved correctly by substitution with the orientation handled in each sign case, and (b) is proved by dominated convergence for s -> 0+; the remark that s -> 0- gives -delta, so that the printed two-sided limit must be read as one-sided, is also correct.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Read against page 3 (the page does print s -> 0). Each substitution and limit reversal redone by hand. Numerically, the integral of the kernel against a test function tends to f(0) for s = 0.1, 0.01 and to -f(0) for s = -0.01; (iii) tested with g = x^3 - 2x using the kernel in place of delta.

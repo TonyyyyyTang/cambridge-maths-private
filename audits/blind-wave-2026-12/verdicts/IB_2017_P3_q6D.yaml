@@ -1,0 +1,9 @@
+id: IB/2017/P3/q6D
+verdict: agree
+details: |
+  Part (a) (values 1/2 and -1/2 at the four points) and part (b) (r = (3V/8 pi)^(1/3), h = 2r, minimum cost 8 pi x r^2) are correct and equal the rework's; existence, admissibility h >= 0 and global minimality by convexity are justified.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Compared with page 3 of the paper. Rederived both multiplier systems; sympy confirms C(r), C'(r) = 0 at r^3 = 3V/(8 pi), C''(r) and the minimum cost; a numerical minimisation with V = 1 gives r = 0.49237.

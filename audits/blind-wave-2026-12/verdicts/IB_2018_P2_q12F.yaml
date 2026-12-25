@@ -1,0 +1,9 @@
+id: IB/2018/P2/q12F
+verdict: agree
+details: |-
+  All parts are answered and correct: the two-sided bound for the infimum, F=f on A, the L-Lipschitz bound, the two definitions, continuity of g, equivalence of norms by compactness, and (c) with C=nK by comparing the coefficient-sum norm with the maximum norm on [0,a].
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |-
+  Compared the packet with the rendered original page. Read line by line and rederived every inequality. The solver uses a different norm in (c) (sup|p|+sup|p'|); both choices are norms on the polynomials of degree at most n. Numerically checked |p'| <= sum j|b_j| on [0,1] for random p.

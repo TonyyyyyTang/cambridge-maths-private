@@ -1,0 +1,21 @@
+id: IB/quantum-mechanics/sheet-1/qx04
+verdict: minor
+details: |-
+  All results are right (factorization, non-negativity, E>=-1, both directions of the iff, psi_0=sech(x)/sqrt2, both sketches). One step lacks its reason. Stored step: "For bound eigenfunctions the boundary term vanishes; the identity also follows by closure from smooth compactly supported test functions on the associated form domain." The vanishing of [-psi^* A psi] is only asserted, although the inequality lambda>=0 and the 'only if' direction rest on it, and the condition used (psi, psi' -> 0 at infinity) is never stated. Correct version: state that psi, psi' -> 0 for a normalized wavefunction, so psi^* A psi -> 0 as tanh is bounded; for a normalized eigenfunction this follows from psi'' = -(E+2sech^2 x)psi being square integrable.
+suggested_fix: |
+  On $\mathbb R$ integration by parts gives
+  \[
+   \int\psi^*(-g'+\tanh x\,g)\,dx
+   =[-\psi^*g]_{-\infty}^{\infty}+\int(\psi'+\tanh x\,\psi)^*g\,dx
+   =\int|A\psi|^2\,dx.
+  \]
+  The boundary term vanishes because a normalized wavefunction is taken to satisfy $\psi,\psi'\to0$ as $|x|\to\infty$, and $\tanh x$ is bounded, so $\psi^*g=\psi^*\psi'+\tanh x\,|\psi|^2\to0$.
+  For a normalized eigenfunction this decay need not be assumed. There $\psi''=-(\mathcal E+2\operatorname{sech}^2x)\psi$ is square integrable, and
+  \[
+   \int_0^R|\psi'|^2\,dx=\bigl[\operatorname{Re}\psi^*\psi'\bigr]_0^R-\operatorname{Re}\int_0^R\psi^*\psi''\,dx .
+  \]
+  If the left side tended to infinity with $R$, so would $\operatorname{Re}\psi^*\psi'=\frac12(|\psi|^2)'$, which contradicts $\int|\psi|^2<\infty$. Hence $\psi'$ is square integrable on $(0,\infty)$, and likewise on $(-\infty,0)$. Then $(|\psi|^2)'$ and $(|\psi'|^2)'$ are integrable, so $|\psi|^2$ and $|\psi'|^2$ have limits at $\pm\infty$, and these are zero because both functions are integrable.
+rework_error: ''
+transcription: same
+how_checked: |-
+  Compared with page 2 of the archive. Expanded A^dagger A by hand and with sympy, checked A sech x=0 and the norm 2, proved the decay of psi and psi' for a normalized eigenfunction, and inspected the figure (both curves, axes and peak values are right).

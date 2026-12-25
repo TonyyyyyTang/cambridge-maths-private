@@ -1,0 +1,9 @@
+id: IB/2006/P3/q13F
+verdict: agree
+details: |
+  The theorem, the set x != +-1/sqrt(3) (with failure of local injectivity on the excluded lines), the splitting of C, uniqueness of p(y) and the smoothness proof through the local inverse are all correct.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Read page 6 of the archive PDF against the packet. Recomputed DF, det DF = 3x^2-1 and the sign of x^3-x with sympy. Checked by hand that the excluded lines really fail, that the shrunken V is open (it is the preimage of an open set under G), and that g(0,y) > 0 forces the point onto C_2.

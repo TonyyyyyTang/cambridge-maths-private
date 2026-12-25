@@ -1,0 +1,9 @@
+id: IB/2017/P3/q20H
+verdict: agree
+details: |
+  The Gauss-Markov statement, the unbiased MLE, the variance inequality via DB^T=0, the MLE S/n of sigma^2 and the independent N(beta, sigma^2/x^Tx) and chi-squared (n-1 degrees of freedom) laws are correct and justified.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Original page 9 viewed. Derivative (S-nv)/(2v^2) confirmed in SymPy; CC^T-BB^T=DD^T checked on a random design; 400000 simulated samples with n=5 give the variance of beta-hat, the mean and variance of the chi-squared(4) variable and zero correlation as claimed. Independence follows from beta-hat using only Z_1 and the residual only Z_2..Z_n.

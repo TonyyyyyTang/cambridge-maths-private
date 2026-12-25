@@ -1,0 +1,9 @@
+id: IB/2006/P2/q10E
+verdict: agree
+details: |
+  Dimension n+1, the basis e_0,...,e_n with dual basis x^j/j!, the superdiagonal matrix of D and its transpose for the dual map are correct, and the need for 0 in N is noted.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Original page 5 viewed. Duality and the matrix (e_i(D v_j)) recomputed with sympy for n = 5; the transpose rule checked by hand from D*e_i = sum_j A_ij e_j. The one-line dimension count and basis claim were judged sufficient: the v_j are nonzero multiples of the monomials and e_k(v_j) = delta_kj.

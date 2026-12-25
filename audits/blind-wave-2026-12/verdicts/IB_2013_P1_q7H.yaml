@@ -1,0 +1,9 @@
+id: IB/2013/P1/q7H
+verdict: agree
+details: |
+  The estimators min x_i, 1/(xbar - min x_i) and xbar, the positive biases of mu-hat (1/(n lambda)) and lambda-hat (mean n lambda/(n-2) for n > 2, infinite for n = 2) and the unbiasedness of beta-hat are correct and justified; the n = 1 degeneracy is stated.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Original page 3 viewed. Likelihood maximisation and the gamma law of S rederived by hand; E(lambda-hat) = n lambda/(n-2) integrated symbolically for n = 3, 4, 7; all three means simulated for n = 5 (400000 samples) in agreement with the formulas.

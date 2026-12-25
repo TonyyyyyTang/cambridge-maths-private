@@ -1,0 +1,9 @@
+id: IB/2024/P1/q14A
+verdict: agree
+details: |-
+  The radial equation, a = hbar^2/(mu g) with g = e^2/(4 pi eps0), E = -g/(2a(l+1)^2), l = 2, t = 21/2 and probability 0 are all correct; the reduced mass mu agrees with the question's m_e in the limit m_mu >> m_e, as the answer says.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |-
+  Substituted R = r^l exp(-br) in the radial equation with sympy for l = 0 to 5; matched the given energy to l = 2; computed <r>/a = 21/2 by symbolic integration. Compared the packet with the page image at 130 dpi.

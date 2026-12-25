@@ -1,0 +1,20 @@
+id: IB/2003/P4/q2D
+verdict: minor
+details: |
+  Results right. Part (b), u = A sin(kr)/(kr) sin(omega t) with k = omega/c, agrees with the rework, and the remarks on the outgoing wave and on transients for t >= 0 are correct.
+  Finding, part (a): the stored text is "For $r>0$, $v_{tt}=c^2v_{rr}$, whose characteristic factors give $v=f(r+ct)+g(r-ct)$." The question says "Show that the general solution ... is" this form, and the step that shows it is only asserted: no change to characteristic variables, no integration of v_{xi eta} = 0, and no check that every such f, g gives a solution. This is thin enough to lose a mark. Nothing stated is false.
+suggested_fix: |
+  Set $v=ru$ for $r>0$. Multiplying the equation by $r$, which does not depend on $t$, gives the equivalent equation $v_{tt}=c^2v_{rr}$. Put $\xi=r+ct$ and $\eta=r-ct$. Then
+  \[
+  v_{rr}=v_{\xi\xi}+2v_{\xi\eta}+v_{\eta\eta},\qquad
+  v_{tt}=c^2(v_{\xi\xi}-2v_{\xi\eta}+v_{\eta\eta}),
+  \]
+  so the equation is $v_{\xi\eta}=0$. The region $r>0$ is $\xi+\eta>0$, which meets each line of constant $\xi$ or constant $\eta$ in an interval. Hence $v_\xi$ depends on $\xi$ only, say $v_\xi=f'(\xi)$, and then $v-f(\xi)$ depends on $\eta$ only. So $v=f(r+ct)+g(r-ct)$ and
+  \[
+  u(r,t)=\frac1r\left[f(r+ct)+g(r-ct)\right].
+  \]
+  Conversely, for twice differentiable $f$ and $g$ this $v$ satisfies $v_{tt}=c^2(f''+g'')=c^2v_{rr}$, so $u=v/r$ is a solution.
+rework_error: ''
+transcription: same
+how_checked: |
+  Original page 2 viewed. Part (a) rederived in characteristic variables. For (b) sympy gives zero residual in the wave equation and limit A sin(omega t) at r = 0. The transient example checked by hand: for t >= 0, r - ct in (1,2) forces r > 1, so the field vanishes near the origin.

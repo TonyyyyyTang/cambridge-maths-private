@@ -1,0 +1,24 @@
+id: IB/2015/P2/q19D
+verdict: minor
+details: |
+  Order, amplification factor, the inequality, the three shapes of the domain and A-stability for 0<=theta<=1/2 are all right for the definition the answer uses.
+  1. Definition. Stored: "the set for which perturbations of the numerical solution stay bounded under repeated steps. For a one-step scheme ... this is $|R(z)|\le1$". The usual definition of the linear stability domain is the set of z=h lambda with y_n -> 0, that is |R(z)|<1. With it the domain is the open set 2Re z+(2theta-1)|z|^2<0, so the stored closed sets wrongly include the boundary circle or line. The bounded version is another convention in use, and A-stability is unaffected, but the answer should give the standard definition or say which convention it follows.
+  2. The explanation of relevance omits its central points: the exact solution e^{lambda t} decays when Re lambda<0, the lambda stand for eigenvalues of the Jacobian of a general system, and h lambda must lie in the domain for the numerical solution to decay as well. Stored text gives only "This avoids a stability-imposed step restriction for strongly damped modes in stiff problems".
+suggested_fix: |
+  Apply the method with constant step $h$ to $y'=\lambda y$, $y(0)=1$, with $\lambda\in\mathbb C$, and put $z=h\lambda$. The linear stability domain is
+  \[
+  \mathcal D=\{z\in\mathbb C: y_n\to0\text{ as }n\to\infty\},
+  \]
+  which for a one-step scheme with $y_{n+1}=R(z)y_n$ is $|R(z)|<1$. The method is A-stable if $\mathcal D$ contains the half-plane $\operatorname{Re}z<0$.
+
+  The exact solution $e^{\lambda t}$ tends to $0$ exactly when $\operatorname{Re}\lambda<0$. Near a solution a general system behaves like a linear one, and the eigenvalues of its Jacobian play the role of $\lambda$. The numerical solution reproduces the decay of each such mode only if $h\lambda\in\mathcal D$. In a stiff problem some $\operatorname{Re}\lambda$ are very large and negative, so a bounded $\mathcal D$ forces a very small $h$ for stability alone. An A-stable method has no such restriction, and $h$ is limited only by accuracy.
+
+  The domain is
+  \[
+  2\operatorname{Re}z+(2\theta-1)|z|^2<0,
+  \]
+  which excludes the pole $z=1/(1-\theta)$. For $\theta<1/2$ it is the exterior $|z-c|>c$ with $c=1/(1-2\theta)$. At $\theta=1/2$ it is the open left half-plane. For $\theta>1/2$ it is the open disk $|z+c|<c$ with $c=1/(2\theta-1)$.
+rework_error: ''
+transcription: same
+how_checked: |
+  Read against page 10. Local error recomputed symbolically: (theta-1/2)h^2 y'' + (theta/2-1/3)h^3 y''', which is -h^3 y'''/12 at theta=1/2. The inequality and the disc descriptions agree with |R| at 200000 random (theta, z). At the pole the quadratic form equals 1/(1-theta)^2>0, so the pole is excluded automatically.

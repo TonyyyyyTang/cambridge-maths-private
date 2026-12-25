@@ -1,0 +1,10 @@
+id: IB/2017/P4/q12G
+verdict: agree
+details: |
+  The definition, the mean value proof along the path (a,b), (a+u,b), (a+u,b+v), and the conclusion (differentiable exactly off the origin, remainder ratio tending to 1/(2 sqrt 2) along x=y>0) are all correct and match the rework.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Line-by-line reading; f(t,t)=t/2+t^2 and the limit of the signed remainder ratio, -1/(2 sqrt 2), confirmed with sympy.
+  Packet compared with the rendered original page.

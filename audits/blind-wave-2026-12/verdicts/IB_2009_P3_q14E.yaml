@@ -1,0 +1,9 @@
+id: IB/2009/P3/q14E
+verdict: agree
+details: |-
+  Parts 1 to 3, Jensen's formula log|F(0)| + sum log(R/|a_k|), and the lattice bound J >= log|F(0)| + (log 2)R^2/8 giving c = (log 2)/16, including the case F(0)=0, are all correct; F(0) nonzero is stated as an assumption where the formula needs it.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |-
+  Compared the packet with the rendered original page. Rederived each step by hand; checked the modulus of psi and Jensen's formula numerically (3.98277 both ways), and the lattice count 4p^2 >= R^2/8 and the sum bound for 300 values of R from 4 sqrt 2 to 60.

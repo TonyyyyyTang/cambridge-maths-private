@@ -1,0 +1,26 @@
+id: IB/2019/P3/q20H
+verdict: substantive
+details: |
+  Part (d) answers a changed question. The original page gives the second sample its own size: \widetilde X_1,...,\widetilde X_{\widetilde n}. The stored answer takes both samples of size n.
+  Stored: "Let $S_{\widetilde X\widetilde X}=\sum_{i=1}^n(\widetilde X_i-\overline{\widetilde X})^2$ ... F=\frac{S_{XX}/d}{S_{\widetilde X\widetilde X}/d}=\frac{S_{XX}}{S_{\widetilde X\widetilde X}}" and "we reject $H_0$ ... when $F$ exceeds the $(1-\alpha)$ quantile of $F_{d,d}$", later "an $F_{n,n}$ ratio after dividing each by $n$".
+  Correct for the printed question: F = {S_XX/(n-1)}/{S~/(ntilde-1)}, null law F_{n-1,ntilde-1}, reject above its upper alpha point; with known means the ratio of the mean squares about the true means is F_{n,ntilde}. The stored version is right only in the special case ntilde=n. The cause is the transcription in question.tex, and the reasoning is otherwise sound.
+  Parts (a), (b), (c) are correct. In (b) the printed root is S_XX(n-1), a misprint for S_XX/(n-1); the stored answer gives both the t_{n-1} law of the intended statistic and the t_{n-1}/(n-1) law of the printed one.
+suggested_fix: |
+  First correct question.tex: $\widetilde{X}_1,\ldots,\widetilde{X}_{\widetilde{n}}$ are i.i.d. Then replace (d) by:
+
+  (d) For the usual two-sample test assume $\widetilde n\ge2$ and independence between the two samples in addition to independence within each. Let $S_{\widetilde X\widetilde X}=\sum_{i=1}^{\widetilde n}(\widetilde X_i-\overline{\widetilde X})^2$, where $\overline{\widetilde X}$ is the mean of the second sample, put $\widetilde d=\widetilde n-1$, and take the ratio of the two unbiased sample variances with the $X$ sample in the numerator,
+  \[
+  F=\frac{S_{XX}/d}{S_{\widetilde X\widetilde X}/\widetilde d}.
+  \]
+  By (a) applied to each sample, $S_{XX}/\sigma^2$ is a $\chi^2_d$ variable and $S_{\widetilde X\widetilde X}/\widetilde\sigma^2$ is a $\chi^2_{\widetilde d}$ variable, and they are independent because the samples are. So $F$ is distributed as $\sigma^2/\widetilde\sigma^2$ times an $F_{d,\widetilde d}$ variable. Under $H_0$ we have $F\sim F_{d,\widetilde d}$, while under $H_1$ the factor $\sigma^2/\widetilde\sigma^2$ exceeds $1$, so $F$ exceeds any given positive level with larger probability than under $H_0$. Hence for a test of size $\alpha$ we reject $H_0$ in favour of $H_1$ when $F$ exceeds the $(1-\alpha)$ quantile of $F_{d,\widetilde d}$, that is of $F_{n-1,\widetilde n-1}$.
+
+  This version centres each sample at its own sample mean and works irrespective of the actual means or whether we happen to know them. If the means are known, the sums of squared deviations about the true means have $n$ and $\widetilde n$ degrees of freedom, so one may instead use
+  \[
+  F'=\frac{\frac1n\sum_{i=1}^n(X_i-\mu)^2}{\frac1{\widetilde n}\sum_{i=1}^{\widetilde n}(\widetilde X_i-\widetilde\mu)^2},
+  \]
+  which has the $F_{n,\widetilde n}$ law under $H_0$, and reject when it exceeds the $(1-\alpha)$ quantile of $F_{n,\widetilde n}$. So the statistic and the degrees of freedom depend on whether the means are known. If only one mean is known, only that sample's sum and degrees of freedom change.
+rework_error: ''
+transcription: |
+  Part (d). Packet: "\widetilde{X}_1,\ldots,\widetilde{X}_n are i.i.d."; original page 11: \widetilde{X}_1,\ldots,\widetilde{X}_{\widetilde{n}} (subscript n with a tilde, clear at 400 dpi). Everything else agrees, including the printed \sqrt{S_{XX}(n-1)} in (b), which is a misprint of the original.
+how_checked: |
+  Page 11 rendered at 130 and 400 dpi and the subscript enlarged. All laws rederived. Simulation with n=5, ntilde=9: F_{n-1,ntilde-1} test has size 0.0493 at nominal 0.05, while S_XX/S~ against F_{n-1,n-1} has size 0.0014. The t and chi-squared intervals have simulated coverage 0.900 at nominal 0.90, and (n-1) times the printed statistic in (b) fits t_{n-1}.

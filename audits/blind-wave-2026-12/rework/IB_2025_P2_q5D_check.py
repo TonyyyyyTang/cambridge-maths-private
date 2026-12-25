@@ -1,0 +1,18 @@
+from sympy import *
+x,y,z,A,B,r,p0=symbols('x y z A B rho p0'); X=(x,y,z)
+u=Matrix([A*sin(z),B*sin(x)+A*cos(z),B*cos(x)])
+curl=lambda v:Matrix([diff(v[2],y)-diff(v[1],z),diff(v[0],z)-diff(v[2],x),diff(v[1],x)-diff(v[0],y)])
+dot=lambda a,v:Matrix([sum(a[i]*diff(v[j],X[i]) for i in range(3)) for j in range(3)])
+S=lambda M:M.applyfunc(simplify)
+w=curl(u)
+assert S(w-u)==zeros(3,1); print("curl u = u: ok")
+assert simplify(sum(diff(u[i],X[i]) for i in range(3)))==0; print("div u = 0: ok")
+assert S(dot(w,u)-dot(u,w))==zeros(3,1); print("omega.grad u - u.grad omega = 0: ok")
+p=p0-r*u.dot(u)/2
+res=S(r*dot(u,u)+Matrix([diff(p,s) for s in X]))
+assert res==zeros(3,1); print("steady Euler with p = p0 - rho|u|^2/2: ok")
+# general identity check on arbitrary functions (sign of vorticity equation)
+f=Matrix([Function('f%d'%i)(x,y,z) for i in range(3)])
+om=curl(f); lhs=curl(dot(f,f)); div=sum(diff(f[i],X[i]) for i in range(3))
+assert S(lhs-(dot(f,om)-dot(om,f)+div*om))==zeros(3,1); print("curl(u.grad u)=u.grad w - w.grad u + (div u) w: ok")
+print("|u|^2 =",expand(simplify(u.dot(u))))

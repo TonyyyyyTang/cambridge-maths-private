@@ -1,0 +1,9 @@
+id: IB/2012/P4/q14A
+verdict: agree
+details: |-
+  The convolution theorem, transformed equation, kernel, integral and arctangent formula are correct, the boundary behaviour at x=+-1 is right, and the non-uniqueness example Im exp((x+iy)^2) is valid.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |-
+  Compared with page 6 of the archive. Rederived the kernel and the arctangent integral by hand; compared Fourier inversion, the Poisson integral and the arctangent formula numerically at three points, tested limits y->0+ at x=0.9, 1, 1.1, and verified with sympy that exp(x^2-y^2)sin(2xy) is harmonic.

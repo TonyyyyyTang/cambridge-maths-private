@@ -1,0 +1,26 @@
+id: IB/2007/P4/q19C
+verdict: minor
+details: |-
+  All results are right: the estimators, R/n, the multiple n/(n-2), the mutually independent joint law, and the t test with n-2 degrees of freedom. Two requested explanations are too thin.
+  1. Part (iv) says "Explain carefully", but the stored text is only: "Under the null, $T=\sqrt n(\bar Y-\alpha_0)/s\sim t_{n-2}$. At size $\gamma$ reject when $|T|>t_{n-2,1-\gamma/2}$." It does not say why T has this law (a standard normal over the root of an independent chi-squared divided by n-2, with the unknown sigma cancelling), why large |T| counts against H_0, or what the symbol t_{n-2,1-gamma/2} means.
+  2. Part (i) asks why the two estimates coincide. The stored reason, "For any variance the Gaussian likelihood is maximized by minimizing $R$", is asserted without the likelihood, and R has just been defined as the already minimized sum, not as a function of (alpha, beta).
+suggested_fix: |-
+  For (i), replace the sentence beginning ``For any variance'' by:
+
+  The log likelihood is
+  \[
+   -\frac n2\log(2\pi v)-\frac1{2v}\sum_i(Y_i-\alpha-\beta x_i)^2,\qquad v=\sigma^2.
+  \]
+  For every fixed $v>0$ it depends on $(\alpha,\beta)$ only through the sum of squares, which has a negative coefficient. So it is largest where the sum of squares is smallest, and $\hat\alpha,\hat\beta$ are also the maximum-likelihood estimates.
+
+  For (iv), replace the two sentences beginning ``Under the null'' by:
+
+  Let $T=\sqrt n(\bar Y-\alpha_0)/s$. Under $H_0$, $\sqrt n(\bar Y-\alpha_0)/\sigma\sim N(0,1)$ is independent of $(n-2)s^2/\sigma^2\sim\chi^2_{n-2}$. Dividing the first by $s/\sigma$ cancels the unknown $\sigma$ and gives $T\sim t_{n-2}$, whatever $\beta$ and $\sigma^2$ are. Under $H_0$ the estimate of $\beta$ is still $\hat\beta$ and the residual sum is $R+n(\bar Y-\alpha_0)^2$, so the likelihood ratio statistic is
+  \[
+   \left(\frac{R+n(\bar Y-\alpha_0)^2}{R}\right)^{n/2}=\left(1+\frac{T^2}{n-2}\right)^{n/2},
+  \]
+  which increases with $|T|$. So the test of size $\gamma$ rejects $H_0$ when $|T|>t_{n-2,1-\gamma/2}$, where $t_{n-2,1-\gamma/2}$ is the $1-\gamma/2$ quantile of $t_{n-2}$.
+rework_error: ''
+transcription: same
+how_checked: |-
+  Rederived all parts by hand. Simulation with n=5: E s^2 = 4.001 (target 4), size 0.0502 (target 0.05), zero correlations between the three statistics; the likelihood ratio identity in the suggested fix holds to rounding. Page compared with the packet.

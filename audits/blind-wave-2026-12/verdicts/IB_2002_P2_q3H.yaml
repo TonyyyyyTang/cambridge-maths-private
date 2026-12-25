@@ -1,0 +1,9 @@
+id: IB/2002/P2/q3H
+verdict: agree
+details: |
+  Definitions, the monotone likelihood ratio with Neyman-Pearson, the cutoff chi^2_{2n,1-alpha}/(2 rho_0) free of the alternative, and the power function in both chi-squared and Poisson-sum form are correct.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Read against page 2. Likelihood ratio, direction of rejection and the chi-squared law of 2 rho S rederived; for n=4, rho_0=1.6, alpha=0.05 the two power formulas agree to machine precision at rho=0.4, 1, 1.6 and match simulation, with size 0.05.

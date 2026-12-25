@@ -1,0 +1,35 @@
+id: IB/2004/P3/q19B
+verdict: minor
+details: |-
+  All results right: conservation law, omega=ck, B_0=E_0/c, W=epsilon_0 E_0^2 cos^2 s, S=cW e_z.
+
+  Findings, both of thin requested work:
+  1. The question says 'Starting from Maxwell's equations', but the stored answer never writes them. It only says "together with Faraday and Ampere--Maxwell", so the substitutions curl E=-dB/dt and curl B=mu_0 J+epsilon_0 mu_0 dE/dt are left to the reader.
+  2. The relations between E_0, B_0, omega and k 'should be determined', but the stored answer only states "The two curl equations in vacuum give $k E_0=\omega B_0$ and $kB_0=\epsilon_0\mu_0\omega E_0$" without evaluating either curl. It also says "the divergence equations hold" without a reason. The relations are correct, but the working is what is asked for.
+suggested_fix: |-
+  Maxwell's equations are
+  \[
+  \nabla\cdot\mathbf E=\frac{\rho}{\epsilon_0},\qquad \nabla\cdot\mathbf B=0,\qquad
+  \nabla\times\mathbf E=-\frac{\partial\mathbf B}{\partial t},\qquad
+  \nabla\times\mathbf B=\mu_0\mathbf J+\epsilon_0\mu_0\frac{\partial\mathbf E}{\partial t}.
+  \]
+  Substituting the last two into the identity $\nabla\cdot(\mathbf E\times\mathbf B)=\mathbf B\cdot(\nabla\times\mathbf E)-\mathbf E\cdot(\nabla\times\mathbf B)$ gives
+  \[
+  \nabla\cdot(\mathbf E\times\mathbf B/\mu_0)
+  =-\mathbf B\cdot\partial_t\mathbf B/\mu_0-\epsilon_0\mathbf E\cdot\partial_t\mathbf E-\mathbf J\cdot\mathbf E.
+  \]
+  The first two terms on the right equal $-\partial_tW$, which proves the law with the printed $W$ and $\mathbf S$.
+
+  For the wave put $s=kz-\omega t$; in vacuum $\rho=0$ and $\mathbf J=\mathbf 0$. Since $E_x$ does not depend on $x$ and $B_y$ does not depend on $y$, both divergences vanish. Faraday's law reads
+  \[
+  \nabla\times\mathbf E=(0,\partial_zE_x,0)=(0,-kE_0\sin s,0)=-\partial_t\mathbf B=(0,-\omega B_0\sin s,0),
+  \]
+  so $kE_0=\omega B_0$. The Ampere--Maxwell law reads
+  \[
+  \nabla\times\mathbf B=(-\partial_zB_y,0,0)=(kB_0\sin s,0,0)=\epsilon_0\mu_0\partial_t\mathbf E=(\epsilon_0\mu_0\omega E_0\sin s,0,0),
+  \]
+  so $kB_0=\epsilon_0\mu_0\omega E_0$. For a non-zero wave these give $\omega^2=c^2k^2$ with $c^2=1/(\epsilon_0\mu_0)$.
+rework_error: ''
+transcription: same
+how_checked: |-
+  Original page 8 opened and compared with the packet. Sympy: vector identity for arbitrary fields, both curl residuals proportional to kE_0-omega B_0 and kB_0-epsilon_0 mu_0 omega E_0, W=epsilon_0 E_0^2 cos^2 s and S=cW. Signs for the reversed direction checked by hand.

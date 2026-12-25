@@ -1,0 +1,10 @@
+id: IB/2019/P3/q12E
+verdict: agree
+details: |
+  The Picard-Lindelof statement, the norm bounds b^{-c}, 1, the contraction bound Mb/(c+1) with c=Mb, completeness and the equivalence of the differential and integral equations are correct and match the rework.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Line-by-line reading; t^{-c} times the integral of l^c equals (t-t^{-c})/(c+1), confirmed with sympy, and is at most b/(c+1); c=Mb gives Mb/(Mb+1)<1.
+  Packet compared with the rendered original page.

@@ -1,0 +1,9 @@
+id: IB/2026/P3/q11F
+verdict: agree
+details: |-
+  The definitions, the operator-norm comparison with constant C/c, invertibility and the series for (I-A)^(-1) from Picard iterates starting at 0, and the adapted norm with rho(A)<beta<alpha<1 are all correct.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |-
+  Compared the packet with the rendered original page. Rederived every inequality by hand; for a 3x3 matrix of spectral radius 0.6 with large off-diagonal entries the adapted norm with alpha=0.8 gave max ratio 0.8, and the series matched the inverse to 3e-14.
