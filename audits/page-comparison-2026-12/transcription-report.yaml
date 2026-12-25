@@ -1,14 +1,15 @@
 date: '2026-12-25'
 scope: question text and question figures compared with images of the original pages, symbol by symbol; the solutions
   were not reworked
-auditor: 116 fresh Claude Opus 5.6 subagents, 13 questions each
-questions: 1490
+auditor: 168 fresh Claude Opus 5.6 subagents, 13 questions each
+questions: 2161
 errors_that_matter: 0
-typographic: 2
-status: both typographic differences corrected 2026-12-25
-remaining: '640 questions: the last 2001 papers and the example sheets of all courses except Statistics; run scripts
-  prepared as wave 3'
-controls: 'errors planted in scratch copies only: 28 of 28 found'
+typographic: 4
+status: three typographic differences corrected 2026-12-25; the restriction sign of IB/analysis-ii/sheet-2/qx25 (a harpoon
+  on the page, a bar in question.tex) is left, as the meaning is the same
+remaining: none among the questions with an answer on 2026-12-25 15:23; questions answered later are compared when they
+  are solved
+controls: 'errors planted in scratch copies only: 43 of 43 found'
 waves:
 - wave: 1
   questions: 850
@@ -144,3 +145,87 @@ waves:
       '
   differences: []
   list: wave2.json
+- wave: 3
+  questions: 671
+  first: IB/2001/P3/q8G
+  last: IB/statistics/sheet-4/qx11
+  planted: 15
+  found: 15
+  planted_items:
+    IB/fluid-dynamics/sheet-3/qx06: '\leqslant -> <: $0\leqslant x\leqslant a$, $0\leqslant y< a$ to an equilibrium depth
+      $h$. Write '
+    IB/complex-methods/sheet-2/qx24: '\geqslant -> >: {2m}=-2\sum_{n=1}^\infty n^{-2m}\qquad(m>1).
+
+      \]
+
+      Hence find $\sum\limits_{n=1}^\i'
+    IB/numerical-analysis/sheet-2/qx10: '_n -> _m: _{n+1})$ and $y_n-y(t_n)$ for general $y_m$ and $t_n$.
+
+      '
+    IB/methods/sheet-1/qx25: '\tilde -> \hat: er transform of this fourier transform $\hat f(k)$ takes the value of $1/2$
+      at $'
+    IB/2001/P4/q8F: '\bar -> \hat:  the form
+
+      \[
+
+      f(z)=e^{i\psi}\frac{a+z}{1+\hat az}\cdot
+
+      \]
+
+      [\emph{Hint: Show that '
+    IB/fluid-dynamics/sheet-1/qx10: '^2 -> ^3:  $h(r)$ for the case $h_0\geqslant\Omega^3a^2/4g$. Comment on the physical
+      signi'
+    IB/methods/sheet-2/qx02: '\sin -> \cos: theta)=2\sum_{n=1}^\infty r^{2n-1}\frac{\cos(2n-1)\theta}{2n-1}.
+
+      \]
+
+      Sum the seri'
+    IB/analysis-ii/sheet-3/qx41: '+ -> -: (\alpha+\gamma)^{-1}-\alpha^{-1}=[(\iota-\alpha^{-1}\gamma)^{-1}-\iota]\alpha^{-'
+    IB/2001/P3/q16E: '_1 -> _2: 2,
+
+      \]
+
+      where $p_0(x)\equiv1$, $p_1(x)=x-a_2$. Set
+
+      \[
+
+      A_n=\begin{pmatrix}a_1&b_2&0'
+    IB/methods/sheet-3/qx27: ''' -> : k^2y''''=f(t),\qquad y(0)=y''(0)=y''''(0)=y''''(0)=0,
+
+      \]
+
+      is given by
+
+      \[
+
+      G(t,\tau)=\begi'
+    IB/methods/sheet-1/qx12: '\partial -> \mathrm d: \text{for }0<x<\ell,
+
+      \]
+
+      where $y_t\equiv\mathrm d y/\partial t$. Find the amplit'
+    IB/analysis-ii/sheet-2/q08: '\subseteq -> \supseteq: if $G$ is any open subset of $X$ with $G\supseteq E$ then $G\subseteq
+      E^o$. Show'
+    IB/analysis-ii/sheet-1/q02: '\frac12 -> \frac13: 0,1)$;
+
+      \item[(b)] $f_n(x)=x^n$ on $X=(0,\frac13)$;
+
+      \item[(c)] $f_n(x)=xe^{-nx}$ '
+    IB/methods/sheet-4/q09: '\mathbf -> \hat: \mathbf{x}_0)=\frac{-1}{4\pi|\mathbf{x}-\hat{x}_0|}+\frac{a}{|\mathbf{x}_0|}\fra'
+    IB/electromagnetism/sheet-2/qx12: '2\pi -> \pi: is given by
+
+      \[
+
+      \mathbf B=\frac{\mu_0Id}{\pi(b^2-a^2)}\hat{\mathbf y}
+
+      \]
+
+      '
+  differences:
+  - id: IB/analysis-ii/sheet-2/qx25
+    note: "Restriction symbol only: printed f\\upharpoonright_N (harpoon, 'f\u21BE_N : N \u2192 M''); transcription has\
+      \ f\\vert_N (plain vertical bar). Same meaning; everything else agrees."
+  - id: IB/methods/sheet-1/q07
+    note: 'Punctuation only: the last line of the displayed system is printed "y(1)+y''(1)=0." (full stop); our reading
+      has "y(1)+y''(1)=0," (comma). All symbols and words agree.'
+  list: wave3.json
