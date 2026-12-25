@@ -41,8 +41,9 @@ check_scripts:
   not_passed: []
 process_note: Five comparers of the first run stopped responding when the usage window was reset; they were stopped and
   only their 25 comparisons were run again, from the frozen reworks.
-full_course_review_triggered: Statistics (rule in AGENTS.md). The error was one of transcription, so the review compares
-  every Statistics question not yet compared with an image of its original page.
+full_course_review_triggered: 'Statistics (rule in AGENTS.md). The error was one of transcription, so the review compares
+  every Statistics question not yet compared with an image of its original page. Done 2026-12-25: 187 questions, 0 errors,
+  8 of 8 planted errors found (private/audits/statistics-transcription-2026-12).'
 findings:
 - id: IB/linear-algebra/sheet-2/q06
   verdict: minor
