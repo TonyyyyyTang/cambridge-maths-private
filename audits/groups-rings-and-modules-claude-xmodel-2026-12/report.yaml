@@ -1,0 +1,537 @@
+scope: 'Cross-model audit of the Claude Opus 5.6-written IB Groups, Rings and Modules Tripos units (152 ai-draft Tripos units listed in population-ids.txt; 0 example-sheet units in scope)'
+date: '2026-12-25'
+auditor: 'Gemini (extra-high reasoning) via Antigravity, cross-model to the Claude Opus 5.6 solver'
+seed: 20261224
+selector: 'random.Random(20261224).sample per stratum (sheet, then tripos), each ceil(20%), population sorted by id; population = 152 Claude Opus 5.6 ai-draft units with course or also_courses equal to IB/groups-rings-and-modules'
+population: 152
+sample_size: 31
+sample_fraction: 0.2039
+strata:
+  sheet:
+    population: 0
+    sample_size: 0
+    sample_fraction: 0.0
+    verdict_counts:
+      agree: 0
+      minor: 0
+      substantive: 0
+      transcription: 0
+      unsure: 0
+    substantive_error_rate: n/a (0/0)
+    minor_rate: n/a (0/0)
+    transcription_error_rate: n/a (0/0)
+  tripos:
+    population: 152
+    sample_size: 31
+    sample_fraction: 0.2039
+    verdict_counts:
+      agree: 31
+      minor: 0
+      substantive: 0
+      transcription: 0
+      unsure: 0
+    substantive_error_rate: 0/31
+    minor_rate: 0/31
+    transcription_error_rate: 0/31
+independence: 'Strictly blind Phase A across all 31 sampled units. Before freezing all 31 rework markdown files (rework/<slug>.md) and all 31 pure-Python 3.13 verification scripts (rework/<slug>_check.py), neither the lead auditor nor any Phase A blind-auditor subagent (all running the same Gemini extra-high-reasoning model via Antigravity under identical blindness guardrails) opened any file inside tripos/, courses/, STATUS.md, or any other private/*audit* folder (no solution.tex, independent-solution.md, comparison.md, check.py, meta.yaml, transcription-review.md, audit.md, variants/, or history/). Only AGENTS.md, TASK.md, sample.yaml, requirements.txt, the 31 blind packets in packets/, and the archived source PDFs (rendered at 300 DPI via Ghostscript into /tmp/grm_audit/pages/ and tightly cropped via sips into /tmp/grm_audit/crops/ for symbol-by-symbol visual transcription verification) were consulted during Phase A. Four Batch-4 Phase A subagents paused on API quota (HTTP 429) partway through after writing their check scripts (and after two of the seven Batch-4 reworks were completed); after quota reset, three fresh Phase A subagents completed and verified the remaining five reworks while maintaining strict Phase A blindness. Only after verifying all 31 rework markdown files and 31 check scripts were complete, transcription-verified, and passing with exit code 0 did Phase B open templates/STYLE.md, templates/preamble.tex, private/raw/schedules/schedules-2025-26.pdf, private/audits/markov-course-2026-11/report.yaml (schema template only), and the 31 stored question.tex and solution.tex files. The earlier groups-rings-and-modules-course-2026-12 audit folder was never opened.'
+verdict_counts:
+  agree: 31
+  minor: 0
+  substantive: 0
+  transcription: 0
+  unsure: 0
+substantive_error_rate: 0/31 (0.0%)
+minor_error_rate: 0/31 (0.0%)
+transcription_error_rate: 0/31 (0.0%)
+unsure_rate: 0/31 (0.0%)
+full_course_review_triggered: false
+results:
+- id: IB/2008/P1/q10G
+  stratum: tripos
+  verdict: agree
+  transcription: ok
+  rework_file: rework/IB_2008_P1_q10G.md
+  check_script: rework/IB_2008_P1_q10G_check.py
+  check_exitcode: 0
+  hashes:
+    question.tex: 6beb1bdf1374e2a16f8cf9c51005a613107d1d9051ad87901605b1ff89a18d98
+    solution.tex: faebe7fda3d9381fb8330a80cb942d9c9318da998ec84388ca3e647548974294
+    rework.md: 6a72e6e0c93321915da765686626fd0cf50c8bb6f6a7a49277f4a688fb44d2b8
+    rework_check.py: 50981c8b8bcf27c53be23b1152bdc0c753a72369244be2c94a8e3f3788f676a9
+  details: 'All three parts match our blind rework. (i) Exhibits V_4 as a proper non-trivial normal subgroup of A_4 of order 4. (ii) Establishes |Rot(D)| = 12 * 5 = 60 via face transitivity (edge-midpoint half-turns) and partitions the 60 elements into 1 + 24 + 20 + 15 by axis type; proves simplicity cleanly using the prime orders of face/vertex/edge stabilisers (so a normal subgroup containing one element of order 5, 3, or 2 contains all 24, 20, or 15 respectively, giving |N| = 1 + 15a + 20b + 24c in {1, 60}). (iii) Identifies the 5 subgroups of order 4 as centralisers C_G(t) of the 15 involutions (partitioning them into 15/3 = 5 triples since G has no element of order 4), obtains an injection G -> S_5 via transitive conjugation on Sylow 2-subgroups and simplicity, and rules out an index-2 intersection with A_5.'
+  suggested_fix: null
+- id: IB/2018/P2/q11G
+  stratum: tripos
+  verdict: agree
+  transcription: ok
+  rework_file: rework/IB_2018_P2_q11G.md
+  check_script: rework/IB_2018_P2_q11G_check.py
+  check_exitcode: 0
+  hashes:
+    question.tex: 320914f120e0fa2d5e4233d7405da870cf2b8c31b980a610cc26d7610cf4e956
+    solution.tex: 7b12a104b80f132fbd1c93cdc87f222639bdc71d1079d04ab9c065c8539bc866
+    rework.md: 8d338aa97b0eeb630e3c0436e8e1ecd8bb30528e16bf8e2a4536bbbe601f9e99
+    rework_check.py: ad2e4d022870df08c978108ecb99080c4545e7dac6454964464a8b7d752baee1
+  details: 'All parts match our blind rework completely. (a) Full self-contained proof that PID => UFD: ACC on ideals, existence of irreducible factorisation by contradiction via a strictly ascending chain of principal ideals, irreducible => prime via (p, a) = (d), and uniqueness by induction on m >= 0 for p_1...p_m = u q_1...q_n. (b)(i) Proves R^* = {1, -1} by comparing degrees in Q[X]. (b)(ii) Proves irreducibles have either deg 0 (+/-p for prime p) or deg >= 1 and f(0) = +/-1, explicitly handling both f(0) = 0 via 2 * (f/2) and |f(0)| >= 2 via n * (f/n). (b)(iii) Evaluates X = f_1...f_r at X = 0 to get 0 = prod f_i(0) != 0.'
+  suggested_fix: null
+- id: IB/2022/P3/q1E
+  stratum: tripos
+  verdict: agree
+  transcription: ok
+  rework_file: rework/IB_2022_P3_q1E.md
+  check_script: rework/IB_2022_P3_q1E_check.py
+  check_exitcode: 0
+  hashes:
+    question.tex: b218fa852066c75773d957e3283efd1707de3e829f5bda17b74ad356623a230b
+    solution.tex: a71a18409bb6d49aa8af821b090ce4a15b2ca0f3836bbcbe572a2ab14d245d92
+    rework.md: 98392667a89d3800a9e528855846bac891db6b995875bed805f3241bdd468f47
+    rework_check.py: 24bb7f69e14a7187c07e2513033b125e01b96bfc72110abd10383713606ae1cc
+  details: 'Matches our blind rework completely. States the First Isomorphism Theorem for rings accurately, proves R + J is a unital subring of S with J an ideal of R + J, and deduces R/(R cap J) ~= (R + J)/J via r |-> r + J. Shows Q[X]/(X + 2) ~= Q (characteristic 0, field) via evaluation at -2 and the division algorithm, and Z[X]/(3, X^2 + X + 1) ~= F_3[X]/(X^2 + X + 1) (characteristic 3, verifying 1 != 0 via degree >= 2; not a field since (X - 1)^2 = X^2 + X + 1 in F_3[X] yields a non-zero nilpotent).'
+  suggested_fix: null
+- id: IB/2023/P3/q1E
+  stratum: tripos
+  verdict: agree
+  transcription: ok
+  rework_file: rework/IB_2023_P3_q1E.md
+  check_script: rework/IB_2023_P3_q1E_check.py
+  check_exitcode: 0
+  hashes:
+    question.tex: fa0c863567cb35101ec9a0a3fab062953040b9144ee42ebed9ffebd26b6f043d
+    solution.tex: 0415b6e1a10208ab890c102d575efe128ab61448207f88d909cde5b150cbe9b1
+    rework.md: af7a28754592f45c6e34f35956ae7006c97424f045bb0c3dc9558cd6f7a94b13
+    rework_check.py: 1862cd8953cdce9b77a7997bf1acbd63460be4b35a819fe4a1c85b105aa31c7b
+  details: 'Matches our blind rework completely. Defines the GL_2(F)-action on F U {infty} cleanly via the bijection with 1-dimensional subspaces of F^2 alongside the explicit Mobius formula, proves ker(psi) = Z using only l_infty, l_0, l_1 (valid for all q >= 2), and induces the injection phi: G -> S_{q+1}. For q = 4, computes |GL_2(F_4)| = 180, |Z| = 3, |G| = 60, constructs the Sylow 2-subgroup P = UZ/Z (checking U cap Z = {I} so |P| = 4), and proves each non-trivial element acts as (0 b)(c c+b) in char 2, hence phi(P) <= A_5.'
+  suggested_fix: null
+- id: IB/2013/P4/q2G
+  stratum: tripos
+  verdict: agree
+  transcription: ok
+  rework_file: rework/IB_2013_P4_q2G.md
+  check_script: rework/IB_2013_P4_q2G_check.py
+  check_exitcode: 0
+  hashes:
+    question.tex: 96702c00cdc517021f8648c3596f7ddaf96f1c64c2ac2bd0fbea5d92a9681348
+    solution.tex: f31d292484d402b8084f4c2528735d1897f3226d1467a4d4f532d07873dd8a71
+    rework.md: 2d2151261b9de4999eacb584b450896be15126688d4b0c1a370ed97967c59cca
+    rework_check.py: ba192a57550cb472c25627a41aa7cdcb780816170b9a3b490c69f9118f1c684b
+  details: 'Matches our blind rework completely. Writes |G| = p^n with n >= 1 (using non-triviality), applies orbit-stabiliser to the conjugation action to show every conjugacy class size divides p^n (hence is a power of p, including p^0 = 1), writes the class equation p^n = |Z| + sum |C_i| with k >= 0 to deduce p | |Z|, and uses e in Z (|Z| >= 1) to conclude |Z| >= p.'
+  suggested_fix: null
+- id: IB/2004/P4/q2F
+  stratum: tripos
+  verdict: agree
+  transcription: ok
+  rework_file: rework/IB_2004_P4_q2F.md
+  check_script: rework/IB_2004_P4_q2F_check.py
+  check_exitcode: 0
+  hashes:
+    question.tex: 2130ab86355ed24fd4ef4211f53cbd6eb1d8953d7c8d0a2252fcc7abed22f627
+    solution.tex: f24b73b1e776fe7749e13fb31279ff153a05e367747bed0feeca41f01b98a4fc
+    rework.md: 2dac0526747e7a892996e319ec0788d83497ffe5e4991037231b70f2b246b88a
+    rework_check.py: 71c31e2890d2445a25f9100f54ca41c3e0766cb988ba17684678572c0e3f607c
+  details: 'Matches our blind rework completely. Accurately defines primitive polynomials and states Gauss''s lemma (with deg f >= 1) and Eisenstein''s criterion (with primitivity and n >= 1). (i) Irreducible by Eisenstein at p = 5. (ii) Irreducible via Gauss''s lemma and degree 3, reducing to integer roots dividing 1 and checking f(1) = -2, f(-1) = 4. (iii) Substitutes x |-> x + 1 in (x - 1)f(x) = x^p - 1, proves p | binom(p, i) for 1 <= i <= p - 1 via Euclid''s lemma, applies Eisenstein at p (valid for all primes p >= 2), and notes g(x) |-> g(x + 1) is a ring automorphism of Q[x].'
+  suggested_fix: null
+- id: IB/2015/P2/q2F
+  stratum: tripos
+  verdict: agree
+  transcription: ok
+  rework_file: rework/IB_2015_P2_q2F.md
+  check_script: rework/IB_2015_P2_q2F_check.py
+  check_exitcode: 0
+  hashes:
+    question.tex: e1331d149e5ea46e95173bbb80f4e7f7435ac3baf1e5a09aa251185806166fe3
+    solution.tex: b15eaa49f320a61b74c8d1189a32dd8728b11e0a91055c9056b9ac5b0fa24322
+    rework.md: 2949448cd74c6fda299760eff9a401991f2d87d08abf81605c6d5ffdd5bd13c8
+    rework_check.py: 2b621f8f728a70f91b112d26bab979d421fae7a17aebab5778098846a41e897f
+  details: 'Matches our blind rework completely. Exhibits C_12, C_2 x C_6, D_12 (symmetries of a regular hexagon), and A_4; separates abelian from non-abelian with explicit verified non-commuting witnesses (srs^{-1} = r^{-1} != r in D_12; (1 2 3)(1 2)(3 4) = (1 3 4) != (2 4 3) = (1 2)(3 4)(1 2 3) in A_4); separates C_12 from C_2 x C_6 via element order 12 vs <= 6; and separates D_12 from A_4 via element order 6 vs {1, 2, 3}.'
+  suggested_fix: null
+- id: IB/2026/P2/q9E
+  stratum: tripos
+  verdict: agree
+  transcription: ok
+  rework_file: rework/IB_2026_P2_q9E.md
+  check_script: rework/IB_2026_P2_q9E_check.py
+  check_exitcode: 0
+  hashes:
+    question.tex: 892c0724e7676d4b98490ff8ff085c3d6d07fdce2578bab681c0452fcbfb37c8
+    solution.tex: 53559b5945be236be6a46a1c86eabe1bbb0868ab81308fbbf101c9c150a17f1c
+    rework.md: 87f79444c5398116e4322f31bce43b92ca6086eea4438ef070fef06d226f1efd
+    rework_check.py: 1d892825626e0298a44a4bb8d6e026e3664465570711493ff57ce286e8d8c924
+  details: 'All parts match our blind rework completely. Proves the p-group fixed-point congruence (*) first. (a) States Sylow I and states and proves Sylow II via Q acting on G/P. (b)(i) Proves |G:H| = |N(H):H| (mod p) for any p-subgroup H (explicitly using finiteness of H for g^{-1}Hg <= H => g^{-1}Hg = H), handles d = 1 cleanly, and lifts a Cauchy order-p subgroup from N(H)/H to K with |K:H| = p. (b)(ii) Induction on d >= 0. (b)(iii) Notes that the congruence in (i) already holds for any p-subgroup H. (c) Disproves for every prime p via C_p x {1} and {1} x C_p in abelian G = C_p x C_p.'
+  suggested_fix: null
+- id: IB/2010/P1/q10H
+  stratum: tripos
+  verdict: agree
+  transcription: ok
+  rework_file: rework/IB_2010_P1_q10H.md
+  check_script: rework/IB_2010_P1_q10H_check.py
+  check_exitcode: 0
+  hashes:
+    question.tex: f86b7fce9f3fb192bfc273722714b958eacc93c5661edb62b552b92413057704
+    solution.tex: 1b73fff344e6948e2a139540b29154256d83a57abfec1bc7ed15de84a7eec4d3
+    rework.md: e6cd99cfaa6272cec4df3db64cce2ada788c0616e82b110b147de400af837613
+    rework_check.py: 10ea63f65abb17b6ea0131eaf9f58e20eafc47b1a696d7b30b9d9f1163d69ae9
+  details: 'Matches our blind rework completely. Proves ker f <= G (including f(e_G) = e_H and f(g^{-1}) = f(g)^{-1}) and normality directly. Exhibits A = {e, s} of order 2 in D_8 with rsr^{-1} = r^2s not in A, constructs the abelian order-4 subgroup B = {e, r^2, s, r^2s}, proves index 2 => B normal in D_8 via coset complements, and notes A normal in B normal in D_8 but A not normal in D_8.'
+  suggested_fix: null
+- id: IB/2004/P1/q13F
+  stratum: tripos
+  verdict: agree
+  transcription: ok
+  rework_file: rework/IB_2004_P1_q13F.md
+  check_script: rework/IB_2004_P1_q13F_check.py
+  check_exitcode: 0
+  hashes:
+    question.tex: 95e3c3b3f063a61dcaabab2eca4edd47829174590b53a67633e005db6607871b
+    solution.tex: b9f70a8083ca0320573f9a4050429ebfc6f67d59e2dd9ee3f55ed0762c5400ab
+    rework.md: 6fa3d9d1cb208d32dc53334d68701e3bbd5a7b90ed363af89e0807dbb3046861
+    rework_check.py: f17ac44fa00958143f3589c94320a1030a3c572c12e4f309e1b28912a3748dea
+  details: 'Matches our blind rework completely. Accurately states the structure theorem for f.g. abelian groups (invariant factors d_i >= 2 and primary form, with uniqueness). Proves finite => A/pA = 0 by choosing prime p not dividing |A| and showing multiplication by p is an injective (hence bijective) endomorphism; proves converse by projecting Z^r (+) T -> Z -> Z/pZ if r >= 1. Exhibits A = (Q, +) != 0 with Q/pQ = 0 for all primes p and proves directly (without Part 2) via common denominator b = b_1...b_k and witness 1/(2b) that Q is not finitely generated.'
+  suggested_fix: null
+- id: IB/2025/P2/q9E
+  stratum: tripos
+  verdict: agree
+  transcription: ok
+  rework_file: rework/IB_2025_P2_q9E.md
+  check_script: rework/IB_2025_P2_q9E_check.py
+  check_exitcode: 0
+  hashes:
+    question.tex: 8d2fec823d5954020711f342f3b28dd52ab47e1068baca6a9208f6907513e517
+    solution.tex: 612babb47058cfcb9ccce2e8390abdd3f21ffb232f16d777a10b9509df7b48f7
+    rework.md: fe8afc2e46d1fc7d468f8540a6c0544dc25b9909fcd0153c2a84f9d13c472c7c
+    rework_check.py: 7294308a223bcc7a5773a93366dea29650927f4b3d239bf08faa68fdbf1972b5
+  details: 'All parts match our blind rework completely. Accurately defines Euclidean domain and proves (a) PID via minimal N(b). Proves key Bezout lemma (*) ru + p^e v = 1 for irreducible p not dividing r by raising rs + pt = 1 to the e-th power. (b) Proves prime => irreducible, deduces phi(a) != 0 => unit and phi(a) = 0 => nilpotent, and proves R/(p^e) != 0 so the two sets are disjoint, making both equivalences. (c) Proves r + I in (R/I)^* <=> p_i does not divide r for all i directly via product of (*) equations, and adds the CRT decomposition (R/I)^* ~= prod (R/(p_i^{e_i}))^*. (d) Shows well-definedness of psi: R/I -> R/(d) and deduces surjectivity on units directly from (c).'
+  suggested_fix: null
+- id: IB/2011/P2/q2F
+  stratum: tripos
+  verdict: agree
+  transcription: ok
+  rework_file: rework/IB_2011_P2_q2F.md
+  check_script: rework/IB_2011_P2_q2F_check.py
+  check_exitcode: 0
+  hashes:
+    question.tex: cb52ef2e604961b9429475bd38c1349754eff3af3146526ee044a6e8df0b22b1
+    solution.tex: c941dc8195e787b20fe7b3e0ef19ef8360d1172d7d9f4794acc3a90d56a8127a
+    rework.md: b0ee854e0929513f00634c5c16931809122a1a177e41a0175a367a33ee4ebb24
+    rework_check.py: a88133f22620e01c7ad0a4799a4355abc2c81c706faf5b74f581ed043b38c035
+  details: 'Matches our blind rework completely. Uses preservation of element-order counts under isomorphism: proves Q_8 has exactly one element of order 2 (-1, checking (+/-x)^2 = -1 != 1 for x in {i, j, k}), whereas D_8 has at least two distinct elements of order 2 (reflections in the two diagonals of the square), so Q_8 !~= D_8.'
+  suggested_fix: null
+- id: IB/2006/P4/q2E
+  stratum: tripos
+  verdict: agree
+  transcription: ok
+  rework_file: rework/IB_2006_P4_q2E.md
+  check_script: rework/IB_2006_P4_q2E_check.py
+  check_exitcode: 0
+  hashes:
+    question.tex: 6f759d7c1e7652f5473c6e7f8c841ce8504311db984862fbd91546a86a81800c
+    solution.tex: b57304967e4c23badd25a66b5bd8106463e0211b8ba34081257e234cf501b857
+    rework.md: 2a4987d2f31906dbe6171a7b8fb817fa4e691ad132f6c296cb912f848d646d6f
+    rework_check.py: a4837af30899746f7092f7a9a5a96b3a1652738ab6291f6c75041abe014a1bb8
+  details: 'Matches our blind rework completely. Reduces Z[X]/(3, X^2 + X + 1) ~= F_3[X]/(X^2 + X + 1) via the Third Isomorphism Theorem, applies the division algorithm to count 3^2 = 9 unique linear representatives a + bX, and proves it is not an integral domain via (X - 1)^2 = X^2 + X + 1 in F_3[X] with deg(X - 1) = 1 < 2.'
+  suggested_fix: null
+- id: IB/2012/P2/q2G
+  stratum: tripos
+  verdict: agree
+  transcription: ok
+  rework_file: rework/IB_2012_P2_q2G.md
+  check_script: rework/IB_2012_P2_q2G_check.py
+  check_exitcode: 0
+  hashes:
+    question.tex: 92dd5d78918bb390b226b925de8044ac4fb83da9155e635861014491271b8ae6
+    solution.tex: 1d1ac2d36bbe68df77f010c74cee42cd96ce6dd07f9bdd20450ec9526ae79939
+    rework.md: 7a1b029e4a12369540fbcf5c63eb021d2d84201f7dd7684cb6f991f41e676399
+    rework_check.py: 367f71998315519179431ffa07773dd641f3656784322b89a6e82aa21d8cd755
+  details: 'Matches our blind rework completely. Accurately defines a group action and equivalent homomorphism G -> Sym(Omega). Proves full symmetry group G of a regular tetrahedron is isomorphic to S_4 (injectivity on 4 non-coplanar vertices; perpendicular bisecting plane reflections realize all transpositions). Acts on the 3 pairs of opposite edges {a, b, c} and computes images of (1 2), (1 3), (1 4) as (b c), (a c), (a b), generating S_3.'
+  suggested_fix: null
+- id: IB/2015/P1/q10F
+  stratum: tripos
+  verdict: agree
+  transcription: ok
+  rework_file: rework/IB_2015_P1_q10F.md
+  check_script: rework/IB_2015_P1_q10F_check.py
+  check_exitcode: 0
+  hashes:
+    question.tex: 2dd6a9d4ebc9b97941ac407ba4c964d98556f0ddc1dcde03851d65bd4f93d690
+    solution.tex: b54ddeb88cdb219b8026998ed8f88db7e5d9bb72dbca10e1023d54cbe01d14f8
+    rework.md: c44a73b846a7ca0bbfba5d0e4c1270c98b3803468a62aa82a03edc7be896f0db
+    rework_check.py: e88161ab977d0e645cf8852281f66b66731d08a38c8c7c4da79dec47184aa1fe
+  details: 'All three parts match our blind rework completely. (i) Defines p-Sylow subgroup accurately. (ii) Uses Sylow''s theorems on 2835 = 3^4 * 35 to show n_3 in {1, 7} (at most two possibilities) and constructively realizes both (C_2835 for n_3 = 1, and H x C_135 with |H| = 21 for n_3 = 7). (iii) Rules out simplicity for n_3 = 1 (normal subgroup of order 81) and n_3 = 7 (conjugation map G -> S_7 is non-trivial by Sylow II transitivity, and cannot be injective since 3^4 | 2835 but 3^4 does not divide 7! = 5040).'
+  suggested_fix: null
+- id: IB/2014/P4/q2E
+  stratum: tripos
+  verdict: agree
+  transcription: ok
+  rework_file: rework/IB_2014_P4_q2E.md
+  check_script: rework/IB_2014_P4_q2E_check.py
+  check_exitcode: 0
+  hashes:
+    question.tex: 782f498febdd3265aafc4a140e2328e55fbbd0ad41409b3dc06fbc509fb265a4
+    solution.tex: df5842496ac3cea5748f5ee16d0a51965a0dfb9ccb74e6ac8a90633028133698
+    rework.md: 33a6b2438ec9b4cbf889fc77eea77d732bfc5c6c2f908358557760640deaa710
+    rework_check.py: 6446b65a0bdcdaf79f6469da6b962713d6c5c6eeb947f340b2a19cac3f1623a6
+  details: 'Matches our blind rework completely. Observes the third relation is the second minus the first and drops it, introduces the unimodular change of basis x = a + 2b + c, y = b + c, z = c (explicitly checking the inverse a = x - 2y + z, b = y - z, c = z) to obtain G ~= C_3 x C_9 x Z, and counts 3 * 3 - 1 = 8 elements of order 3.'
+  suggested_fix: null
+- id: IB/2023/P1/q9E
+  stratum: tripos
+  verdict: agree
+  transcription: ok
+  rework_file: rework/IB_2023_P1_q9E.md
+  check_script: rework/IB_2023_P1_q9E_check.py
+  check_exitcode: 0
+  hashes:
+    question.tex: 5e2d8e4230d49a67592a58740c7a138c23311cad96375246c7c03c9a959f232a
+    solution.tex: 0d2121c96b4d4772f9453c23c6c9a6fffd51bc869eb6db8de96fa4a307136c3d
+    rework.md: 3b4d3e9e12497039c420eca1a104953f9a6bce42261b0c6a5f5d5b5c007666cf
+    rework_check.py: 163da1801ffba83d15ac1d8c880b6d7c07609b9bf20e922e4f4808837ed751f8
+  details: 'Matches our blind rework completely. Explicitly specifies reading (iv) universally over n >= 1, proves (i) => (iii) => (ii) => (i) (using Noetherianity in (ii) => (i), and verifying d in (a, b) <= R in (iii) => (ii)) and (i) <=> (iv) (by induction on n, base n = 0). Applies (i) => (iv) over Z to prove any integral domain with (S, +) ~= Z^n is Noetherian, and proves S = Z[sqrt(-5)] fails (i)-(iv) by showing I = (2, 1 + sqrt(-5)) is non-principal (explicitly verifying 1 not in I via parity of coordinate difference).'
+  suggested_fix: null
+- id: IB/2025/P1/q9E
+  stratum: tripos
+  verdict: agree
+  transcription: ok
+  rework_file: rework/IB_2025_P1_q9E.md
+  check_script: rework/IB_2025_P1_q9E_check.py
+  check_exitcode: 0
+  hashes:
+    question.tex: 1d9423de5bf4e23bce7edb54a654f3ac0c41d6fd979e28d3da3cb5bb2c4fd7c8
+    solution.tex: ffe7fc1b47426b629c3934de18b2aa6d7efea42cc8e88c2cfe1a5f83e7493fb9
+    rework.md: 92ec798d4116bf5adb4c761ce1b5457cbe00d7d6326b1ed2bd88afef23af3dd6
+    rework_check.py: b262510ec7e9390d3947bde3d3bb6a59abdfe512c3d694789f7eaad3cfb490aa
+  details: 'All parts match our blind rework completely. (a) Coset action gives G <= S_n; for n <= 4, embeds G <= S_4 and intersects with A_4 and V_4 to force G abelian, contradiction, hence |G/H| >= 5. (b) Conjugation of S on Syl_p(G): explicitly proves s in N_G(P) => P<s> is a p-subgroup => s in P cap S = {1}, giving |X| = 1 (mod |S|). (c)(i) Uses n_p != 1 by simplicity to get n_7 = 8 and 8 * 6 = 48 elements of order 7. (c)(ii) Shows trivial pairwise intersection forces n_2 = 1 (mod 8), ruling out 3, 7, 21 immediately to contradict n_2 != 1; any non-identity h in S cap S'' has order 2^k (k >= 1), so h^{2^{k-1}} has order 2.'
+  suggested_fix: null
+- id: IB/2024/P3/q1E
+  stratum: tripos
+  verdict: agree
+  transcription: ok
+  rework_file: rework/IB_2024_P3_q1E.md
+  check_script: rework/IB_2024_P3_q1E_check.py
+  check_exitcode: 0
+  hashes:
+    question.tex: 7df1850df7a49f1cf1bd143f5edc038d5c8bc7c14d52b05cbd71e1c3d39c1353
+    solution.tex: f6159a94fff12b76e9f08d1d4c98b9e4fd36f13b080d94e4af30eb2d0ad1e534
+    rework.md: 66299048444cec5019acf34f0f9ed26d9ce9a590abd651f8f33d980262c7e5eb
+    rework_check.py: 7dac4c6e107d558d99ee78b7f273524fe5fede970eaf5810310912e8aed117e3
+  details: 'All three parts match our blind rework completely. (i) Accurately defines Smith normal form over Z and states the structure theorem for f.g. Z-modules with uniqueness (d_i > 1). (ii) Reduces [[-4,-6],[2,2]] to diag(2, 2) via explicit valid integer row/column operations and identifies M ~= Z^2/A Z^2 ~= Z/2Z (+) Z/2Z (s = 0, t = 2, d_1 = d_2 = 2). (iii) Explicitly addresses the abelian-group scope and includes 1 = p^0 for the trivial group, proving finite abelian indecomposable <=> cyclic of prime power order via structure theorem + CRT (=>) and exponent/Lagrange contradiction (<=).'
+  suggested_fix: null
+- id: IB/2008/P4/q11G
+  stratum: tripos
+  verdict: agree
+  transcription: ok
+  rework_file: rework/IB_2008_P4_q11G.md
+  check_script: rework/IB_2008_P4_q11G_check.py
+  check_exitcode: 0
+  hashes:
+    question.tex: 1537cc8c7fbff0c97d4fa7a4a2989863f711c4fb7891f6b93b6e638f839aacb5
+    solution.tex: 429a04956a05fb4f026cf078a55b502c6242e268c5f34dd08caafc67b7f1c192
+    rework.md: 813061e37abf5982f03fbcd9bdd755f21dad7c2445bc7a8cf436be75a4c9c201
+    rework_check.py: 4ff85435a468878bc3f4d28d334dfdba6ff05f4938935492acc833b737aaea3b
+  details: 'All parts match our blind rework completely. Defines free R-module for arbitrary (possibly infinite) basis families, proves N and M/N free => M free by lifting a basis of M/N and checking spanning and linear independence. (1) Correctly disproves via R = Z, M = Z, N = 2Z, M'' = Z (+) Z/2Z, N'' = Z (+) 0 (distinguished by 2-torsion). (2) Correctly proves by constructing an explicit section sigma: M/N -> M giving M ~= N (+) M/N, noting M''/N'' is also free via isomorphism, and deducing M ~= M''.'
+  suggested_fix: null
+- id: IB/2019/P4/q11G
+  stratum: tripos
+  verdict: agree
+  transcription: ok
+  rework_file: rework/IB_2019_P4_q11G.md
+  check_script: rework/IB_2019_P4_q11G_check.py
+  check_exitcode: 0
+  hashes:
+    question.tex: 2c78f3f36a5a9d6b13815fedb063f5dd7f72c38d6813fc2f95218015a1724cad
+    solution.tex: ba764020750f228f79930461cf7f9a619c0309f8beb4b04298598c4133d21066
+    rework.md: fd3cf35030afc158eca99b410a142282c158c666a421801b68089b422124681a
+    rework_check.py: 1c93237823435d30dea953d0d1ba117d05b813294a6509f63dc565925d9bbdec
+  details: 'All three parts match our blind rework completely, including the crucial printed-statement subtlety in (c). (a) Defines Smith Normal Form and states existence for Euclidean domains (and more generally PIDs), unique up to units. (b) Proves subgroups of Z^n are f.g. by induction, deduces existence via SNF, and proves uniqueness via |p^{k-1}A/p^k A| = p^{s + n(p,k)}. (c) Correctly answers 0 for the literal printed question over GL_10(Q) (since A^7 - 4A^3 = 0 with A invertible forces A^4 - 4I = 0, degree <= 4), and then cleanly proves there are 5 conjugacy classes in M_10(Q) via Q[X]-module invariant factors for X^7 - 4X^3 = X^3(X^2 - 2)(X^2 + 2).'
+  suggested_fix: null
+- id: IB/2015/P3/q1F
+  stratum: tripos
+  verdict: agree
+  transcription: ok
+  rework_file: rework/IB_2015_P3_q1F.md
+  check_script: rework/IB_2015_P3_q1F_check.py
+  check_exitcode: 0
+  hashes:
+    question.tex: 49fef3cb2be08ea1d515331d4c1cc5a38187e8144965e53141933de91b676bd9
+    solution.tex: c17d3cd17c83fe15c129fb20a89ccfb6a4869624f4f3d39d6071b76a05b3160e
+    rework.md: 9ad09b9cfcd19cf008c1edc059148c51607a2e148557e7a0aa4424de05ddc872
+    rework_check.py: d3f463952686a83a4490896c4f29bab30d46a6d6083502a024926121200afc65
+  details: 'Matches our blind rework completely. States the two equivalent conditions (every ideal finitely generated; ACC on ideals), proves both directions cleanly (verifying union of chain is an ideal; inductive construction for ACC => FG starting from n >= 0), and proves R = Z[x_1, x_2, ...] is not Noetherian via evaluation homomorphisms showing x_{n+1} not in (x_1, ..., x_n).'
+  suggested_fix: null
+- id: IB/2008/P3/q11G
+  stratum: tripos
+  verdict: agree
+  transcription: ok
+  rework_file: rework/IB_2008_P3_q11G.md
+  check_script: rework/IB_2008_P3_q11G_check.py
+  check_exitcode: 0
+  hashes:
+    question.tex: 46807ee08f0814d010e398787d6fb9f09b2bc38b245de0ae0ee637aa8b02a2a2
+    solution.tex: 4ce327446a82252f42ccac15fcd31d428290c4fe110c6dae2c80c8683588c6b4
+    rework.md: 52807b8e86bd11788bbc8e8781099906473f92c53d885582c6c1826645a2f29f
+    rework_check.py: 5bba9a92bbd1f57c0196305be893bdbb45538ffa952fa276b01a05cc8e6a3293
+  details: 'Matches our blind rework completely, avoiding both classic pitfalls. Defines Euclidean domain and proves ED => PID. Rules out ALL norms on Z[sqrt(-7)] by proving it is not a PID via I = (2, 1 + sqrt(-7)) (explicitly verifying 1 not in I via parity of coordinate sum, and eliminating delta = +/-1, +/-2 via N(delta) | 4). Proves S = Z[(1 + sqrt(-7))/2] is Euclidean for N(z) = z z-bar using sequential rounding (b nearest to 2v, then a nearest to u - b/2) to get the sharp bound |z/w - q|^2 <= 1/4 + 7/16 = 11/16 < 1.'
+  suggested_fix: null
+- id: IB/2008/P3/q1G
+  stratum: tripos
+  verdict: agree
+  transcription: ok
+  rework_file: rework/IB_2008_P3_q1G.md
+  check_script: rework/IB_2008_P3_q1G_check.py
+  check_exitcode: 0
+  hashes:
+    question.tex: f5f8c11ff8250802cec46c97528be84d2fab4196e4f8ddb1e2edba568662240b
+    solution.tex: f7d74f03640c22b9d553093ae34eaac8282a0cc45b2dccd3d4c4bf7a5f76844d
+    rework.md: f202f17a3157a055ec039c050f66c80651d0e56005eefaf3c1784dd46355ea23
+    rework_check.py: c1111193c19553fc067a3bb6fdbda6e703d0e51fe9889fce9b48d01a8151f6fd
+  details: 'Matches our blind rework completely. Applies explicit invertible integer row operations to reduce the four relations to 4(a + 3d) = 0, 4c = 0, 2(b + c) = 0 (identifying the redundant fourth relation), performs the explicit unimodular basis change a'' = a + 3d, b'' = b + c to get G ~= C_2 x C_4 x C_4 x Z, and counts 2^3 - 1 = 7 elements of order 2.'
+  suggested_fix: null
+- id: IB/2021/P2/q1G
+  stratum: tripos
+  verdict: agree
+  transcription: ok
+  rework_file: rework/IB_2021_P2_q1G.md
+  check_script: rework/IB_2021_P2_q1G_check.py
+  check_exitcode: 0
+  hashes:
+    question.tex: d8df519548a0e7edfdc378f67172bec43ed1ef7fb8c0169bd9a37f03abb1880b
+    solution.tex: 1f82744c3c787d43ab5a264585e28520ee090914d2394c93ad100af35851536d
+    rework.md: f925c45f4b7a467d8981abd42c3a9410403c7ad7a03c81e742c2e8256c18cc19
+    rework_check.py: 84ddc891a212525d333bd9654e079b0b7064cadd67e65db1ce20a35a942baa4d
+  details: 'Matches our blind rework completely. Proves N and M/N f.g. => M f.g. by lifting generators, M f.g. => M/N f.g. via the quotient surjection, and M f.g. => N f.g. over a PID by induction on the number n of generators of M (handling n = 0, checking the leading-coefficient set I is an ideal of R, writing I = (d), and reducing to N cap M'').'
+  suggested_fix: null
+- id: IB/2015/P2/q11F
+  stratum: tripos
+  verdict: agree
+  transcription: ok
+  rework_file: rework/IB_2015_P2_q11F.md
+  check_script: rework/IB_2015_P2_q11F_check.py
+  check_exitcode: 0
+  hashes:
+    question.tex: 219d16438fdde7409043ee74149fea11f573b5b79fc01af6bdc9178f72639c6b
+    solution.tex: f8be3c00b2deb86ec094b69f6bb2bb8dd49fe2259d44949d34a09c5119004235
+    rework.md: 825ca15f7666758b4080cb59a478045276f01c4105da9203cf2ef2c25b2666ec
+    rework_check.py: b5d3b807a0a3a04fc48bb8fc037f7d12b7064268feaa904638dc2940ca4ea717
+  details: 'Both parts match our blind rework completely. (a) Reduces the 4 x 3 matrix of f to Smith normal form diag(1, 2, 12) (with fourth row zero) via verified integer row/column operations, obtaining im f ~= Z^3 and Z^4 / im f ~= Z (+) Z/2Z (+) Z/12Z ~= Z (+) Z/2Z (+) Z/4Z (+) Z/3Z. (b) Accurately defines Euclidean domain, proves the p-adic valuation phi(p^n u/v) = n is well-defined and additive on Q\{0}, characterizes R\{0} by phi(x) >= 0, and verifies both Euclidean axioms.'
+  suggested_fix: null
+- id: IB/2013/P2/q2G
+  stratum: tripos
+  verdict: agree
+  transcription: ok
+  rework_file: rework/IB_2013_P2_q2G.md
+  check_script: rework/IB_2013_P2_q2G_check.py
+  check_exitcode: 0
+  hashes:
+    question.tex: 1a52edc053176377492e6db984c33a776151a4fa3c8d25761904fb021b460cfe
+    solution.tex: 455b857f3e766db13ca82c813f682ed3bf82aff19af285b7a08b6e0d21c49968
+    rework.md: ada7293245a3496c6fe4e0e355b1be4ab787e4c69169d95713fdc494204d14b5
+    rework_check.py: 227120f65893dcbbb60934bb76b0da2a1cc4cce127854a4ca3991fe124622e6f
+  details: 'Matches our blind rework completely. States Euclidean domain axioms, proves ED => PID via least phi(b) on I\{0} (handling I = {0}), defines Noetherian ring via ACC (noting equivalence with f.g. ideals), and proves Z[i] is Noetherian from the given fact that it is Euclidean by proving directly that any PID satisfies ACC via I = union I_n = (d).'
+  suggested_fix: null
+- id: IB/2024/P2/q9E
+  stratum: tripos
+  verdict: agree
+  transcription: ok
+  rework_file: rework/IB_2024_P2_q9E.md
+  check_script: rework/IB_2024_P2_q9E_check.py
+  check_exitcode: 0
+  hashes:
+    question.tex: 5675d47dc2a9711c2cc417d3cef59e742e6948a33efb3d452521eb224314c3d3
+    solution.tex: 0afcc9310c823966b6b3a7831f306566cc6203d4022b70c5c7430a5c1473d79a
+    rework.md: daeccc82a384f5e56824a8092667402465bef90c3e027b9f5c0eaecdbc1db4ff
+    rework_check.py: 9bab6c37018fe416d34fda19ae0aa28d9f238547d5c60e5bd6fe728103e5bbf8
+  details: 'Both parts match our blind rework completely. (a) Proves R/I is Noetherian via pullback q^{-1}(J) = ker(R -> (R/I)/J), states Hilbert''s basis theorem, explains why Z is Noetherian (ED => PID => every ideal 1-generated), and deduces Z[sqrt(d)] ~= Z[X]/ker(theta) is Noetherian for any non-square integer d. (b) Characterizes R = {c + XY g(X, Y)}, verifies all subring axioms, and proves R is not Noetherian for any field K via I_n = (XY, X^2Y, ..., X^nY), comparing terms of Y-degree 1 and using linear independence of monomials over K to show X^{n+1}Y not in I_n.'
+  suggested_fix: null
+- id: IB/2004/P3/q14F
+  stratum: tripos
+  verdict: agree
+  transcription: ok
+  rework_file: rework/IB_2004_P3_q14F.md
+  check_script: rework/IB_2004_P3_q14F_check.py
+  check_exitcode: 0
+  hashes:
+    question.tex: 7cf8cba3d44641b2980f183c6aee9c46d60bf2644405c9623ab86b35bb7258b1
+    solution.tex: 7e6d552e49f5c352228f7244e3ad19a9db8ecc0eb66215d0a419fcd70f60e6ba
+    rework.md: 2446ee3b47dd1b17949ad763577c8f790fb9670df22a272932893eeb4820816e
+    rework_check.py: bb7eaabde22cb30905fc7820bb24547c1ffa5fd6285f569d83849af1d7b9ff9a
+  details: 'All four parts match our blind rework completely. Exhibits the explicit Z-basis u, v, e_3 of L (checking both spanning via e_1 = -3u + 2v + 7e_3, e_2 = 2u - v - 5e_3 and det = -1 != 0) and w = -7u + 5v + 18e_3, so M = Zu (+) Zv (+) 18Ze_3. (i) Index [L:M] = 18 via L/M ~= Z/18Z. (ii) M is not a direct summand since L = Z^3 is torsion-free. (iii) Yes, L = N (+) Ze_3. (iv) L/M ~= Z/18Z ~= Z/2Z (+) Z/9Z (cyclic of order 18).'
+  suggested_fix: null
+- id: IB/2006/P2/q2E
+  stratum: tripos
+  verdict: agree
+  transcription: ok
+  rework_file: rework/IB_2006_P2_q2E.md
+  check_script: rework/IB_2006_P2_q2E_check.py
+  check_exitcode: 0
+  hashes:
+    question.tex: 9c3328fb82c0481afce5e50e2fab3ab96ddcdaaf57126366fa759980e4223a81
+    solution.tex: 6ca024971d176f09f483251889cc2c72941c4bd228f1d455fc6395364ff319d1
+    rework.md: 81c381b7390cde5577d65bb39d9f2aa7de0f51abdf49b1e5094783cb77a8fbbd
+    rework_check.py: 88739fa87df4dbdd7f98463023b83233cb8077ee4ba1d86fc92c8f2b4d3224dd
+  details: 'All three parts match our blind rework completely. (i) Accurately defines Euclidean domain and proves Z with |n| is a Euclidean domain (proving division with remainder via well-ordering with explicit non-negative witness q = -|a|b) and not a field (2 not invertible). (ii) Accurately states the structure theorem for f.g. modules over a Euclidean domain with uniqueness up to units. (iii) Uses basis change u = e_3 - e_2 to prove M ~= Z (+) Z/2Z (+) Z/4Z (k = 1, t = 2, d_1 = 2, d_2 = 4) and identifies the generators m_1, m_3 - m_2, m_2.'
+  suggested_fix: null
+- id: IB/2009/P3/q1F
+  stratum: tripos
+  verdict: agree
+  transcription: ok
+  rework_file: rework/IB_2009_P3_q1F.md
+  check_script: rework/IB_2009_P3_q1F_check.py
+  check_exitcode: 0
+  hashes:
+    question.tex: c3412a172d057269a8a4dce4710b0774403cea9453388d9594f7db3229b5ad6f
+    solution.tex: 3584c643c65e504267968f4a27557f9208978b3f6d72b16d0dd9db73fefc6c7c
+    rework.md: e7fd687369d2565840bd75532761f814695ac1855f13efd13749b14d8f2405a0
+    rework_check.py: defce9cf07ab45edb3e6210257b90ba49bb1db64d40860480b03632e1145dd99
+  details: 'Matches our blind rework completely. Proves F[X] is an integral domain with additive degree, proves the division algorithm by induction on deg f (handling f = 0 and deg f < deg g), and deduces every ideal of F[X] is principal via least-degree non-zero element. Proves I = (X, Y) in F[X, Y] is not principal by showing 1 not in I (zero constant term) and comparing degrees in Y and X inside F[X][Y] and F[Y][X] to force any generator d to be a non-zero constant (hence a unit).'
+  suggested_fix: null
+style_observations:
+  summary: 'Mathematical accuracy, transcription fidelity, and adherence to the IB Groups, Rings and Modules schedule and templates/STYLE.md are exceptionally strong across all 31 sampled Claude Opus 5.6 units (0/31 substantive errors, 0/31 minor errors, 0/31 transcription errors). No Part II machinery appears anywhere, British spelling (factorisation, centre, stabiliser, centraliser, normaliser) is used consistently across all 31 solutions, and classic Tripos traps (GL_10(Q) singular minimal polynomial in 2019/P4/q11G, sequential rounding in Z[(1+sqrt(-7))/2] in 2008/P3/q11G, f(0)=0 in 2018/P2/q11G, and X^2+X+1=(X-1)^2 mod 3 in 2006/P4/q2E and 2022/P3/q1E) are handled cleanly. Only minor polish items remain for an optional style pass.'
+  methods_outside_ib_schedule:
+  - id: IB/2025/P2/q9E
+    severity: note
+    observation: 'Part (c) invokes the Chinese Remainder Theorem for rings to state R/I ~= prod R/(p_i^{e_i}) after already proving the unit characterisation directly from Bezout''s identity (*). While CRT for Z is in Part IA Numbers and Sets and CRT for rings/PIDs is commonly lectured in IB GRM, it is not named explicitly on the 2025-26 IB GRM schedule line.'
+  - id: IB/2019/P4/q11G
+    severity: note
+    observation: 'Part (a) notes that Smith Normal Form exists over principal ideal domains as well as Euclidean domains. The 2025-26 IB GRM schedule restricts the module structure theorem to Euclidean domains; mentioning PIDs parenthetically after Euclidean domains is helpful and accurate.'
+  - id: IB/2008/P4/q11G
+    severity: note
+    observation: 'Treats free modules of arbitrary (possibly infinite) rank rather than finitely generated modules only. This goes slightly beyond the finitely generated emphasis of the IB GRM schedule, but is required by the question statement itself.'
+  skipped_supervisor_steps:
+  - id: IB/2019/P4/q11G
+    observation: 'In (b) Uniqueness, defines n(p, k) for k >= 1 and states ''The power of p dividing d_i is then the largest p^k with n(p, k) >= t - i + 1'' without explicitly noting the k = 0 fallback (p^0 = 1 when p does not divide d_i). In (c), compresses the uniqueness adaptation (''with dimensions over Q in place of orders'', omitting the 1-line formula dim_Q(p^{k-1}V/p^kV) = (deg p) n(p, k)) and states that every valid invariant-factor chain arises from a matrix without noting the companion-matrix / Q-basis construction.'
+  - id: IB/2025/P2/q9E
+    observation: 'In the bonus CRT paragraph of (c), verifies pairwise comaximality (p_i^{e_i}) + (p_j^{e_j}) = R without explicitly adding that intersection_{i} (p_i^{e_i}) = I (automatic in CRT for pairwise comaximal ideals, or via unique factorisation in a PID).'
+  - id: IB/2008/P1/q10G
+    observation: 'In (ii), notes a face-preserving rotation fixes the face centre without explicitly mentioning that D lies on one side of the face plane (so the face cannot be flipped); in (iii), uses that every group of order 4 is abelian without a brief citation of Part IA Groups.'
+  - id: IB/2015/P1/q10F
+    observation: 'In (i), omits a >= 0 when writing |G| = p^a m with p not dividing m; in (ii), defines H using a in {1, 2, 4} mod 7 without noting explicitly that {1, 2, 4} = <2> is a multiplicative subgroup of (Z/7Z)^* (though proving both n_3 = 1 and n_3 = 7 occur already goes beyond the minimum).'
+  - id: IB/2018/P2/q11G
+    observation: 'In (a), checks closure of I = union_{n >= 1} I_n under addition and R-multiplication without explicitly writing ''0 in I_1 <= I, so I is non-empty''.'
+  - id: IB/2006/P2/q2E
+    observation: 'In (iii), concludes u, e_2, e_1 is a basis of Z^3 from e_3 = u + e_2 (spanning) without adding the one-line linear-independence / unimodular change-of-basis check.'
+  - ids:
+    - IB/2015/P3/q1F
+    - IB/2023/P1/q9E
+    observation: 'In IB/2015/P3/q1F ((i) => (ii), N = max(n_1, ..., n_k)) and IB/2023/P1/q9E ((i) => (iii), q = q_1...q_k), explicitly stating k >= 1 (e.g. taking 0 as a generator for the zero ideal/module) would cleanly close the empty-generator edge case.'
+  notation_and_style_drift:
+  - category: Hyphenation variant 'nonzero' vs 'non-zero'
+    ids:
+    - IB/2008/P3/q11G
+    - IB/2019/P4/q11G
+    observation: 'Uses unhyphenated ''nonzero'' while the other 29 solutions use British/hyphenated ''non-zero''. All other British spellings (factorisation, centre, stabiliser, centraliser, normaliser) match STYLE.md §1 across all 31 units.'
+  - category: Cyclic quotient notation (Z/n vs Z/nZ)
+    ids:
+    - IB/2015/P1/q10F
+    - IB/2015/P2/q11F
+    observation: 'Writes \mathbb{Z}/7 (2015/P1/q10F) and \mathbb{Z}/2 \oplus \mathbb{Z}/12 (2015/P2/q11F) rather than \mathbb{Z}/n\mathbb{Z} or C_n used in the other solutions.'
+  - category: Minor LaTeX command and font inconsistency
+    ids:
+    - IB/2004/P1/q13F
+    - IB/2009/P3/q1F
+    - IB/2019/P4/q11G
+    - IB/2024/P2/q9E
+    - IB/2024/P3/q1E
+    - IB/2025/P1/q9E
+    - IB/2025/P2/q9E
+    observation: 'Mixes \ne and \neq within single files (2004/P1/q13F, 2009/P3/q1F, 2025/P1/q9E, 2025/P2/q9E); uses italic GL_n in 2019/P4/q11G (matching its question) and 2024/P3/q1E vs upright \mathrm{GL}_2 in 2023/P3/q1E; uses the preamble macro \Z in 2024/P2/q9E and 2024/P3/q1E (matching their question.tex) vs \mathbb{Z} / \mathbb Z elsewhere; and writes 1\bmod|S| / 1\bmod 7 in 2025/P1/q9E (matching the question''s \bmod).'
+  - category: Enumerate environment vs plain paragraph labels
+    ids:
+    - IB/2018/P2/q11G
+    - IB/2023/P1/q9E
+    observation: 'Uses plain paragraph labels ((a), (b), (i)-(iii) / (i) => (iii)) where question.tex uses \begin{enumerate}; all labels still match the question''s own part identifiers cleanly.'

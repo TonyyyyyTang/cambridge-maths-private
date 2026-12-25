@@ -1,0 +1,463 @@
+scope: 'Cross-model audit of the 122 ai-draft IB Geometry (IB/geometry) Tripos units written by Claude Opus 5.5 (106 units) and Claude Opus 5.6 (16 units)'
+date: '2026-12-25'
+auditor: 'Gemini (extra-high reasoning effort) via Antigravity, cross-model to the Claude Opus 5.5 and 5.6 solvers'
+seed: 20261223
+selector: 'random.Random(20261223).sample per stratum (sheet, then tripos), each ceil(20%), population sorted by id; population = ai-draft units with course or also_courses equal to the course'
+population: 122
+sample_size: 25
+sample_fraction: 0.2049
+strata:
+  sheet:
+    population: 0
+    sample_size: 0
+    sample_fraction: 0.0
+    verdict_counts:
+      agree: 0
+      minor: 0
+      substantive: 0
+      transcription: 0
+      unsure: 0
+    substantive_error_rate: 0/0
+    minor_rate: 0/0
+    transcription_error_rate: 0/0
+  tripos:
+    population: 122
+    sample_size: 25
+    sample_fraction: 0.2049
+    verdict_counts:
+      agree: 25
+      minor: 0
+      substantive: 0
+      transcription: 0
+      unsure: 0
+    substantive_error_rate: 0/25
+    minor_rate: 0/25
+    transcription_error_rate: 0/25
+independence: 'Strictly blind Phase A across all 25 sampled Tripos units. Before freezing all 25 rework markdown files and all 25 standalone pure-Python verification scripts (rework/<slug>.md and rework/<slug>_check.py), neither the lead auditor nor any Phase A blind-auditor subagent (all running the same Gemini model at extra-high reasoning effort via Antigravity under identical blindness rules) opened any file inside tripos/ or any other audit folder, except the single permitted question figure tripos/IB/2016/P3/q14F/figures/inscribed-quadrilateral.png listed in the IB/2016/P3/q14F packet. In particular, no solution.tex, independent-solution.md, comparison.md, check.py, meta.yaml, transcription-review.md, audit.md, variants/, history/, or private/audits/geometry-course-2026-12/ file was opened during Phase A (only AGENTS.md, TASK.md, sample.yaml, the 25 blind packets in packets/, the archived exam PDFs via high-resolution visual and text inspection, and requirements.txt / the header of scripts/validate.py to inspect the sandbox Python environment were read). After all 25 reworks and check scripts were verified present and passing (exit code 0), Phase B opened private/audits/markov-course-2026-11/report.yaml and summary.md (for format), templates/STYLE.md, catalog/courses.yaml, the archived Faculty schedules (schedules-2025-26.pdf, schedules-2024-25.pdf, and schedules-fetched-2026-11-20.pdf), all 25 stored question.tex and solution.tex files, and the two solution diagrams referenced in solution.tex (torus-sketch.png and helicoid-sketch.png). private/audits/geometry-course-2026-12/ was never opened.'
+verdict_counts:
+  agree: 25
+  minor: 0
+  substantive: 0
+  transcription: 0
+  unsure: 0
+substantive_error_rate: '0/25 (0.0%)'
+minor_error_rate: '0/25 (0.0%)'
+transcription_error_rate: '0/25 (0.0%)'
+unsure_rate: '0/25 (0.0%)'
+full_course_review_triggered: false
+results:
+- id: IB/2019/P2/q14E
+  stratum: tripos
+  verdict: agree
+  transcription: ok
+  rework_file: rework/IB_2019_P2_q14E.md
+  check_script: rework/IB_2019_P2_q14E_check.py
+  check_exitcode: 0
+  hashes:
+    question.tex: 5ad35c1578a68edb924676f94e0fac36f602e00133e98c00e41dff327d1a6f65
+    solution.tex: 4ff797a0553bc910179245b827fbbaa05daff47491f6965089c77afa7e56dde1
+    rework.md: d3842cfdc6b7c3d22711d42d57cd3c3507d5439982a42ab503e09b88796ef611
+    rework_check.py: ba6c11798eb9fdb21a23dae5447f335ff22dde101982db75ab1373e202f73627
+  details: 'All parts match our blind rework exactly: standard definition of smooth embedded surface; torus C of major radius 2*sqrt(2) and minor radius 1 (with accurate diagram figures/torus-sketch.png and explicit open-square atlas); E=1, F=0, G=(2*sqrt(2)+cos u)^2, L=1, M=0, N=(2*sqrt(2)+cos u)cos u (inward normal), K = cos u / (2*sqrt(2)+cos u) = 1 - 2*sqrt(2)/sqrt(x^2+y^2); exact SO(3) rotation A(x,y,z) = ((x+z)/sqrt(2), y, (z-x)/sqrt(2)) mapping C'' onto C; direct proof of K-invariance under linear isometries (with Theorema Egregium noted parenthetically); and exact K=0 locus z-x = +/-sqrt(2), (x+z)^2 + 2y^2 = 16 (two circles of radius 2*sqrt(2) with centres (-/+1/sqrt(2), 0, +/-1/sqrt(2))), explicitly checking the converse.'
+  suggested_fix: null
+- id: IB/2016/P2/q14F
+  stratum: tripos
+  verdict: agree
+  transcription: ok
+  rework_file: rework/IB_2016_P2_q14F.md
+  check_script: rework/IB_2016_P2_q14F_check.py
+  check_exitcode: 0
+  hashes:
+    question.tex: d861cf55dd97b79cbbbaa6ff7032623e8fd3c303ed45aa12c63cc7335bbbad3b
+    solution.tex: e84554b7f6efcff72f97621e885b9500db076d619537e7ebf8db343856a29e58
+    rework.md: a183a243fa5b74b796c50032950da6c6440638f21dec15e797efb21bd18e0c88
+    rework_check.py: 6eaac1b0fd56e9d70334d122df35e6538739afbb5379df8c066e9999d1f68c82
+  details: 'All three parts match our blind rework cleanly: (a) cosh a >= cosh b cosh c > max(cosh b, cosh c) gives a > max(b, c) strictly; (b) handles endpoints w in {z_1, z_2} separately and splits interior w by supplementary angles summing to pi; (c) extends (b) to collinear w'' via arc-length parametrisation and convexity of |t''-t|, proves vertex domination via the last point R of the ray from A through Q in compact Delta (lying on a boundary side), applies domination twice, and verifies attainment at the endpoints of the longest side.'
+  suggested_fix: null
+- id: IB/2015/P1/q3F
+  stratum: tripos
+  verdict: agree
+  transcription: ok
+  rework_file: rework/IB_2015_P1_q3F.md
+  check_script: rework/IB_2015_P1_q3F_check.py
+  check_exitcode: 0
+  hashes:
+    question.tex: f003620d6eb53cbeb7520b5441accff092c644adb43e61aa9f2568a3656de6b5
+    solution.tex: 7d81350ba89d40de65edd2b40feaf075dfe4ea651612e2aaf93fbddb0e27d730
+    rework.md: 045ac00d076d7385dc55ed601b1ceca01fd8caf3048b588ec0ef65d82ebff946
+    rework_check.py: 7674f1711005e0c9f92335aed8945638dedb9b32888248f2d1989ece772bd912
+  details: 'Both parts match our blind rework cleanly: (i) Poincare disc D with metric 4|dz|^2/(1-|z|^2)^2, correct description of hyperbolic lines, direct verification that T(z) = (z-p)/(1-p_bar z) is a bijective isometry mapping p to 0, proof that orthogonal circles cannot pass through 0 (|c|^2 = 1+r^2), rotation to the real diameter, and composition g = h_2^{-1} o h_1; (ii) area pi - (pi/6 + pi/6 + pi/4) = 5pi/12 via hyperbolic Gauss-Bonnet (appropriate for a short Section I subpart).'
+  suggested_fix: null
+- id: IB/2025/P4/q11E
+  stratum: tripos
+  verdict: agree
+  transcription: ok
+  rework_file: rework/IB_2025_P4_q11E.md
+  check_script: rework/IB_2025_P4_q11E_check.py
+  check_exitcode: 0
+  hashes:
+    question.tex: c22f54422b6161b6dc37df2a7a01488ea98282f3eb9ea087a1350d0be7ba7271
+    solution.tex: 5c61b956b3a16b50fa2578dacbdf084224efd936c5cd395d94fcaf486fe9be63
+    rework.md: 26209c33ad9740be77ebcf94d2d612c28eec7c2ddf5cc5fb829105fb8c66c18b
+    rework_check.py: 3af3663556673ca826a5919f41ad2ebacb9ffcf4272666962cae0c16221e8b36
+  details: 'Matches our blind rework across every computation and subtle caveat: (a) defines (D, g_disc) and (h, g_h), proves the Cayley map phi(z) = (z-i)/(z+i) is an isometry, and derives the exact SU(1,1) conjugated matrix ((p, q), (q_bar, p_bar)) with p = ((a+d)+i(b-c))/2, q = ((a-d)-i(b+c))/2 (noting sign ambiguity and dependence on phi); (b) defines triangles, vertices, and ideal vertices, shows ideal angles are 0 and area is pi, proves Area = pi - (alpha+beta+gamma) for general triangles via extension to an ideal vertex, and accurately catches both the alpha+beta+gamma < pi existence condition and the orientation obstruction for SL_2(R) transitivity: proves (i) transitivity on anticlockwise-labelled triangles (via a clean geometric inclusion/area + intersecting-chord exterior-angle proof), (ii) full transitivity when two angles coincide, and (iii) non-transitivity of SL_2(R) when alpha, beta, gamma are distinct (with explicit counterexample T = (i, exp(i pi/3), infinity) vs rho(T)) alongside full transitivity of <SL_2(R), rho>.'
+  suggested_fix: null
+- id: IB/2003/P3/q14F
+  stratum: tripos
+  verdict: agree
+  transcription: ok
+  rework_file: rework/IB_2003_P3_q14F.md
+  check_script: rework/IB_2003_P3_q14F_check.py
+  check_exitcode: 0
+  hashes:
+    question.tex: 233e3f7272d2f316ceb4605c8e5a1682eeb7af7481ec588008a8ef42c9e53c6f
+    solution.tex: 75a6737de999ef0452cb507fcd2e2b977dceda34928539fe70bf87a27aa03168
+    rework.md: b124dbdd385b4288c1ec14c57c35426652502c6f025633b07fa953b930c52095
+    rework_check.py: ca7978844d06d1ff7dce722990a414c3467aad3b1f140935dccd597df7f6c762
+  details: 'All parts match our blind rework rigorously: Gauss-Bonnet on S^2 proved via lune area 2*theta and sign-triple covering multiplicity; spherical n-gon area sum alpha_i - (n-2)pi; convex regular spherical n-gon angle range (n-2)pi/n < alpha < pi proved in both directions via cot(alpha/2) = cos(theta)tan(pi/n) and central-projection convexity; complete list of triples (2,2,n) (n>=2), (2,3,3), (2,3,4), (2,3,5) with existence and exact group orders |G| = 4n, 24, 48, 120 (explicitly resolving Stab_G(Delta) = {I} for all four families, including (2,2,n) and (2,3,3) via Gram-matrix rigidity and tetrahedral symmetry); and complete construction of the regular dodecahedron for (2,3,5) with Voronoi-cell convexity proof, centroid at O, and flag-counting proof that Sym(D) = G.'
+  suggested_fix: null
+- id: IB/2016/P3/q14F
+  stratum: tripos
+  verdict: agree
+  transcription: ok
+  rework_file: rework/IB_2016_P3_q14F.md
+  check_script: rework/IB_2016_P3_q14F_check.py
+  check_exitcode: 0
+  hashes:
+    question.tex: 7968a438d2fa2c1e4c6916b69e31660d59cbd559460e1b6e361204cb93b8a9b1
+    solution.tex: fa5928a97fd61aedd8c581841928003a03cfe10a2b78dd169ae188a6c24ca3c2
+    rework.md: 0776e9d7b40e85035b1b6a25ea174a0c285b8c250c8080af63cbb57d69b59d52
+    rework_check.py: f7491b63de30461edbc83dda93aa9ce5398be0af61d42b55a8464c7c32b87291
+  details: 'All three parts match our blind rework exactly: (a) chooses the unique cross-ratio convention [z_1,z_2,z_3,z_4] = (z_4-z_1)(z_2-z_3)/((z_4-z_3)(z_2-z_1)) compatible with (c) (handling all infinity cases and explaining why the alternative convention fails (c)), proves existence/uniqueness of T, Mobius invariance, and [z_2,z_1,z_3,z_4] = 1 - [z_1,z_2,z_3,z_4]; (b) proves L = T^{-1}(R u {inf}) is the unique circline through z_1, z_2, z_3 directly via Im((az+b)conj(cz+d)) = 0; (c) proves lambda < 0 cleanly by connectedness of the two open arcs of C \ {z_1, z_3}, deduces [z_2,z_1,z_3,z_4] = 1 - lambda > 1 and |[z_1,z_2,z_3,z_4]| + 1 = |[z_2,z_1,z_3,z_4]|, and derives Ptolemy''s relation.'
+  suggested_fix: null
+- id: IB/2021/P1/q2F
+  stratum: tripos
+  verdict: agree
+  transcription: ok
+  rework_file: rework/IB_2021_P1_q2F.md
+  check_script: rework/IB_2021_P1_q2F_check.py
+  check_exitcode: 0
+  hashes:
+    question.tex: f9a0f55a367356bfdee4bca7fbfc7f3256c47a19a726ba48b0b2a2c1a3a225b9
+    solution.tex: a616ff05cbde8f258f764c4c83827368b53d4dd6af2cfae61ae6878df7669158
+    rework.md: a0162ea190f226dc3ea857a9aad55e5a1f617a2e8c2124e1af4db00907a16076
+    rework_check.py: 01d0168354f85ad924fcfb07e9fe7ee0ab8d55a55d1952fb6ab3717fd1fe63d5
+  details: 'All three parts match our blind rework completely: proves the regular level set theorem via the inverse function theorem on F(x,y,z) = (x,y,f(x,y,z)) (checking openness, smoothness, homeomorphism via coordinate projection inverse, and injectivity of D phi); proves {x^2+y^2 = cosh(z^2)} is a smooth surface (non-empty at (1,0,0), Df vanishes only at 0 where f(0) = -1 != 0); and disproves the universal f^{-1}(0) claim cleanly using closedness of f^{-1}(0) and the open unit disc {(x,y,0): x^2+y^2 < 1}, avoiding the orientability pitfall.'
+  suggested_fix: null
+- id: IB/2022/P2/q11F
+  stratum: tripos
+  verdict: agree
+  transcription: ok
+  rework_file: rework/IB_2022_P2_q11F.md
+  check_script: rework/IB_2022_P2_q11F_check.py
+  check_exitcode: 0
+  hashes:
+    question.tex: 3066e95242d97e8d9bd447d97cfe1bcc29a0019be5563194918868ccb2a5e70c
+    solution.tex: 1c077e6a31060dbfe22d39e9b2ca265d84419630000d0cb87ce1c03ae5da3fc0
+    rework.md: 7c98b731289e09f051b625ed39c96f554a7c707d08130dc0ab6eec08ffb6da30
+    rework_check.py: f25ea3d7d25598564665119b60bcebb27d03075406f1348ba18215320f8da021
+  details: 'All parts match our blind rework completely: accurate description and diagram (figures/helicoid-sketch.png) of the half-helicoid blade S (u, v > 0), first fundamental form cosh^2(u)(du^2+dv^2) with explicit global inverse; (a) upper half-catenoid S'' (u > 0) with surjective local isometry f: S -> S'' and equal Gauss curvature via Gauss''s Theorema Egregium; (b) Gauss map definition, outward normal n = (sech u cos v, sech u sin v, -tanh u), bijective image {(x,y,z) in S^2 : -1 < z < 0} (open southern hemisphere minus south pole), direct computation Dn = diag(-sech^2 u, sech^2 u) giving K = -sech^4 u < 0 and total curvature -Area(n(S'')) = -2pi; (c) total curvature of S equals -infinity != -2pi (noting sign-definiteness of K < 0), ruling out any global isometry.'
+  suggested_fix: null
+- id: IB/2004/P3/q3G
+  stratum: tripos
+  verdict: agree
+  transcription: ok
+  rework_file: rework/IB_2004_P3_q3G.md
+  check_script: rework/IB_2004_P3_q3G_check.py
+  check_exitcode: 0
+  hashes:
+    question.tex: 8854b9de087dae01f7835e6178b79174329e61377ec63eaf3ceda79de250c8f2
+    solution.tex: bd753a13ef79419adb9955dfb309c6703e5fefcbe1daed51e8b8235816ff1098
+    rework.md: 16687e9ebde7ab5965f16b387daf7508908c12a848fda2bfe2b4976c82a707f7
+    rework_check.py: 7af0771f3e7bfb5d2067437c868a2ddaa3c40fc0479cb682df7c5f8e44106d6e
+  details: 'Matches our blind rework completely: states Euler''s formula V - E + F = 2, rigorously justifies q >= 3 for a regular (convex) polyhedron since distinct faces lie in distinct planes, counts 5F = 2E and qV = 2E, substitutes into Euler''s formula to obtain E(2/q - 3/5) = 2 forcing q < 10/3 and hence q = 3, uniquely giving E = 30, F = 12, V = 20 matching the dodecahedron.'
+  suggested_fix: null
+- id: IB/2004/P3/q15G
+  stratum: tripos
+  verdict: agree
+  transcription: ok
+  rework_file: rework/IB_2004_P3_q15G.md
+  check_script: rework/IB_2004_P3_q15G_check.py
+  check_exitcode: 0
+  hashes:
+    question.tex: 75efa7f12ce8e64334a5b6736a77b9a0fe4c6eae572519033b51e7ff03492cc7
+    solution.tex: 9dd7a5d891960144c01208b74927d83071061e54ae71bdf70a6d060ec0d83aec
+    rework.md: a85354f11283cf9071189c2e531b296cea73a7e8b731cba1be42b5b0b9308ab1
+    rework_check.py: 24890cab053486973d6693b9b5cd3aa6739f48c539c86eaa9ad5f2785195ae7f
+  details: 'Matches our blind rework completely: proves cos c = cos a cos b from A = cos(b)C + sin(b)v, B = cos(a)C + sin(a)u with u . v = 0 on S^2; for scaled legs lambda*a, lambda*b (0 < lambda < pi/max(a,b)), proves non-circularly that c_lambda in (0, pi) satisfies c_lambda = O(lambda) via Jordan''s inequality 2 c_lambda^2 / pi^2 <= 1 - cos c_lambda <= lambda^2 (a^2+b^2)/2, then expands by Taylor''s theorem to prove (c_lambda/lambda)^2 = a^2 + b^2 + O(lambda^2) -> a^2 + b^2 as lambda -> 0.'
+  suggested_fix: null
+- id: IB/2005/P2/q12A
+  stratum: tripos
+  verdict: agree
+  transcription: ok
+  rework_file: rework/IB_2005_P2_q12A.md
+  check_script: rework/IB_2005_P2_q12A_check.py
+  check_exitcode: 0
+  hashes:
+    question.tex: 1d80f372aaac9767a4f634a42231d3f28cd087cfe600aab8ac73639f233e5161
+    solution.tex: 49d209449f09c4039357aed0bc5e135eb3b9a5e29c330b1f32179304cab3857d
+    rework.md: 506e43cb3c5c43bdf42dcc403134a0e0265bb457d2e8701f7154e46b05fd61d4
+    rework_check.py: 7c09d89dde1abfa813b8bf8f85d1e3d6d86153a0e844e3919c9e9841765e3d28
+  details: 'All three parts match our blind rework completely: defines length and energy without a 1/2 factor (explaining why the stated inequality fixes this normalisation), proves length^2 <= energy and equality iff ||gamma_dot|| is constant via integral (f - L)^2 dt; proves both directions of the length-minimisation characterisation in the upper half-plane (including weak monotonicity via 2 int max(-g, 0) dt > 0); and derives the Euler-Lagrange equations from proper variations, using x(0)=x(1)=0 and int y^2 dt > 0 to prove c = 0 (hence x = 0) and then d/dt(v_dot/v) = 0 (hence v(t) = p exp(lambda t) smooth and monotonic).'
+  suggested_fix: null
+- id: IB/2006/P3/q12H
+  stratum: tripos
+  verdict: agree
+  transcription: ok
+  rework_file: rework/IB_2006_P3_q12H.md
+  check_script: rework/IB_2006_P3_q12H_check.py
+  check_exitcode: 0
+  hashes:
+    question.tex: 425cde1d7d344fdedc56070c19e06d289b8a3f191a690e520b8a44d18903592d
+    solution.tex: 0e8b901719a0c0e64925b29da3a4c38175b00d7e5e6728711a2e738a91f9718f
+    rework.md: 557b1cfc3e2ffb183a164b377c5f72c3aed2611a5071ade3922f93ed560fe246
+    rework_check.py: 0f206c17f6bf005fc917ca164e0632c59d1d30be08da5d94337474de31857061
+  details: 'All parts match our blind rework completely: equatorial stereographic projection from N = (0,0,1) with explicit forward and inverse formulas; proof of antipodal correspondence w = -1/conj(z) including 0 <-> inf; accurate statement of SO(3) ~= PSU(2); direct algebraic proof that any circle |zeta - alpha| = r in C corresponds to a plane section S^2 cap Pi not passing through N (non-zero normal, infinite intersection); and proof of both directions that C (!= S^1) gives a great circle iff r^2 = 1 + |alpha|^2 iff C cap S^1 = {w, -w} (also verifying the analogous criterion for lines).'
+  suggested_fix: null
+- id: IB/2025/P3/q2E
+  stratum: tripos
+  verdict: agree
+  transcription: ok
+  rework_file: rework/IB_2025_P3_q2E.md
+  check_script: rework/IB_2025_P3_q2E_check.py
+  check_exitcode: 0
+  hashes:
+    question.tex: e09de67c81df632a06decfc3a2d7ef5bea829bd0235837210f789b5456451c62
+    solution.tex: a42ae507016295f188028f905bba1572b14c65f640517edfccbc859d315f41f5
+    rework.md: c08055f14d44a8b2d28bac7a275dc45e254de49fc2b2bec0e20bdceb2fd32822
+    rework_check.py: bedeeb646d1e304d78d34fb32bcf9ab85b43d768ed001d6f9481e27ea81a68fe
+  details: 'All parts match our blind rework completely: accurate fixed-point definitions of elliptic, parabolic, and hyperbolic elements of SL_2(R) \ {+/-I}, clean explicit examples for each, exhaustive and mutually exclusive proof splitting c != 0 (checking -d/c is not a root of the quadratic) and c = 0 (establishing the |tr g| < 2, = 2, > 2 criterion), and rigorous finite-order proof via diagonalisability over C showing g^n = I (g != +/-I, n > 1) forces |tr g| < 2 so g is always elliptic (and explicitly noting that no such g exists for n = 2, while rotation by 2pi/n works for all n >= 3).'
+  suggested_fix: null
+- id: IB/2018/P4/q15G
+  stratum: tripos
+  verdict: agree
+  transcription: ok
+  rework_file: rework/IB_2018_P4_q15G.md
+  check_script: rework/IB_2018_P4_q15G_check.py
+  check_exitcode: 0
+  hashes:
+    question.tex: 29e990bb68809129a1679dca6bfe350fcdd459f26503083821437a11f509b88b
+    solution.tex: 898d127bcbae07645b32cd14ec4d15a9736dda83659a2977151a68467540275f
+    rework.md: d0dd0d6f724c8e21af8f9411bcad5b52d7557417cd529bd62c0a20e6a45609d5
+    rework_check.py: 497a5acd467411d17e97d9c4e950e0a00dfe31ffb221366b81ec11e2163550e7
+  details: 'Matches our blind rework cleanly: uses an adapted orthonormal frame (e, f, k) to compute E = v^2/4 + Q^2, F = 0, G = 1, verifies regularity E > 0 everywhere on U = (0, 2pi) x R, notes sigma_vv = 0 => N = 0 => K = -M^2/E, computes sqrt(E) M = +/- det = +/- 1 cleanly via Q + v sin(u/2) = 2, and concludes K = -1 / (v^2/4 + Q^2)^2 at every (u, v) in U.'
+  suggested_fix: null
+- id: IB/2009/P2/q12G
+  stratum: tripos
+  verdict: agree
+  transcription: ok
+  rework_file: rework/IB_2009_P2_q12G.md
+  check_script: rework/IB_2009_P2_q12G_check.py
+  check_exitcode: 0
+  hashes:
+    question.tex: 9574e3f4ac15c89e154c5480dfaa6f1ae7c651cfb94359f3063db353779e3b89
+    solution.tex: 8f812feaa6cb244373078220fefba5201e72664a3ab193065494188bbbc97573
+    rework.md: ef129048f6015e36fabd5202ea2a540416825e64de44683a76e71e275b5a3dc3
+    rework_check.py: 50dca7d9d3b44f2fb056736448783c2dc3187123528c75407a4fffc4da053df4
+  details: 'All parts match our blind rework completely: defines stereographic projection, explains why no spherical triangle maps to a Euclidean triangle via boundedness (N not in Delta), conformality, and angle sum alpha+beta+gamma > pi vs pi; derives explicit forward/inverse formulas and antipodal relation p conj(q) = -1; proves rotations A in SO(3) have a unit +1-eigenvector via det(A-I) = -det(A-I), handling finite antipodal pairs, z-axis rotations {0, inf}, and A = I; (i) f(zeta) = (2zeta+1)/(zeta+2) fixes p=1, q=-1 in C with p conj(q) = -1 but fails antipodal preservation since f(0)=1/2, f(inf)=2; (ii) reflection (x,y,z) -> (x,-y,z) is orthogonal (spherical isometry) and conjugates to conj(zeta), which fixes 0, 1, inf yet sends i -> -i != i so is not a Mobius map.'
+  suggested_fix: null
+- id: IB/2015/P2/q14F
+  stratum: tripos
+  verdict: agree
+  transcription: ok
+  rework_file: rework/IB_2015_P2_q14F.md
+  check_script: rework/IB_2015_P2_q14F_check.py
+  check_exitcode: 0
+  hashes:
+    question.tex: 1b9de07814c1d6e0cf4124857c2a0da779c2568226cc5c9e1a52fb1df5483dc4
+    solution.tex: 5dc12750c93697571fc1924a42d1b8020e765256df767fd8cc0da07a26411540
+    rework.md: 25ab0eb814150ed772e85500e2f8c77711d34001e1294eb8ebfc939134f9e363
+    rework_check.py: 1ac577cea96eaab41903a1dda5b7cb48910fcc2dc7f2dcc143001c5d3dc75efa
+  details: 'Both parts match our blind rework completely: (a) disproves S_1 via the isolated point (2,3,0) (and notes the 1D line), proves S_2 is smooth via regular level set F = x^2+y^2-z^2-1 with grad F != 0 on S_2, and disproves S_3 rigorously via local disconnection of V \ {0} into {z>0} and {z<0} (avoiding the false grad F = 0 converse); (b) computes I = (4u^2+v^2)du^2 + 2uv du dv + (1+u^2)dv^2, II = (2v du^2 - 4u du dv)/sqrt(v^2+4u^2+4u^4) (noting normal sign choice), and K = -4u^2 / (v^2+4u^2+4u^4)^2.'
+  suggested_fix: null
+- id: IB/2001/P3/q4B
+  stratum: tripos
+  verdict: agree
+  transcription: ok
+  rework_file: rework/IB_2001_P3_q4B.md
+  check_script: rework/IB_2001_P3_q4B_check.py
+  check_exitcode: 0
+  hashes:
+    question.tex: 0b09fdf1fda2056f7b3cdedce93f75c68b7049b82ca3a17ac87c37aa01e2aadb
+    solution.tex: acda15b843bdcc47bb6ad26813c7eb83557b84d33ec5f20e4df16e06b8a1ba24
+    rework.md: 19f4c5b22dadd92316c2a769d33b77e7c6d0fa89d084bed983e2ef862d45521f
+    rework_check.py: 23e5f0b8a624533cb70efb15b8567de7f47b92fb1643eb6c74e5a399f47588d5
+  details: 'Both parts match our blind rework completely: states and proves spherical Gauss-Bonnet area(Delta) = alpha+beta+gamma-pi via lune area 2*alpha and sign-triple covering multiplicity; explains radial projection x -> x/|x| from convex D (with 0 in int(D)) mapping planar pentagonal faces onto 12 congruent spherical pentagons tiling S^2; uses 5-fold face symmetry, face transitivity, and 3-fold vertex symmetry to deduce internal angles 2pi/3; and derives area pi/3 both from 4pi/12 and via convex triangulation + Gauss-Bonnet 5(2pi/3) - 3pi = pi/3.'
+  suggested_fix: null
+- id: IB/2020/P1/q2E
+  stratum: tripos
+  verdict: agree
+  transcription: ok
+  rework_file: rework/IB_2020_P1_q2E.md
+  check_script: rework/IB_2020_P1_q2E_check.py
+  check_exitcode: 0
+  hashes:
+    question.tex: 752fd89e221a9abfff131f51b47081c4de4b52f09c61ccbf0d7e7f6bf9992a21
+    solution.tex: 907da3078d231a4dc1733a298a9bea339ca2d327af1658b45ab5af4555419dab
+    rework.md: 20a593fae786ed57fe295a013149e691394f786a42e51b8e2b33c124aa1392b0
+    rework_check.py: 7719c6bb9a4f7884755dfef6223bbf4aa8f07026f28fa433a18f401a23fb2f88
+  details: 'All parts match our blind rework completely: defines the Gauss map for an oriented smooth embedded surface; describes f on S cap {y=0} (two unit circles centred at (+/-2,0,0), outward radial translation onto S^2 cap {y=0}); deduces f(sigma(u,v)) = (cos v cos u, cos v sin u, sin v)^T by rotational symmetry; identifies f^{-1}(U) = [0,2pi] x (0,pi) (noting open vs closed U), obtains K = cos v / (2+cos v) and K dA = cos v du dv from sigma_u x sigma_v = (2+cos v)n and n_u x n_v = cos v n, evaluates the integral to 0, and verifies outer (+2pi) / inner (-2pi) cancellation and inward-normal invariance.'
+  suggested_fix: null
+- id: IB/2010/P4/q15F
+  stratum: tripos
+  verdict: agree
+  transcription: ok
+  rework_file: rework/IB_2010_P4_q15F.md
+  check_script: rework/IB_2010_P4_q15F_check.py
+  check_exitcode: 0
+  hashes:
+    question.tex: 8f10fdd61d28dd791d00f060773e4908a084a660ae255a98eedea209678b1cb5
+    solution.tex: 2a5000849b4483b5f1f73083d08d8fe6a5c84b4d2504500bcc1fe7dc9fd8be20
+    rework.md: 12c71836018d09106e8221a7f76099099234c18aaecc66ff3a16752357fcc27d
+    rework_check.py: 97b1ea52bf00f3214f66d94f5b334680693f0abc9a45389d577643334d0f3fdd
+  details: 'All parts match our blind rework completely: derives Cartesian Euler-Lagrange equations for E(x,y) = 1/(1-x^2-y^2), proves every diameter parametrised by gamma(t) = (sin t cos alpha, sin t sin alpha) on (-pi/2, pi/2) satisfies both equations with unit speed (and explains via conserved Lagrangian why constant-speed parametrisation is required, ruling out linear t); proves distances are bounded by pi via radial segments of length arcsin|P| < pi/2 and the triangle inequality; and proves areas are unbounded via Area(D_R) = -pi log(1-R^2) -> infinity as R -> 1^-.'
+  suggested_fix: null
+- id: IB/2002/P1/q4E
+  stratum: tripos
+  verdict: agree
+  transcription: ok
+  rework_file: rework/IB_2002_P1_q4E.md
+  check_script: rework/IB_2002_P1_q4E_check.py
+  check_exitcode: 0
+  hashes:
+    question.tex: 1284b3e02312d20021dd9b601777419297fc526bcba9f62196f4a85d8c045399
+    solution.tex: b0ff050d345719f9c62ace148f59d87c8ffa735537837eaa1c5a8dc34bf46f53
+    rework.md: f1cbdec626b33f838e94e7973fcda17a11a1ca9e52ffebbb19c8748cd6cfc3d1
+    rework_check.py: e180f7e99876856643259d6b62300993f76ab6b77059396571c26b3339b1c0a8
+  details: 'Both parts match our blind rework completely: proves uniqueness of closed-disc centre in both planes (Lemma 1), deduces a common fixed point c for any finite isometry group from the assumed unique smallest closed disc enclosing an orbit (Lemma 2), proves every finite subgroup of S^1 is cyclic via Lagrange''s theorem and the n-th roots of unity (Lemma 3), and conjugates c to 0 in both C (translation) and the Poincare disc D (Mobius map phi(z) = (z-c)/(1-conj(c)z), stating the classification of Isom^+(D) carefully) to embed G into S^1.'
+  suggested_fix: null
+- id: IB/2018/P3/q5G
+  stratum: tripos
+  verdict: agree
+  transcription: ok
+  rework_file: rework/IB_2018_P3_q5G.md
+  check_script: rework/IB_2018_P3_q5G_check.py
+  check_exitcode: 0
+  hashes:
+    question.tex: e0403a266e635bbcc126187c1871f618b49368593aa84e73defbad037996c3f7
+    solution.tex: 9b9f9f0d9a366b13ed5aa560dcb5fba0bab2a81db4a4aa19e20e3eba5616a9eb
+    rework.md: 943b3820b1da7316697529dd89de5efc3ed9cf7716afbbdd01c91d3c7e477cc5
+    rework_check.py: 7da5c47c793cb9f2975562a52101a65939b6d39586342e0fad8786a3da151527
+  details: 'Matches our blind rework with an especially clean upper half-plane normalisation placing CD on the imaginary axis (C = i, D = ir with r > 0, r != 1), B = exp(i theta) (0 < theta < pi/2), and A = r exp(i phi) (0 < phi < pi). Orthogonality of AB to |z| = 1 yields cos(phi) = ((r^2+1)/(2r))cos(theta) > cos(theta) > 0, forcing 0 < phi < theta < pi/2 and hence 0 < sin(phi) < sin(theta) < 1; the given distance formula immediately gives rho(A,D) = 2 atanh sqrt((1-sin phi)/(1+sin phi)) > 2 atanh sqrt((1-sin theta)/(1+sin theta)) = rho(B,C).'
+  suggested_fix: null
+- id: IB/2009/P4/q12G
+  stratum: tripos
+  verdict: agree
+  transcription: ok
+  rework_file: rework/IB_2009_P4_q12G.md
+  check_script: rework/IB_2009_P4_q12G_check.py
+  check_exitcode: 0
+  hashes:
+    question.tex: d2f8a01d37b16724672f376cbd095e005f6bde0520b577fc7c2589fde0e4a139
+    solution.tex: ed34051fdb431d95875eb6691f7bacdc70d44363435dee59fd9159f5db3114a7
+    rework.md: bbdbeedab61765c4732e773e1014056b7f6d45e5d291ee482117a9f2bb2c45ed
+    rework_check.py: 426dbed5b8ebbfd7d3216e43a002f6fc1a8e28e24de6ea9086f1bbd43c6bc75b
+  details: 'All three parts match our blind rework completely: derives K = (f_uu f_vv - f_uv^2)/(1+f_u^2+f_v^2)^2 for a graph; proves the stronger result K(p_0) >= 1/R^2 > 0 at a maximum-norm point p_0 of compact boundaryless Sigma_hat via rotation to (0,0,R), local graph representation by IFT, comparison f <= sqrt(R^2-x^2-y^2), and Hessian inequality Hess f(0,0) <= -(1/R)I; and exhibits a torus of revolution whose K must change sign by Gauss-Bonnet (integral K dA = 2pi chi = 0 with K > 0 somewhere) as well as explicitly computing K = cos v / (b(a+b cos v)).'
+  suggested_fix: null
+- id: IB/2023/P2/q11F
+  stratum: tripos
+  verdict: agree
+  transcription: ok
+  rework_file: rework/IB_2023_P2_q11F.md
+  check_script: rework/IB_2023_P2_q11F_check.py
+  check_exitcode: 0
+  hashes:
+    question.tex: 1e5996c61310187ed39f79986615a3e7aea8b88c8f6828b90030e0d918e1c05a
+    solution.tex: f313608fe423d4adc0e5cec1284418fe0f795db01e99e936d96a0635f416ed73
+    rework.md: e5279ef254b8f5dfefb92806dd1530163487f60a5dd40343aff57967776de59d
+    rework_check.py: 65387558dd182bdf774cb2ac32b1fff3b86664b8f3e17ec7101e830cc03b9deb
+  details: 'Both parts match our blind rework completely: derives E, F, G, unit normal n, L, M, N, states K = (LN-M^2)/(EG-F^2), and deduces K = (f_uu f_vv - f_uv^2)/(1+f_u^2+f_v^2)^2; for the tangency application, rigidly moves P to {z=0} and Sigma to {z>=0}, assumes regular gamma (gamma''(t) != 0), represents Sigma locally near p = gamma(t_0) as a graph z = f(u,v) >= 0, deduces f_u = f_v = 0 along gamma, differentiates by the chain rule to get Hess(f)(u'', v'')^T = 0, and concludes det Hess(f) = 0 and K = 0 along gamma.'
+  suggested_fix: null
+- id: IB/2022/P3/q2F
+  stratum: tripos
+  verdict: agree
+  transcription: ok
+  rework_file: rework/IB_2022_P3_q2F.md
+  check_script: rework/IB_2022_P3_q2F_check.py
+  check_exitcode: 0
+  hashes:
+    question.tex: c86b43fa67a76aa14927eaa9d8ac8a7ad314417c8fca6515630616abc4a6bbc4
+    solution.tex: ba256f59285c285176b6a7edd36cef27d635ca9bc7d9880f0ffa549d8f6f0fbc
+    rework.md: c7c0baa12347038bacb59b13db6c25e6eb14f8492a53a0df65307ec2d4d77aa1
+    rework_check.py: ae523c64ec9cf9f9b18478df538ce53211f638edb8f7412a293f05ce3c4e457e
+  details: 'Both parts match our blind rework completely: (a) states the regular level set theorem, proves Df = (2x, 2y, 3z^2+a) = 0 on S_{a,b} implies 4a^3 + 27b^2 = 0 (without dividing by a), and checks non-emptiness via a real cubic root; (b) parametrises a = -3 z_0^2, b = 2 z_0^3 (z_0 = -3b/(2a) != 0, same sign as b) to obtain x^2+y^2 = -(z-z_0)^2(z+2z_0) with unique singular point P = (0,0,z_0), and rigorously proves S_{a,b} is never a smooth surface by separating both cases: isolated point for b > 0 and double-cone local disconnection of V \ {P} into {z > z_0} and {z < z_0} for b < 0.'
+  suggested_fix: null
+- id: IB/2003/P3/q4F
+  stratum: tripos
+  verdict: agree
+  transcription: ok
+  rework_file: rework/IB_2003_P3_q4F.md
+  check_script: rework/IB_2003_P3_q4F_check.py
+  check_exitcode: 0
+  hashes:
+    question.tex: 737fc1f93080d79aaab2b721073bfa625ab3bd072aa57df6e8e7690d42ac8bbd
+    solution.tex: 1f6ab3104ec73242a05309e55306d12c4de4c96551b4188f58fc4bcf0bf87728
+    rework.md: 769c37c0a818d37b4e0629e75047635ba8e8d3d206cefd12553ae81715741c32
+    rework_check.py: 774b9103758c8594e517862a0b1e125f07bef39af682b6faa8a8ba4b041c3c45
+  details: 'Matches our blind rework completely: proves an origin-fixing isometry f preserves inner products and is linear/orthogonal via orthonormal basis expansion f(x) = sum (x . e_i) f(e_i); constructs at most three reflections s_u in planes through O reducing f to I by induction on e_1, e_2, e_3; and exhibits f = -I, proving three reflections are necessary (det(-I) = -1 rules out 0 and 2; single reflection fixes a plane pointwise whereas -I fixes only 0) and sufficient (three coordinate-plane reflections).'
+  suggested_fix: null
+style_observations:
+  summary: 'Mathematical accuracy and transcription fidelity are exemplary across the entire 25-unit sample (0/25 substantive errors, 0/25 minor errors, 0/25 transcription errors), including on major traps such as the unoriented SL_2(R) transitivity obstruction in IB/2025/P4/q11E, both singularity regimes in IB/2022/P3/q2F, closedness vs orientability in IB/2021/P1/q2F, the forced cross-ratio convention in IB/2016/P3/q14F, vacuous n=2 in IB/2025/P3/q2E, and Voronoi convexity for the (2,3,5) dodecahedron in IB/2003/P3/q14F. Spelling is 100% British across all 25 units, part labels match every question verbatim, and no \textbf headings appear. Style observations below record minor schedule/phrasing notes, a few compressed routine calculations, and light cross-unit LaTeX notation drift.'
+  methods_outside_ib_schedule:
+  - id: schedule-context
+    severity: note
+    observation: 'private/raw/schedules/schedules-2025-26.pdf omits IB Geometry altogether (between the 2024-25 24-lecture Lent Geometry course in schedules-2024-25.pdf p. 17 and the reinstated 2026-27 12-lecture Easter Geometry course in schedules-fetched-2026-11-20.pdf p. 19). Evaluated against the 2024-25 24-lecture IB Geometry schedule under which these 2001-2025 Tripos papers were set, every solution stays essentially on-schedule. Against the slimmed 2026-27 12-lecture schedule (spherical geometry, Riemannian metrics/parametrisations, hyperbolic geometry only), 9 of the 25 sampled Tripos units (IB/2019/P2/q14E, IB/2021/P1/q2F, IB/2022/P2/q11F, IB/2018/P4/q15G, IB/2015/P2/q14F, IB/2020/P1/q2E, IB/2009/P4/q12G, IB/2023/P2/q11F, IB/2022/P3/q2F) cover embedded surfaces in R^3 / second fundamental form / Gauss map topics now deferred to Part II Differential Geometry.'
+  - id: IB/2023/P2/q11F
+    severity: low_style
+    observation: 'Applies the Inverse Function Theorem directly to the coordinate projection pi: Sigma -> P between surfaces (''derivative at p equal to the restriction of the projection to T_p Sigma ... restricts to a diffeomorphism''), which is Part II Differential Geometry phrasing. Composing with a local parametrisation tau(s,t) and applying the R^2 -> R^2 IFT from IB Analysis II (as IB/2009/P4/q12G does) is more idiomatic for IB Geometry.'
+  - ids:
+    - IB/2022/P2/q11F
+    - IB/2019/P2/q14E
+    severity: note
+    observation: 'Cite Gauss''s Theorema Egregium, which is starred (''*Statement of theorema egregium.*'') on the 2024-25 IB Geometry schedule. In IB/2022/P2/q11F the question itself invites Theorema Egregium for parts (a) and (c); in IB/2019/P2/q14E it is only a parenthetical remark following a complete direct proof for linear isometries.'
+  - ids:
+    - IB/2009/P2/q12G
+    - IB/2009/P4/q12G
+    - IB/2022/P2/q11F
+    - IB/2023/P2/q11F
+    severity: note
+    observation: 'Use the term ''diffeomorphism'' (and IB/2005/P2/q12A cites ''the fundamental lemma of the calculus of variations'' from IB Variational Principles); both are benign and standard in IB Geometry, though slightly above the bare wording of the schedule.'
+  skipped_supervisor_steps:
+  - id: IB/2020/P1/q2E
+    observation: 'Writes sigma_u x sigma_v = (2+cos v)n and n_u x n_v = cos v n directly without displaying the 2-line intermediate partial derivatives sigma_u, sigma_v, n_u, n_v; displaying them would save a reader from recomputing both 3x3 cross products off-page.'
+  - id: IB/2003/P3/q4F
+    observation: 'States that each reflection s_u is orthogonal (used in the induction step), involutory, and has determinant -1 without displaying the 1-line verification from s_u(x) = x - 2((x.u)/(u.u))u.'
+  - id: IB/2009/P2/q12G
+    observation: 'Cites conformality of stereographic projection in the opening paragraph without a derivation; acceptable for ''Briefly explain'', though a 2-line metric-pullback check would make it self-contained.'
+  - id: IB/2023/P2/q11F
+    observation: 'Displays E, F, G and L, M, N separately without printing the final assembled expressions I = (1+f_u^2)du^2 + 2 f_u f_v du dv + (1+f_v^2)dv^2 and II = (f_uu du^2 + 2 f_uv du dv + f_vv dv^2)/sqrt(1+f_u^2+f_v^2).'
+  - id: IB/2003/P3/q14F
+    observation: 'Implicitly assumes n >= 3 throughout the spherical n-gon triangulation and regular n-gon construction (where diagonals V_1 V_3, ..., V_1 V_{n-1} and tan(pi/n) require n >= 3) without stating ''n >= 3'' explicitly.'
+  - id: IB/2009/P4/q12G
+    observation: 'In the concrete torus check at the end, states E, F, G, L, M, N without intermediate derivatives (harmless since it follows a complete Gauss-Bonnet proof).'
+  - id: IB/2018/P4/q15G
+    observation: 'Writes sqrt(E) M = +/- det(...) without noting that (e, f, k) is left-handed (e x f = -k), so the minus sign applies and M = +1/sqrt(E); irrelevant to M^2 = 1/E.'
+  notation_and_style_drift:
+  - category: Mixed coordinate naming within one solution (STYLE.md §5)
+    ids:
+    - IB/2009/P2/q12G
+    observation: 'Uses coordinates (x, y, z) for points on S^2 (pi(x,y,z), sigma(x,y,z) = (x,-y,z)) while simultaneously referring to the coordinate planes and axes as {x_3 = 0}, x_3-axis, and {x_2 = 0}.'
+  - category: Blackboard bold vs printed boldface mismatch with question (STYLE.md §5)
+    ids:
+    - IB/2006/P3/q12H
+    observation: 'Writes \C_\infty throughout solution.tex whereas question.tex prints \mathbf C_\infty (by contrast, IB/2005/P2/q12A matches its question''s \mathbf R^2).'
+  - category: Cross-unit LaTeX macro and operator variation (STYLE.md §5)
+    ids:
+    - IB/2025/P4/q11E
+    - IB/2001/P3/q4B
+    - IB/2015/P1/q3F
+    - IB/2022/P2/q11F
+    - IB/2010/P4/q15F
+    - IB/2003/P3/q14F
+    observation: 'Differential macro \dd appears in 2 units (IB/2025/P4/q11E, IB/2001/P3/q4B) vs plain d in the other 23; area notation varies across \operatorname{area} (2015/P1/q3F, 2001/P3/q4B), \operatorname{Area} (2025/P4/q11E, 2022/P2/q11F, 2010/P4/q15F), and |Delta|/|P| (2003/P3/q14F). Also IB/2003/P3/q14F uses both \theta and \vartheta in different parts of the same solution.'
+  - category: Minor hyphenation/spacing variation (STYLE.md §1)
+    ids:
+    - IB/2015/P2/q14F
+    - IB/2016/P2/q14F
+    - IB/2025/P4/q11E
+    observation: 'Zero American spellings across all 25 units (excellent adherence to British spelling). Minor compound variation only: ''nonempty'' (IB/2015/P2/q14F) vs ''non-empty'' elsewhere, and two-word ''end point(s)'' (IB/2016/P2/q14F, IB/2025/P4/q11E) vs ''endpoints'' elsewhere.'
+  - category: Length above timed exam script (STYLE.md §6)
+    ids:
+    - IB/2003/P3/q14F
+    - IB/2025/P4/q11E
+    observation: 'Noticeably longer than a timed 20-mark Tripos answer (14 KB and 11.8 KB), though the extra detail is substantive mathematical rigour (complete Voronoi-cell convexity and flag-counting for the dodecahedron; complete orientation analysis and counterexample for SL_2(R) transitivity) rather than commentary or padding.'
