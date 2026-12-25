@@ -1,0 +1,513 @@
+scope: 'Whole-course cross-model audit of IB Optimisation (102 total ai-draft units: 0 example-sheet
+  units and 102 Tripos units)'
+date: '2026-12-25'
+auditor: 'Gemini via Antigravity (extra-high reasoning effort), cross-model to the Claude Opus 5.5 solver'
+seed: 20261214
+selector: 'random.Random(20261214).sample per stratum (sheet, then tripos), each ceil(20%), population
+  sorted by id; population = ai-draft units with course or also_courses equal to IB/optimisation'
+population: 102
+sample_size: 21
+sample_fraction: 0.2059
+strata:
+  sheet:
+    population: 0
+    sample_size: 0
+    sample_fraction: 0.0
+    verdict_counts:
+      agree: 0
+      minor: 0
+      substantive: 0
+      transcription: 0
+      unsure: 0
+    substantive_error_rate: 0/0
+    minor_rate: 0/0
+    transcription_error_rate: 0/0
+  tripos:
+    population: 102
+    sample_size: 21
+    sample_fraction: 0.2059
+    verdict_counts:
+      agree: 20
+      minor: 1
+      substantive: 0
+      transcription: 0
+      unsure: 0
+    substantive_error_rate: 0/21
+    minor_rate: 1/21
+    transcription_error_rate: 0/21
+independence: 'Strictly blind Phase A across all 21 sampled Tripos units. Before freezing all 21 rework
+  markdown files (rework/<slug>.md) and all 17 verification scripts (rework/<slug>_check.py for every
+  computable problem, all passing with exit code 0), only AGENTS.md, TASK.md, sample.yaml, the 21 blind
+  packets in packets/, the 4 question figures explicitly listed in those packets (sugar-production.png,
+  transport-costs.png, game-payoffs.png, capacity-network.png), and the archived PDFs (rendered at 250 DPI
+  and tightly cropped in /tmp for symbol-by-symbol inspection) were consulted. No solution.tex,
+  independent-solution.md, comparison.md, check.py, meta.yaml, transcription-review.md, audit.md,
+  variants/, history/, or other audit files were opened during Phase A. Only after all 21 rework files
+  were verified present on disk did Phase B open templates/STYLE.md, private/raw/schedules/schedules-2025-26.pdf,
+  private/audits/markov-course-2026-11/report.yaml (schema reference), and the 21 stored solution.tex
+  and question.tex files. No other audit folder (including optimisation-course-2026-12) and no other
+  unit-directory evidence files were opened at any time.'
+verdict_counts:
+  agree: 20
+  minor: 1
+  substantive: 0
+  transcription: 0
+  unsure: 0
+substantive_error_rate: 0/21 (0.0%)
+minor_error_rate: 1/21 (4.8%)
+transcription_error_rate: 0/21 (0.0%)
+unsure_rate: 0/21 (0.0%)
+full_course_review_triggered: false
+results:
+- id: IB/2003/P4/q5H
+  stratum: tripos
+  verdict: agree
+  transcription: ok
+  rework_file: rework/IB_2003_P4_q5H.md
+  check_script: null
+  check_exitcode: null
+  hashes:
+    question.tex: a416479a0190867effd5f0ef5fc25207cbb56e6869a81cad84d3bcfedbfe8b0e
+    solution.tex: cd289cd111bd27ba54fd920e4efdc6949222561cc00ae755df4da2a8152b74e5
+    rework.md: d85c48e0780a1c2b3bcdef50876f508fcdfde792c7129ce20823269ff13a9ce1
+    rework_check.py: null
+  details: 'Matches our blind rework completely. Formulates the general constrained problem in standard IB
+    Optimisation equality form (explicitly noting slack-variable reduction for inequality constraints
+    and sign reversal for maximisation), states all hypotheses of the Lagrangian sufficiency theorem,
+    and proves optimality cleanly in full.'
+  suggested_fix: null
+- id: IB/2010/P4/q20E
+  stratum: tripos
+  verdict: agree
+  transcription: ok
+  rework_file: rework/IB_2010_P4_q20E.md
+  check_script: rework/IB_2010_P4_q20E_check.py
+  check_exitcode: 0
+  hashes:
+    question.tex: 19ffc06925c302eda99aafc9dcc686b2b85684cf92f698105725a719a6871006
+    solution.tex: 996f54fdd6a896f40db658f33079a49eeb5c9b8c3b96088910e26f32fc7fcc34
+    rework.md: d76d8104291d867c783d0eb18ae187301a53ae29d5ff4dbac7c1f7234cdd11d8
+    rework_check.py: 686f6249272048264dca0fc6b921c0c3f8573087ac9c554731f4d0a28fad8fa8
+  details: 'Every tableau entry verified exact by exact-rational pivot recalculation, and question figure
+    sugar-production.png verified identical to the printed page. Correctly solves the LP in two pivots
+    to maximum profit £25.50 (51/2), identifies the zero reduced cost on non-basic x, and characterises
+    the full optimal line segment (x, 0, 51/2 - x) for 0 <= x <= 37/4.'
+  suggested_fix: null
+- id: IB/2011/P4/q20H
+  stratum: tripos
+  verdict: agree
+  transcription: ok
+  rework_file: rework/IB_2011_P4_q20H.md
+  check_script: rework/IB_2011_P4_q20H_check.py
+  check_exitcode: 0
+  hashes:
+    question.tex: 45c7a2e7f1238ce6cb1df0586ca5e719b885f2ef05639f4adeeb1fd3f542adbd
+    solution.tex: 80b3e3416918f1cdb4e19156abfcb37c9db9ef34a7f3b43d5aaa0dd095745fa4
+    rework.md: b57c029aa7c88e47fe0703e56095edb6d176d9cb0780a6c56f2133b7bdb3ef93
+    rework_check.py: 2f76f91846cf42357c3c42e4f278d9262b954ba33e74e01db5df8f1a88843595
+  details: 'Matches our blind rework completely, and question figure transport-costs.png verified identical
+    to the printed table. Proves the dual optimality condition from scratch, executes every transportation
+    cycle and potential update accurately (minimal cost 232, optimal allocations exact), explicitly verifies
+    feasibility of the perturbed basis x'' before applying shadow prices, and obtains the exact cost
+    decrease of 1.2 (to 230.8).'
+  suggested_fix: null
+- id: IB/2003/P3/q5H
+  stratum: tripos
+  verdict: agree
+  transcription: ok
+  rework_file: rework/IB_2003_P3_q5H.md
+  check_script: rework/IB_2003_P3_q5H_check.py
+  check_exitcode: 0
+  hashes:
+    question.tex: f39f424682d43efec4ae581e83e38914ea731a4c1633cec40eeff6eac961b923
+    solution.tex: 4092bbaab35d506ed303d90ecfb40d46995706a83b79c5650cfcc24ab5439253
+    rework.md: 77d58320cb9b776fa87a0a29763d97bac88efd06ae398efd8050690d31b3dd36
+    rework_check.py: 910571593629ecc8723f8110eaa7e8e6e05d7307842f197b27b275204bd3aa6c
+  details: 'Matches our blind rework completely, and question figure game-payoffs.png verified identical
+    to the printed matrix. Iterated strict dominance cleanly reduces the 4x3 game to [[4,-5],[-2,3]],
+    gives value 1/7 and optimal strategy (5/14, 9/14, 0, 0) for A, verifies optimality directly on the
+    original 4x3 game with B''s strategy (4/7, 0, 3/7), and proves uniqueness of A''s optimal strategy.'
+  suggested_fix: null
+- id: IB/2002/P3/q15H
+  stratum: tripos
+  verdict: agree
+  transcription: ok
+  rework_file: rework/IB_2002_P3_q15H.md
+  check_script: rework/IB_2002_P3_q15H_check.py
+  check_exitcode: 0
+  hashes:
+    question.tex: c24c5cefb93dab3f18db84afc476719a87309158660ef4759dfd4a044a640635
+    solution.tex: ec331a99658898f5c9e3020e7c93b72dc359189b5806dd2bd32c0b6be0980b82
+    rework.md: 99232fe3932de8b9ee555b59404a6fc70c1f5429595edce5ce47d5d483752204
+    rework_check.py: 87b8a6ceae0d0713167cbe46b78c2f601304bddbf87981acebdca689e2cf538d
+  details: 'Matches our blind rework completely. All four simplex pivots (Phase One: x1 enters/y1 leaves,
+    z1 enters/y2 leaves to BFS (5/2, 0, 3/2, 0, 6); Phase Two: x2 enters/z1 leaves, z2 enters/z3 leaves)
+    were programmatically verified entry-by-entry, yielding the unique optimal solution (x1, x2) = (7, 6)
+    and optimal value 4.'
+  suggested_fix: null
+- id: IB/2008/P3/q20H
+  stratum: tripos
+  verdict: agree
+  transcription: ok
+  rework_file: rework/IB_2008_P3_q20H.md
+  check_script: rework/IB_2008_P3_q20H_check.py
+  check_exitcode: 0
+  hashes:
+    question.tex: cde61c8e94d3cbd88f644df4635023af8d8a568213ea1dd438a8346b0d4b7d16
+    solution.tex: 6f6d3f0229d242bc303fa6aea268f257e09d977f422708faa88c649f92d78be8
+    rework.md: f76c51d5824719cf81510faa65393570be00d6a275bbe80e18b28dbfdb3e4543
+    rework_check.py: 1275b1e6c5a917dd43a18fc2b64eff4e8e10115c9baf30fbfeb709cf3843de22
+  details: 'Matches our blind rework completely. Cleanly shifts y = x3 + 5 (0 <= y <= 10), executes Phase
+    I and Phase II (every tableau entry programmatically verified), proves uniqueness via strictly negative
+    non-basic objective entries, and restores the constant 30 and x3 = y - 5 to obtain (0, 12, -5) with
+    maximum value 54.'
+  suggested_fix: null
+- id: IB/2006/P2/q9C
+  stratum: tripos
+  verdict: agree
+  transcription: ok
+  rework_file: rework/IB_2006_P2_q9C.md
+  check_script: rework/IB_2006_P2_q9C_check.py
+  check_exitcode: 0
+  hashes:
+    question.tex: 2adc2f57aef98507df6c5ac1707523d60bd898d2a2dda54ba17cde41c91ff450
+    solution.tex: c29c45278e150994b49718bcf410f1b12e24601b74ae5f70239f18c20eae1dd5
+    rework.md: 8cf82d099d87f3ca21319ba297310ac2a117e628c6dc27baeb3a3b7efb06ad16
+    rework_check.py: b8ffb7c757c5c27c202ba35243961446e31d3b56304916145f3afe33e9fb1b81
+  details: 'Matches our blind rework completely. Clear definitions of cut and cut capacity, valid proof
+    of weak duality, diagonal cut S = {(i1,i2) : i1 < i2} of capacity 8, and an explicit symmetric flow
+    of value 8 with every capacity constraint and every node conservation equation checked.'
+  suggested_fix: null
+- id: IB/2023/P2/q7H
+  stratum: tripos
+  verdict: agree
+  transcription: ok
+  rework_file: rework/IB_2023_P2_q7H.md
+  check_script: rework/IB_2023_P2_q7H_check.py
+  check_exitcode: 0
+  hashes:
+    question.tex: e2f86692d30a0743138132b630e163fea352214ba17a255d84a28bf1f1040d1f
+    solution.tex: dc20200de4c630587beef774b8ed46b52866a798ff4fc70b17876e7271f49533
+    rework.md: 85f87a8b55abe2051c7e337245109cc80288a10b04c729ace03ef2582d45e31c
+    rework_check.py: c777cd3ac93dc0793e2fac7981fd00f97f4e532e7222d6e8a029d1aac4026f23
+  details: 'Matches our blind rework completely: unique minimiser (1, 1, 1) with minimum 3 and multiplier
+    lambda* = 2 via Lagrange sufficiency, direct proof of strong duality (g(2) = 3 = p*), and rigorous
+    derivation of phi''(6) = 2 by differentiating the parametric solution on (0, infinity) via the inverse
+    function theorem and chain rule (plus consistency check with the supporting-hyperplane bound).'
+  suggested_fix: null
+- id: IB/2003/P4/q14H
+  stratum: tripos
+  verdict: agree
+  transcription: ok
+  rework_file: rework/IB_2003_P4_q14H.md
+  check_script: rework/IB_2003_P4_q14H_check.py
+  check_exitcode: 0
+  hashes:
+    question.tex: a124877d6e3fc2ad93ed5fdadff9a0eef8ca3992d857021cb2ea52114010db13
+    solution.tex: ed4728e6c0ae1dcc029d3bcc058aaab8784fc06c9fb4038a9bd443619e560492
+    rework.md: d9631067f6988e15ce52779b6662a7965089a4e957a3bedd6206ad6a63ff93a2
+    rework_check.py: bd7e114811b2c74dba3cc31c8e7ff25981a94c4ecf527ffe76d36664731622f1
+  details: 'Matches our blind rework completely. All three two-phase simplex pivots were programmatically
+    verified entry-by-entry, proving the unique minimum 19 at (x1, x2, x3) = (1, 1, 2).'
+  suggested_fix: null
+- id: IB/2010/P3/q21E
+  stratum: tripos
+  verdict: agree
+  transcription: ok
+  rework_file: rework/IB_2010_P3_q21E.md
+  check_script: rework/IB_2010_P3_q21E_check.py
+  check_exitcode: 0
+  hashes:
+    question.tex: 5bc474958146b8c91691c1d5dbd05e90aee6794e7c5f08b9d22331bd91aa2dea
+    solution.tex: 0e19b4e36b68abca8a50325cbe1f32d7f530d393d603e8b16114d8ae27566082
+    rework.md: 5be99b1e7953a97a47d58e1b0fbf3c477e07da3d609eb13be0ec3198224d74d1
+    rework_check.py: 6ad1cd5e64fcbbe90dae16afc20a2d85a7b0c2d6140f18650b8dccea1ffd4ae7
+  details: 'Matches our blind rework completely: LP formulation of Player I''s problem, sufficient optimality
+    conditions with proof, careful check that e^T A^{-1} e > 0 before inverting to obtain v = (e^T A^{-1} e)^{-1},
+    exact 3x3 matrix and det(A) = -228 for the card game, value £57/25 (£2.28), and unique optimal strategy
+    (41/50, 2/25, 1/10)^T for both players.'
+  suggested_fix: null
+- id: IB/2018/P3/q21H
+  stratum: tripos
+  verdict: agree
+  transcription: ok
+  rework_file: rework/IB_2018_P3_q21H.md
+  check_script: rework/IB_2018_P3_q21H_check.py
+  check_exitcode: 0
+  hashes:
+    question.tex: be7306c936dbbdfd8e2f05fb20cb1a7336997977890f010c5914727c2cd16553
+    solution.tex: 7098b6e78471fbf0a1a5724c4d991c769783ed379e65c2014ecbb979afde7b6f
+    rework.md: b2146894a102a71e7c8ba689e84a62ebf7c6fa2a89e890fdfba7e47a0d9410d2
+    rework_check.py: b8daa5ddb6c47888dc9306b45c3a4940d2b456a38d39c2e967d0be97a9053c65
+  details: 'Matches our blind rework completely, including subtle boundary cases. States and proves the
+    Lagrangian sufficiency theorem, derives A''s water-filling best response x_i(lambda*) = max(0, sqrt(2u_i y_i/lambda*) - y_i)
+    with exact active-set indexing (even under ties) and complete analysis of y_i = 0 edge cases in (i),
+    and proves via the saddle-point inequality F(x, y*) <= F(x*, y*) <= F(x*, y) (over all feasible x, y
+    including boundary zeros and unused budget) that proportional allocations x_i* = X u_i/U, y_i* = Y u_i/U
+    are uniquely optimal in (ii) with value ((X-Y)/(X+Y)) sum u_i.'
+  suggested_fix: null
+- id: IB/2002/P4/q5H
+  stratum: tripos
+  verdict: agree
+  transcription: ok
+  rework_file: rework/IB_2002_P4_q5H.md
+  check_script: null
+  check_exitcode: null
+  hashes:
+    question.tex: 38642a363042115f970ba9650626976aace01d8d06ffe56a1a5dc01d0416d338
+    solution.tex: cc6652470e96da310b55aeac6289d91629c6292ec7937b45a469b2e468a60ce0
+    rework.md: 5f59fb6d3f71308fa12c5ede74d89c71b5485eef9839d0cb3c9f7895c32b3424
+    rework_check.py: null
+  details: 'Matches our blind rework completely. Clearly defines flow, maximal flow, cut, and capacity,
+    proves weak duality, proves existence of a maximal flow for arbitrary real capacities via compactness
+    in R^{V x V} (avoiding the Ford-Fulkerson irrational-capacity gap), explicitly breaks forward/backward
+    ties on simple augmenting paths, verifies distinct vertices prevent modifying any edge twice, and
+    establishes v = C(S).'
+  suggested_fix: null
+- id: IB/2022/P2/q7H
+  stratum: tripos
+  verdict: agree
+  transcription: ok
+  rework_file: rework/IB_2022_P2_q7H.md
+  check_script: rework/IB_2022_P2_q7H_check.py
+  check_exitcode: 0
+  hashes:
+    question.tex: 7088034f01910dfe11f518b53eda6b5ac88d14d2f95f3628456fe3ec036ee15a
+    solution.tex: de502766a0b21ec36ae174ba68fd2449f98a92fdc1942e2aa5082797b98d5497
+    rework.md: 4cb27832d9ffdeaaa030ad8710094a9b24791383341a77de10c4313496f4f163
+    rework_check.py: f00ae8747cc1c2a219c1619641ffa9ae8101584dd99571d0b6ccb55db411acb3
+  details: 'Matches our blind rework completely. States (and briefly proves) the Lagrange sufficiency theorem,
+    converts both inequalities using non-negative slacks z1, z2, rules out lambda1 = 0, lambda2 = 0, and
+    the point (-5, 0) cleanly, verifies global minimisation of L(x, z, -1/4, -1/2) by completing the
+    square, and obtains minimum -15 at (3, 4).'
+  suggested_fix: null
+- id: IB/2001/P4/q5D
+  stratum: tripos
+  verdict: agree
+  transcription: ok
+  rework_file: rework/IB_2001_P4_q5D.md
+  check_script: rework/IB_2001_P4_q5D_check.py
+  check_exitcode: 0
+  hashes:
+    question.tex: bc7da0e889694b89469fb5291403d358e797f6a582fbaf4283edee3a6af0378d
+    solution.tex: 88006acdb023f4ddb26fd5ffaf3bc2d8f62300f6d1ec0b50e78a0c1b9cfda1bd
+    rework.md: 2262eaaf3e47f80b917f512146e174dee3a97bb3644b985117a405e2a5aa73c1
+    rework_check.py: 2f37339d5b14296a6c8d1007542124155f6a8b810a9b92b755eade1e56399c69
+  details: 'Matches our blind rework completely. Accurately explains two-person zero-sum games and proves
+    sufficient optimality conditions, derives the exact 4x2 payoff matrix for the coin-toss betting game,
+    solves the reduced 2x2 subgame, and directly verifies the sufficient conditions on the full 4x2 matrix
+    giving optimal strategies p = (1/3, 2/3, 0, 0) (on BB, BP, PB, PP), q = (1/3, 2/3) (on F, C), and
+    value £1/3.'
+  suggested_fix: null
+- id: IB/2004/P4/q20G
+  stratum: tripos
+  verdict: agree
+  transcription: ok
+  rework_file: rework/IB_2004_P4_q20G.md
+  check_script: rework/IB_2004_P4_q20G_check.py
+  check_exitcode: 0
+  hashes:
+    question.tex: 53a4cdb58da685031ead31f6e9437a81f422bd33397641d85505114ddb558f08
+    solution.tex: 7347be5d679be4d30dcc740ee4854a4dca630f026a942ef8ac4219c33937a434
+    rework.md: e2d05f833a820d6bda0d8dff4468243b7aa79eb3900aed3e0dfa8c6370771586
+    rework_check.py: edb9c8b98ce2b1f1e4686d46577867077097e90e17f9fcf65c06b55a40f0a2fd
+  details: 'Matches our blind rework completely. Proves maximum n^{1-c} attained uniquely at (1/n,...,1/n)
+    via the Lagrangian sufficiency theorem (carefully checking continuity at t = 0 and strict monotonicity
+    of phi'' on (0, infinity)), proves minimum 1 attained exactly at the n standard basis vectors via
+    t^c >= t on [0, 1], and explicitly checks the n = 1 edge case.'
+  suggested_fix: null
+- id: IB/2004/P4/q10G
+  stratum: tripos
+  verdict: agree
+  transcription: ok
+  rework_file: rework/IB_2004_P4_q10G.md
+  check_script: null
+  check_exitcode: null
+  hashes:
+    question.tex: 4533c2cbf2bb6ca2321403948cc4db63ba291964212c91d6dc584b7bfebe0a62
+    solution.tex: 1c7b4f7b8363bda3da45322008f3b0a8b8a51dfa3488a96292143fcc3f1fbbbd
+    rework.md: 17ad09a2e2396c52a93780591e0aaa562677965f85efc8c4bb0f7a468bd2b015
+    rework_check.py: null
+  details: 'Matches our blind rework completely. Cleanly defines flow, value, maximal flow, cut, and
+    capacity, proves weak duality, establishes existence of a maximal flow for arbitrary real capacities
+    via compactness in R^{n^2}, handles forward/backward tie-breaking unambiguously ("if this is positive,
+    and otherwise..."), checks distinct nodes and conservation, and proves v(x) = C(S).'
+  suggested_fix: null
+- id: IB/2021/P1/q7H
+  stratum: tripos
+  verdict: agree
+  transcription: ok
+  rework_file: rework/IB_2021_P1_q7H.md
+  check_script: null
+  check_exitcode: null
+  hashes:
+    question.tex: 27b2f94e51d606682e6a1ebed7a2cbb6dedd101f559ba35baaec98a896e7b6ea
+    solution.tex: b32b7e40ed79364eeed2929896099e1a44ccfcf0b79ea01848d774c3aaf97706
+    rework.md: 2f8574bbf079f55d62cd30d8cd51666dc70d8b938e16a945500d0757ad4f82da
+    rework_check.py: null
+  details: 'Matches our blind rework completely across (a), (b), and (c). Uses the definition of convexity
+    cleanly in (a) and (b), explicitly states the second-derivative convexity criterion in (c) before
+    differentiating log(1 + e^u), deduces convexity of |u| = max{u, -u} from (a), and combines via (a)
+    and (b).'
+  suggested_fix: null
+- id: IB/2024/P3/q19H
+  stratum: tripos
+  verdict: minor
+  transcription: ok
+  rework_file: rework/IB_2024_P3_q19H.md
+  check_script: rework/IB_2024_P3_q19H_check.py
+  check_exitcode: 0
+  hashes:
+    question.tex: 0c0930983ce92b23ca1d035c026cf5cb52da5d7890f8f57e2f98c11955c75280
+    solution.tex: 2244d7b738265396f6b8f0e5475650ce8c7d85368118efc8b809e856e916ec5f
+    rework.md: b8f4d356f3d45650a94d7402d1eb69a1aab9a4c7a1445fb040745b73d221969b
+    rework_check.py: 6660179aab3bd80780c8e615aa99a799d0c94f0d3e1a1c362d78a36a703133f8
+  details: 'All final answers (part (b)(i): maximum flow 8 verified by cut S1 = {s,f,e}; part (b)(ii):
+    delta*(x) = min(x+4, 11)), the network figure capacity-network.png (all 10 vertices and 17 directed
+    edges verified against the printed PDF), the parametric flow construction for x in [0, 7], and the
+    overall proof in (a) are correct. Two minor presentation/precision defects a supervisor would flag:
+    (1) Exact quoted step in part (b), line 46: "$S_2=\{s,r,a,b,c,e,f\}$. The edges leaving $S_2$ are $ct$,
+    $bd$ and $eg$ (the edge $de$ enters $S_2$), so $C(S_2)=6+3+2=11$." Problem: TWO edges cross from
+    \bar{S}_2 = {d,g,t} into S_2, namely de (capacity 3) AND dc (capacity 5), whereas the singular
+    parenthetical "(the edge de enters S_2)" overlooks dc (contrast S_1 on the preceding line, which
+    lists both entering edges af and de). Although entering edges do not change C(S_2) = 11, this is a
+    factual slip in enumerating the cut''s crossing edges. (2) Exact quoted step in part (a), lines 25-27:
+    "...either $(v_{r-1},v_r)\in E$ with $x_{v_{r-1}v_r}<C_{v_{r-1}v_r}$ (a forward step), or $(v_r,v_{r-1})\in E$
+    with $x_{v_rv_{r-1}}>0$ (a backward step). ... Increase the flow by $\varepsilon$ on every forward
+    edge and decrease it by $\varepsilon$ on every backward edge. ... At vertex $1$ the first step either
+    raises the outflow or lowers the inflow by $\varepsilon$, so the net outflow becomes $\delta+\varepsilon$."
+    Problem: on a general directed graph that may contain anti-parallel edges (u,v), (v,u) in E, it does
+    not state that each step is classified as a single type (e.g. forward if both hold), and omits noting
+    that net outflow at sink n changes correspondingly to -(\delta + \varepsilon) (as required by the
+    definition of a flow of value \delta + \varepsilon on line 4).'
+  suggested_fix: |-
+    In part (a), clarify the tie-break and sink check in the augmentation paragraph:
+    "Define $S$ to be the set of vertices $k$ such that there is a sequence $1=v_0,v_1,\ldots,v_m=k$ of distinct vertices in which, for each $r$, either $(v_{r-1},v_r)\in E$ with $x_{v_{r-1}v_r}<C_{v_{r-1}v_r}$ (a forward step), or $(v_r,v_{r-1})\in E$ with $x_{v_rv_{r-1}}>0$ (a backward step); if both hold, we treat the step as forward. ... At vertex $1$ the first step either raises the outflow or lowers the inflow by $\varepsilon$, so the net outflow becomes $\delta+\varepsilon$; similarly at vertex $n$ the last step lowers the net outflow from $-\delta$ to $-(\delta+\varepsilon)$."
+
+    In part (b), correct the parenthetical for cut $S_2$:
+    "\item $S_2=\{s,r,a,b,c,e,f\}$. The edges leaving $S_2$ are $ct$, $bd$ and $eg$ (the edges $dc$ and $de$ enter $S_2$), so $C(S_2)=6+3+2=11$."
+- id: IB/2019/P2/q9H
+  stratum: tripos
+  verdict: agree
+  transcription: ok
+  rework_file: rework/IB_2019_P2_q9H.md
+  check_script: rework/IB_2019_P2_q9H_check.py
+  check_exitcode: 0
+  hashes:
+    question.tex: 880010d0d2fdfeb000fd3cc4757eba740670d9c60eb0c399d8710929d85c39b1
+    solution.tex: 28e78e178104c3e70181b9c1e4aa42f9594d2a5404145056479313ce68976c0c
+    rework.md: 7b4fab21a967a8bb9d526c5691712df3a5140229c1c66b7a6157dc4fa334a043
+    rework_check.py: 83f8a2f572a54f0c78fd94daf5166d2f2901c9f7e85bd02a07eea25b6b37c2d2
+  details: 'Matches our blind rework completely. States the Lagrange sufficiency theorem cleanly, finds
+    lambda* = 3/2 and (1/sqrt(3), 1/sqrt(3), 1/sqrt(3)) for the equality constraint, rigorously justifies
+    global maximality over (0, infinity)^3 via the sign of h''(u) = (1 - 3u^2)/u, and extends immediately
+    to x^2 + y^2 + z^2 <= 1 via a non-negative slack variable s >= 0, obtaining maximum -(3/2) log 3 in
+    both cases.'
+  suggested_fix: null
+- id: IB/2017/P3/q21H
+  stratum: tripos
+  verdict: agree
+  transcription: ok
+  rework_file: rework/IB_2017_P3_q21H.md
+  check_script: rework/IB_2017_P3_q21H_check.py
+  check_exitcode: 0
+  hashes:
+    question.tex: 6b6007d04ce0d341d12f6ea153370f636bfa9bb1eb127da28bb8342c5e35afac
+    solution.tex: 3203c6b5ee6504d36b61aff4d6120dd2bc939f1df603992e5cadcd71eb336363
+    rework.md: 381b99ecce001823b29d214f7f538f42287b02c0a03057a715ab37f19485484b
+    rework_check.py: e9bd2274e6fef670f62dbcd8b5b8771e79432d21244157eee0ed75c8d1e6f4d4
+  details: 'Matches our blind rework completely across (a), (b), and (c). Clean definitions and statement
+    of the minimax theorem, concise proof that antisymmetric games have value 0, exact payoff matrix,
+    optimal strategy (1/4, 1/2, 1/4) for n = 3, and direct verification of p^T A >= 0 for p = (1/4, 1/2,
+    1/4, 0, ..., 0)^T (plus valid row-1 dominance motivation) for all n >= 3.'
+  suggested_fix: null
+- id: IB/2014/P1/q8H
+  stratum: tripos
+  verdict: agree
+  transcription: ok
+  rework_file: rework/IB_2014_P1_q8H.md
+  check_script: rework/IB_2014_P1_q8H_check.py
+  check_exitcode: 0
+  hashes:
+    question.tex: c265d52120af4ee489cc741eee74c97303f5b17af840170c07a0a57e9a142cc4
+    solution.tex: c847f861c58d586721141e033eaa4258ba664c3030bb7957dd1587752e5a9295
+    rework.md: f1103be6e41e7e71b927679329f64483a152231fa4061b79421b0eb6fdc649f0
+    rework_check.py: 37d6caed2e736102d2783cde8c4206940c2ed3491a5f6abfa3b78257ccd362ba
+  details: 'Matches our blind rework completely. Clean statement and proof of the Lagrangian sufficiency
+    theorem, exact completing-the-square minimisation of L(x, lambda), feasibility fixing lambda* = 1,
+    and minimum 1/2 attained at (1/4, 1/4, 1/2).'
+  suggested_fix: null
+style_observations:
+  summary: 'Mathematical quality and style alignment across all 21 sampled IB Optimisation solutions are
+    very strong: 0/21 substantive errors, 0/21 transcription errors, 1/21 minor error (IB/2024/P3/q19H),
+    consistent British spelling throughout (0 American spellings), no bold-emphasis clutter inside
+    mathematics, and faithful adherence to IB Optimisation methods (Weber-style equality Lagrangian with
+    slacks, two-phase simplex tableaux, transportation algorithm with node potentials, and minimax game
+    verification). Only a few minor style/precision items merit note for future polish.'
+  methods_outside_ib_schedule:
+  - ids:
+    - IB/2002/P4/q5H
+    - IB/2004/P4/q10G
+    - IB/2024/P3/q19H
+    severity: note
+    observation: 'The 2025-26 IB Optimisation schedule lists "the max-flow min-cut theorem; the Ford-Fulkerson
+      algorithm, the rational case". All three stored solutions prove max-flow min-cut for general real
+      capacities via compactness (Heine-Borel in R^{|E|}) to establish existence of a maximal flow before
+      constructing the augmenting-path cut. This uses only Part IA/IB Analysis (not Part II material) and
+      is strictly more rigorous than appealing to Ford-Fulkerson termination without assuming rational
+      capacities; no change is required, though adding a one-sentence remark on Ford-Fulkerson termination
+      in the rational/integer case would tie directly to the schedule.'
+  - id: IB/2023/P2/q7H
+    severity: low_style
+    observation: 'Uses the term "coercive" when justifying that the smooth convex separable Lagrangian
+      is minimised at its stationary points. While valid, "coercive" is not standard IB Optimisation
+      vocabulary and is unnecessary here: for any differentiable convex function on R^n, every stationary
+      point is automatically a global minimiser.'
+  skipped_supervisor_steps:
+  - id: IB/2023/P2/q7H
+    observation: 'Asserts that x^2 - lambda x, y^4 - 2 lambda y, z^6 - 3 lambda z are convex (and later
+      strictly convex) without writing the one-line check of derivatives (2 > 0, and 4y^3, 6z^5 strictly
+      increasing / second derivatives 12y^2 >= 0, 30z^4 >= 0 vanishing only at 0).'
+  - id: IB/2002/P3/q15H
+    observation: 'Line 16 states that when Phase One has optimal value 0, "the optimal basic solution with
+      y_1 = y_2 = 0 is a basic feasible solution for (1)". In a degenerate problem an artificial variable
+      can remain basic at value 0 and require pivoting out; adding "provided the artificial variables have
+      left the basis" (which holds here) would make the general remark completely precise.'
+  - id: IB/2010/P4/q20E
+    observation: 'Omits displaying the Phase I objective row (0, 0, 0, 0, 0, 0, -1 | 0) after the single
+      Phase I pivot, noting directly that u = 0 completes Phase I. Valid, though showing the finished
+      Phase I row is slightly clearer.'
+  - id: IB/2022/P2/q7H
+    observation: 'Includes a 2-line proof of the Lagrange sufficiency theorem even though the question only
+      asks to "State" it (STYLE.md §2 recommends keeping Section I answers concise, though the extra 2 lines
+      are harmless).'
+  notation_and_style_drift:
+  - category: Real-number macro inconsistency (STYLE.md §5)
+    ids:
+    - IB/2010/P3/q21E
+    observation: 'Uses the shorthand macro \R instead of \mathbb{R}, whereas the question itself uses
+      \mathbb R and all other sampled solutions with real spaces use \mathbb{R} (or \mathbb R).'
+  - category: Minor \mathbb{R} brace inconsistency
+    ids:
+    - IB/2022/P2/q7H
+    - IB/2023/P2/q7H
+    observation: 'Uses \mathbb R without braces whereas other solutions use \mathbb{R} (renders identically).'
+  - category: Inconsistent subheading styling (\emph{...} vs plain text)
+    ids:
+    - IB/2003/P4/q5H
+    - IB/2002/P4/q5H
+    - IB/2014/P1/q8H
+    - IB/2017/P3/q21H
+    - IB/2018/P3/q21H
+    - IB/2019/P2/q9H
+    - IB/2022/P2/q7H
+    - IB/2024/P3/q19H
+    observation: 'Some solutions italicise theorem/proof/case lead-ins (\emph{Theorem ...}, \emph{Proof.},
+      \emph{The case n=3.}), while others use plain upright text ("Proof.", "Lagrange sufficiency theorem.",
+      "Max flow/min cut theorem."). Both are readable and allowed; standardising during a style pass
+      would improve visual uniformity.'
+  - category: Unlabelled multi-paragraph answers where questions have unlabelled parts
+    ids:
+    - IB/2023/P2/q7H
+    observation: 'All explicitly labelled multi-part questions ((a)/(b)/(c), (i)/(ii)) in the sample match
+      their labels accurately (IB/2018/P3/q21H, IB/2021/P1/q7H, IB/2024/P3/q19H, IB/2017/P3/q21H).'
