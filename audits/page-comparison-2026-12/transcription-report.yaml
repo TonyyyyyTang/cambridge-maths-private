@@ -1,0 +1,146 @@
+date: '2026-12-25'
+scope: question text and question figures compared with images of the original pages, symbol by symbol; the solutions
+  were not reworked
+auditor: 116 fresh Claude Opus 5.6 subagents, 13 questions each
+questions: 1490
+errors_that_matter: 0
+typographic: 2
+status: both typographic differences corrected 2026-12-25
+remaining: '640 questions: the last 2001 papers and the example sheets of all courses except Statistics; run scripts
+  prepared as wave 3'
+controls: 'errors planted in scratch copies only: 28 of 28 found'
+waves:
+- wave: 1
+  questions: 850
+  first: IB/2026/P1/q1G
+  last: IB/2012/P3/q7D
+  planted: 13
+  found: 13
+  planted_items:
+    IB/2013/P2/q17B: '\leqslant -> <: If the particle has energy $E$ where $-U< E<0$, show that for even states
+
+      \[
+
+      \al'
+    IB/2013/P4/q20H: '\geqslant -> >: 21}+4x_{22}+x_{23}
+
+      \]
+
+      subject to $x_{ij}>0$ and
+
+      \[
+
+      \begin{aligned}
+
+      x_{11}+x_{12}'
+    IB/2014/P1/q20H: '_n -> _m: q1$;
+
+
+      (ii) $\lim_{n\to\infty}\mathbb P(X_m\ne0\mid X_0=0)$.
+
+
+      [Results from the c'
+    IB/2016/P3/q15B: '\tilde -> \hat: f $f(x)=e^{-a^2 x^2}$, for $a>0$, is
+
+      \[
+
+      \hat{f}(k)=\frac{\sqrt{\pi}}{a}e^{-\frac'
+    IB/2021/P2/q11E: '\bar -> \hat: (\R)\cup PSL_2(\R)\tau$, where $\tau z=-\hat z$.
+
+
+      Let $\ell$ be a hyperbolic lin'
+    IB/2019/P4/q10F: '^2 -> ^3: $v_0\in V$ minimising $\|\alpha(v)-w_0\|^3$, known as a least-squares solution. '
+    IB/2012/P1/q13A: '\sin -> \cos: \frac1\pi\int_0^{2\pi}u(1,\theta)\frac{r\cos(\alpha-\theta)}{1-2r\cos(\alpha-\th'
+    IB/2013/P4/q15F: '+ -> -: $ for every $s\in\mathbb R$ and $f''(s)^2-g''(s)^2=1$. Let $S$ be the surface obta'
+    IB/2012/P1/q15C: '_1 -> _2: ws:
+
+      \[
+
+      \begin{aligned}\hat O\chi_1&=\chi_2+\chi_2\\\hat O\chi_2&=\chi_1+\chi_2\\'
+    IB/2017/P3/q16B: '\partial -> \mathrm d: $\hat{x}_i=x_i$ and $\hat{p}_i=-i\hbar\,\mathrm d/\partial x_i$ (for $i=1,2,3$) '
+    IB/2025/P2/q7H: '\subseteq -> \supseteq: m[(a)] What does it mean to say a set $X\supseteq\R^m$ is \emph{convex}?
+      Assumin'
+    IB/2013/P3/q17D: '\mathbf -> \hat: pendent of $f$.
+
+
+      Verify that
+
+      \[
+
+      \oint_C(\hat E+\mathbf v\times\mathbf B)\cdot d\'
+    IB/2017/P1/q13A: '2\pi -> \pi: nfty-ic$ and let
+
+      \[
+
+      F(\lambda)=\frac{1}{\pi i}\int_{C_1}\frac{f(z)}{z-\lambda}dz'
+  differences:
+  - id: IB/2026/P2/q2F
+    note: 'Punctuation only, in the cases display defining f. Printed: no punctuation at the end of any case line, only
+      a single full stop after the whole display. Ours: commas added after ''xy\ne0'', after ''x\ne0, y=0'' and after
+      ''y\ne0, x=0'', and an extra full stop after ''x=y=0'' inside the cases, in addition to the full stop after the
+      display. All formulas and words agree.'
+  - id: IB/2024/P2/q18H
+    note: 'Final bracketed note: printed "provided they are stated clearly"; ours "provided that they are stated clearly"
+      (extra word "that").'
+  list: wave1.json
+- wave: 2
+  questions: 640
+  first: IB/2012/P3/q8C
+  last: IB/2001/P3/q7C
+  planted: 15
+  found: 15
+  planted_items:
+    IB/2010/P2/q17D: '\leqslant -> <: s}\infty&\text{for }x<0,\\0&\text{for }0< x\leqslant a,\\V_0&\text{for }a<x,\end'
+    IB/2005/P1/q8D: '\geqslant -> >: x_{ij}=b_j,\quad j=1,\ldots,n,\\
+
+      &x_{ij}>0,\quad\text{for all }i,j,
+
+      \end{aligned'
+    IB/2009/P1/q6C: '_n -> _m: ,2\ldots\]
+
+      where the $n$th iterate is $x_m\in\mathbb R^m.$ Show that the iterati'
+    IB/2009/P4/q15D: '\tilde -> \hat: two functions $f(x),g(x)$},\emph{ then $\hat f(k)\tilde g(k)$ is the Fourier tra'
+    IB/2008/P3/q11G: '\bar -> \hat:  Euclidean for the norm function $N(z)=z\hat z$.
+
+      '
+    IB/2004/P1/q20C: '^2 -> ^3: l-amplitude surface waves
+
+      \[
+
+      (\omega-kU)^3=gk\tanh kh.
+
+      \]
+
+      '
+    IB/2006/P1/q11F: '\sin -> \cos: qslant1}a_n\cos nx+\sum_{n\geqslant1}b_n\cos nx
+
+      \]
+
+      converges uniformly to a cont'
+    IB/2001/P3/q3B: '+ -> -: ty) of the equation
+
+      \[
+
+      z^4=a(z-1)(z^2-1)-\tfrac12
+
+      \]
+
+      inside the open disc $\{z:|'
+    IB/2010/P3/q10F: '_1 -> _2: e of $V$ such that $\alpha(V_1)\subset V_2$, then there is a subspace $V_2$ of $'
+    IB/2008/P1/q16B: ''' -> : J(\mathbf r'')}{|\mathbf r-\mathbf r''|}dV.\qquad(1)\]
+
+
+      (iii) Assuming that $\math'
+    IB/2008/P1/q17B: '\partial -> \mathrm d: \frac{\partial\phi_2}{\partial x}+\frac{\mathrm d\phi_2}{\partial t}+g\zeta\righ'
+    IB/2007/P2/q4A: '\subseteq -> \supseteq: tinuous map of topological spaces and $K\supseteq Y$ is compact then $f^{-1}(K)='
+    IB/2010/P4/q16D: '\frac12 -> \frac13: nt\frac{dx}{x(\alpha^2x^4+x^2-1)^{1/2}}=\frac13\operatorname{arcsin}\Bigl[\frac{'
+    IB/2006/P2/q17G: '\mathbf -> \hat: oordinates $(r,\phi,z)$ where
+
+      \[
+
+      j_\phi(\hat r)=\biggl\{\begin{aligned}&kr&&\qua'
+    IB/2011/P4/q17A: '2\pi -> \pi:  $\nabla^2\log|\mathbf{r}-\mathbf{r}_0|=\pi\delta(\mathbf{r}-\mathbf{r}_0)$.} ]
+
+      '
+  differences: []
+  list: wave2.json
