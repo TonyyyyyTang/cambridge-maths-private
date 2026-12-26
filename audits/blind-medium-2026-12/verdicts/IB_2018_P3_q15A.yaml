@@ -1,0 +1,9 @@
+id: IB/2018/P3/q15A
+verdict: agree
+details: |
+  All parts are correct, including (c) (-1)^m f^(m)(0), (e)(i) -(sqrt(pi)/2) delta' and (e)(ii) delta, with valid dominated-convergence and integration-by-parts arguments.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Page image compared with the packet. Every factor and sign recomputed by hand, including the split of the sinc integral on [-1,1] and the jumps of h at +-1. Numerical pairings with a Gaussian test function at n=60 agree with (e)(i) to 3e-4 and (e)(ii) to 1e-10.

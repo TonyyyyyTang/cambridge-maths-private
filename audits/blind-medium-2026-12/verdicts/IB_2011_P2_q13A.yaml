@@ -1,0 +1,19 @@
+id: IB/2011/P2/q13A
+verdict: minor
+details: |
+  Results, residues and the bound in (iii) are correct. One omission in the proof of (i).
+  Stored step: "The residue theorem and the assumed limit give 0=\pi^{-3}\sum_{n\in\Z}(n+a)^{-4}+\frac{\pi}{6}(4w-6w^2)".
+  The residue theorem applies only to C for finite N, but the answer never says which poles C encloses (n pi with |n| <= 2N, none on C, and -pi a once (2N+1/2)pi > pi|a|), nor writes the finite-N identity whose limit is taken. The infinite sum therefore appears without the step that produces it. The absolute convergence that justifies the limit is only mentioned in the last sentence of (iii).
+suggested_fix: |
+  Since $2N\pi<(2N+\frac12)\pi<(2N+1)\pi$, no pole lies on $C$, and the poles of $\cot z$ inside $C$ are $z=n\pi$ with $|n|\le2N$. The point $-\pi a$ is also inside once $2N+\frac12>|a|$. The residue theorem then gives
+  \[
+  \frac{I}{2\pi i}=\frac1{\pi^3}\sum_{n=-2N}^{2N}\frac1{(n+a)^4}+\frac{\pi}{6}(4w-6w^2),\qquad w=\csc^2(\pi a).
+  \]
+  The series $\sum_{n\in\Z}(n+a)^{-4}$ converges absolutely by comparison with $\sum n^{-4}$, so letting $N\to\infty$ with $I\to0$ gives
+  \[
+  0=\frac1{\pi^3}\sum_{n\in\Z}\frac1{(n+a)^4}+\frac{\pi}{6}(4w-6w^2).
+  \]
+rework_error: ""
+transcription: same
+how_checked: |
+  Compared with the original page. Rederived cot''' and both residues; checked the residue and the sum numerically at a = 0.3, 0.5 and 0.2+0.7i; rederived the bounds |tanh y| <= 1 and coth L on the sides.

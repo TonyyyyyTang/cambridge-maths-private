@@ -1,0 +1,8 @@
+id: IB/2014/P1/q15A
+verdict: agree
+details: |
+  alpha_n, E_n, the coefficients c_n, (b_0,...,b_4) = (1,0,-15,48,-48) and A=1, B=4, C=2 are all correct, and the Parseval argument for (iv) is valid.
+rework_error: ''
+transcription: same
+how_checked: |
+  Compared with the page image. Quadrature reproduces c_1,...,c_14 to 1e-15; the probability is 0.5354887 both from 1-c_1^2-c_2^2 and from the stated polynomial in 1/pi; the partial sum of (iv) to 2e6 terms is 3.2898671 against pi^2/3 = 3.2898681, consistent with the tail.

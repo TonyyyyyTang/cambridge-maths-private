@@ -1,0 +1,9 @@
+id: IB/2001/P3/q16E
+verdict: agree
+details: |
+  The sign-change argument in (a) and the determinant recurrence with its base cases and sign in (b) are correct and complete, and the eigenvalue deduction is valid.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Compared the packet with page 7 of the PDF, including the layout of A_n. By hand: constant sign of p_n q, the span argument for k<n, k at most n; cofactor term -(-b_j)(-b_j)D_{j-2} = -b_j^2 D_{j-2}, also for j=2 with D_0=1.

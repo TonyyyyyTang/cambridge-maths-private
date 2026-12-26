@@ -1,0 +1,9 @@
+id: IB/2019/P2/q20H
+verdict: agree
+details: |
+  All results are correct (n^2; L=2n, x=4n+1, n^2+4n+1; x_i=4n+1+2i, 6n^2), and finiteness, arm symmetry and the strong Markov steps are justified, including n=1.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Page image compared with the packet. Each recurrence re-derived by hand; h_i=n^2-i^2, x, every x_i and all three hitting times confirmed by exact rational linear solves for n=1..5.

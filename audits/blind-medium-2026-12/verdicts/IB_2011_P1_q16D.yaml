@@ -1,0 +1,9 @@
+id: IB/2011/P1/q16D
+verdict: agree
+details: |
+  Gauss's law, the one- and two-wire potentials, the limit -p y/(2 pi eps0 r^2), the field, the differentiation of the limit, and the two orthogonal families of circles with the stated directions are all correct; the figure's arrows agree with the field for p>0.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Compared with the original page 9 and inspected the figure (arrows checked at (1,1), (-1,1) and on the y-axis). Sympy: limit of the two-wire potential, E = -grad Phi, and E.grad(x/(x^2+y^2)) = 0.

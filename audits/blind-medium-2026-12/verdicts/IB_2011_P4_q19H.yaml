@@ -1,0 +1,8 @@
+id: IB/2011/P4/q19H
+verdict: agree
+details: |
+  The ratio [4T(1-T)]^{n/2}, the Beta((n-1)/2,(n-1)/2) null law and the equal-tailed critical region T<b or T>1-b are correct (n >= 2 is used without being said, but the question needs it for T to be defined).
+rework_error: ''
+transcription: same
+how_checked: |
+  Compared with the page image. Direct numerical maximisation of both likelihoods gives log Lambda = (n/2) log(4T(1-T)) for n = 2, 3, 8; simulation with 200000 samples gives size 0.0498, 0.0509, 0.0508 at alpha = 0.05.

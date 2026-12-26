@@ -1,0 +1,9 @@
+id: IB/2024/P1/q13B
+verdict: agree
+details: |
+  The jump condition, c=1/W with W=y1y2'-y1'y2, the symmetry deduction, the explicit G and y=-x+(cosh x-cosh(1-x))/sinh 1 are correct and justified.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Compared with the page image. Re-derived the jump, W'=-alpha W and the superposition integral; sympy confirms both partial integrals, W=-sinh 1 (numerically at two points), the ODE and both boundary conditions.

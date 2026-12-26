@@ -1,0 +1,22 @@
+id: IB/2022/P4/q14B
+verdict: minor
+details: |
+  All results are correct and agree with the rework. One finding, in (c)(i).
+  Stored step: "Transform in $x$, obtaining $\tilde u_{yy}-k^2\tilde u=0$. For $K=|k|>0$ the two endpoint traces determine [formula]".
+  Both items asked for in (c)(i), the ODE and the expression for u-tilde, are stated with no working. The use of (a) twice to get -k^2 u-tilde is not mentioned, nor is the extra decay u_x -> 0 needed for the second integration by parts (the question gives only u -> 0). The general solution of the ODE and the two boundary equations are also not shown. The formulas themselves are right.
+suggested_fix: |
+  (c)(i) Let $\tilde u(k,y)=\int_{-\infty}^{\infty}u(x,y)e^{-ikx}\,dx$. Assume, as usual, that $u_x\to0$ as well as $u\to0$ when $|x|\to\infty$. Applying (a) twice, the transform of $u_{xx}$ is $(ik)^2\tilde u=-k^2\tilde u$. Laplace's equation therefore becomes
+  \[
+   \frac{\partial^2\tilde u}{\partial y^2}-k^2\tilde u=0,\qquad
+   \tilde u(k,0)=\tilde f(k),\quad \tilde u(k,a)=\tilde g(k).
+  \]
+  For $K=|k|>0$ the general solution can be written $\tilde u=A\sinh(K(a-y))+B\sinh(Ky)$. The conditions at $y=0$ and $y=a$ give $A\sinh(Ka)=\tilde f$ and $B\sinh(Ka)=\tilde g$. Hence
+  \[
+   \tilde u(k,y)=\frac{\sinh(K(a-y))}{\sinh(Ka)}\tilde f(k)
+                +\frac{\sinh(Ky)}{\sinh(Ka)}\tilde g(k).
+  \]
+  At $k=0$ the equation is $\tilde u_{yy}=0$, and the multipliers are $(a-y)/a$ and $y/a$, the limits of those above.
+rework_error: ''
+transcription: same
+how_checked: |
+  Compared packet with the rendered page; verified symbolically the inverse transform in (b), the simplification of u-tilde in (c)(ii), that u is harmonic, and that u(x,0)=0 and u(x,a)=g(x); solved the boundary problem for u-tilde by hand.

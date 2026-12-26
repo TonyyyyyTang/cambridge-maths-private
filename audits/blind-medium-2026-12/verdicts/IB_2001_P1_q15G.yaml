@@ -1,0 +1,8 @@
+id: IB/2001/P1/q15G
+verdict: agree
+details: |
+  Velocity, divergence, acceleration, both time-averages, the particle path with its error bounds, and the mean particle velocity (epsilon^2/2, 0) are correct; the restriction to bounded time is stated.
+rework_error: ''
+transcription: same
+how_checked: |
+  Compared with the page image. Checked acceleration and averages with sympy; integrated the particle equations numerically for epsilon = 0.1, 0.05, 0.025: path errors scale as epsilon^4 in x and epsilon^3 in y, consistent with the stored O(epsilon^3).

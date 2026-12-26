@@ -1,0 +1,9 @@
+id: IB/2004/P1/q17B
+verdict: agree
+details: |
+  The coefficients 4(1-(-1)^n)/(n pi)^3, the series for y, the initial energy 1/3 and the energy at t=1/2 are correct and give pi^4/96.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Compared with the page image. Recomputed the coefficients (sympy, n=1..5), the initial energy, and the energy at t=1/2, where only odd modes occur, their displacement and slope vanish and the velocity coefficients are 8/(n pi)^2; the odd sum was checked numerically.

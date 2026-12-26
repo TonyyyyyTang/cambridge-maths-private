@@ -1,0 +1,8 @@
+id: IB/2025/P4/q15C
+verdict: agree
+details: |
+  The eigenvalues +m hbar and -m hbar, E_N=(N+3/2) hbar omega with degeneracy (N+1)(N+2)/2, the ground state and chi=(x1+i x2)^2 Psi_0 are all correct; completeness of the spectrum is argued from orthogonality and the complete product basis.
+rework_error: ''
+transcription: same
+how_checked: |
+  Compared with the page image. sympy: L3 relation for both signs with m=0..3, n=2 and a general f(r); H Psi_0, H chi and L3 chi; and the decomposition of (x1+i x2)^2 into h_2 and h_1 products. The spectrum argument and the count were checked by hand.

@@ -1,0 +1,9 @@
+id: IB/2020/P2/q17C
+verdict: agree
+details: |
+  Order definition, defect coefficients (-1-4a-2b, -5-12a-3b), the exception beta=3/2 (order 2), the order-3 values alpha=-7/12, beta=2/3 with quartic residual -1, and convergence via the root condition plus consistency are all correct.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Compared with the page at 130 dpi. Residuals for k=2,3,4 recomputed in SymPy, both equations solved, exceptional cubic residual 5/2 and quartic residual -1 confirmed. rho(1), rho'(1) and the sum of weights checked by hand. Rework coefficients c2, c3, c4 and its direct convergence estimate checked by hand.

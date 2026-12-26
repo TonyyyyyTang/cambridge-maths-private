@@ -1,0 +1,8 @@
+id: IB/2009/P4/q10G
+verdict: agree
+details: |
+  Definition, Sylvester's law with proof, the deduction in both directions, the count (n+1)(n+2)/2, exactly two classes with bounded level sets (n >= 1), and the bounded quadric (minors 3, 14, 32) are correct and agree with the rework.
+rework_error: ''
+transcription: same
+how_checked: |
+  Compared with the page image (page 6). Recomputed the matrix of the quadric and its leading minors, and the class count for n <= 7, with sympy; checked by hand that degenerate and indefinite nondegenerate forms cover all non-definite classes.

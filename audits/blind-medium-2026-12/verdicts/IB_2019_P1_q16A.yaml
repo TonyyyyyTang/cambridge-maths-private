@@ -1,0 +1,9 @@
+id: IB/2019/P1/q16A
+verdict: agree
+details: |
+  The identity (*), the field, the sketches, both limiting energies Q^2/(8 pi eps0 a)=Q phi(a)/2 and delta U=phi(a) delta Q are correct. Not a finding: the thin-layer contribution to the field integral is omitted without comment; it tends to 0 because |E|<=|Q|/(4 pi eps0 a^2) there and the volume tends to 0.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Page image compared with the packet; figure checked for shape, corners and the ratio phi(a)/phi(b). Computed both energy integrals exactly for the finite shell with sympy: they are equal and tend to Q^2/(8 pi eps0 a), with phi(a) tending to Q/(4 pi eps0 a).

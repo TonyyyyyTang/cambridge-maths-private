@@ -1,0 +1,9 @@
+id: IB/2010/P1/q15D
+verdict: agree
+details: |
+  Correct: alpha = omega/(2 hbar), f_n a polynomial of degree n and parity (-1)^n with P''-2qP'+2nP=0, E_n=(n+1/2) hbar omega, and psi(x,t+pi/omega) = -i psi(x,t). The ladder argument is complete: lowering must terminate, and undoing it by A^dagger A shows that every bound state is a raised ground state. The polynomial restriction is derived by raising, so the ODE quoted for f_n is an extra and not a gap.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Compared with the page image. Checked with sympy A^dagger A, A A^dagger, the raising rule P -> (2qP-P')/sqrt2, and the eigenvalue, ODE, degree and parity for n=0..5; checked the ladder argument and the period step by hand.

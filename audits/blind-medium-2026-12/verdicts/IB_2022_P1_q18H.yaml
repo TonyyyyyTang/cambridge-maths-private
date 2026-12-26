@@ -1,0 +1,9 @@
+id: IB/2022/P1/q18H
+verdict: agree
+details: |
+  The likelihood, the independent Beta(T+d_t, 1+r_t-d_t) posterior, the posterior mean and the 1/3-quantile are correct. The stored condition F(a^-) <= 1/3 <= F(a) agrees with the rework's F^{-1}(1/3), which is the unique solution for M >= 1 because F is then continuous and strictly increasing.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Page image compared with the packet. Posterior, beta means and one-sided derivatives of the risk rederived by hand. For one data set with T=4, M=3 the posterior mean by weighting prior draws is 0.8996 against the formula's 0.9000, and the simulated risk is minimised at posterior level 0.335 on a grid of step 0.005.

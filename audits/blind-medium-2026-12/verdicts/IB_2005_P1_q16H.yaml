@@ -1,0 +1,11 @@
+id: IB/2005/P1/q16H
+verdict: minor
+details: |
+  All results are right: both energy formulas, the field and potential inside and outside, the energy 4 pi rho^2 R^5/(15 eps0) and the Z^(5/3) law.
+  One borderline gap in the first "show that". Stored step: "For localized charge take $\phi\to0$ at infinity. ... the surface flux of $\phi\mathbf E$ at infinity vanishes". The vanishing is only asserted. phi -> 0 alone is not enough, because the area grows like r^2; the decay rates phi = O(1/r), E = O(1/r^2) are what make the term O(1/r). They do follow from the stated localisation, so the claim is true.
+suggested_fix: |
+  Using $\rho=\epsilon_0\nabla\cdot\mathbf E$ and $\mathbf E=-\nabla\phi$, integrate by parts over a ball of radius $r$ containing the charge. For localized charge $\phi=O(1/r)$ and $\mathbf E=O(1/r^2)$, while the area of the sphere is $4\pi r^2$, so the surface term $\tfrac12\epsilon_0\oint\phi\mathbf E\cdot d\mathbf S$ is $O(1/r)$ and vanishes as $r\to\infty$. This leaves $E=-\tfrac12\epsilon_0\int\mathbf E\cdot\nabla\phi\,d^3x=\tfrac12\epsilon_0\int|\mathbf E|^2\,d^3x$.
+rework_error: ''
+transcription: same
+how_checked: |
+  Compared with the page image. Sympy: Poisson equation inside, E = -grad phi, continuity at R, energy from both integrals, and the form in Q. Charging argument and sign of the integration by parts derived by hand.

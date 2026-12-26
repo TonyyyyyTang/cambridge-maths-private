@@ -1,0 +1,9 @@
+id: IB/2015/P3/q19D
+verdict: agree
+details: |
+  Definition, least squares reduction, Gram-Schmidt recipe, instability reason, Q, R, x*=(-3,9,1)/100 and residual 3/2 are all correct.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Compared the packet with page 9 of the PDF, including every matrix entry. SymPy: QR=A, Q^TQ=I, Q^Tb=(5,7,1)/10, x* from the normal equations equals (-3,9,1)/100, residual norm 3/2. By hand: the v_j, the Pythagoras identity for the thin factorisation, and the rank-deficient remark.

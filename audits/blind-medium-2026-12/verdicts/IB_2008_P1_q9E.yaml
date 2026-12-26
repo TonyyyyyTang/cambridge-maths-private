@@ -1,0 +1,22 @@
+id: IB/2008/P1/q9E
+verdict: minor
+details: |-
+  All results are right and no statement is false. Two requested proofs rest on assertions.
+
+  1. Stored: "Elementary row operations preserve the row space and send every column through the same invertible linear map, preserving column rank." This is the whole answer to "Show that rank(A') = rank(A)", but no reason is given for either claim. The reason needed: the new rows are combinations of the old ones, and each operation is undone by an operation of the same type. The next sentence also uses, without saying so, that A can be brought to row-echelon form by row operations.
+
+  2. Stored: "These are invertible operations." The result just proved concerns elementary operations, so the answer should say that each block step is a sequence of elementary row or column operations (or multiplication by an invertible matrix). As written, the link to equality of the ranks is missing.
+
+  The block computation, rank Q + rank PQR for the second matrix, and the projection argument for the lower bound are correct.
+suggested_fix: |-
+  Replace the second and third sentences of the first paragraph by:
+
+  An elementary row operation swaps two rows, multiplies a row by a nonzero scalar, or adds a multiple of one row to another. The new rows are linear combinations of the old ones, and the operation is undone by one of the same type, so the row space is unchanged. The operation is also left multiplication by an invertible matrix $E$. It sends each column $c$ to $Ec$, so it maps the column space isomorphically onto the new one and preserves the column rank. By Gaussian elimination $A$ can be reduced by row operations to row-echelon form, so it is enough to compare the two ranks there. In that form the nonzero rows are independent and the pivot columns are independent, while every column lies in the coordinate space of the nonzero rows.
+
+  Replace ``These are invertible operations.'' by:
+
+  Subtracting $P$ times the lower block row adds multiples of the last $n$ rows to the first $n$ rows, and subtracting the first block column times $R$ adds multiples of the first $n$ columns to the last $n$ columns. Each step is therefore a sequence of elementary operations, and the two block matrices have the same rank.
+rework_error: ''
+transcription: same
+how_checked: |-
+  Original page rendered at 130 dpi and compared with the packet symbol by symbol. Stored text and rework read line by line; every formula rederived. Block identity, rank of the second matrix and the inequality tested on 150 random 3x3 integer triples. Script: /private/tmp/claude-501/s/808217661037/scratchpad/cmp_la5.py.

@@ -1,0 +1,16 @@
+id: IB/2021/P4/q8E
+verdict: substantive
+details: |-
+  Part (a), new matrix of the form. The stored step reads: "Substitution gives the new form matrix $(P^T)^* A P^T=P A\overline P^T$."
+  The equality is false. Since $(P^T)^*=\overline P$, the left side is $\overline P A P^T$.
+  The stored convention is conjugate-linear in the first argument, so $h(w_i,w_j)=\sum_{k,l}\overline{p_{ik}}A_{kl}p_{jl}$, which is $(\overline P A P^T)_{ij}$.
+  $PA\overline P^T$ is correct only for a form linear in the first argument, which is not the stored convention.
+  Counterexample: $A=\begin{pmatrix}0&i\\-i&0\end{pmatrix}$, $P=\begin{pmatrix}1&i\\0&1\end{pmatrix}$. Then $h(w_1,w_1)=-2$, while $(PA\overline P^T)_{11}=2$.
+  This is the final answer to a requested item, so the result given is wrong.
+  Parts (b) and (c) and the rest of (a) are correct.
+suggested_fix: |-
+  Thus the matrix converting new coordinate columns to old is $P^T$. Substitution gives the new form matrix $(P^T)^* A P^T=\overline P A P^T$; directly, $h(w_i,w_j)=\sum_{k,l}\overline{p_{ik}}A_{kl}p_{jl}$.
+rework_error: ''
+transcription: same
+how_checked: |-
+  Derived h(w_i,w_j) from the stored convention and checked a 2x2 counterexample in sympy; the blind rework states the same formula for this convention. For (b), the matrix and the diagonalisation diag(1,1,-4) were recomputed in sympy. Packet compared with the rendered original page.

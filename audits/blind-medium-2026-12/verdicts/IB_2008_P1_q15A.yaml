@@ -1,0 +1,8 @@
+id: IB/2008/P1/q15A
+verdict: agree
+details: |
+  Origin of the terms, l=0,1,2,..., alpha=l, beta, E_l and the photon frequency nu=(E_{l+1}-E_l)/h are all correct, and the branch alpha=-l-1 is properly excluded.
+rework_error: ''
+transcription: same
+how_checked: |
+  Matched the coefficients of r^-2, r^-1 and r^0 by hand, including l=0 on the excluded branch, and converted the frequency to the rework's form (equal). SymPy: residual of (*) is zero for symbolic l.

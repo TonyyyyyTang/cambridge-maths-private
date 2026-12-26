@@ -1,0 +1,8 @@
+id: IB/2023/P1/q19H
+verdict: agree
+details: |
+  Irreducibility, period 1, the thresholds p0+p1 >, =, < 1/2, and the limit (1-rho)rho^k with rho=(p0+p1)/(1-p0-p1) are correct, with valid proofs of recurrence, null recurrence and convergence; the rework agrees.
+rework_error: ''
+transcription: same
+how_checked: |
+  Compared packet text with the rendered page (the figure copy in the unit folder was not opened). Checked the gambler's-ruin formula against its recurrence and endpoints for r<1 and r>1, r=1 by hand; checked invariance of w on the tree to level 4; iterated the length chain 3000 steps for p0=0.12, p1=0.2 and compared with (1-rho)rho^k.

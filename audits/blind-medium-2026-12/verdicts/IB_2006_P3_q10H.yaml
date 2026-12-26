@@ -1,0 +1,8 @@
+id: IB/2006/P3/q10H
+verdict: agree
+details: |
+  All parts are proved: trace invariance through tr(BC)=tr(CB), the r+1 roots argument, the grouping by positive multiplicities (r <= n is automatic, as there are only n numbers), and the triangular nilpotency argument with n+1 strictly increasing indices. Terse, but no step is false or missing.
+rework_error: ''
+transcription: same
+how_checked: |
+  Compared with the page image (page 5). Rederived each step by hand; confirmed with sympy that det Lambda is the product of the lambda_i times the Vandermonde product for r <= 4.

@@ -1,0 +1,13 @@
+id: IB/2008/P3/q17B
+verdict: minor
+details: |
+  All results are correct; one requested explanation is thin.
+  Part (iv) asks for a symmetry argument. Stored: "Vacuum is rotation invariant. Rotate the forward propagation direction and transverse polarisation to k-hat, n-hat; the phase is k.r - omega t ... The electric amplitude is E_0 n-hat and the magnetic amplitude E_0(k-hat x n-hat)/c, as given."
+  It names the symmetry but only asserts the outcome. It does not say that a rotated solution (R E(R^{-1}r,t), R B(R^{-1}r,t)) again solves Maxwell's equations, that kz = k e_z.R^{-1}r becomes k.r, or that R(e_z x m) = (R e_z) x (R m), which is why B becomes k-hat x n-hat. These are the content of the explanation and could lose a mark.
+  Parts (i), (ii), (iii) and (v), including both polarisation comments, are correct. In (iii) the last division by i omega (omega nonzero) is left to the reader, which is trivial.
+suggested_fix: |
+  Rotations map solutions of the vacuum equations to solutions: if $(\mathbf E,\mathbf B)$ is a solution and $R$ is a rotation, so is $(R\mathbf E(R^{-1}\mathbf r,t),R\mathbf B(R^{-1}\mathbf r,t))$, because divergence, curl and the vector product are covariant under rotations. For the forward wave $k,\omega>0$, so $k/\omega=1/c$ and, with $\mathbf E_0=E_0\hat{\mathbf m}$ and $\hat{\mathbf m}\perp\hat{\mathbf e}_z$, $\mathbf B_0=(E_0/c)\,\hat{\mathbf e}_z\times\hat{\mathbf m}$. Given $\hat{\mathbf k}$ and $\hat{\mathbf n}\perp\hat{\mathbf k}$, choose $R$ with $R\hat{\mathbf e}_z=\hat{\mathbf k}$ and $R\hat{\mathbf m}=\hat{\mathbf n}$. The phase becomes $k\hat{\mathbf e}_z\cdot R^{-1}\mathbf r-\omega t=\mathbf k\cdot\mathbf r-\omega t$ with $\mathbf k=k\hat{\mathbf k}$ and $\omega=c|\mathbf k|$. The electric amplitude becomes $E_0\hat{\mathbf n}$, and the magnetic amplitude becomes $(E_0/c)R(\hat{\mathbf e}_z\times\hat{\mathbf m})=(E_0/c)\,\hat{\mathbf k}\times\hat{\mathbf n}$, as given.
+rework_error: ''
+transcription: same
+how_checked: |
+  Compared with the original page 10. Rederived each step by hand; sympy confirmed that the real linear and circular waves satisfy Faraday and Ampere-Maxwell, S_z = E0^2 cos^2/(mu0 c) and E0^2/(mu0 c), and div S + dU/dt = 0. The net flux is minus the time derivative of a periodic energy, so its mean is zero as stated.

@@ -1,0 +1,20 @@
+id: IB/2009/P1/q18H
+verdict: minor
+details: |
+  All results are right (definitions, lemma, rejection for small S, c, power function, derivative, composite null). Findings:
+
+  1. Missing link in the main application. Stored: "the sample likelihood ratio is $(\lambda_1/\lambda_0)^n e^{-(\lambda_1-\lambda_0)S}$, with $S=\sum_iX_i$. Reject for $S\le c$". It never says that the ratio is strictly decreasing in S because lambda_1>lambda_0, so that {f_1>kf_0} is {S<c}, nor that the lemma then gives optimality. This is the step that fixes the direction of the inequality and could lose a mark.
+
+  2. Loose side remark, not needed for the lemma. Stored: "Equality forces agreement away from the tie set wherever the product could be positive." This holds only almost everywhere with respect to the common measure, and "equality" (of the powers) is not specified. Delete it or state it precisely.
+suggested_fix: |
+  Replace the start of the last paragraph by:
+
+  Using the rate convention, the sample likelihood ratio is $(\lambda_1/\lambda_0)^n e^{-(\lambda_1-\lambda_0)S}$, with $S=\sum_iX_i$. Since $\lambda_1>\lambda_0$, this is strictly decreasing in $S$, so for each $c>0$ the region $\{S<c\}$ is $\{f_1>kf_0\}$ with $k=(\lambda_1/\lambda_0)^n e^{-(\lambda_1-\lambda_0)c}$. By the Neyman--Pearson lemma the most powerful size-$\alpha$ test rejects for $S\le c$, where $P_{\lambda_0}(S\le c)=\alpha$; the boundary $S=c$ has probability zero, so no randomization is needed.
+
+  In the lemma, delete the sentence beginning "Equality forces agreement", or replace it by:
+
+  If $\psi$ has the same power as $\phi$, then $\psi=\phi$ almost everywhere on $\{f_1\ne kf_0\}$.
+rework_error: ''
+transcription: same
+how_checked: |
+  Reproved the lemma, including attainment of size alpha by the quantile and randomization, and rederived the test direction and c. SymPy confirmed the stored derivative for n=1..5; numerically the null rejection probability with 2*lambda_0*c the lower chi^2_{2n} quantile is alpha.

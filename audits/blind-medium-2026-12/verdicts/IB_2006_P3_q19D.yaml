@@ -1,0 +1,9 @@
+id: IB/2006/P3/q19D
+verdict: agree
+details: |
+  QR definition, least squares reduction (including the rank-deficient case), Householder proof, both reflections, x* = (2,-1)^T and minimum 3 are correct.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Compared with the page image. Both reflections applied to A and b in exact arithmetic with sympy; the intermediate columns, triangular rows and transformed data all match; back substitution redone by hand.

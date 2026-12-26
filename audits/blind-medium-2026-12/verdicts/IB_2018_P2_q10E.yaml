@@ -1,0 +1,9 @@
+id: IB/2018/P2/q10E
+verdict: agree
+details: |
+  The normal form, the permutation-expansion proof of the block determinant and the block comparison giving a common factor det(tI-H) of degree r>0 are all correct, with empty blocks covered.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Read the page image and both solutions line by line. Rederived A'E=EB' and its block form by hand. sympy: one 3x3 and 4x4 example with r=2, confirming A'E=EB' and that det(tI-H) divides both characteristic polynomials.

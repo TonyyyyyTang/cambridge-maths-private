@@ -1,0 +1,14 @@
+id: IB/2011/P1/q18B
+verdict: substantive
+details: |
+  Stored step: "so $Q(f)=f''(0)+\tfrac12\int_0^1(1-\theta)^2 f'''(\theta)\,d\theta$."
+  This is false by a factor 2 in the integral. Since Q(f)=2(f(1)-f(0)-f'(0)) and the preceding (correct) Taylor formula has remainder (1/2)\int(1-\theta)^2 f''', doubling gives
+  $Q(f)=f''(0)+\int_0^1(1-\theta)^2f'''(\theta)\,d\theta$.
+  Counterexample to the stored formula: f=x^3 has Q(f)=2, f''(0)=0, f'''=6, and the stored right side is 1.
+  The next sentence uses the kernel $-\xi(1-\theta)^2$, which is correct but does not follow from the stored formula (that would give $-\tfrac12\xi(1-\theta)^2$). The constants, the kernel, the decomposition into H_1 and H_2, the integrals I_1, I_2, I_3 and the final bound are all correct, so the repair is only the deletion of the factor 1/2.
+suggested_fix: |
+  so $Q(f)=f''(0)+\int_0^1(1-\theta)^2 f'''(\theta)\,d\theta$. Similarly
+rework_error: ''
+transcription: same
+how_checked: |
+  Original page rendered at 130 dpi and compared with the packet. Stored text read line by line; Q(f) derived by hand and tested with sympy on x^3, x^4, x^5 (true value 2 each time, stored formula gives 1); the required identity verified for the same functions with symbolic xi; I_1+I_2+I_3 recomputed.

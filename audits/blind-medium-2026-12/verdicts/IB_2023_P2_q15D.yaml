@@ -1,0 +1,9 @@
+id: IB/2023/P2/q15D
+verdict: agree
+details: |
+  Continuity equation and its interpretation, the matching, t, r, the transmitted wave and density, and the ratio sech^2(2ka) with |r|^2+|t|^2=1 are all correct.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Compared the packet with page 9 of the PDF. By hand: sign of div J, both interface equations at x=-a, addition and subtraction for t and r. Numerically (k=0.7, a=0.9): value and derivative continuity at both x=-a and x=a and both displayed interface equations hold to rounding error.

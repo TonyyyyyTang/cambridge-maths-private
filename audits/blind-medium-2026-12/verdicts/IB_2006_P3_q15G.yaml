@@ -1,0 +1,16 @@
+id: IB/2006/P3/q15G
+verdict: substantive
+details: |
+  Sign error in the final answer. The stored solution writes
+    y = e^{-x/2} \sum b_n/\lambda_n \sin(n\pi x) = e^{-x/2} \sum \frac{2(-1)^{n+1}}{n\pi(n^2\pi^2+1/4)} \sin(n\pi x).
+  The first expression is right, but b_n = 2(-1)^{n+1}/(n\pi) and \lambda_n = -(n^2\pi^2+1/4), so b_n/\lambda_n = 2(-1)^n/(n\pi(n^2\pi^2+1/4)). The second equality is false and the explicit series given is minus the solution: it satisfies L[y] = -x e^{-x/2}.
+  Everything else (b_n, eigenvalues, eigenfunctions, orthogonality, convergence argument) is correct.
+suggested_fix: |
+  \[
+   y=e^{-x/2}\sum_{n\ge1}\frac{b_n}{\lambda_n}\sin(n\pi x)
+   =e^{-x/2}\sum_{n\ge1}\frac{2(-1)^n}{n\pi(n^2\pi^2+1/4)}\sin(n\pi x).
+  \]
+rework_error: ''
+transcription: same
+how_checked: |
+  Compared with the page image. Closed form y = e^{-x/2}(4 sinh(x/2)/sinh(1/2) - 4x) verified symbolically to satisfy L[y] = x e^{-x/2} and the boundary conditions. The stored explicit series summed numerically equals minus this function to 1e-15 (at x = 1/2: +0.04744 against the true -0.04744). The sign is also forced by the maximum principle: L[y] >= 0 with zero boundary values gives y <= 0.

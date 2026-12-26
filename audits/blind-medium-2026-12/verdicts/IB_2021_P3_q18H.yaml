@@ -1,0 +1,9 @@
+id: IB/2021/P3/q18H
+verdict: agree
+details: |
+  All parts correct: the estimators, independence through zero cross-covariance of jointly normal vectors, N_p(beta, sigma^2 (X^T X)^{-1}) and chi^2_{n-p}, the law of T under the null via the eigenbasis of X^T X, and E T = (||beta||^2/sigma^2 + sum 1/lambda_j)/(n-p-2). The remark about an exact-fit sample is also true.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Compared with the page image. Rederived each step by hand; simulated for a random 11 by 3 design: E T = 0.49294 +- 0.00039 against 0.49307 from the formula, residual mean and variance 8.00 and 16.00, and a two-sample KS test of the null law of T (p=0.44).

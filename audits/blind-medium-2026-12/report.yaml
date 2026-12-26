@@ -1,0 +1,408 @@
+date: '2026-12-26'
+scope: blind rework of 150 medium IB answers written by Codex without an earlier blind audit, all Section II; not a whole-course
+  audit
+units_audited: 150
+courses:
+  IB/numerical-analysis: 19
+  IB/linear-algebra: 25
+  IB/quantum-mechanics: 16
+  IB/fluid-dynamics: 20
+  IB/statistics: 12
+  IB/methods: 17
+  IB/electromagnetism: 19
+  IB/complex-methods: 11
+  IB/markov-chains: 8
+  IB/complex-analysis: 2
+  IB/topology: 1
+solver_model: Codex (GPT)
+auditor: 30 blind solvers and 30 separate comparers, fresh subagents
+auditor_model: Claude Opus 5.6 (cross-model)
+substantive_errors: 0
+minor: 9
+unsure: 0
+agree: 141
+controls:
+  planted_in_scratch_copies:
+  - id: IB/2011/P1/q18B
+    original: so $Q(f)=f''(0)+\int_0^1
+    planted: so $Q(f)=f''(0)+\tfrac12\int_0^1
+    verdict: substantive
+  - id: IB/2006/P3/q15G
+    original: \frac{2(-1)^n}{n\pi(n^2
+    planted: \frac{2(-1)^{n+1}}{n\pi(n^2
+    verdict: substantive
+  - id: IB/2013/P3/q20H
+    original: $\alpha_0(\delta')\le\alpha_0(\delta)$ has
+    planted: $\alpha_0(\delta')\ge\alpha_0(\delta)$ has
+    verdict: substantive
+  - id: IB/2019/P1/q17C
+    original: =-\rho U\kappa\,
+    planted: =\rho U\kappa\,
+    verdict: substantive
+  - id: IB/2021/P4/q8E
+    original: =\overline P A P^T
+    planted: =P A\overline P^T
+    verdict: substantive
+  - id: IB/2021/P2/q12B
+    original: integer $j>n/2$
+    planted: integer $j\ge n/2$
+    verdict: agree
+  found: 5
+  effective: 5
+  note: The change planted in IB/2021/P2/q12B is no error, because n is odd there; the comparer rightly accepted it and
+    it is not counted. For the five others the verdict file describes the scratch copy, not the stored answer, which
+    was never changed; the comparers report nothing else wrong in them, so they are counted as agree.
+transcription: 'each packet compared with an image of the original page, formulas included: 0 differences'
+check_scripts:
+  rerun: 149
+  passed: 149
+  failed: []
+process_note: Eight comparison batches were refused by the network (HTTP 403); only those were run again, from the frozen
+  reworks.
+full_course_review_triggered: false
+findings:
+- id: IB/2007/P2/q19C
+  verdict: minor
+  finding: 'All results are right (reject for |X| > -log alpha, power alpha(1 - log alpha), UMP: yes) and the Neyman-Pearson
+    proof is valid. One thin step. The question asks for a careful explanation of the UMP claim. The stored text says:
+    "For every $\theta>1$ the ratio $Y^{\theta-1}/\Gamma(\theta)$ increases strictly in $Y$, giving the same most powerful
+    region and therefore uniform most powerfulness." Monotonicity alone only shows that each region has the form {Y >
+    c''}. The reason that c'' is the same for every alternative is omitted: it is fixed by P_1(Y > c'') = alpha, which
+    involves only the null distribution.'
+  status: repaired 2026-12-26
+- id: IB/2008/P3/q17B
+  verdict: minor
+  finding: 'All results are correct; one requested explanation is thin. Part (iv) asks for a symmetry argument. Stored:
+    "Vacuum is rotation invariant. Rotate the forward propagation direction and transverse polarisation to k-hat, n-hat;
+    the phase is k.r - omega t ... The electric amplitude is E_0 n-hat and the magnetic amplitude E_0(k-hat x n-hat)/c,
+    as given." It names the symmetry but only asserts the outcome. It does not say that a rotated solution (R E(R^{-1}r,t),
+    R B(R^{-1}r,t)) again solves Maxwell''s equations, that kz = k e_z.R^{-1}r becomes k.r, or that R(e_z x m) = (R e_z)
+    x (R m), which is why B becomes k-hat x n-hat. These are the content of the explanation and could lose a mark. Parts
+    (i), (ii), (iii) and (v), including both polarisation comments, are correct. In (iii) the last division by i omega
+    (omega nonzero) is left to the reader, which is trivial.'
+  status: repaired 2026-12-26
+- id: IB/2004/P1/q16A
+  verdict: minor
+  finding: 'The result, the Jordan bound C pi/L and the separate convergence of the tails are correct, but the question
+    says "carefully justifying all steps" and the hypotheses are never used explicitly. 1. Stored: "For large $|z|$,
+    $|R(z)|\le C/|z|$ uniformly" and "$R''(x)=O(|x|^{-2})$" are asserted with no reason. They follow from deg p <= m-1:
+    zR(z) is bounded, and R''=(p''q-pq'')/q^2 has numerator degree at most 2m-2 and denominator degree 2m. 2. It is not
+    said that q has no real zero, so that the integrand is continuous on the real line and no pole lies on the contour.
+    3. Stored: "Here all poles are simple or removable by cancellation" does not link this to the alpha_l being distinct,
+    and the residue p(alpha_j)e^{i alpha_j}/q''(alpha_j), with q''(alpha_j) the product over l != j of (alpha_j-alpha_l),
+    is quoted without derivation. No statement in the stored answer is false.'
+  status: repaired 2026-12-26
+- id: IB/2008/P1/q9E
+  verdict: minor
+  finding: 'All results are right and no statement is false. Two requested proofs rest on assertions. 1. Stored: "Elementary
+    row operations preserve the row space and send every column through the same invertible linear map, preserving column
+    rank." This is the whole answer to "Show that rank(A'') = rank(A)", but no reason is given for either claim. The
+    reason needed: the new rows are combinations of the old ones, and each operation is undone by an operation of the
+    same type. The next sentence also uses, without saying so, that A can be brought to row-echelon form by row operations.
+    2. Stored: "These are invertible operations." The result just proved concerns elementary operations, so the answer
+    should say that each block step is a sequence of elementary row or column operations (or multiplication by an invertible
+    matrix). As written, the link to equality of the ranks is missing. The block computation, rank Q + rank PQR for the
+    second matrix, and the projection argument for the lower bound are correct.'
+  status: repaired 2026-12-26
+- id: IB/2005/P1/q16H
+  verdict: minor
+  finding: 'All results are right: both energy formulas, the field and potential inside and outside, the energy 4 pi
+    rho^2 R^5/(15 eps0) and the Z^(5/3) law. One borderline gap in the first "show that". Stored step: "For localized
+    charge take $\phi\to0$ at infinity. ... the surface flux of $\phi\mathbf E$ at infinity vanishes". The vanishing
+    is only asserted. phi -> 0 alone is not enough, because the area grows like r^2; the decay rates phi = O(1/r), E
+    = O(1/r^2) are what make the term O(1/r). They do follow from the stated localisation, so the claim is true.'
+  status: repaired 2026-12-26
+- id: IB/2022/P4/q14B
+  verdict: minor
+  finding: 'All results are correct and agree with the rework. One finding, in (c)(i). Stored step: "Transform in $x$,
+    obtaining $\tilde u_{yy}-k^2\tilde u=0$. For $K=|k|>0$ the two endpoint traces determine [formula]". Both items asked
+    for in (c)(i), the ODE and the expression for u-tilde, are stated with no working. The use of (a) twice to get -k^2
+    u-tilde is not mentioned, nor is the extra decay u_x -> 0 needed for the second integration by parts (the question
+    gives only u -> 0). The general solution of the ODE and the two boundary equations are also not shown. The formulas
+    themselves are right.'
+  status: repaired 2026-12-26
+- id: IB/2009/P1/q18H
+  verdict: minor
+  finding: 'All results are right (definitions, lemma, rejection for small S, c, power function, derivative, composite
+    null). Findings: 1. Missing link in the main application. Stored: "the sample likelihood ratio is $(\lambda_1/\lambda_0)^n
+    e^{-(\lambda_1-\lambda_0)S}$, with $S=\sum_iX_i$. Reject for $S\le c$". It never says that the ratio is strictly
+    decreasing in S because lambda_1>lambda_0, so that {f_1>kf_0} is {S<c}, nor that the lemma then gives optimality.
+    This is the step that fixes the direction of the inequality and could lose a mark. 2. Loose side remark, not needed
+    for the lemma. Stored: "Equality forces agreement away from the tie set wherever the product could be positive."
+    This holds only almost everywhere with respect to the common measure, and "equality" (of the powers) is not specified.
+    Delete it or state it precisely.'
+  status: repaired 2026-12-26
+- id: IB/2011/P2/q13A
+  verdict: minor
+  finding: 'Results, residues and the bound in (iii) are correct. One omission in the proof of (i). Stored step: "The
+    residue theorem and the assumed limit give 0=\pi^{-3}\sum_{n\in\Z}(n+a)^{-4}+\frac{\pi}{6}(4w-6w^2)". The residue
+    theorem applies only to C for finite N, but the answer never says which poles C encloses (n pi with |n| <= 2N, none
+    on C, and -pi a once (2N+1/2)pi > pi|a|), nor writes the finite-N identity whose limit is taken. The infinite sum
+    therefore appears without the step that produces it. The absolute convergence that justifies the limit is only mentioned
+    in the last sentence of (iii).'
+  status: repaired 2026-12-26
+- id: IB/2021/P2/q15C
+  verdict: minor
+  finding: 'Results and derivations are correct. One requested item is thin. The question asks for a physical interpretation
+    of psi, rho and j separately, and the stored text reads: "It represents a delocalised momentum eigenmode; the nonzero
+    constant density is not a normalized probability on the line. With flux or box normalization it describes a beam
+    with uniform intensity, transported at signed velocity $\hbar k/m$." It never says what j is (the number of particles
+    crossing a point per unit time in the +x direction, equal to rho times hbar k/m), nor that rho = |A|^2 is the mean
+    number of particles per unit length, nor that the momentum is hbar k.'
+  status: repaired 2026-12-26
+rework_errors: []
+exposure:
+- id: IB/2020/P2/q17C
+  note: No stored answer seen. My shell globs (*q17C_check.py and IB_2021*_check.py) were too broad and also ran check
+    scripts that other blind solvers had left in rework/, so I saw their printed output. It concerned other questions
+    only (among them IB_2022_P1_q17C and IB_2022_P3_q17C, also numerical analysis); I used none of it. Those scripts
+    contain no file-writing calls.
+- id: IB/2019/P1/q17C
+  note: No stored answer seen. The same over-wide glob ran other solvers' check scripts and showed their printed outputs;
+    none was for this question.
+- id: IB/2020/P1/q15A
+  note: No stored answer seen. Same accidental run of other solvers' check scripts for other questions, as described
+    under IB_2020_P2_q17C; nothing relevant to this question.
+- id: IB/2004/P4/q11E
+  note: 'No stored answer seen. A too-wide grep for timing lines over the shared scratchpad .out files printed two lines
+    of another solver''s check output, on a different question (zeros of real quartics in the first quadrant, and a rectangle
+    integral). Nothing in them concerns the five assigned questions. Check note: the first run failed because no random
+    start reached a positive-definite root, so uniqueness was untested. The sampling was changed and the rerun passed;
+    no mathematical claim was changed.'
+- id: IB/2021/P2/q17B
+  note: No stored answer seen. Same accidental run of other solvers' check scripts for other questions, as described
+    under IB_2020_P2_q17C; nothing relevant to this question.
+- id: IB/2017/P4/q18D
+  note: No stored answer seen. The same over-wide glob ran other solvers' check scripts and showed their printed outputs;
+    none was for this question.
+- id: IB/2021/P1/q17B
+  note: No stored answer seen. Same accidental run of other solvers' check scripts for other questions, as described
+    under IB_2020_P2_q17C; nothing relevant to this question.
+- id: IB/2016/P2/q20H
+  note: No stored answer seen. My shell pattern was too broad and also ran the existing rework check scripts IB_2017_P2_q20H_check.py,
+    IB_2018_P1_q20H_check.py and IB_2019_P2_q20H_check.py, so I saw their printed output. They are for other questions,
+    are not stored answers, and I did not open their source.
+- id: IB/2015/P1/q16A
+  note: No stored answer seen. My check loop used too wide a glob (IB_*_check.py) and ran every solver's check script
+    in the rework folder, so I saw their printed outputs, including one from the related question IB_2006_P3_q17G (plane
+    wave at a conductor). My own check script for q16A was already written and its results are unchanged.
+- id: IB/2010/P4/q18B
+  note: No stored answer seen. The same over-wide glob ran other solvers' check scripts and showed their printed outputs;
+    none was for this question.
+- id: IB/2016/P1/q14A
+  note: No stored answer seen. The same broad shell pattern also ran the existing rework check script IB_2016_P4_q14A_check.py,
+    which is for a different question, and I saw its printed output only.
+- id: IB/2023/P3/q17B
+  note: No stored answer seen. The accidental run described under IB_2020_P2_q17C included IB_2021_P3_q17B_check.py,
+    which printed three monic orthogonal polynomials for a different question; not used.
+- id: IB/2018/P3/q17C
+  note: No stored answer seen. The same over-wide glob ran other solvers' check scripts and showed their printed outputs;
+    none was for this question.
+statement_problems:
+- id: IB/2014/P3/q19C
+  note: 'The transcription matches the printed page. The wording ''values of a'' and ''this range'' is misleading: the
+    A-stable set is the single value a = 1/2 (trapezoidal rule).'
+- id: IB/2006/P1/q9H
+  note: 'Unstated assumption: the second paragraph says only ''a vector space U'', but U must be finite-dimensional.
+    For infinite-dimensional U with theta = phi = 0, both equalities hold (0=0+0, infinity=infinity+infinity) but theta+phi
+    is not an isomorphism. The finite dimension of the first paragraph is presumably meant to carry over. The original
+    page was not opened.'
+- id: IB/2014/P2/q17A
+  note: 'Minor: m denotes both the electron mass and the L_3 quantum number, and the list l=1,2,... omits l=0, for which
+    the results also hold. No effect on the answer.'
+- id: IB/2020/P2/q17C
+  note: 'No misprint. ''In general'' in (b) has one exception: the explicit method with beta=3/2 (Adams-Bashforth) has
+    order 2.'
+- id: IB/2006/P4/q18A
+  note: 'No misprint. Unstated assumptions: inviscid water and no surface tension. The m=n=0 case must be excluded.'
+- id: IB/2022/P4/q17H
+  note: Part (c) prints the alternative as pi in [0,1], which contains the null value 1/2; it is read as the unrestricted
+    model of the generalised likelihood ratio, and the answer is unaffected. The size of the test in (c) is only asymptotically
+    alpha.
+- id: IB/2015/P2/q10E
+  note: 'No misprint. Minor: ''orthogonal'' must be read as real orthogonal; the determinant 1 hypothesis in (iv) is
+    redundant.'
+- id: IB/2009/P2/q15B
+  note: 'Harmless unstated assumptions: the struck interval lies inside [0,L], and the string is undisplaced at t=0 (''at
+    rest'' means in equilibrium).'
+- id: IB/2001/P1/q15G
+  note: 'No misprint. The approximate particle path holds for t = O(1) as epsilon tends to 0, not uniformly for all t
+    > 0; the question does not say this. The flow is compressible: div u = -epsilon y cos(x-t).'
+- id: IB/2025/P4/q12A
+  note: 'Only an unstated convention: f(t-alpha)H(t-alpha) must be read as 0 for t<alpha, where f(t-alpha) is undefined.
+    No misprint.'
+- id: IB/2009/P3/q19C
+  note: 'Minor wording only: ''polynomial of degree k'' must be read as ''degree at most k''. No effect on the answer.'
+- id: IB/2024/P2/q15A
+  note: 'Minor: normalisation of psi (A = 2 beta/sqrt(pi)) is not stated. The answer hbar/9 assumes it, or equivalently
+    that the expectation is divided by the norm. For psi to be an energy eigenstate, beta must equal m omega/(2 hbar).'
+- id: IB/2013/P1/q16D
+  note: 'Minor: k=|k| has to be read as k^2 = k.k, because k is complex in the last part; omega_p^2 = sigma_s/tau epsilon_0
+    means sigma_s/(tau epsilon_0). Original page not opened.'
+- id: IB/2022/P3/q17C
+  note: 'Unstated convention: the ''if and only if'' in (a) needs ''order p'' read as ''order at least p''. No misprint.'
+- id: IB/2023/P2/q15D
+  note: The incident amplitude is not specified, so the wave function and density are given in terms of an amplitude
+    I. The 'step potential' is a rectangular barrier of width 2a. No misprint affecting the answer.
+- id: IB/2006/P3/q19D
+  note: Full column rank of A is not stated in (a); it is needed for uniqueness and for direct back substitution (it
+    holds in (c)). Rank-deficient case addressed in the write-up.
+- id: IB/2021/P4/q8E
+  note: No misprint. The convention for which variable of the Hermitian form is conjugate-linear is not specified (new
+    matrix is P A Pbar^T if linear in the first variable, Pbar A P^T if linear in the second). Finite dimension of V
+    in (c) is implicit.
+- id: IB/2010/P1/q17B
+  note: 'Unstated assumption: the length of the bend is neglected (l1+l2 is taken as the whole fluid length), with a
+    narrow tube of uniform velocity across each section.'
+- id: IB/2019/P4/q17B
+  note: 'Minor unstated assumptions in (a): p is differentiable and the inner product has weight 1. In (c), ''just one
+    solution'' refers to both signs taken together: the plus sign gives one root (c about 2.365) and the minus sign gives
+    none in (0,pi).'
+- id: IB/2014/P3/q18B
+  note: 'Unstated assumption: no surface tension or viscous normal stress at the bubble surface, so p_g = p_s.'
+- id: IB/2022/P4/q12A
+  note: 'Minor: the half-plane of convergence (Re s > 0, and Re s > Re a) is not stated in (a).'
+- id: IB/2009/P4/q10G
+  note: 'Unstated assumption only: the answer 2 for the number of classes with all level sets bounded needs n >= 1 (for
+    n = 0 the two definite classes coincide).'
+- id: IB/2013/P3/q18A
+  note: No misprint. The volume flux is per unit width across the slope, which is not stated.
+- id: IB/2018/P2/q18C
+  note: 'Minor ambiguity: the surface current density is not named, the side convention for jumps is not fixed, and it
+    is not said whether the answer should use rest-frame or Albert-frame quantities. Equivalent forms are given: [E''_tan]
+    = gamma mu0 v K = v x [B''].'
+- id: IB/2017/P2/q20H
+  note: 'Unstated assumption, minor: if Y_1 is bounded, irreducibility needs the state space restricted to {i : P(Y_1>i)>0}.'
+- id: IB/2003/P2/q15E
+  note: No misprint. Part (b) does not repeat the hypothesis n>m (needed so that k exists); it is inherited from (a).
+- id: IB/2022/P3/q15D
+  note: 'Metric signature is not stated: the displayed F_{mu nu} equals d_mu A_nu - d_nu A_mu only in signature (-,+,+,+),
+    and is minus that in (+,-,-,-). This does not affect the transformation law, but the lower indices do matter: F must
+    be transformed with the inverse of Lambda.'
+- id: IB/2008/P3/q17B
+  note: 'Minor: equation (1) is quadratic, so real parts of the complex fields must be taken, which is not stated. The
+    comment on ''time dependencies'' of the left side can mean local flux or net closed-surface flux; for circular polarisation
+    the net closed-surface flux is identically zero. Both readings are answered.'
+- id: IB/2011/P2/q19B
+  note: Nonsingularity of the square matrix A is not stated in the general Ax=b part; it is assumed there (it holds for
+    the given matrix).
+- id: IB/2017/P4/q18D
+  note: 'Minor ambiguity: ''propagate faster'' depends on phase or group velocity. Long waves have the larger phase speed
+    but the smaller group speed; the solution gives both.'
+- id: IB/2024/P1/q13B
+  note: 'Not a misprint: the regularity (e.g. continuity) of alpha and beta is assumed but not stated.'
+- id: IB/2024/P4/q17H
+  note: 'Unstated assumptions: the x_i are not all equal (needed for unique MLEs), and n >= 3 in part (e). In (c), ''in
+    general'' means xbar is non-zero; if xbar = 0 the two estimators coincide.'
+- id: IB/2010/P3/q19C
+  note: 'Minor: uniqueness of x* needs A to have full column rank, which the general part does not state. It holds in
+    the example.'
+- id: IB/2022/P1/q15D
+  note: 'Unstated assumption: the additive constant in phi must be fixed so that phi=0 at infinity (equivalently on x=0)
+    for the centres and radii to be functions of a and k alone. Original page not opened.'
+- id: IB/2016/P2/q18D
+  note: Unstated assumption that E_0 is non-zero (trivial otherwise). E.B is invariant only under proper transformations
+    (det = +1); it changes sign under parity or time reversal alone.
+- id: IB/2021/P1/q17B
+  note: 'Minor unstated assumptions: the solution must exist on [0,t*] and the O(h^{p+1}) local error must be uniform
+    there. In (ii) ''t in R'' should be t>=0, since phi is defined on R_+. In (iii) the Lipschitz constant K+hK^2/2 is
+    bounded only for bounded h, so the ''for all h>0'' hypothesis of (ii) holds only for h<=h_0, which suffices as h->0.'
+- id: IB/2022/P4/q16C
+  note: 'No misprint. Unstated assumptions: k>0 (otherwise k should be read as |k|), no surface tension, and fluids unbounded
+    and at rest when undisturbed.'
+- id: IB/2006/P3/q17G
+  note: 'Harmless notation clash: E_0 denotes both the vector amplitude and its x component. Whether the scalar E_0 is
+    real is not stated; the answer is given for both the real and the complex case.'
+- id: IB/2007/P1/q17D
+  note: 'Minor: parts (i) and (iii) say z, h << U0^2/2g, yet the stated result in (iii) keeps the full square root; the
+    condition is best read as securing the slender-jet approximation. The original page was opened and agrees with the
+    packet. The check of (ii) tests only outlet area and momentum flux given uniform speed in the sheet, not a free-streamline
+    computation.'
+- id: IB/2005/P4/q14A
+  note: 'Minor: d(x,F) needs F non-empty, while the definition of normality allows empty closed sets; these are handled
+    separately in the solution. The choice of W1, W2 is not unique.'
+- id: IB/2018/P4/q18D
+  note: 'Unstated assumptions: rigid vertical walls at x,y = 0,a; no surface tension; constant pressure above the surface.'
+- id: IB/2011/P1/q18B
+  note: 'Typographical only: mismatched bracket sizes in the displayed identity; the original page 9 prints the same.
+    f in C^3[0,1] is assumed but not stated.'
+- id: IB/2023/P3/q15D
+  note: No misprint. Part (d) does not say the null point is on the common axis; I assumed it is, as (c) suggests, and
+    did not analyse off-axis nulls.
+- id: IB/2011/P4/q19H
+  note: 'Minor: n >= 2 and independence of the X sample from the Y sample are needed; n >= 2 is not stated.'
+- id: IB/2019/P3/q18C
+  note: No misprint. Inviscid fluids and negligible surface tension are needed for the given result but are not stated.
+- id: IB/2002/P1/q18D
+  note: No misprint. 'Sufficiently small Delta' means exactly Delta < a; Delta > 0 is assumed.
+- id: IB/2005/P1/q16H
+  note: 'No misprint. Unstated assumptions: the charge is localised and phi vanishes at infinity, so the surface term
+    drops.'
+- id: IB/2007/P1/q19C
+  note: 'Unstated assumption: conditioning on A needs P(A)>0, i.e. P(X_0=r)<1. Minor; does not affect the results.'
+- id: IB/2003/P4/q12H
+  note: theta > 0 is an unstated assumption, needed for (theta, 3 theta) to be an interval.
+- id: IB/2025/P4/q15C
+  note: 'Minor only: m is used both as the exponent and as the particle mass; lambda = m*hbar does not depend on n although
+    the question says ''depending on m,n''; f(r) must be smooth as a function on R^3 for the identity at r=0. No misprint
+    affecting the results.'
+- id: IB/2018/P1/q20H
+  note: 'Mild ambiguity: ''returns to a state where neither player has lost money'' was read as net gain 0 with either
+    player next to toss, not only the initial state with A_1 to toss.'
+- id: IB/2010/P4/q18B
+  note: 'Minor: the strength convention is not stated (m = volume flux per unit length, confirmed by the prefactor of
+    the quoted force), and zero circulation round the cylinder is assumed implicitly for uniqueness.'
+- id: IB/2017/P2/q18C
+  note: Metric signature is not specified; the overall sign of F_{mu nu} depends on it. I used (+,-,-,-) and noted that
+    (-,+,+,+) reverses both matrices. No effect on the transformation laws or E'.
+- id: IB/2016/P1/q14A
+  note: 'Not a misprint: p, q, w are assumed real and regular on [a,b] but this is not stated; it is needed for self-adjointness
+    and real eigenvalues.'
+- id: IB/2022/P4/q14B
+  note: 'Minor unstated assumption: transforming u_xx by parts also needs u_x -> 0 as |x| -> infinity; only u -> 0 is
+    stated.'
+- id: IB/2011/P4/q17A
+  note: 'No misprint. Implicit assumptions: psi is continuous up to y=0, and the half plane is unbounded, so the contribution
+    of the arc at infinity needs an argument (given in the write-up).'
+- id: IB/2019/P3/q19C
+  note: 'Minor unstated assumptions: w must be integrable, and on the infinite interval in (c) the inner product must
+    be restricted to functions such as polynomials for which the integrals converge.'
+- id: IB/2021/P1/q16A
+  note: 'Minor: the expansion in (c) is accurate for t = O(1), not uniformly for very large t; the average is taken over
+    one period 2 pi.'
+- id: IB/2001/P4/q16G
+  note: 'No misprint (original page 8 checked). Unstated assumption: smooth inviscid flow with no hydraulic jump. F =
+    1 is excluded because then w_c = W, which contradicts w > w_c far upstream.'
+- id: IB/2022/P1/q18H
+  note: 'Unstated assumptions: patients are independent given the q_t, and 1 <= M <= T.'
+- id: IB/2023/P3/q17B
+  note: 'Minor imprecision: ''all polynomials of degree k'' in (a) means degree at most k. Integrability of w and distinctness
+    of the nodes are not stated; (a), (b) and (d) do not need distinct nodes, and (c) proves distinctness.'
+- id: IB/2014/P1/q15A
+  note: 'Minor: in (iv) the numerical identity alone does not fix the integers (for example A=1, B=4, C=4 also satisfies
+    it). The expansion gives A=1, B=4, C=2.'
+- id: IB/2009/P1/q18H
+  note: 'Unstated but harmless assumptions: 0<alpha<1 and lambda>0.'
+- id: IB/2016/P3/q17D
+  note: No misprint (original page 9 checked). The sign of B_0 is not stated; I took B = +B_0 z-hat with B_0 signed.
+- id: IB/2007/P1/q16E
+  note: 'No misprint. Unstated assumptions: no current crosses the boundary of V, and m is non-zero (the ''in general''
+    of the leading-order claim).'
+- id: IB/2018/P3/q17C
+  note: 'Unstated assumption: the resistive wire lies outside the gap between the discs, and edge effects are neglected.
+    A wire along the axis inside the gap would make the Poynting vector between the plates point inwards.'
+- id: IB/2006/P3/q15G
+  note: 'Minor: the sine series in (a) equals x only for 0<=x<1; at x=1 it sums to 0, although the question states 0<=x<=1.'
+- id: IB/2001/P3/q16E
+  note: 'Unstated standard assumption: the moments of w are finite. No effect on the answer.'
+- id: IB/2011/P1/q17B
+  note: 'Unstated assumptions: inviscid fluid, no body force, spherically symmetric flow. ''For all time'' must be read
+    as ''while the bubble exists'': a=(Ct+B)^(2/5) with C nonzero is valid only for Ct+B>0. Original page not opened,
+    since the statement is consistent.'
+- id: IB/2008/P1/q15A
+  note: 'Minor ambiguity only: ''frequency'' could mean nu or omega; both are given in the write-up.'
+- id: IB/2004/P2/q21H
+  note: 'Minor: ''the best test'' is not unique when the cutoff lies where the likelihood ratio is constant (alpha <
+    exp(-(theta1-theta0))/2 or alpha > 1/2). The one-sided test X > c is always a best test.'
+- id: IB/2013/P1/q14B
+  note: 'Minor: f is given on 0<x<=pi, but the sine series equals f only on 0<x<pi (it gives 0 at x=pi).'

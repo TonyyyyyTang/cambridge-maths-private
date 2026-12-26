@@ -1,0 +1,9 @@
+id: IB/2014/P3/q19C
+verdict: agree
+details: |
+  Order exactly 2 for every a, A-stable only for a=1/2, and domain Re z<0 are all correct, and each step (counterexample y'=1+y^2, R(z), unboundedness for a!=1/2) is valid; the rework agrees.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Page image compared with the packet. R(z) re-derived by hand and in sympy; one step for y'=1+y^2 expanded: k_2=h+h^3+2a h^5+..., so the h^3 error is nonzero for every a. |1+z/2|^2-|1-z/2|^2=2Re z checked.

@@ -1,0 +1,8 @@
+id: IB/2020/P2/q18H
+verdict: agree
+details: |
+  All five parts are correct and justified, including full column rank of Z, the zero last row and column of cov(beta-tilde), and the explicit u with X^T u=x.
+rework_error: ''
+transcription: same
+how_checked: |
+  Checked each identity by hand (cross term, (P-P0)^2=P-P0, fitted values as projections, equality remark). 200 random 7x4 designs: u^T P u and u^T P0 u equal the two variances over sigma^2, and the difference was never negative.

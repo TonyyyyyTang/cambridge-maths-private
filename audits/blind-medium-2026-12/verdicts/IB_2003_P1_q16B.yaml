@@ -1,0 +1,9 @@
+id: IB/2003/P1/q16B
+verdict: agree
+details: |
+  The lens maps under (z-i)/(1-z) exactly onto |arg w|<pi/4, so h=((z-i)/(1-z))^2 onto H and (h-1)/(h+1) onto D_0 are correct and justified; the sketch is correct. The rework's f=((z-1)/(z-i))^2 is 1/h, an equally valid choice.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Page image compared with the packet; figure inspected. Images of (1+i)/2 and of both arc midpoints recomputed by hand. Numerically, on 400000 points z is in A iff |arg w|<pi/4, and the inverse of h sends sampled points of H into A.

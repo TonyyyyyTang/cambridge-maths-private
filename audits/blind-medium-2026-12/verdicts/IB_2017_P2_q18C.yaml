@@ -1,0 +1,9 @@
+id: IB/2017/P2/q18C
+verdict: agree
+details: |
+  Both field matrices, the tensor law, the boost, all six transformation laws, the wire fields and E' = -gamma v mu_0 I (0,y',z')/(2 pi r'^2) with I = 2nqu are correct, and the net line charge lambda' = -gamma v I/c^2 with Gauss's law explains the field quantitatively. Optional, not a finding: the text says the two densities are unequal in S' and gets their net value from the current four-vector, without naming the direct cause (the two streams have different speeds in S' and so are length-contracted by different factors).
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Page 9 rendered and compared. Sympy: F from the potential gives the stored F_{mu nu}; raising gives F^{mu nu}; Lambda F Lambda^T gives all six laws. By hand: Ampere field, E'_y = -gamma v B_z, E'_z = gamma v B_y, and lambda'/(2 pi eps_0 r) equals the stored field.

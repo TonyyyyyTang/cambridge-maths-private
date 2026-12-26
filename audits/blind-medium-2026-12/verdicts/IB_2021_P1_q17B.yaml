@@ -1,0 +1,9 @@
+id: IB/2021/P1/q17B
+verdict: agree
+details: |
+  Local error, the recursion and its sum, the bound e^{Lt*}, the Lipschitz constant K+h_0K^2/2 for h<=h_0, and the uniform O(h^3) local error are all correct and justified, including the restriction to small h.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Compared with the page at 130 dpi. Taylor coefficients of exact step minus h*phi computed in SymPy: 0, 0, 0, f(f')^2/6. Error recursion, geometric sum and Lipschitz constant rederived by hand, as was the rework remark that L=K suffices.

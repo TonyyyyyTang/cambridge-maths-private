@@ -1,0 +1,9 @@
+id: IB/2022/P1/q17C
+verdict: agree
+details: |
+  Exactness conditions, weights 1,-2,1, Peano kernel theorem and kernel with the correct signs, c = 1/3, and the tanh approximation proving sharpness within C^3 are correct.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Compared with the page image. Kernel rederived by hand on both intervals; e(f) = int K f''' confirmed with sympy for five functions; e(f_j) computed for j = 10, 100, 1000 and seen to approach 1/3.

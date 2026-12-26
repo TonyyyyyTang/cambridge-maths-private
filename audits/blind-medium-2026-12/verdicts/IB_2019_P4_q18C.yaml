@@ -1,0 +1,9 @@
+id: IB/2019/P4/q18C
+verdict: agree
+details: |
+  Every requested item is correct: meanings and assumptions, vorticity and potential vorticity equations, the eta equation, matching with eta and eta' continuous, and v = gD/(fR) e^{-|x|/R}, which equals (R/2)(q_1-q_2) e^{-|x|/R}; the figure shows the right shapes for q_1 > q_2.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Page 10 rendered and compared. Sympy: both branches satisfy the ODE, eta and eta' match at 0, v = (g/f) eta'. Signs of (b) and of the geostrophic balance redone by hand. Only the figure PNG named in the frozen copy was viewed: normalised eta rises from -1 to 1, v is even with a cusp at 0.

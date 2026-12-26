@@ -1,0 +1,9 @@
+id: IB/2009/P3/q19C
+verdict: agree
+details: |
+  Kernel form, linearity and interchange hypotheses, both pieces of K, its sign on (0,2) and the attained constant 1/90 are all correct and the argument is valid.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Compared the packet with page 12 of the PDF. SymPy: both factorised forms of K equal the raw kernel, and (1/6) times the integral of K over [0,2] is -1/90. By hand: exactness on 1, x, x^2, x^3; the factors 3t-4 and 3(2-t)-4 are at most -1 on their ranges; L(x^4/24) = -1/90 gives attainment. Read the k=0 remark and the bounded-functional example for validity.

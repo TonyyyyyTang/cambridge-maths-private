@@ -1,0 +1,9 @@
+id: IB/2010/P1/q17B
+verdict: agree
+details: |
+  The Bernoulli derivation, the difference of phi_t between the surfaces, the pressure laws, the subtraction of equilibrium and the logarithmic first integral are all correct and agree with the rework; the neglected bend is stated.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Page 7 rendered and compared. Each displayed line rederived; if s is measured from the moving surface 2 the extra term in phi_t is a function of time only, so the difference is unaffected. Sympy: U'(xi) equals the restoring terms of the special case, with factor 2 rho l_0 consistent with d/dt(rho l_0 xi_t^2).

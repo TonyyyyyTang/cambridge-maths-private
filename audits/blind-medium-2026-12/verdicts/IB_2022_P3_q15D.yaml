@@ -1,0 +1,9 @@
+id: IB/2022/P3/q15D
+verdict: agree
+details: |
+  The inverse matrix is correctly used for the lower indices, all six field components are right, and the boosted wire fields, lambda'=gamma lambda and I'=-v lambda' are correct with consistent signs in Gauss's and Ampere's laws (the boosted fields are static, so there is no displacement current).
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Page image compared with the packet. Computed (Lambda^-1)^T F Lambda^-1 symbolically and compared all six components; checked B' of the wire against -mu0 gamma lambda v/(2 pi rho) e_phi in components.

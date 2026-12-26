@@ -1,0 +1,8 @@
+id: IB/2007/P1/q19C
+verdict: agree
+details: |
+  The path-probability proof (with P(A)>0 stated, state r excluded, row sums checked), P*_ij = P_ij h_j/h_i, h_i = (r-i)/r, the recurrence for g_i, its solution and the mean i(2r-i)/3 are correct.
+rework_error: ''
+transcription: same
+how_checked: |
+  Compared with the page image. Read each line and rederived the recurrence and its solution by hand; solved the conditioned chain's hitting-time equations exactly for r = 2,...,8, all giving i(2r-i)/3.

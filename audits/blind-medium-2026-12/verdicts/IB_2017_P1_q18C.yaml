@@ -1,0 +1,9 @@
+id: IB/2017/P1/q18C
+verdict: agree
+details: |
+  The four order conditions, R(z)=1+z+z^2/2+z^3/6 and R(-5/2)=-47/48 are correct, and the Taylor expansions and the local-to-global step are valid; the rework agrees.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Page image compared with the packet. The increment was re-expanded symbolically with generic Taylor coefficients through h^3 and matches the stored formulas; the vector form was checked by hand; R(-5/2) recomputed exactly.

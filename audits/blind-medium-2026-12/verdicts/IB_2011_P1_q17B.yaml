@@ -1,0 +1,9 @@
+id: IB/2011/P1/q17B
+verdict: agree
+details: |
+  Velocity, pressure, condition -2a'^2 < a a'' < 0, p_max = p_inf + 3 rho A/(4 R_max) with R_max = (2C^2/A)^(1/3), and a = (c0 + c1 t)^(2/5) are all correct with valid derivations; A = dC/dt = a^2 a'' + 2a a'^2 is left as a defined symbol, which does not affect correctness.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Compared with the rendered page. Rederived by hand and checked symbolically: radial Euler equation, dp/dR, surface pressure, the equivalence A < 2C^2/a^3 iff a'' < 0, p_max, and the ODE for a. Limiting cases A = 2C^2/a^3 and A = C = 0 checked by hand.

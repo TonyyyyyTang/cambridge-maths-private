@@ -1,0 +1,8 @@
+id: IB/2001/P2/q18F
+verdict: agree
+details: |
+  All commutators in (a) and, in (b), a=-1/3 with eigenvalues 6 hbar^2 for L^2 and 0 for L_3 are correct and validly derived.
+rework_error: ''
+transcription: same
+how_checked: |
+  Recomputed by hand the general commutator [x_i p_j, x_k p_l], the two surviving terms of [L1,L2], the ladder relations, [L^2,L3]=0 and the Legendre operator on u^2+a. SymPy confirmed [L1,L2]=i hbar L3 on a general function and the eigenvalues for f=exp(-r).

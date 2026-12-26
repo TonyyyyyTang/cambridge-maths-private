@@ -1,0 +1,9 @@
+id: IB/2023/P3/q9F
+verdict: agree
+details: |
+  All results match (eigenvalues 0,...,-n; eigenvectors 1, x-1, x^2-4x+2), and the variational proof of the spectral theorem, the inner-product check and the integration by parts are valid.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Read the page image and both solutions line by line. Rederived the derivative of the Rayleigh quotient and the integration by parts. sympy: self-adjointness and the Gram matrix for n<=5, the monomial formula up to x^6, the three eigenvectors, and the derivative on one symmetric 3x3 example.

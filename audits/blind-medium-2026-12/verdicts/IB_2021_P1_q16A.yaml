@@ -1,0 +1,9 @@
+id: IB/2021/P1/q16A
+verdict: agree
+details: |
+  Velocity, divergence, zero mean velocity, acceleration components and mean (0, eps^2 y/2), the order estimates and expansion for the dyed particle, and the drift (eps^2/2, 0) are all correct and justified.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Page 10 rendered and compared. Sympy: both acceleration components and their averages. Numerical integration for eps = 0.1, 0.05, 0.025: errors over a period scale as eps^4 in x and eps^3 in y, and mean velocity/eps^2 tends to (1/2, 0).

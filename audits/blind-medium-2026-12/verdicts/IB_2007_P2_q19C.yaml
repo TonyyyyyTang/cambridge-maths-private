@@ -1,0 +1,12 @@
+id: IB/2007/P2/q19C
+verdict: minor
+details: |
+  All results are right (reject for |X| > -log alpha, power alpha(1 - log alpha), UMP: yes) and the Neyman-Pearson proof is valid.
+  One thin step. The question asks for a careful explanation of the UMP claim. The stored text says: "For every $\theta>1$ the ratio $Y^{\theta-1}/\Gamma(\theta)$ increases strictly in $Y$, giving the same most powerful region and therefore uniform most powerfulness."
+  Monotonicity alone only shows that each region has the form {Y > c'}. The reason that c' is the same for every alternative is omitted: it is fixed by P_1(Y > c') = alpha, which involves only the null distribution.
+suggested_fix: |
+  For any fixed $\theta_1>1$ the ratio of the density at $\theta_1$ to that at $1$ is $Y^{\theta_1-1}/\Gamma(\theta_1)$, which is strictly increasing in $Y$. So the most powerful test of size $\alpha$ against $\theta_1$ rejects when $Y>c'$ for some $c'$. The constant $c'$ is fixed by the size condition $\mathbb P_{\theta=1}(Y>c')=e^{-c'}=\alpha$, which involves only the null distribution, so $c'=-\log\alpha=c$ whatever $\theta_1$ is. The one test $|X|>-\log\alpha$ is therefore most powerful of size $\alpha$ against every $\theta_1>1$ simultaneously, that is, it is uniformly most powerful.
+rework_error: ''
+transcription: same
+how_checked: |
+  Compared with the page image. Recomputed the density of |X|, the likelihood ratio, the size and the power integral (sympy), and checked the pointwise inequality and the equality remark in the lemma by hand.

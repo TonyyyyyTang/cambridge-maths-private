@@ -1,0 +1,9 @@
+id: IB/2025/P4/q12A
+verdict: agree
+details: |
+  Parts (a) and (b) are valid (absolute convergence, shift, geometric series over periods), and (c) gives the correct 1/((1+s^2)(1-e^{-pi s})), the same as the rework. Observation only: the answer does not say that h is continuous before using (b); it is (sin pi = 0), and the argument in (b) needs only boundedness and integrability.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Page image compared with the packet. Antiderivative in (c) differentiated symbolically; the transform of h computed by period-by-period quadrature at s = 0.3, 1, 2.5 and matched to the closed form. Each step of (a) and (b) rederived by hand.

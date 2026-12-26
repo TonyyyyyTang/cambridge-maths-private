@@ -1,0 +1,9 @@
+id: IB/2011/P2/q19B
+verdict: agree
+details: |
+  Gram-Schmidt construction, square solve, instability reason, Givens description, Q and R, the uniqueness argument up to signs, and x = (-13/3,1,0,1)^T are correct.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Compared with the page image. Checked QR = A, Q^T Q = I, Q^T b and the solution exactly with sympy; every r_ij, v_j, the uniqueness argument and the back substitution re-read by hand.

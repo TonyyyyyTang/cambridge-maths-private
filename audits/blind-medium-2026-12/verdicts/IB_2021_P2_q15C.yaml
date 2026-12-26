@@ -1,0 +1,12 @@
+id: IB/2021/P2/q15C
+verdict: minor
+details: |
+  Results and derivations are correct. One requested item is thin. The question asks for a physical interpretation of psi, rho and j separately, and the stored text reads:
+  "It represents a delocalised momentum eigenmode; the nonzero constant density is not a normalized probability on the line. With flux or box normalization it describes a beam with uniform intensity, transported at signed velocity $\hbar k/m$."
+  It never says what j is (the number of particles crossing a point per unit time in the +x direction, equal to rho times hbar k/m), nor that rho = |A|^2 is the mean number of particles per unit length, nor that the momentum is hbar k.
+suggested_fix: |
+  For the stated plane wave, $\rho=|A|^2$ and $j=(\hbar k/m)|A|^2$. For a free-particle solution $E=\hbar^2k^2/(2m)$. The function $\psi$ is a momentum eigenstate with momentum $\hbar k$. It is not normalisable, so $\rho$ is not a normalised probability density for one particle on the line; instead $\psi$ describes a steady uniform beam of particles, each moving with velocity $\hbar k/m$. Then $\rho=|A|^2$ is the average number of particles per unit length, and $j=\rho\,\hbar k/m$ is the flux: the net number of particles crossing a given point per unit time in the positive $x$ direction, negative when $k<0$.
+rework_error: ''
+transcription: same
+how_checked: |
+  Page image compared with the packet. Continuity equation and matching rederived by hand. The 4x4 matching system solved numerically for 500 random (E, a, V_0) agrees with the general formula for 1/T and with the printed T at V_0=3E, error below 1e-14.

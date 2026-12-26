@@ -1,0 +1,9 @@
+id: IB/2011/P4/q10G
+verdict: agree
+details: |
+  Both parts are correct: g^n = 0 by the n+1 distinct eigenvalues argument, and f = diag(1,t,...,t^(n-1)) in the basis v, gv, ..., g^(n-1)v; every step uses invertibility, t>1 and diagonalisability properly.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Page image compared with the packet. Re-derived f(gw)=t*lambda*gw, distinctness of t^j*lambda, and the dimension count; checked consistency of (ii) with an explicit 4-dimensional example (t=3).

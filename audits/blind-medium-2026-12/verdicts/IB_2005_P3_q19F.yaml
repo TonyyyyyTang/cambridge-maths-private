@@ -1,0 +1,9 @@
+id: IB/2005/P3/q19F
+verdict: agree
+details: |
+  Both iteration matrices, both characteristic polynomials, the spectral radii and the range 0<|mu|<(sqrt5-1)/2 (endpoint excluded) are correct and follow from the stated steps.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Compared the packet with page 10 of the PDF. SymPy: J and G rebuilt from the splittings of A agree with the stored formulas; det(tI-J)=t^4+3mu^2t^2+mu^4; det(tI-G)=t^2(t^2+3mu^2t+mu^4); (I-mu S)(tI-G) is tridiagonal with entries t, mu, -t mu as claimed. By hand: roots -mu^2(3+-sqrt5)/2 and 1/phi=(sqrt5-1)/2.

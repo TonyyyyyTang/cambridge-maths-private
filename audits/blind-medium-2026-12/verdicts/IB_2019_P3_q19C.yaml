@@ -1,0 +1,9 @@
+id: IB/2019/P3/q19C
+verdict: agree
+details: |
+  All parts are correct: positivity uses continuity, the induction in (b) covers j<=n-2, n-1 and n, the parity and norm argument in (c) gives alpha_n=0, beta_n=n and n!sqrt(2pi) without circularity, and (d) gives nodes, weights and exactness through degree 2N-1; the rework agrees.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Page image compared with the packet. Each inner-product identity in (b) and (c) re-derived by hand; recurrence checked symbolically for n=1..7 and norms and orthogonality for degrees 0..4; the interpolatory weights at the zeros of He_N checked for N=1..5: exact through degree 2N-1, error N!sqrt(2pi) for x^(2N).

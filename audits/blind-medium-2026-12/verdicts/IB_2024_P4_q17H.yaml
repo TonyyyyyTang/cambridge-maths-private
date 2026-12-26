@@ -1,0 +1,9 @@
+id: IB/2024/P4/q17H
+verdict: agree
+details: |
+  Estimators, the identity alpha'-hat minus alpha-hat = xbar beta-hat, both intervals and the coverage argument are correct; the remarks on coincident x_i (including the n-1 degrees of freedom) are also correct.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Page image compared with the packet. Formulas rederived by hand and compared with a numerical least-squares fit. Simulated coverage (400000 samples, n=5): 0.950 for the normal interval, 0.951 for the t interval with n-2, 0.950 for the t interval with n-1 when all x_i coincide.

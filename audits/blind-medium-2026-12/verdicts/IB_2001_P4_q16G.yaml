@@ -1,0 +1,10 @@
+id: IB/2001/P4/q16G
+verdict: agree
+details: |
+  The depth relation, w_c=W sqrt(27F/(F+2)^3) and the criterion (h>H where w>W exactly when F<1) are right, and the branch argument, including F=1, is valid.
+  Not a finding: the elimination of u is stated in one step; it is a single substitution of u=WHU/(wh) and gives exactly the printed formula.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Original page 8 viewed. Sympy: elimination, G'(eta*)=0, G(eta*)=(F+2)^3/(27F), G(1)=1. Numerical roots of the cubic on the upstream branch for F=0.2, 0.7, 1.5, 6 and w/W=1.1, 2, 5: h>H for F<1 and h<H for F>1.

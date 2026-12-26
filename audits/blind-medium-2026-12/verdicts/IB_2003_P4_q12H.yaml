@@ -1,0 +1,8 @@
+id: IB/2003/P4/q12H
+verdict: agree
+details: |
+  The theorem and its proof, the sufficient statistic (min, max), the unbiasedness of X_1/2 and the estimator (min+max)/4 are correct; theta>0, n=1 and the finite second moment are all addressed.
+rework_error: ''
+transcription: same
+how_checked: |
+  Compared with the page image. Derived E[X_1 | min, max] by hand; simulation with n=1,2,4,7 gave mean theta, mean square error theta^2/(2(n+1)(n+2)) <= theta^2/12, and X_1/2-(min+max)/4 uncorrelated with test functions of T.

@@ -1,0 +1,27 @@
+id: IB/2004/P1/q16A
+verdict: minor
+details: |
+  The result, the Jordan bound C pi/L and the separate convergence of the tails are correct, but the question says "carefully justifying all steps" and the hypotheses are never used explicitly.
+  1. Stored: "For large $|z|$, $|R(z)|\le C/|z|$ uniformly" and "$R'(x)=O(|x|^{-2})$" are asserted with no reason. They follow from deg p <= m-1: zR(z) is bounded, and R'=(p'q-pq')/q^2 has numerator degree at most 2m-2 and denominator degree 2m.
+  2. It is not said that q has no real zero, so that the integrand is continuous on the real line and no pole lies on the contour.
+  3. Stored: "Here all poles are simple or removable by cancellation" does not link this to the alpha_l being distinct, and the residue p(alpha_j)e^{i alpha_j}/q'(alpha_j), with q'(alpha_j) the product over l != j of (alpha_j-alpha_l), is quoted without derivation.
+  No statement in the stored answer is false.
+suggested_fix: |
+  Set $R(z)=p(z)/q(z)$. No $\alpha_l$ is real, so $R$ is continuous on $\mathbb R$ and the contour below passes through no pole. Since $\deg p\le m-1=\deg q-1$, $zR(z)$ is bounded for large $|z|$, so $|R(z)|\le C/|z|$ there. Also $R'=(p'q-pq')/q^2$, whose numerator has degree at most $2m-2$ and whose denominator has degree $2m$, so $R'(x)=O(|x|^{-2})$. Each real tail therefore converges separately, since
+  \[
+   \int_a^bR(x)e^{ix}dx=\left[\frac{R(x)e^{ix}}{i}\right]_a^b-\frac1i\int_a^bR'(x)e^{ix}dx .
+  \]
+  Take an upper semicircle of radius $L$ exceeding all the pole moduli, positively oriented together with the interval $[-L,L]$. On it $|e^{iz}|=e^{-L\sin\theta}$, so its contribution is at most $C\int_0^\pi e^{-L\sin\theta}d\theta\le C\pi/L$, using symmetry and $\sin\theta\ge2\theta/\pi$ for $0\le\theta\le\pi/2$. The poles enclosed are exactly the $\alpha_j$ with $\Im\alpha_j>0$. The $\alpha_l$ are distinct, so $q$ has a simple zero at $\alpha_j$ and
+  \[
+   \lim_{z\to\alpha_j}(z-\alpha_j)R(z)e^{iz}=\frac{p(\alpha_j)e^{i\alpha_j}}{q'(\alpha_j)},\qquad q'(\alpha_j)=\prod_{l\ne j}(\alpha_j-\alpha_l)\ne0 .
+  \]
+  The residue theorem and $L\to\infty$ now give
+  \[
+   \int_{-\infty}^\infty R(x)e^{ix}dx
+   =2\pi i\sum_{\Im\alpha_j>0}\frac{p(\alpha_j)e^{i\alpha_j}}{q'(\alpha_j)},
+  \]
+  which is $0$ if no $\alpha_j$ lies in the upper half-plane. If $p(\alpha_j)=0$ the singularity is removable and its term is zero, as it should be.
+rework_error: ''
+transcription: same
+how_checked: |
+  Packet compared with the original page image. Rederived the bound, the tail convergence and the residues by hand. Oscillatory quadrature for m=3, deg p=2, with two poles above and one below the axis agrees with the formula to 15 digits.

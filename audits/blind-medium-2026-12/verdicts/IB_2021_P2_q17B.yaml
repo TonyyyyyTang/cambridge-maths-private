@@ -1,0 +1,9 @@
+id: IB/2021/P2/q17B
+verdict: agree
+details: |
+  Definition, symmetry, H^2=I, the two rank-one updates at O(n^2), the column-by-column Hessenberg reduction, preservation of earlier zeros, Q and the cost are correct; the O(n) cost of forming v and the total n*O(n^2)=O(n^3) are left implicit, which is not a gap.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Compared with the page at 130 dpi. Read line by line: v^Tv=2v^Tx, v nonzero in the case treated, effect of left and right multiplication on earlier columns. The stored algorithm, including its sign choice, was coded for one random 7x7 matrix: T upper Hessenberg, QAQ^T=T, Q orthogonal to 1e-15. Rework operation count 8n^2+n recounted by hand.

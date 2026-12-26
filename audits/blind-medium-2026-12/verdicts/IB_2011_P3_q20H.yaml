@@ -1,0 +1,9 @@
+id: IB/2011/P3/q20H
+verdict: agree
+details: |
+  All four parts correct: the least squares estimator with uniqueness, N_p(beta, sigma^2 (X^T X)^{-1}) and unbiasedness, k = n-p, and independence from CX = AX = I, zero cross-covariance and joint normality, including the singular case.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Compared with the page image. Rederived each step by hand; checked numerically for a random 11 by 3 design and a random unbiased C that CX=I, (A-C)A^T=0 and trace M=n-p.

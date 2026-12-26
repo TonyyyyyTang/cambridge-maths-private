@@ -1,0 +1,9 @@
+id: IB/2016/P1/q14A
+verdict: agree
+details: |
+  The weighted inner product and orthogonality proof, the form -(x^3y')'-xy=lambda xy, the eigenpairs n^2pi^2, sin(n pi log x)/x and the verification of orthogonality are correct; realness of eigenvalues and lambda<=0 are covered.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Compared with the page image. Recomputed the Lagrange identity, the substitution y=v/x and the orthogonality integral by hand; sympy confirms the reduction to v''+lambda v=0 and both forms of the equation for n=1,2,3.

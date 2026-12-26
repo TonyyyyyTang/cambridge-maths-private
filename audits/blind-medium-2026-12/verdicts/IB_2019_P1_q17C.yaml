@@ -1,0 +1,12 @@
+id: IB/2019/P1/q17C
+verdict: substantive
+details: |
+  The potential, velocity, Bernoulli set-up and stagnation points are correct. The final force has the wrong sign. Stored step:
+  \mathbf F=\frac{\rho a}{2}(-4UK)\int_0^{2\pi}\sin\theta\,(\cos\theta,\sin\theta)\,d\theta=\rho U\kappa\,\mathbf e_y.
+  The integral is (0, pi), so with K = kappa/(2 pi a) the middle expression equals (rho a/2)(-4UK) pi e_y = -2 pi rho a U K e_y = -rho U kappa e_y. The stored last equality is therefore false, and the result contradicts the force -rho kappa U e_y that the question asks to be shown. The middle expression itself is right.
+suggested_fix: |
+  \[\mathbf F=\frac{\rho a}{2}(-4UK)\int_0^{2\pi}\sin\theta\,(\cos\theta,\sin\theta)\,d\theta=-2\pi\rho aUK\,\mathbf e_y=-\rho\kappa U\,\mathbf e_y.\]
+rework_error: ''
+transcription: same
+how_checked: |
+  Compared with the page image. Derived the surface force by hand and with sympy from -oint p e_r a dtheta: (0, -rho U kappa); evaluated the stored middle expression separately with the same result. Checked the stagnation points numerically for lambda = 0.5, -1, 1.5, -1.5.

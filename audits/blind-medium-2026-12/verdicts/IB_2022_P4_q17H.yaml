@@ -1,0 +1,9 @@
+id: IB/2022/P4/q17H
+verdict: agree
+details: |
+  All parts correct: sufficiency; minimality (the subfamily argument is valid); likelihood ratio 2^{-n}(1+e^{lambda_0})^{n_0}, reject for large n_0 with n_0 ~ Bin(n, e^{-lambda_0}) under the null; UMP including the separate case pi=1; W -> chi^2_1 with rejection above the upper alpha point. The cutoff in (b) is given in words only, but the null law and the direction of rejection determine it.
+suggested_fix: ''
+rework_error: ''
+transcription: same
+how_checked: |
+  Compared with the page image. Rederived both likelihood ratios; compared the power of {n_0>=k} with the Neyman-Pearson optimum for n=8, lambda_0=0.6, every k from 1 to 8 and pi=0.05,0.3,0.5,0.9,1; simulated W under the null (3000 samples of size 600: mean 0.98, variance 1.94, P(W>3.84)=0.048).
